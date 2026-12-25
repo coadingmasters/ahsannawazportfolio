@@ -36,7 +36,7 @@
     $canonical = url()->current();
     $ogImage   = $image ?? asset('images/ahsannawaz.webp');
     $ogType    = $type ?? 'website';
-    $social    = config('social');
+    $social    = App\Support\Social::all();
 
     // Laravel ships a real @context Blade directive, so writing '@context'
     // literally in this file compiles it into PHP and corrupts the JSON-LD.

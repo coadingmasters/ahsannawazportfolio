@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Support\Social;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 
@@ -22,6 +23,23 @@ class SettingController extends Controller
             'cvSize'       => Setting::get(self::CV_SIZE),
             'cvUploadedAt' => Setting::get(self::CV_UPLOADED_AT),
         ]);
+    }
+
+    /** The WhatsApp button and the profile links. */
+    public function social(Request $request)
+    {
+        $request->merge(['whatsapp' => Social::number($request->input('whatsapp'))]);
+        $data = $request->validate([
+            'whatsapp' => ['nullable', 'regex:/^[1-9]\d{8,14}$/'],
+            'whatsapp_label' => 'required|string|max:40',
+            'whatsapp_message' => 'required|string|max:300',
+        ] + array_fill_keys(array_keys(Social::LINKS), 'nullable|url:https,http|max:300'), [
+            'whatsapp.regex' => 'Please write the whole number, for example 0314 0525292 or +92 314 0525292.',
+        ]);
+
+        Setting::put(Social::KEY, json_encode(['whatsapp_on' => $request->boolean('whatsapp_on')] + array_map(fn ($value) => (string) $value, $data)));
+
+        return redirect()->route('admin.settings.index')->with('success', 'Saved. Your website shows it now.');
     }
 
     public function uploadCv(Request $request)

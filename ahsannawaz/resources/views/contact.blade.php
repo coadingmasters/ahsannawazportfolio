@@ -48,12 +48,13 @@
     // Links such as /contact?service=api arrive with the matching choice ticked.
     $from = ['crm' => 'crm', 'saas' => 'saas', 'fix' => 'fix', 'laravel' => 'crm', 'admin' => 'crm', 'api' => 'api', 'performance' => 'fix', 'wordpress' => 'fix'];
     $chosen = old('project', $from[request()->string('service')->toString()] ?? 'crm');
-    $github = Str::afterLast(rtrim(config('social.github'), '/'), '/');
+    $github = Str::afterLast(rtrim($social['github'], '/'), '/');
     $ways = [
         ['env', 'Email Me', 'ahsannawaz.ahsanai@gmail.com', 'For project inquiries<br>&amp; collaborations', 'mailto:ahsannawaz.ahsanai@gmail.com'],
-        ['in', 'Connect on LinkedIn', 'Ahsan Nawaz', 'Let’s connect and discuss<br>your project', config('social.linkedin')],
-        ['gh', 'See My Code', 'GitHub '.$github, 'Explore my work, projects<br>&amp; repositories', config('social.github')],
+        ['in', 'Connect on LinkedIn', 'Ahsan Nawaz', 'Let’s connect and discuss<br>your project', $social['linkedin']],
+        ['gh', 'See My Code', 'GitHub '.$github, 'Explore my work, projects<br>&amp; repositories', $social['github']],
     ];
+    $ways = array_filter($ways, fn ($way) => $way[4] !== '');
     $next = [
         ['genv', 'You Send the Details', 'Share your project idea through the form — it takes less than a minute.'],
         ['screen', 'I Reply Within 24 Hours', 'I’ll review your message and reply with honest feedback and next steps.'],
@@ -200,6 +201,13 @@
                         <span class="go g2">{!! $arrow !!}</span>
                     </a>
                 @endforeach
+            </div>
+
+            {{-- ── WhatsApp and the freelance platforms ── --}}
+            <div class="also">
+                @if ($social['whatsapp'])<a class="also-c wa" href="{{ App\Support\Social::chat($social) }}" target="_blank" rel="noopener" data-r="rise" style="--i:0"><span class="also-s"><x-soc n="whatsapp"/></span><span><b>Chat on WhatsApp</b><small>{{ App\Support\Social::pretty($social['whatsapp']) }}</small></span>{!! $arrow !!}</a>@endif
+                @if ($social['upwork'])<a class="also-c" href="{{ $social['upwork'] }}" target="_blank" rel="noopener" data-r="rise" style="--i:1"><span class="also-s"><x-soc n="upwork"/></span><span><b>Hire Me on Upwork</b><small>My freelancer profile</small></span>{!! $arrow !!}</a>@endif
+                @if ($social['fiverr'])<a class="also-c" href="{{ $social['fiverr'] }}" target="_blank" rel="noopener" data-r="rise" style="--i:2"><span class="also-s"><x-soc n="fiverr"/></span><span><b>Order on Fiverr</b><small>{{ '@'.Str::afterLast(rtrim($social['fiverr'], '/'), '/') }}</small></span>{!! $arrow !!}</a>@endif
             </div>
 
             <div class="silk de-wrap" aria-hidden="true"><img src="{{ $pic('wrap') }}" alt="" width="1000" height="1160" loading="lazy" decoding="async"></div>

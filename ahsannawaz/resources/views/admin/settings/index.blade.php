@@ -2,107 +2,63 @@
 
 @section('title', 'Settings')
 @section('heading', 'Settings')
-@section('crumb', 'Site-wide options')
+@section('crumb', 'WhatsApp button, profile links and your CV. Changes are live as soon as you save.')
+@section('actions')
+    <a href="{{ url('/') }}" class="btn btn-ghost" target="_blank" rel="noopener"><x-ai n="eyes"/> Preview Website</a>
+@endsection
 
 @section('content')
+<div class="se-two">
+    <form class="ash-card wk-form se-form" method="POST" action="{{ route('admin.settings.social') }}" data-guard>
+        @csrf
+        @if ($errors->any())<p class="wk-alert" role="alert">Not saved yet. Please check the marked {{ Str::plural('field', $errors->count()) }}.</p>@endif
+        <header><div class="with-ico"><span class="tile"><x-soc n="whatsapp" class="ico"/></span><div><h2>WhatsApp Button</h2><p>It floats on every page. One click opens WhatsApp with your message.</p></div></div></header>
+        <x-switch name="whatsapp_on" label="Show the button on the website" text="Visitors can write to you on WhatsApp" :on="$social['whatsapp_on']"/>
+        <x-field name="whatsapp" label="WhatsApp Number" :value="$social['whatsapp'] ? App\Support\Social::pretty($social['whatsapp']) : ''" max="25" inputmode="tel" placeholder="0314 0525292" hint="Everyone can see this number. Leave it empty to hide WhatsApp everywhere."/>
+        <x-field name="whatsapp_label" label="Small Text on the Button" :value="$social['whatsapp_label']" max="40" required/>
+        <x-field name="whatsapp_message" label="Ready Message" :value="$social['whatsapp_message']" rows="3" best="200" max="300" required hint="On a project or an article the message also names it."/>
 
-    <div class="card" style="max-width:720px">
-        <div class="card-head">
-            <h2>📄 Curriculum Vitae</h2>
+        <header class="se-next"><div class="with-ico"><span class="tile"><x-ai n="chain"/></span><div><h2>Profile Links</h2><p>In the footer, the menu and on the contact page. Empty ones are not shown.</p></div></div></header>
+        @foreach (App\Support\Social::LINKS as $key => $name)
+            <div class="se-link"><span><x-soc :n="$key"/></span><x-field :name="$key" :label="$name" type="url" :value="$social[$key]" max="300" placeholder="https://"/></div>
+        @endforeach
+        <button class="btn btn-primary se-save"><x-ai n="tick"/> Save Settings</button>
+    </form>
+
+    <div class="se-side">
+        <section class="ash-card se-chat" aria-labelledby="chat-t">
+            <h2 id="chat-t">Preview</h2>
+            <p class="se-btn"><i><x-soc n="whatsapp"/></i><span><small data-show="whatsapp_label">{{ $social['whatsapp_label'] }}</small><b data-show="whatsapp">{{ $social['whatsapp'] ? App\Support\Social::pretty($social['whatsapp']) : 'Your number' }}</b></span></p>
+            <p class="se-say" data-show="whatsapp_message">{{ $social['whatsapp_message'] }}</p>
+            @if ($social['whatsapp'])<a class="btn btn-ghost" href="{{ App\Support\Social::chat($social) }}" target="_blank" rel="noopener">Test your number <x-ai n="out"/></a>@endif
+        </section>
+
+        <section class="ash-card" aria-labelledby="cv-t">
+            <h2 id="cv-t">Your CV</h2>
+            <p>Every <b>Download CV</b> button on the website gives this file.@if (! $cvPath && $hasCv) Now it is the <a class="se-a" href="{{ route('cv.download') }}">standard CV</a>.@endif</p>
             @if ($cvPath)
-                <span class="badge" style="color:var(--green)">● Live</span>
-            @else
-                <span class="badge badge-muted">{{ $hasCv ? 'Standard CV' : 'Not uploaded' }}</span>
-            @endif
-        </div>
-
-        <p class="hint" style="margin-bottom:1.4rem">
-            Upload your CV as a PDF. Every <b>Download CV</b> button on the site links to it automatically.
-            While no CV is uploaded here, they give the standard CV of the site.
-            @if (! $cvPath && $hasCv)
-                <a href="{{ route('cv.download') }}">See the standard CV</a>
-            @endif
-        </p>
-
-        @if ($cvPath)
-            {{-- Current file --}}
-            <div class="cv-current">
-                <span class="cv-ico">PDF</span>
-
-                <div class="cv-meta">
-                    <span class="cv-name">{{ $cvName }}</span>
-                    <span class="cv-sub">
-                        {{ $cvSize ? number_format($cvSize / 1024, 0) . ' KB' : '' }}
-                        @if ($cvUploadedAt)
-                            · uploaded {{ \Carbon\Carbon::parse($cvUploadedAt)->diffForHumans() }}
-                        @endif
-                    </span>
-                </div>
-
-                <div class="cv-actions">
-                    <a href="{{ route('cv.download') }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">↓ Download</a>
-                    <form method="POST" action="{{ route('admin.settings.cv.delete') }}"
-                          data-confirm="Remove the current CV? The Download CV buttons will give the standard CV of the site.">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="btn btn-danger btn-sm">Remove</button>
+                <div class="se-cv">
+                    <x-ai n="doc"/>
+                    <p><b>{{ $cvName }}</b><small>{{ $cvSize ? number_format($cvSize / 1024, 0).' KB' : '' }}@if ($cvUploadedAt), uploaded {{ \Carbon\Carbon::parse($cvUploadedAt)->diffForHumans() }}@endif</small></p>
+                    <a class="btn btn-ghost btn-sm" href="{{ route('cv.download') }}" target="_blank" rel="noopener">Open</a>
+                    <form method="POST" action="{{ route('admin.settings.cv.delete') }}" data-confirm="Remove the current CV? The Download CV buttons will give the standard CV of the site.">
+                        @csrf @method('DELETE')
+                        <button class="btn btn-danger btn-sm">Remove</button>
                     </form>
                 </div>
-            </div>
-        @endif
-
-        {{-- Upload --}}
-        <form method="POST" action="{{ route('admin.settings.cv.upload') }}" enctype="multipart/form-data">
-            @csrf
-
-            <div class="field">
-                <label for="cv">{{ $cvPath ? 'Replace CV' : 'Upload CV' }}</label>
+            @endif
+            <form class="se-up" method="POST" action="{{ route('admin.settings.cv.upload') }}" enctype="multipart/form-data">
+                @csrf
+                <label for="cv">{{ $cvPath ? 'Replace it' : 'Upload your own' }} <small>PDF up to 5 MB</small></label>
                 <input id="cv" class="input" type="file" name="cv" accept="application/pdf" required>
-                <div class="hint">PDF only · max 5 MB{{ $cvPath ? ' · this replaces the current file' : '' }}</div>
-                @error('cv') <div class="field-error">{{ $message }}</div> @enderror
-            </div>
-
-            <div class="form-actions">
-                <button type="submit" class="btn btn-primary">
-                    {{ $cvPath ? 'Replace CV' : 'Upload CV' }}
-                </button>
-            </div>
-        </form>
+                @error('cv')<small class="field-error">{{ $message }}</small>@enderror
+                <button class="btn btn-primary"><x-ai n="upload"/> {{ $cvPath ? 'Replace CV' : 'Upload CV' }}</button>
+            </form>
+        </section>
     </div>
-
+</div>
 @endsection
 
 @push('scripts')
-<style>
-.cv-current {
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    background: var(--surface2);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1rem 1.1rem;
-    margin-bottom: 1.5rem;
-    flex-wrap: wrap;
-}
-.cv-ico {
-    width: 42px; height: 42px;
-    flex-shrink: 0;
-    display: grid; place-items: center;
-    border-radius: 9px;
-    background: rgba(248, 113, 113, 0.12);
-    border: 1px solid rgba(248, 113, 113, 0.3);
-    color: var(--red);
-    font-size: 0.62rem;
-    font-weight: 800;
-    letter-spacing: 0.04em;
-}
-.cv-meta { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
-.cv-name {
-    font-size: 0.88rem; font-weight: 600; color: var(--text);
-    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-}
-.cv-sub { font-size: 0.74rem; color: var(--muted); }
-.cv-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
-</style>
+    @js('js/admin-work.js')
 @endpush

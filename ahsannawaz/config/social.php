@@ -2,34 +2,23 @@
 
 /*
 |--------------------------------------------------------------------------
-| Social links
+| Social links and the WhatsApp button
 |--------------------------------------------------------------------------
-| One place for every profile link on the site — hero, contact page and
-| footer all read from here.
-|
-| Leave a value as an empty string and that icon simply is not rendered,
-| so there are never dead "#" links on the page. Fill one in and it
-| appears everywhere at once.
-|
-| WhatsApp takes the number in international format with no +, spaces or
-| dashes, e.g. a Pakistani number 0300 1234567 becomes 923001234567.
+| The values the site starts with. What is saved in the admin area under
+| Settings wins over these, see App\Support\Social. An empty address is
+| simply not shown. All of this is public.
 */
 
 return [
-
-    'github' => 'https://github.com/coadingmasters',
-
     'linkedin' => 'https://www.linkedin.com/in/ahsan-nawaz-1483b4321',
-
-    // TODO: put your WhatsApp number here, e.g. '923001234567'
-    'whatsapp' => '',
-
-    // Pre-filled message for the WhatsApp chat.
-    'whatsapp_message' => "Hi Ahsan, I found your portfolio and I'd like to discuss a project.",
-
-    // TODO: paste your profile URLs when you have them.
+    'github' => 'https://github.com/coadingmasters',
+    'upwork' => 'https://www.upwork.com/freelancers/~0157f7180b2ff7fb19',
+    'fiverr' => 'https://www.fiverr.com/ahsanlaravels',
     'facebook' => '',
-    'fiverr' => '',
-    'upwork' => '',
 
+    // International, without + and spaces.
+    'whatsapp' => '923140525292',
+    'whatsapp_on' => true,
+    'whatsapp_label' => 'Chat on WhatsApp',
+    'whatsapp_message' => "Hi Ahsan, I found your portfolio and I'd like to discuss a project.",
 ];

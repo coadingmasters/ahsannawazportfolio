@@ -154,6 +154,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Site settings (CV upload)
         Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
+        Route::post('settings/social', [SettingController::class, 'social'])->name('settings.social');
         Route::post('settings/cv', [SettingController::class, 'uploadCv'])->name('settings.cv.upload');
         Route::delete('settings/cv', [SettingController::class, 'deleteCv'])->name('settings.cv.delete');
 

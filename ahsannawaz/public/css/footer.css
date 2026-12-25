@@ -18,3 +18,4 @@
     .ft-nav { flex-wrap: wrap; gap: 4px 22px; } .ft-nav a { padding: 8px 0; } .ft-social { gap: 16px; } .ft-social a { width: 44px; height: 44px; } .ft-social svg { width: 21px; }
     .ft-low { flex-direction: column; gap: 8px; width: 100%; margin: 0; padding-top: 18px; font-size: 14px; } .ft-low a { padding: 8px 2px; }
 }
+@media (min-width: 861px) { .ft-logo img { width: calc(21.4 * var(--u)); } .ft-nav { gap: calc(1.2 * var(--u)); } .ft-social { gap: calc(.8 * var(--u)); } .ft-social a { width: calc(3.3 * var(--u)); height: calc(3.3 * var(--u)); } } @media (max-width: 860px) { .ft-social { gap: 11px; flex-wrap: wrap; justify-content: center; } }
