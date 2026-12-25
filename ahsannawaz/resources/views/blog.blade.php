@@ -130,7 +130,7 @@
         <div class="silk al-r" data-p=".05"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
     </div>
     <div class="wrap">
-        <div class="head flat" data-r="up"><p class="eyebrow"><span>{!! $star !!}Fresh From the Blog{!! $star !!}</span></p>
+        <div class="head flat" data-r="up"><p class="eyebrow"><span>{!! $star !!}{{ $posts->count() }} {{ Str::plural('Article', $posts->count()) }}, Newest First{!! $star !!}</span></p>
             <h2>Latest <span class="hand jl-w-art"><span class="sr">Articles</span>{!! $script('articles', 'is-burg') !!}</span></h2>{!! $swoosh !!}</div>
         <div class="jl-grid" id="jl-grid">@foreach ($posts as $i => $post)@include('layouts.partials.post-card')@endforeach</div>
         <p class="none" id="none" role="status" hidden><b>No article here yet.</b> <span>Try another word or topic, or <a href="{{ route('contact') }}">suggest one</a>.</span></p>

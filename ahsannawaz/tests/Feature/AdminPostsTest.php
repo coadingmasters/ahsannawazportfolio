@@ -39,6 +39,20 @@ class AdminPostsTest extends TestCase
         $this->assertNotSame($post->slug, $this->send()->slug);   // the same title gets another address
     }
 
+    public function test_every_published_article_is_on_the_blog_at_once(): void
+    {
+        foreach (range(1, 9) as $n) {
+            $this->send(['title' => "Fresh Article {$n}", 'go' => 'publish', 'category' => 'career']);
+        }
+
+        $all = Post::published()->count();
+        $page = $this->get('/blog')->assertOk()->assertSee("{$all} Articles, Newest First")->assertSee('Working With Clients');
+        $this->assertSame($all, substr_count($page->getContent(), 'data-card'));
+
+        Post::where('title', 'Fresh Article 9')->first()->update(['title' => 'A Changed Title']);
+        $this->get('/blog')->assertSee('A Changed Title')->assertDontSee('Fresh Article 9');
+    }
+
     public function test_drafts_and_scheduled_articles_are_only_for_the_owner(): void
     {
         $draft = $this->send(['go' => 'draft']);

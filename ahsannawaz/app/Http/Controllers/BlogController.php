@@ -18,7 +18,8 @@ class BlogController extends Controller
             'posts' => $posts,
             'lead' => $lead,
             'topics' => $topics->filter(fn ($topic) => $topic['count'] > 0),
-            'cards' => $topics->sortByDesc(fn ($topic) => $topic['count'] > 0)->take(4)->values(),
+            // Every topic that has an article, and at least four cards.
+            'cards' => $topics->sortByDesc(fn ($topic) => $topic['count'] > 0)->take(max(4, $topics->where('count', '>', 0)->count()))->values(),
             // The longest reads are the step-by-step ones.
             'guides' => $posts->sortByDesc('read_minutes')->take(3)->values(),
         ]);

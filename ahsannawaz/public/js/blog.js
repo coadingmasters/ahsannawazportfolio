@@ -11,14 +11,13 @@
     const form = document.getElementById('jl-find');
     const word = document.getElementById('jl-q');
     const chips = $('#jl-chips button');
-    const FIRST = 6;
+    const FIRST = 12;
     let topic = '', limit = FIRST;
 
     const draw = (glide = true) => {
         const from = glide && !still ? new Map(cards.filter((c) => !c.hidden).map((c) => [c, c.getBoundingClientRect()])) : null;
         const words = word.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-        // The big article stands above the list, so it is only repeated when somebody searches.
-        const hits = cards.filter((c) => (topic || words.length || !('lead' in c.dataset)) && (!topic || c.dataset.topics.split(' ').includes(topic)) && words.every((w) => c.dataset.find.includes(w)));
+        const hits = cards.filter((c) => (!topic || c.dataset.topics.split(' ').includes(topic)) && words.every((w) => c.dataset.find.includes(w)));
         const shown = new Set(hits.slice(0, limit));
         cards.forEach((c) => { c.hidden = !shown.has(c); });
         none.hidden = hits.length > 0;
