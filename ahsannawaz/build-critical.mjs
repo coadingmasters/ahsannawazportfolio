@@ -28,7 +28,7 @@ const OUT = 'public/dist/css';
 const CHROME = '/usr/bin/google-chrome';
 
 const PAGES = {
-  welcome: '/',
+  // The home page is left out: its one small stylesheet simply loads first.
   blog: '/blog',
   faq: '/faq',
   privacy: '/privacy-policy',

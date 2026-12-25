@@ -10,19 +10,15 @@
 <header class="site-header" id="mainHeader">
     <div class="header-inner">
 
-        <a href="{{ url('/') }}" class="brand" aria-label="Ahsan Nawaz — Web Developer, home">
-            {{-- A horizontal build of the supplied logo. The original stacks the
-                 monogram over the name, which in an 88px bar leaves "WEB
-                 DEVELOPER" about 4px tall; side by side it stays readable. --}}
+        <a href="{{ url('/') }}" class="brand" aria-label="Ahsan Nawaz — home">
             <img class="brand-logo-img"
-                 src="{{ asset('images/brand/logo-h-96.webp') }}"
-                 srcset="{{ asset('images/brand/logo-h-48.webp') }} 282w,
-                         {{ asset('images/brand/logo-h-72.webp') }} 423w,
-                         {{ asset('images/brand/logo-h-96.webp') }} 564w,
-                         {{ asset('images/brand/logo-h-144.webp') }} 846w"
-                 sizes="(max-width: 380px) 200px, (max-width: 860px) 235px, 282px"
-                 width="282" height="48"
-                 alt="Ahsan Nawaz — Web Developer"
+                 src="{{ asset('images/brand/ai-header-580.webp') }}"
+                 srcset="{{ asset('images/brand/ai-header-290.webp') }} 290w,
+                         {{ asset('images/brand/ai-header-580.webp') }} 580w,
+                         {{ asset('images/brand/ai-header-870.webp') }} 870w"
+                 sizes="(max-width: 860px) 220px, 274px"
+                 width="274" height="48"
+                 alt="Ahsan Nawaz — Laravel CRM and SaaS Developer"
                  fetchpriority="high" decoding="async">
         </a>
 

@@ -24,7 +24,8 @@ const OUT = 'public/dist/css';
 // header/footer come last: they were inline at the end of the document, so
 // that is where they sat in the cascade.
 const BUNDLES = {
-  welcome: ['fonts', 'theme', 'welcome', 'about', 'projects', 'popup', 'home', 'header', 'footer'],
+  // The home page has its own design and shares no stylesheet with the rest.
+  welcome: ['premium'],
   about: ['fonts', 'theme', 'welcome', 'about', 'header', 'footer'],
   skills: ['fonts', 'theme', 'welcome', 'about', 'projects', 'skills', 'header', 'footer'],
   projects: ['fonts', 'theme', 'welcome', 'about', 'projects', 'header', 'footer'],

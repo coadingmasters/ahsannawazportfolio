@@ -23,12 +23,9 @@
 
 /* ── Brand column ─────────────────────────────────────────── */
 .footer-logo {
-    width: clamp(150px, 15vw, 200px);
+    width: clamp(210px, 20vw, 260px);
     height: auto;
     display: block;
-    /* The lockup is dark-on-transparent; on this ground it needs lifting. */
-    filter: brightness(0) invert(1);
-    opacity: 0.95;
     transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s;
 }
 .brand-logo:hover .footer-logo { transform: translateY(-2px); opacity: 1; }

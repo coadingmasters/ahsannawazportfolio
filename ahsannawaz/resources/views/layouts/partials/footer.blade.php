@@ -10,13 +10,12 @@
         <div class="f-brand">
             <a href="{{ url('/') }}" class="brand-logo" aria-label="Ahsan Nawaz — home">
                 <img class="footer-logo"
-                     src="{{ asset('images/brand/logo-220.webp') }}"
-                     srcset="{{ asset('images/brand/logo-220.webp') }} 220w,
-                             {{ asset('images/brand/logo-330.webp') }} 330w,
-                             {{ asset('images/brand/logo-440.webp') }} 440w"
-                     sizes="(max-width: 640px) 180px, 220px"
-                     width="220" height="156" loading="lazy" decoding="async"
-                     alt="Ahsan Nawaz — Web Developer">
+                     src="{{ asset('images/brand/ai-footer-580.webp') }}"
+                     srcset="{{ asset('images/brand/ai-footer-290.webp') }} 290w,
+                             {{ asset('images/brand/ai-footer-580.webp') }} 580w"
+                     sizes="260px"
+                     width="260" height="46" loading="lazy" decoding="async"
+                     alt="Ahsan Nawaz — Laravel CRM and SaaS Developer">
             </a>
 
             <p class="f-desc">
