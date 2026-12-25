@@ -29,6 +29,8 @@ Ports 8000, 8020 and 8811 belong to other projects. The local database is the fi
 - **This repository is public.** Never commit passwords, keys, `.env` or data of visitors, and never ask for a password in chat.
 - Ask before anything that could delete or change live data. Never run `deploy.sh --fresh`, `migrate:fresh` or the seeders on the live site.
 - The same hosting account runs other live sites with real customers. Never touch anything outside the folder of this site.
+- To stop all deploys: `gh variable set DEPLOY_ENABLED --body false`. With `true` they run again.
+- Every deploy first saves the live database in `storage/app/private/backups` on the server (the last 10).
 - Do not change files directly on the server. The next deploy would overwrite them.
 - Use the push to GitHub, not the old `deploy.sh`.
 - The CV and the pictures from the admin area are in `public/storage` on the server. A deploy never touches them.
