@@ -10,6 +10,8 @@ class ArticleTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected bool $seed = true;   // the first test class prepares the database for all the others
+
     private function write(string $title, string $body, array $more = []): Post
     {
         return Post::create($more + ['title' => $title, 'excerpt' => 'What to look at first.', 'body' => $body, 'is_published' => true, 'published_at' => now()->subDay()]);

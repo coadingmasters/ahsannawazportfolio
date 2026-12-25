@@ -94,7 +94,13 @@ jobs:
             HostKeyAlgorithms ssh-ed25519
             ConnectTimeout 20
           CONFIG
-          ssh live "test -f '$DEPLOY_PATH/.env'" || { echo "::error::No .env on the server (or no SSH access). Nothing was changed."; exit 1; }
+          # The server is sometimes slow to answer, so try a few times before giving up.
+          for try in 1 2 3 4; do
+            ssh live "test -f '$DEPLOY_PATH/.env'" && exit 0
+            [ "$try" = 4 ] || sleep 25
+          done
+          echo "::error::No .env on the server (or no SSH access). Nothing was changed."
+          exit 1
 
       - name: Send files
         if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
