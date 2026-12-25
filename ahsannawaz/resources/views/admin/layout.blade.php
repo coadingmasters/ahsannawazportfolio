@@ -131,7 +131,7 @@
                 @yield('tools')
                 <div class="ash-find" role="search">
                     <x-ai n="search"/>
-                    <input type="search" id="find" data-url="{{ route('admin.search') }}" placeholder="Search projects, articles, messages..." aria-label="Search projects, articles and messages" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="find-list">
+                    <input type="search" id="find" data-url="{{ route('admin.search') }}" placeholder="@yield('find', 'Search projects, articles, messages...')" aria-label="Search projects, articles and messages" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="find-list">
                     <kbd>Ctrl K</kbd>
                     <div class="ash-drop" id="find-list" role="listbox" hidden></div>
                 </div>

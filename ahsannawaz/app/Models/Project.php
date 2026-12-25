@@ -86,10 +86,27 @@ class Project extends Model
         return $projects->isEmpty() && ! self::query()->exists() ? self::starters() : $projects->toBase();
     }
 
-    /** Name => address of the case study, for the project cards on the other pages. */
-    public static function links(): Collection
+    /** The ones for the other pages: with the star first, then in the order of the admin area. */
+    public static function front(int $count = 4): Collection
     {
-        return self::showcase()->mapWithKeys(fn ($project) => [$project->title => route('project', $project->slug)]);
+        return self::showcase()->sortBy(fn ($project) => $project->is_featured ? 0 : 1)->take($count)->values();
+    }
+
+    public function getUrlAttribute(): string
+    {
+        return route('project', $this->slug);
+    }
+
+    /** "harboify" for "Harboify": known products have pictures of their own on some pages. */
+    public function getKeyNameAttribute(): string
+    {
+        return Str::before(Str::lower($this->title), '.');
+    }
+
+    /** The line under the name. */
+    public function getLineAttribute(): string
+    {
+        return $this->tagline ?: $this->type['name'];
     }
 
     public function scopeActive($query)
@@ -127,7 +144,7 @@ class Project extends Model
             return asset('storage/' . $this->logo);
         }
 
-        $known = config('projects.logos')[Str::before(Str::lower($this->title), '.')] ?? null;
+        $known = config('projects.logos')[$this->key_name] ?? null;
 
         return $known ? asset($known) : null;
     }

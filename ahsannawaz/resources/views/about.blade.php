@@ -24,10 +24,7 @@
         'I think like a founder. I care about how a system will be used, how it will grow, and how it helps a business run more clearly and more efficiently every day.',
         'For me, good development is about business outcomes. Clean structure, secure logic and a clear user experience come first — because the right system makes work easier, not harder.',
     ];
-    $products = [
-        ['harboify', 'Harboify', 'CRM & Email Outreach', 'https://harboify.com'], ['pargoads', 'PargoAds', 'Campaign Platform', 'https://pargoads.com'],
-        ['lootism', 'Lootism', 'Deals Platform', null], ['purrquery', 'PurrQuery', 'Cat Guides & Tools', 'https://purrquery.com'],
-    ];
+    $products = App\Models\Project::front();
     $best = [
         ['net', 'Custom CRM', 'Systems', 'Leads, pipelines and follow-up in one clean system.', 'laravel'],
         ['layers', 'Multi-Tenant', 'SaaS', 'Secure, scalable SaaS for multiple teams & clients.', 'laravel'],
@@ -157,11 +154,10 @@
     </div>
     <div class="wrap">
         <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}Real Products I Have Built{!! $star !!}</span></p><h2>Real Products I Have Built</h2>{!! $swoosh !!}</div>
-        <div class="made-row">
-                @php $cases = App\Models\Project::links(); @endphp
-            @foreach ($products as $i => [$ico, $name, $what, $url])
-                <a class="tablet" href="{{ $cases[$name] ?? route('projects') }}" data-r="flip" style="--i:{{ $i }}" data-tilt>
-                    <img class="bob" src="{{ $art($ico) }}" alt="" width="320" height="320" loading="lazy" decoding="async"><b>{{ $name }}</b><span>{{ $what }}</span>
+        <div class="made-row" style="--many:{{ $products->count() }}">
+            @foreach ($products as $i => $project)
+                <a @class(['tablet', 'long' => mb_strlen($project->title) > 11, 'far' => mb_strlen($project->line) > 28]) href="{{ $project->url }}" data-r="flip" style="--i:{{ $i }}" data-tilt>
+                    <x-pro-art :project="$project" :known="['harboify' => 'about/harboify', 'pargoads' => 'about/pargoads', 'lootism' => 'about/lootism', 'purrquery' => 'about/purrquery']" class="bob"/><b>{{ $project->title }}</b><span>{{ $project->line }}</span>
                 </a>
             @endforeach
         </div>
@@ -222,7 +218,7 @@
     <div class="wrap">
         <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}Tech Stack{!! $star !!}</span></p><h2>My Tech Stack</h2>{!! $swoosh !!}</div>
         <ul class="keys">
-            @foreach (['Laravel', 'PHP', 'MySQL', 'REST API', 'React', 'JavaScript', 'Tailwind CSS', 'Stripe'] as $i => $name)
+            @foreach (App\Models\SkillItem::top()->pluck('name') as $i => $name)
                 <li data-r="key" style="--i:{{ $i % 4 * 1.3 + intdiv($i, 4) * 2 }}" data-tilt><i class="bead"></i>{{ $name }}</li>
             @endforeach
         </ul>

@@ -17,10 +17,9 @@
     $art = fn (string $name) => asset("images/home/{$name}.webp");
     $arrow = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h17m-6-6 6 6-6 6"/></svg>';
     $swoosh = '<svg class="swoosh" viewBox="0 0 440 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13C90 3 250-3 440 14 280 5 130 8 3 17Z" fill="url(#g-gold)"/></svg>';
-    $products = [
-        ['harboify', 'Harboify', 'CRM & Email Outreach'], ['pargoads', 'PargoAds', 'Campaign Platform'],
-        ['lootism', 'Lootism', 'Deals Platform'], ['purrquery', 'PurrQuery', 'Cat Guides & Tools'],
-    ];
+    // Projects and skills come from the admin area, the ones with a star first.
+    $products = App\Models\Project::front();
+    $stack = App\Models\SkillItem::top();
     $services = [
         ['crm', 'burg', 'Custom CRM Systems', 'Leads, pipelines and follow-up in one clean system.', 'laravel'],
         ['layers', 'pale', 'Multi-Tenant SaaS', 'Secure, scalable SaaS for multiple teams & clients.', 'laravel'],
@@ -31,7 +30,6 @@
         ['search', 'Discover', 'We define goals, features & scope.', 'n1'], ['design', 'Design', 'Clean UI & system structure.', 'n2'],
         ['code', 'Build', 'Laravel development & integrations.', 'n3'], ['rocket', 'Launch & Support', 'Deploy, test & grow with confidence.', 'n4'],
     ];
-    $stack = [['laravel', 'Laravel'], ['php', 'PHP'], ['mysql', 'MySQL'], ['api', 'REST API'], ['react', 'React'], ['js', 'JavaScript'], ['tailwind', 'Tailwind CSS'], ['stripe', 'Stripe']];
     $why = [
         ['target', 'Business First', 'I build around your workflow and revenue goals — not just features.'],
         ['shield', 'Clean, Secure Code', 'Structured Laravel code that is maintainable, secure and ready to scale.'],
@@ -39,7 +37,6 @@
     ];
     // Bar heights for the drawn dashboards. Decoration only, so no figures are shown.
     $bars = [[46, 28], [54, 30], [84, 36], [50, 36], [74, 40], [98, 60]];
-    $barsWide = [[30, 18], [82, 34], [48, 36], [66, 36], [54, 32], [84, 36], [80, 50], [68, 40], [100, 58]];
 @endphp
 <body class="home">
 @include('layouts.partials.header')
@@ -105,19 +102,21 @@
 </section>
 
 {{-- ═════════ PRODUCTS ═════════ --}}
+@if ($products->isNotEmpty())
 <section class="products" data-live>
     <span class="dais d1" aria-hidden="true"></span><span class="dais d2" aria-hidden="true"></span>
     <div class="wrap">
         <h2 class="ruled" data-r="up"><span>Real products I have built</span></h2>
-        <ul class="plates">
-            @foreach ($products as $i => [$ico, $name, $what])
-                <li class="plate p{{ $i }}" data-r="flip" style="--i:{{ $i }}" data-tilt>
-                    <img class="bob" src="{{ $art($ico) }}" alt="" width="320" height="320"><b>{{ $name }}</b><span>{{ $what }}</span>
+        <ul class="plates" style="--many:{{ $products->count() }}">
+            @foreach ($products as $i => $project)
+                <li @class(["plate p{$i}", 'long' => mb_strlen($project->title) > 11, 'far' => mb_strlen($project->line) > 28]) data-r="flip" style="--i:{{ $i }}" data-tilt>
+                    <x-pro-art :project="$project" :known="['harboify' => 'home/harboify', 'pargoads' => 'home/pargoads', 'lootism' => 'home/lootism', 'purrquery' => 'home/purrquery']" class="bob"/><b>{{ $project->title }}</b><span>{{ $project->line }}</span>
                 </li>
             @endforeach
         </ul>
     </div>
 </section>
+@endif
 
 {{-- ═════════ SERVICES ═════════ --}}
 <section class="services" id="services" data-live>
@@ -141,6 +140,7 @@
 </section>
 
 {{-- ═════════ FEATURED WORK ═════════ --}}
+@if ($products->isNotEmpty())
 <section class="work" id="work" data-live>
     <div class="scene" aria-hidden="true"><div class="hoops" data-p=".14"><i></i><i></i><i></i></div></div>
     <div class="wrap">
@@ -148,49 +148,17 @@
         <p class="aside" data-r="left">Selected platforms built with Laravel — clean UI, solid logic.</p>
 
         {{-- The screens below are drawn illustrations with neutral labels. --}}
-        @php $cases = App\Models\Project::links(); @endphp
         <div class="work-grid">
-            <a class="job" href="{{ $cases['Harboify'] ?? route('projects') }}" data-r="left3" data-tilt>
-                <span class="shot" aria-hidden="true"><span class="ui ui-harb">
-                    <aside><strong><img src="{{ $art('harboify') }}" alt="" loading="lazy" decoding="async" width="320" height="320">Harboify</strong>@foreach (['Home', 'Leads', 'Sequences', 'Pipeline', 'Mailboxes', 'Inbox', 'Campaigns', 'Verification', 'Settings'] as $i => $l)<span @class(['on' => $i === 1])><i></i>{{ $l }}</span>@endforeach</aside>
-                    <span class="ui-main"><span class="ui-bar"><small>Leads</small><em></em><img src="{{ $art('ahsan-face') }}" alt="" loading="lazy" decoding="async" width="96" height="96"></span>
-                        <span class="ui-title"><b>CRM &amp; Email Outreach</b><q>+ New lead</q></span>
-                        <span class="trio"><span class="card-ui"><b>Recent leads</b>@for ($i = 0; $i < 4; $i++)<span class="row"><i class="av a{{ $i }}"></i><u></u></span>@endfor</span><span class="card-ui"><b>Sequences</b>@foreach (['Intro', 'Follow-up', 'Reminder', 'Closing'] as $i => $l)<span class="row"><small>{{ $l }}</small><u class="prog" style="--w:{{ 80 - $i * 15 }}%"></u></span>@endforeach</span><span class="card-ui"><b>Replies</b><span class="bars">@foreach ([[24, 40], [52, 32], [62, 36], [98, 72]] as [$a, $b])<span><i style="--h:{{ $a }}%"></i><i style="--h:{{ $b }}%"></i></span>@endforeach</span></span></span>
-                        <span class="tbl">@for ($i = 0; $i < 6; $i++)<span><i></i><small>{{ $i ? 'Contact' : 'Name' }}</small><small>{{ $i ? 'Company' : 'Company' }}</small><small>{{ $i ? 'Email step' : 'Step' }}</small><small>{{ $i ? 'Open' : 'State' }}</small>@if ($i)<q>Active</q>@else<small>Status</small>@endif</span>@endfor</span>
-                    </span></span></span>
-                <h3>Harboify — CRM &amp; Email Outreach</h3><span class="tags"><b>Laravel</b><i>SaaS</i><i>API</i></span>{!! $arrow !!}
-            </a>
-            <a class="job" href="{{ $cases['PargoAds'] ?? route('projects') }}" data-r="right3" data-tilt>
-                <span class="shot" aria-hidden="true"><span class="ui ui-light">
-                    <aside><strong><img src="{{ $art('pargoads') }}" alt="" loading="lazy" decoding="async" width="320" height="320">PargoAds</strong>@foreach (['Dashboard', 'Campaigns', 'Contacts', 'Lists', 'Templates', 'Queues', 'Servers', 'Reports', 'Settings'] as $i => $l)<span @class(['on' => $i === 0])><i></i>{{ $l }}</span>@endforeach</aside>
-                    <span class="ui-main"><span class="ui-bar"><small>Campaign Platform</small><em class="gold"></em><img src="{{ $art('ahsan-face') }}" alt="" loading="lazy" decoding="async" width="96" height="96"></span>
-                        <span class="ui-title ttl"><b>PargoAds<small>Campaign Platform</small></b><q class="ghost">+ New</q></span>
-                        <span class="wide"><span class="card-ui"><span class="bars">@foreach ($barsWide as [$a, $b])<span><i style="--h:{{ $a }}%"></i><i style="--h:{{ $b }}%"></i></span>@endforeach</span></span><span class="card-ui"><b>Delivery</b>@foreach (['Sent', 'Opened', 'Clicked', 'Bounced'] as $l)<span class="row"><i class="dot"></i><small>{{ $l }}</small></span>@endforeach</span></span>
-                        <span class="tbl">@for ($i = 0; $i < 4; $i++)<span><i></i><small>{{ $i ? 'Campaign' : 'Name' }}</small><small>{{ $i ? 'Contact list' : 'List' }}</small><small>{{ $i ? 'Template' : 'Template' }}</small><small>{{ $i ? 'Queue' : 'Queue' }}</small>@if ($i)<q>Sending</q>@else<small>Status</small>@endif</span>@endfor</span>
-                    </span></span></span>
-                <h3>PargoAds — Campaign Platform</h3><span class="tags"><b>Laravel</b><i>SaaS</i></span>{!! $arrow !!}
-            </a>
-            <a class="job" href="{{ $cases['Lootism'] ?? route('projects') }}" data-r="left3" data-tilt>
-                <span class="shot" aria-hidden="true"><span class="ui ui-light">
-                    <aside><strong><img src="{{ $art('lootism') }}" alt="" loading="lazy" decoding="async" width="320" height="320">Lootism</strong>@foreach (['Deals', 'Stores', 'Coupons', 'Categories', 'Products', 'Imports', 'Reviews', 'Settings'] as $i => $l)<span @class(['on' => $i === 0])><i></i>{{ $l }}</span>@endforeach</aside>
-                    <span class="ui-main"><span class="ui-bar"><small>Deals Platform</small><em class="gold"></em><img src="{{ $art('ahsan-face') }}" alt="" loading="lazy" decoding="async" width="96" height="96"></span>
-                        <span class="ui-title ttl"><b>Lootism<small>Deals and coupons</small></b><q class="ghost">+ Deal</q></span>
-                        <span class="deals">@foreach ([1, 2, 3, 4, 2, 1, 4, 3] as $d)<span><img src="{{ $art("deal-{$d}") }}" alt="" loading="lazy" decoding="async" width="222" height="186"><q>Deal</q><b>Store deal</b><small>View coupon</small></span>@endforeach</span>
-                    </span></span></span>
-                <h3>Lootism — Deals Platform</h3><span class="tags"><b>Laravel</b><i>Deals</i></span>{!! $arrow !!}
-            </a>
-            <a class="job" href="{{ $cases['PurrQuery'] ?? route('projects') }}" data-r="right3" data-tilt>
-                <span class="shot" aria-hidden="true"><span class="ui ui-light">
-                    <aside><strong><img src="{{ $art('purrquery') }}" alt="" loading="lazy" decoding="async" width="320" height="320">PurrQuery</strong>@foreach (['Home', 'Guides', 'Cat Names', 'Breeds', 'Health', 'Tools', 'Articles', 'About'] as $i => $l)<span @class(['on' => $i === 0])><i></i>{{ $l }}</span>@endforeach</aside>
-                    <span class="ui-main"><span class="ui-bar"><small>Home</small><em class="gold"></em><img src="{{ $art('ahsan-face') }}" alt="" loading="lazy" decoding="async" width="96" height="96"></span>
-                        <span class="purr"><span class="hero-cat"><b>PurrQuery</b><u></u><u class="w6"></u><q>Read guides</q><img src="{{ $art('cat') }}" alt="" loading="lazy" decoding="async" width="321" height="222"></span><span class="card-ui"><b>Cat names</b><u></u><u></u><u class="w6"></u><q>Generate</q></span>
-                        @foreach (['Guides', 'Free tools', 'Breeds & care'] as $l)<span class="card-ui"><img src="{{ $art('purrquery') }}" alt="" loading="lazy" decoding="async" width="320" height="320"><b>{{ $l }}</b><u></u><u></u><u class="w6"></u><q>Open</q></span>@endforeach</span>
-                    </span></span></span>
-                <h3>PurrQuery — Cat Guides &amp; Tools</h3><span class="tags"><b>PHP</b><i>Tools</i></span>{!! $arrow !!}
-            </a>
+            @foreach ($products as $i => $project)
+                <a @class(['job', 'far' => mb_strlen($project->title.$project->line) > 36]) href="{{ $project->url }}" data-r="{{ $i % 2 ? 'right3' : 'left3' }}" data-tilt>
+                    <span class="shot" aria-hidden="true">@include('layouts.partials.home-screen')</span>
+                    <h3>{{ $project->title }} — {{ $project->line }}</h3><span class="tags">@foreach (array_slice($project->tech_stack ?: [$project->type['name']], 0, 3) as $t)@if ($loop->first)<b>{{ $t }}</b>@else<i>{{ $t }}</i>@endif @endforeach</span>{!! $arrow !!}
+                </a>
+            @endforeach
         </div>
     </div>
 </section>
+@endif
 
 {{-- ═════════ PROCESS ═════════ --}}
 <section class="process" id="process" data-live>
@@ -224,6 +192,7 @@
 </section>
 
 {{-- ═════════ TECH STACK ═════════ --}}
+@if ($stack->isNotEmpty())
 <section class="tech" id="stack" data-live>
     <div class="scene" aria-hidden="true">
         <div class="o te-ball" data-p=".2"><img class="float f2" src="{{ $art('ball-pearl') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></div>
@@ -232,12 +201,14 @@
     <div class="wrap">
         <div class="head" data-r="up"><p class="eyebrow"><span>Tech Stack</span></p><h2>My Tech Stack</h2>{!! $swoosh !!}</div>
         <ul class="tiles">
-            @foreach ($stack as $i => [$ico, $name])
-                <li class="tile" data-r="flip" style="--i:{{ $i % 4 }}" data-tilt><img class="bob b-{{ $ico }}" src="{{ $art($ico) }}" alt="" width="320" height="320" loading="lazy" decoding="async"><b>{{ $name }}</b></li>
+            @foreach ($stack as $i => $skill)
+                @php $big = in_array($skill->icon, ['laravel', 'php', 'mysql', 'api', 'react', 'js', 'tailwind', 'stripe'], true) && ! $skill->logo; @endphp
+                <li @class(['tile', 'long' => mb_strlen($skill->name) > 11]) data-r="flip" style="--i:{{ $i % 4 }}" data-tilt>@if ($big)<img class="bob b-{{ $skill->icon }}" src="{{ $art($skill->icon) }}" alt="" width="320" height="320" loading="lazy" decoding="async">@elseif ($skill->art_url)<img @class(['bob', 'pa-own' => $skill->logo]) src="{{ $skill->art_url }}" alt="" width="320" height="320" loading="lazy" decoding="async">@else<x-skill-icon :skill="$skill" class="bob pa-own"/>@endif<b>{{ $skill->name }}</b></li>
             @endforeach
         </ul>
     </div>
 </section>
+@endif
 
 {{-- ═════════ WHY ME ═════════ --}}
 <section class="why" data-live>

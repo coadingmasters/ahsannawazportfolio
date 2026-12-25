@@ -3,7 +3,6 @@
 namespace Database\Seeders;
 
 use App\Models\Project;
-use App\Models\Skill;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -20,38 +19,6 @@ class DatabaseSeeder extends Seeder
                 'password' => Hash::make('Admin@123'),
             ]
         );
-
-        // ── Skills ──────────────────────────────────────────────────
-        $skills = [
-            // Backend
-            ['name' => 'Laravel', 'category' => 'backend', 'percentage' => 95, 'level' => 'expert', 'icon' => '🔥', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 1],
-            ['name' => 'PHP', 'category' => 'backend', 'percentage' => 93, 'level' => 'expert', 'icon' => '🐘', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 2],
-            ['name' => 'REST API', 'category' => 'backend', 'percentage' => 90, 'level' => 'advanced', 'icon' => '🔗', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 3],
-            // Frontend
-            ['name' => 'React JS', 'category' => 'frontend', 'percentage' => 88, 'level' => 'advanced', 'icon' => '⚛️', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 4],
-            ['name' => 'HTML5 / CSS3', 'category' => 'frontend', 'percentage' => 97, 'level' => 'expert', 'icon' => '🎨', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 5],
-            ['name' => 'JavaScript', 'category' => 'frontend', 'percentage' => 91, 'level' => 'expert', 'icon' => '✨', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 6],
-            ['name' => 'jQuery', 'category' => 'frontend', 'percentage' => 94, 'level' => 'expert', 'icon' => '💡', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 7],
-            ['name' => 'Tailwind CSS', 'category' => 'frontend', 'percentage' => 87, 'level' => 'advanced', 'icon' => '🌊', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 8],
-            ['name' => 'Bootstrap', 'category' => 'frontend', 'percentage' => 93, 'level' => 'advanced', 'icon' => '🅱️', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 9],
-            // CMS
-            ['name' => 'WordPress', 'category' => 'cms', 'percentage' => 92, 'level' => 'expert', 'icon' => '📝', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 10],
-            ['name' => 'Plugin Dev', 'category' => 'cms', 'percentage' => 90, 'level' => 'expert', 'icon' => '🔌', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 11],
-            ['name' => 'Theme Dev', 'category' => 'cms', 'percentage' => 88, 'level' => 'advanced', 'icon' => '🎭', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 12],
-            // Database
-            ['name' => 'MySQL', 'category' => 'database', 'percentage' => 92, 'level' => 'expert', 'icon' => '🗄️', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 13],
-            ['name' => 'MongoDB', 'category' => 'database', 'percentage' => 70, 'level' => 'good', 'icon' => '🍃', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 14],
-            ['name' => 'DB Design', 'category' => 'database', 'percentage' => 85, 'level' => 'advanced', 'icon' => '📊', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 15],
-            // Tools
-            ['name' => 'Git / GitHub', 'category' => 'tools', 'percentage' => 92, 'level' => 'expert', 'icon' => '🐙', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 16],
-            ['name' => 'Docker', 'category' => 'tools', 'percentage' => 75, 'level' => 'advanced', 'icon' => '🐳', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 17],
-            ['name' => 'Composer / NPM', 'category' => 'tools', 'percentage' => 94, 'level' => 'advanced', 'icon' => '🚀', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 18],
-            ['name' => 'AWS / cPanel', 'category' => 'tools', 'percentage' => 78, 'level' => 'good', 'icon' => '☁️', 'color' => '#0f766e', 'color_gradient' => 'linear-gradient(90deg,#0f766e,#14b8a6)', 'sort_order' => 19],
-        ];
-
-        foreach ($skills as $skill) {
-            Skill::firstOrCreate(['name' => $skill['name']], $skill);
-        }
 
         // ── Projects ─────────────────────────────────────────────────
         $projects = [

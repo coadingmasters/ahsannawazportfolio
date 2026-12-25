@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\ContactMessage;
 use App\Models\Post;
 use App\Models\Project;
+use App\Models\SkillItem;
 use App\Support\Health;
 use App\Support\Stats;
 use Illuminate\Http\Request;
@@ -56,6 +57,7 @@ class DashboardController extends Controller
         return response()->json([
             ...$find(Project::class, ['title', 'tagline', 'description'])->map(fn ($p) => ['kind' => 'Project', 'title' => $p->title, 'url' => route('admin.projects.edit', $p)]),
             ...$find(Post::class, ['title'])->map(fn ($p) => ['kind' => 'Article', 'title' => $p->title, 'url' => route('admin.posts.edit', $p)]),
+            ...$find(SkillItem::class, ['name'])->map(fn ($s) => ['kind' => 'Skill', 'title' => $s->name, 'url' => route('admin.skills.edit', $s)]),
             ...$find(ContactMessage::class, ['name', 'email', 'subject', 'message'])->map(fn ($m) => ['kind' => 'Message', 'title' => "{$m->name}: {$m->subject}", 'url' => route('admin.messages.show', $m)]),
         ]);
     }

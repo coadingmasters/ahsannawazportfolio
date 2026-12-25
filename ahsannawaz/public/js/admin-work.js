@@ -149,7 +149,7 @@
         };
         list.addEventListener('pointerdown', (e) => {
             const grip = e.target.closest('.grip');
-            if (!grip || e.button) return;
+            if (!grip || e.button || grip.closest('[data-sort]') !== list) return;
             const row = grip.closest('[data-id]'), first = rows().map((el) => el.dataset.id).join();
             e.preventDefault(); row.classList.add('drag'); document.body.classList.add('dragging');
             const go = (ev) => {
@@ -174,7 +174,7 @@
         let later;
         list.addEventListener('keydown', (e) => {
             const row = e.target.closest('.grip')?.closest('[data-id]'), d = { ArrowUp: -1, ArrowLeft: -1, ArrowDown: 1, ArrowRight: 1 }[e.key];
-            if (!row || !d) return;
+            if (!row || !d || e.target.closest('[data-sort]') !== list) return;
             e.preventDefault();
             const all = rows(), i = all.indexOf(row) + d;
             if (i < 0 || i >= all.length) return;

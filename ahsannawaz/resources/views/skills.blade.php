@@ -39,27 +39,11 @@
     };
 
     $tech = fn (string $name) => asset("images/skills/{$name}.webp");
-    $logo = fn (string $name) => asset("images/home/{$name}.webp");
     $sprite = asset('images/skills/icons.svg');
 
-    $strip = [
-        [[$tech('laravel'), 'Laravel'], [$tech('php'), 'PHP'], [$tech('mysql'), 'MySQL'], [$tech('postgresql'), 'PostgreSQL'], [$tech('redis'), 'Redis'], [$tech('clickhouse'), 'ClickHouse'], [$logo('react'), 'React'], [$tech('vue'), 'Vue'], [$tech('js'), 'JavaScript'], [$tech('wordpress'), 'WordPress']],
-        [[$tech('stripe'), 'Stripe'], [$tech('paypal'), 'PayPal'], [$tech('paddle'), 'Paddle'], [$pic('genv'), 'Postal SMTP'], [$tech('cloudflare'), 'Cloudflare'], [$tech('linux'), 'Linux VPS'], [$tech('git'), 'Git'], [$own('code'), 'REST APIs']],
-    ];
-
-    // Picture, title, [icon, name] points, and which choice the contact form starts with.
-    $groups = [
-        [$art('code'), ['Backend', 'Development'], [['php', 'PHP'], ['laravel', 'Laravel'], ['api', 'REST APIs'], ['mysql', 'MySQL'], ['postgresql', 'PostgreSQL'], ['redis', 'Redis'], ['clickhouse', 'ClickHouse']], 'crm'],
-        [$own('db'), ['CRM', 'and SaaS'], [['people', 'Custom CRM'], ['layers', 'Multi-Tenant SaaS'], ['rocket', 'SaaS MVP'], ['dash', 'Dashboards'], ['badge', 'Roles and Permissions']], 'saas'],
-        [$own('card'), ['Payments', 'and Billing'], [['stripe', 'Stripe'], ['paypal', 'PayPal'], ['paddle', 'Paddle'], ['laravel', 'Laravel Cashier'], ['repeat', 'Subscriptions'], ['hook', 'Webhooks'], ['invoice', 'Invoices']], 'saas'],
-        [$tech('srv'), ['Servers', 'and Email'], [['linux', 'Linux VPS'], ['mail', 'Postal SMTP'], ['shield', 'SPF DKIM DMARC'], ['mautic', 'Mautic'], ['send', 'Acelle'], ['mailok', 'Email Verification'], ['queue', 'Queues']], 'fix'],
-        [$tech('mon'), ['Frontend'], [['react', 'React'], ['vue', 'Vue'], ['js', 'JavaScript'], ['html', 'HTML'], ['css', 'CSS'], ['bootstrap', 'Bootstrap'], ['wordpress', 'WordPress']], 'fix'],
-        [$tech('nodes'), ['APIs and', 'Integrations'], [['api', 'REST APIs'], ['plug', 'Third-Party APIs'], ['hook', 'Webhooks'], ['card', 'Payment Gateways'], ['link', 'CRM Integrations']], 'api'],
-        [$own('lock'), ['Security', 'and Access'], [['lock', 'Login Security'], ['phone', 'Two-Step Login'], ['badge', 'Role-Based Access'], ['globe', 'DNS and SSL'], ['cloudflare', 'Cloudflare']], 'fix'],
-        [$art('rocket'), ['Delivery', 'and Quality'], [['db', 'Database Design'], ['search', 'Technical SEO'], ['git', 'Git'], ['deploy', 'Deployment'], ['tools', 'Maintenance'], ['gauge', 'Performance']], 'fix'],
-    ];
-    // These show their own colours; the rest sit on a burgundy seal.
-    $colours = ['postgresql' => '#31648c', 'redis' => '#c01f2a', 'stripe' => '#635bff', 'paypal' => '#0b2f7d', 'paddle' => '#4b9b28', 'react' => '#149eca', 'vue' => '#35a873', 'wordpress' => '#3b2a26', 'cloudflare' => '#ee7d1b', 'js' => '#c99a10', 'git' => '#c8371f', 'linux' => '#17110f'];
+    // Both come from the admin area, see App\Http\Controllers\Admin\SkillController.
+    $strip = App\Models\SkillItem::strip();
+    $groups = App\Models\SkillGroup::shown();
 
     $screens = [
         'backend' => ['Backend Logic', 'Laravel code with checks around it.'],
@@ -95,11 +79,13 @@
         ['tmail', 'Email That Lands in Inbox', 'SPF, DKIM and DMARC configured correctly so your emails are trusted, delivered and land where they should.'],
         ['team3', 'Systems Teams Actually Use', 'Clean dashboards, clear roles and smooth workflows — so your team gets more done with less confusion.'],
     ];
-    $products = [
-        [$tech('th'), 'Harboify', 'CRM and Email Outreach', 'https://harboify.com', '<svg class="pic-l" viewBox="0 0 200 44" preserveAspectRatio="none"><path class="gr" d="M0 11H200M0 22H200M0 33H200"/><path class="ln-a" pathLength="100" d="M8 36 36 18 64 34 88 16 108 30 130 14 150 26 172 10 182 18 194 4"/></svg>'],
-        [$tech('tp'), 'PargoAds', 'Campaign Platform', 'https://pargoads.com', '<span class="pic-b">'.collect([6, 12, 18, 28, 38, 46, 70, 40, 62, 96])->map(fn ($h, $i) => "<i style=\"--h:{$h}%;--k:{$i}\"></i>")->implode('').'</span>'],
-        [$tech('tl'), 'Lootism', 'Deals Platform', null, '<svg class="pic-l" viewBox="0 0 200 44" preserveAspectRatio="none"><path class="gr" d="M0 11H200M0 22H200M0 33H200"/><path class="ln-a" pathLength="100" d="M6 36 30 24 52 32 76 18 98 28 122 10"/></svg><svg class="tag" viewBox="0 0 48 48"><path d="M27 4h14l5 14-22 26L2 26z" fill="#8c0b2c" stroke="#d9a55f" stroke-width="1.200"/><circle cx="35" cy="14" r="4" fill="#ffe9c6"/></svg>'],
-        [$own('cat'), 'PurrQuery', 'Cat Guides and Tools', 'https://purrquery.com', '<span class="paws"><svg><use href="'.$sprite.'#paw"/></svg><svg><use href="'.$sprite.'#paw"/></svg></span>'],
+    $products = App\Models\Project::front();
+    // A small drawing under each product. Others get one of the first two.
+    $extras = [
+        'harboify' => '<svg class="pic-l" viewBox="0 0 200 44" preserveAspectRatio="none"><path class="gr" d="M0 11H200M0 22H200M0 33H200"/><path class="ln-a" pathLength="100" d="M8 36 36 18 64 34 88 16 108 30 130 14 150 26 172 10 182 18 194 4"/></svg>',
+        'pargoads' => '<span class="pic-b">'.collect([6, 12, 18, 28, 38, 46, 70, 40, 62, 96])->map(fn ($h, $i) => "<i style=\"--h:{$h}%;--k:{$i}\"></i>")->implode('').'</span>',
+        'lootism' => '<svg class="pic-l" viewBox="0 0 200 44" preserveAspectRatio="none"><path class="gr" d="M0 11H200M0 22H200M0 33H200"/><path class="ln-a" pathLength="100" d="M6 36 30 24 52 32 76 18 98 28 122 10"/></svg><svg class="tag" viewBox="0 0 48 48"><path d="M27 4h14l5 14-22 26L2 26z" fill="#8c0b2c" stroke="#d9a55f" stroke-width="1.200"/><circle cx="35" cy="14" r="4" fill="#ffe9c6"/></svg>',
+        'purrquery' => '<span class="paws"><svg><use href="'.$sprite.'#paw"/></svg><svg><use href="'.$sprite.'#paw"/></svg></span>',
     ];
 @endphp
 <body class="home about contact svp skp">
@@ -161,6 +147,7 @@
 </section>
 
 {{-- ═════════ THE TOOLS ═════════ --}}
+@if ($strip->isNotEmpty())
 <section class="belt" aria-label="Tools I work with" data-live>
     <div class="scene" aria-hidden="true">
         <div class="silk bt-l" data-p=".03"><img src="{{ $pic('side') }}" alt="" width="520" height="760" loading="lazy" decoding="async"></div>
@@ -171,16 +158,20 @@
     <div class="wrap">
         <span class="orn" data-r="rule" aria-hidden="true"><i></i></span>
         @foreach ($strip as $n => $row)
-            <ul class="keysr kr-{{ $n }}">
-                @foreach ($row as $i => [$img, $name])<li data-r="flip" style="--i:{{ $i * .8 + $n * 3 }}" data-tilt><img src="{{ $img }}" alt="" width="320" height="320" loading="lazy" decoding="async"><b>{{ $name }}</b></li>@endforeach
+            <ul @class(['keysr', 'kr-'.$n, 'alone' => $strip->count() === 1])>
+                @foreach ($row as $i => $skill)
+                    <li data-r="flip" style="--i:{{ $i * .8 + $n * 3 }}" data-tilt>@if ($skill->art_url)<img @class(['up' => $skill->logo]) src="{{ $skill->art_url }}" alt="" width="320" height="320" loading="lazy" decoding="async">@else<x-skill-icon :skill="$skill" class="up"/>@endif<b>{{ $skill->name }}</b></li>
+                @endforeach
             </ul>
         @endforeach
         <span class="orn low" data-r="rule" aria-hidden="true"><i></i></span>
     </div>
     <svg class="edge belt-bot" viewBox="0 0 1024 30" preserveAspectRatio="none" aria-hidden="true"><path d="M0 14C200 0 380 2 512 2S840 0 1024 14V31H0Z" fill="#fdf2e9"/><path d="M0 14C200 0 380 2 512 2S840 0 1024 14" fill="none" stroke="url(#g-gold)" stroke-width="1.800"/></svg>
 </section>
+@endif
 
 {{-- ═════════ CORE EXPERTISE ═════════ --}}
+@if ($groups->isNotEmpty())
 <section class="offer core" id="skills" data-live>
     <div class="scene" aria-hidden="true">
         <div class="silk of-l" data-p=".04"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
@@ -194,17 +185,20 @@
             <p class="sub">Focused skills for building secure, scalable <br class="wide-only">and complete products — not just isolated tasks.</p></div>
         <div class="o of-b1" data-p=".12" aria-hidden="true"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
         <div class="cards sgs">
-            @foreach ($groups as $i => [$img, $title, $points, $key])
-                <a class="sv sg" href="{{ route('contact') }}?service={{ $key }}" data-r="rise" style="--i:{{ $i % 4 }}" data-tilt>
-                    <span class="gem"><img src="{{ $img }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span>
-                    <h3 @class(['one' => count($title) === 1])>{!! implode('<br> ', $title) !!}</h3><span class="hr" aria-hidden="true"></span>
-                    <ul>@foreach ($points as $n => [$ico, $name])<li style="--n:{{ $n }}"><svg viewBox="0 0 24 24" aria-hidden="true" @isset($colours[$ico]) class="own" style="color:{{ $colours[$ico] }}" @endisset><use href="{{ $sprite }}#{{ $ico }}"/></svg>{{ $name }}</li>@endforeach</ul>
+            @foreach ($groups as $i => $group)
+                <a @class(['sv', 'sg', 'long' => $group->items->count() > 7]) href="{{ route('contact') }}?service={{ $group->contact }}" data-r="rise" style="--i:{{ $i % 4 }}" data-tilt>
+                    <span class="gem"><img src="{{ $group->picture_url }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span>
+                    <h3 @class(['one' => count($group->lines) === 1])>@foreach ($group->lines as $line){{ $line }}@unless ($loop->last)<br> @endunless @endforeach</h3><span class="hr" aria-hidden="true"></span>
+                    <ul>@foreach ($group->items as $n => $skill)
+                        <li style="--n:{{ $n }}"><x-skill-icon :skill="$skill" @class(['own' => $skill->colour || $skill->logo])/><span>{{ $skill->name }}@if ($skill->is_featured)<i class="fav" title="One of my main skills">★</i>@endif</span>@if ($skill->facts || $skill->description)<span class="tip">@if ($skill->facts)<b>{{ $skill->facts }}</b>@endif {{ $skill->description }}</span>@endif</li>
+                    @endforeach</ul>
                     <span class="to">{!! $arrow !!}</span>
                 </a>
             @endforeach
         </div>
     </div>
 </section>
+@endif
 
 {{-- ═════════ SKILLS IN ACTION ═════════ --}}
 <section class="show act" id="examples" data-live>
@@ -310,10 +304,9 @@
     <div class="wrap">
         <div class="head flat" data-r="up"><p class="eyebrow"><span>{!! $star !!}Real Proof{!! $star !!}</span></p>
             <h2>Proven in <span class="hand w-prod"><span class="sr">Real Products.</span>{!! $script('products', 'is-burg') !!}<i class="stop-dot" aria-hidden="true"></i></span></h2></div>
-        <div class="goods">
-                @php $cases = App\Models\Project::links(); @endphp
-            @foreach ($products as $i => [$img, $name, $text, $url, $extra])
-                <a class="good" href="{{ $cases[$name] ?? route('projects') }}" data-r="flip" style="--i:{{ $i * 1.5 }}" data-tilt><img src="{{ $img }}" alt="" width="320" height="320" loading="lazy" decoding="async"><b>{{ $name }}</b><span>{{ $text }}</span><i class="extra" aria-hidden="true">{!! $extra !!}</i></a>
+        <div class="goods" style="--many:{{ $products->count() }}">
+            @foreach ($products as $i => $project)
+                <a @class(['good', 'long' => mb_strlen($project->title) > 11, 'far' => mb_strlen($project->line) > 28]) href="{{ $project->url }}" data-r="flip" style="--i:{{ $i * 1.5 }}" data-tilt><x-pro-art :project="$project" :known="['harboify' => 'skills/th', 'pargoads' => 'skills/tp', 'lootism' => 'skills/tl', 'purrquery' => 'services/cat']"/><b>{{ $project->title }}</b><span>{{ $project->line }}</span><i class="extra" aria-hidden="true">{!! $extras[$project->key_name] ?? $extras[['harboify', 'pargoads'][$i % 2]] !!}</i></a>
             @endforeach
         </div>
     </div>

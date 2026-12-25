@@ -19,7 +19,8 @@ use App\Http\Controllers\ProjectPageController;
 use App\Http\Controllers\VisitController;
 use App\Models\Post;
 use App\Models\Project;
-use App\Models\Skill;
+use App\Models\SkillGroup;
+use App\Models\SkillItem;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Route;
 
@@ -77,7 +78,7 @@ Route::get('/sitemap.xml', function () {
     // Per-page lastmod. Every URL used to carry the same date, which tells a
     // crawler nothing about what actually changed and wastes its budget
     // re-fetching pages that did not.
-    $skillsChanged = Skill::max('updated_at');
+    $skillsChanged = max(SkillItem::max('updated_at'), SkillGroup::max('updated_at'));
     $projectsChanged = Project::max('updated_at');
     $postsChanged = Post::published()->max('updated_at');
     $anyContent = collect([$skillsChanged, $projectsChanged, $postsChanged])->filter()->max();
@@ -156,11 +157,15 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('settings/cv', [SettingController::class, 'uploadCv'])->name('settings.cv.upload');
         Route::delete('settings/cv', [SettingController::class, 'deleteCv'])->name('settings.cv.delete');
 
-        // Skills CRUD (no show() on the controller — index is the detail view)
-        // bulk-destroy must sit before the resource so it isn't caught by skills/{skill}
-        Route::post('skills/bulk-destroy', [SkillController::class, 'bulkDestroy'])->name('skills.bulk-destroy');
+        // Skills: cards, their skills and the logo strip
+        Route::post('skills/order/{what}', [SkillController::class, 'order'])->whereIn('what', ['groups', 'items', 'strip'])->name('skills.order');
+        Route::get('skills/groups/create', [SkillController::class, 'createGroup'])->name('skills.groups.create');
+        Route::post('skills/groups', [SkillController::class, 'storeGroup'])->name('skills.groups.store');
+        Route::get('skills/groups/{group}/edit', [SkillController::class, 'editGroup'])->name('skills.groups.edit');
+        Route::put('skills/groups/{group}', [SkillController::class, 'updateGroup'])->name('skills.groups.update');
+        Route::delete('skills/groups/{group}', [SkillController::class, 'destroyGroup'])->name('skills.groups.destroy');
+        Route::post('skills/groups/{group}/toggle', [SkillController::class, 'toggleGroup'])->name('skills.groups.toggle');
         Route::resource('skills', SkillController::class)->except('show');
-        Route::post('skills/{skill}/toggle', [SkillController::class, 'toggleActive'])->name('skills.toggle');
 
         // Projects CRUD (no show() on the controller — index is the detail view)
         // bulk-destroy must sit before the resource so it isn't caught by projects/{project}

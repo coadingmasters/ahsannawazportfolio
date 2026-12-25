@@ -86,12 +86,7 @@
         [$art('code'), 'Build', 'Clean, secure development with clear progress — you always know what is happening.'],
         [$art('rocket'), 'Launch and Support', 'Testing, launch and ongoing support as you grow.'],
     ];
-    $products = [
-        ['h', 'Harboify', 'CRM and Email Outreach', 'https://harboify.com'],
-        ['p', 'PargoAds', 'Campaign Platform', 'https://pargoads.com'],
-        ['bag', 'Lootism', 'Deals Platform', null],
-        ['cat', 'PurrQuery', 'Cat Guides and Tools', 'https://purrquery.com'],
-    ];
+    $products = App\Models\Project::front();
 @endphp
 <body class="home about contact svp">
 @include('layouts.partials.header')
@@ -273,10 +268,9 @@
     <div class="wrap">
         <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}Real Proof{!! $star !!}</span></p>
             <h2>Real Products <span class="hand"><span class="sr">Behind the Services.</span>{!! $script('behind', 'is-burg') !!}<i class="stop-dot" aria-hidden="true"></i></span></h2></div>
-        <div class="goods">
-                @php $cases = App\Models\Project::links(); @endphp
-            @foreach ($products as $i => [$img, $name, $text, $url])
-                <a class="good" href="{{ $cases[$name] ?? route('projects') }}" data-r="flip" style="--i:{{ $i * 1.5 }}" data-tilt><img src="{{ $own($img) }}" alt="" width="320" height="320" loading="lazy" decoding="async"><b>{{ $name }}</b><span>{{ $text }}</span></a>
+        <div class="goods" style="--many:{{ $products->count() }}">
+            @foreach ($products as $i => $project)
+                <a @class(['good', 'long' => mb_strlen($project->title) > 11, 'far' => mb_strlen($project->line) > 28]) href="{{ $project->url }}" data-r="flip" style="--i:{{ $i * 1.5 }}" data-tilt><x-pro-art :project="$project" :known="['harboify' => 'services/h', 'pargoads' => 'services/p', 'lootism' => 'services/bag', 'purrquery' => 'services/cat']"/><b>{{ $project->title }}</b><span>{{ $project->line }}</span></a>
             @endforeach
         </div>
         <div class="o pf-b" data-p=".12" aria-hidden="true"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>

@@ -128,7 +128,7 @@ return [
             'features' => ['Property Search', 'Listings', 'Filters'],
             'tech_stack' => [],
             'live_url' => 'https://gharro.com',
-            'is_featured' => true,
+            'is_featured' => false,
         ],
         [
             'title' => 'PurrQuery',

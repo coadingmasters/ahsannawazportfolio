@@ -4,7 +4,6 @@ namespace App\Providers;
 
 use App\Models\ContactMessage;
 use App\Support\Cv;
-use App\Support\SiteStats;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\View;
@@ -42,8 +41,6 @@ class AppServiceProvider extends ServiceProvider
                 $data = [
                     // Guard the table check: migrations run before this table exists.
                     'hasCv' => Schema::hasTable('settings') && Cv::path() !== null,
-                    // Every page quotes the same figures, see App\Support\SiteStats.
-                    'siteStats' => SiteStats::all(),
                 ];
             }
 
