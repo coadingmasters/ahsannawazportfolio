@@ -1,7 +1,7 @@
 {{-- The one footer of the whole site. Styles: public/css/footer.css. --}}
 @php
     $links = [
-        'Home' => url('/'), 'Projects' => route('projects'), 'Services' => route('services'), 'Skills' => route('skills'),
+        'Home' => url('/'), 'Projects' => route('projects'), 'Services' => route('services'), 'Skills' => route('skills'), 'Process' => route('process'),
         'Blog' => route('blog'), 'About' => route('about'), 'Contact' => route('contact'),
     ];
     $small = ['FAQ' => route('faq'), 'Privacy' => route('privacy'), 'Terms' => route('terms'), 'Sitemap' => route('sitemap.page')];

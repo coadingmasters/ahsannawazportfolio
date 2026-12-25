@@ -6,6 +6,7 @@
         ['Projects', route('projects'), request()->is('projects*')],
         ['Services', route('services'), request()->is('services')],
         ['Skills', route('skills'), request()->is('skills')],
+        ['Process', route('process'), request()->is('process')],
         ['Blog', route('blog'), request()->is('blog*')],
         ['About', route('about'), request()->is('about')],
         ['Contact', route('contact'), request()->is('contact')],

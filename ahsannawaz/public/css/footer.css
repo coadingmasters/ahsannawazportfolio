@@ -6,7 +6,7 @@
 .ft :focus-visible { outline: 2px solid #ecc48a; outline-offset: 4px; border-radius: 6px; }
 .ft-in { display: grid; grid-template-columns: auto 1fr auto; align-items: center; width: calc(102.4 * var(--u)); max-width: 100%; margin: 0 auto; padding: calc(1.5 * var(--u)) calc(3 * var(--u)) calc(1.5 * var(--u)); }
 .ft-logo img { width: calc(23.6 * var(--u)); height: auto; }
-.ft-nav { display: flex; justify-content: center; gap: calc(2.7 * var(--u)); }
+.ft-nav { display: flex; justify-content: center; gap: calc(2 * var(--u)); }
 .ft-nav a { position: relative; padding: calc(.5 * var(--u)) 0; transition: color .3s; } .ft-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.500px; background: #ecb96f; transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.16, 1, .3, 1); } .ft-nav a:hover { color: #ecc48a; } .ft-nav a:hover::after, .ft-nav a[aria-current]::after { transform: none; }
 .ft-social { display: flex; gap: calc(1.4 * var(--u)); } .ft-social a { display: grid; place-items: center; width: calc(3.8 * var(--u)); height: calc(3.8 * var(--u)); border-radius: 50%; border: 1.300px solid #c98f4c; color: #ecc48a; transition: background .4s, color .4s, transform .6s cubic-bezier(.16, 1, .3, 1); } .ft-social a:hover { background: #ecc48a; color: #14100e; transform: translateY(-4px); } .ft-social svg { width: calc(1.9 * var(--u)); }
 .ft-low { position: relative; grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; gap: calc(2.2 * var(--u)); margin-top: calc(1.3 * var(--u)); padding-top: calc(1.2 * var(--u)); border-top: 1px solid rgba(201, 143, 76, .4); font-size: calc(1.34 * var(--u)); color: #ecd3ae; }

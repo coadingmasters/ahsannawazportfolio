@@ -22,6 +22,11 @@ class ProjectPageController extends Controller
         ]);
     }
 
+    public function process(): View
+    {
+        return view('process', ['projects' => Project::showcase()->take(4)->values()]);
+    }
+
     public function show(string $slug): View
     {
         $projects = Project::showcase();

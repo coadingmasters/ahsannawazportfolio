@@ -41,7 +41,7 @@ umask 022
 "$PHP" artisan view:cache
 
 # From the server itself, because the protection in front of the site stops robots.
-for page in /up / /projects /blog /contact /admin/login; do
+for page in /up / /about /services /skills /process /projects /blog /contact /faq /sitemap.xml /admin/login; do
     code=$(curl -sSk -o /dev/null -m 20 -w '%{http_code}' -H 'Host: ahsannawaz.purrquery.com' "https://127.0.0.1$page")
     echo "$page $code"
     [ "$code" = 200 ] || { echo "::error::$page answers $code"; exit 1; }

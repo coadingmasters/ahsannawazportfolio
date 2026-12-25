@@ -33,6 +33,9 @@ Route::view('/services', 'services')->name('services');
 
 Route::view('/skills', 'skills')->name('skills');
 
+// The projects are asked for when the page opens, not when the routes are cached.
+Route::get('/process', [ProjectPageController::class, 'process'])->name('process');
+
 Route::get('/projects', [ProjectPageController::class, 'index'])->name('projects');
 Route::get('/projects/{slug}', [ProjectPageController::class, 'show'])->name('project');
 
@@ -80,6 +83,7 @@ Route::get('/sitemap.xml', function () {
         ['loc' => route('services'), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
         ['loc' => route('projects'), 'priority' => '0.9', 'freq' => 'weekly', 'lastmod' => $stamp($projectsChanged)],
         ['loc' => route('skills'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($skillsChanged)],
+        ['loc' => route('process'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
         ['loc' => route('about'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
         ['loc' => route('contact'), 'priority' => '0.7', 'freq' => 'yearly', 'lastmod' => $stamp($anyContent)],
         ['loc' => route('faq'), 'priority' => '0.7', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
