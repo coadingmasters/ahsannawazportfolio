@@ -13,6 +13,19 @@
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
+    # ── Visitors asking for /public/ directly ─────────────────────────────
+    # Apache applies only the deepest .htaccess's rewrite rules, so a request
+    # for /public/... never sees the canonical-URL rules in the root file —
+    # they have to be repeated here. THE_REQUEST is the request line as sent;
+    # the root file's internal rewrite of /about into public/about leaves it
+    # untouched, so these fire only when a visitor typed /public/ themselves.
+    RewriteCond %{THE_REQUEST} \s/+public/+index\.php[\s?/] [NC]
+    RewriteRule ^ / [R=301,L]
+
+    # Trailing slash dropped in the same hop, so /public/about/ is one redirect.
+    RewriteCond %{THE_REQUEST} \s/+public/+([^\s?]*?)/*(?:\?\S*)?\s [NC]
+    RewriteRule ^ /%1 [R=301,L,NE]
+
     # Redirect Trailing Slashes If Not A Folder...
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_URI} (.+)/$

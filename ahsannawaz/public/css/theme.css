@@ -56,6 +56,16 @@
     --ramp-1: #22c55e;
     --ramp-2: #15803d;
     --ramp-3: #14532d;
+
+    /* Categorical series, assigned in this fixed order and never cycled.
+       Validated on #ffffff: inside L 0.43–0.77, chroma ≥ 0.1, worst adjacent
+       CVD ΔE 27.3 (deutan), all ≥ 3:1. Tritan separation is 6.3, inside the
+       6–8 floor band, so every use also carries a legend, direct labels, a
+       2px surface gap and a table view. */
+    --cat-1: #15803d;
+    --cat-2: #1d4ed8;
+    --cat-3: #c2410c;
+
     --grid: #e2e8f0;          /* hairline gridlines */
     --track: #f1f5f9;         /* unfilled bar/meter track */
 
@@ -132,6 +142,15 @@
     --ramp-1: #15803d;
     --ramp-2: #22c55e;
     --ramp-3: #86efac;
+
+    /* Re-stepped for the dark card surface rather than flipped: the light
+       steps all sit above the L band on #111827. Validated on #111827:
+       inside L 0.48–0.67, chroma ≥ 0.1, worst adjacent CVD ΔE 30.3 (deutan),
+       tritan 8.9, all ≥ 3:1. */
+    --cat-1: #16a34a;
+    --cat-2: #2563eb;
+    --cat-3: #ea580c;
+
     --grid: #243044;
     --track: #1a2332;
 

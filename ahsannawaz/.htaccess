@@ -11,6 +11,41 @@ Options -Indexes
     RewriteEngine On
     RewriteBase /
 
+    # ── One address per page ──────────────────────────────────────────────
+    # Each rule below catches a second address for a page that already has
+    # one. Search engines index every address they can reach and split the
+    # page's ranking between them, so each gets a single 301 to the canonical
+    # form: https, no www, no trailing slash, no /public/, no /index.php.
+    #
+    # %{THE_REQUEST} is the request line exactly as the client sent it. The
+    # rewrite into public/ further down changes REQUEST_URI internally, so
+    # THE_REQUEST is the only way to tell a visitor's /public/ or /index.php
+    # from one this file produced itself — testing REQUEST_URI would loop.
+
+    # www → bare host. Canonical tags and the sitemap take their host from the
+    # request, so on www they pointed at www too: a complete duplicate site.
+    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+    RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+    # /index.php and /public/index.php → the home page.
+    RewriteCond %{THE_REQUEST} \s/+(?:public/+)?index\.php[\s?/] [NC]
+    RewriteRule ^ / [R=301,L]
+
+    # /public/<path> → /<path>. The folder is an implementation detail; every
+    # page used to answer 200 under it as well. Any trailing slash is dropped
+    # in the same hop so /public/about/ does not take two redirects.
+    RewriteCond %{THE_REQUEST} \s/+public/+([^\s?]*?)/*(?:\?\S*)?\s [NC]
+    RewriteRule ^ /%1 [R=301,L,NE]
+
+    # Trailing slash → none, for anything that is not a real directory.
+    # Laravel's own version of this rule lives in public/.htaccess, but it runs
+    # after the rewrite into public/ below and so sees the rewritten path: it
+    # was sending /about/ to /public/about. Doing it here, first, sees the
+    # path the visitor asked for.
+    RewriteCond %{REQUEST_URI} ^(.+)/$
+    RewriteCond %{DOCUMENT_ROOT}/public%{REQUEST_URI} !-d
+    RewriteRule ^ %1 [R=301,L]
+
     # Loose files that sit next to the app root and must never be served.
     RewriteRule ^(\.env|\.env\..*|artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|vite\.config\.js|deploy\.sh|README\.md)$ - [F,L]
 
