@@ -23,17 +23,7 @@ use Illuminate\Support\Facades\Route;
 */
 Route::get('/', [HomeController::class, 'index'])->name('home');
 
-Route::get('/about', function () {
-    // Skills come straight from the DB, so the admin panel drives this page.
-    $skills = Skill::active()->ordered()->get()->groupBy('category');
-
-    $stats = [
-        'projects' => Project::active()->count(),
-        'skills' => Skill::active()->count(),
-    ];
-
-    return view('about', compact('skills', 'stats'));
-})->name('about');
+Route::view('/about', 'about')->name('about');
 
 Route::get('/skills', function () {
     $all = Skill::active()->ordered()->get();

@@ -39,36 +39,22 @@
             <a href="{{ route('contact') }}" class="btn-hire">
                 Hire Me <span class="arrow" aria-hidden="true">→</span>
             </a>
-            <button class="hamburger" id="hamburger" aria-label="Toggle menu"
-                    aria-expanded="false" aria-controls="mobileMenu">
+            <button class="hamburger" data-drawer-open aria-label="Menu"
+                    aria-expanded="false" aria-controls="drawer">
                 <span></span><span></span><span></span>
             </button>
         </div>
     </div>
 
     <span class="scroll-progress" id="scrollProgress" aria-hidden="true"></span>
-
-    <div class="mobile-menu" id="mobileMenu">
-        <a href="{{ url('/') }}"          class="{{ request()->is('/') ? 'active' : '' }}">Home</a>
-        <a href="{{ route('about') }}"    class="{{ request()->is('about') ? 'active' : '' }}">About</a>
-        <a href="{{ route('skills') }}"   class="{{ request()->is('skills') ? 'active' : '' }}">Skills</a>
-        <a href="{{ route('projects') }}" class="{{ request()->is('projects') ? 'active' : '' }}">Projects</a>
-        @if (\App\Models\Post::published()->exists())
-            <a href="{{ route('blog') }}" class="{{ request()->is('blog*') ? 'active' : '' }}">Blog</a>
-        @endif
-        <a href="{{ route('faq') }}" class="{{ request()->is('faq') ? 'active' : '' }}">FAQ</a>
-        <a href="{{ route('contact') }}"  class="{{ request()->is('contact') ? 'active' : '' }}">Contact</a>
-        <a href="{{ route('contact') }}"  class="btn-hire">Hire Me</a>
-    </div>
 </header>
+@include('layouts.partials.drawer')
 
 <script>
 (function () {
     var header   = document.getElementById('mainHeader');
     var nav      = document.getElementById('primaryNav');
     var pill     = document.getElementById('navPill');
-    var burger   = document.getElementById('hamburger');
-    var menu     = document.getElementById('mobileMenu');
     var progress = document.getElementById('scrollProgress');
     var reduced  = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -134,26 +120,5 @@
         if (e.propertyName === 'height') resetPill();
     });
     onScroll();
-
-    /* ---- mobile menu ----------------------------------------------- */
-    function setMenu(open) {
-        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        menu.classList.toggle('open', open);
-        // Stop the page behind the panel from scrolling with it.
-        document.body.style.overflow = open ? 'hidden' : '';
-    }
-    burger.addEventListener('click', function () {
-        setMenu(burger.getAttribute('aria-expanded') !== 'true');
-    });
-    menu.querySelectorAll('a').forEach(function (a) {
-        a.addEventListener('click', function () { setMenu(false); });
-    });
-    document.addEventListener('keydown', function (e) {
-        if (e.key === 'Escape') setMenu(false);
-    });
-    // Resizing past the breakpoint should not leave the panel stuck open.
-    window.addEventListener('resize', function () {
-        if (window.innerWidth > 860) setMenu(false);
-    });
 })();
 </script>

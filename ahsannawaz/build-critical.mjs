@@ -28,13 +28,12 @@ const OUT = 'public/dist/css';
 const CHROME = '/usr/bin/google-chrome';
 
 const PAGES = {
-  // The home page is left out: its one small stylesheet simply loads first.
+  // The home and About pages are left out: their one stylesheet simply loads first.
   blog: '/blog',
   faq: '/faq',
   privacy: '/privacy-policy',
   terms: '/terms-of-service',
   sitemap: '/sitemap',
-  about: '/about',
   skills: '/skills',
   projects: '/projects',
   contact: '/contact',

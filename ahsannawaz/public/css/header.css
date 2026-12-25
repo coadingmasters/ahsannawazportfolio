@@ -203,75 +203,6 @@ body {
     border-radius: 2px;
     transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s;
 }
-.hamburger[aria-expanded="true"] span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
-.hamburger[aria-expanded="true"] span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-.hamburger[aria-expanded="true"] span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
-
-/* ═══════════════ MOBILE MENU ═══════════════ */
-.mobile-menu {
-    position: fixed;
-    inset: var(--header-h) 0 auto 0;
-    background: var(--surface);
-    border-bottom: 1px solid var(--border);
-    box-shadow: 0 20px 40px rgba(15, 23, 42, 0.10);
-    padding: 0.75rem clamp(1rem, 4vw, 2rem) 1.5rem;
-    display: flex;
-    flex-direction: column;
-    gap: 0.15rem;
-    /* Collapsed by height rather than display:none, so it can animate. */
-    max-height: 0;
-    overflow: hidden;
-    opacity: 0;
-    visibility: hidden;
-    transition: max-height 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-                opacity 0.25s ease, visibility 0.25s;
-    z-index: 999;
-}
-.mobile-menu.open {
-    max-height: calc(100dvh - var(--header-h));
-    opacity: 1;
-    visibility: visible;
-    overflow-y: auto;
-}
-
-.mobile-menu a {
-    padding: 0.9rem 0.85rem;
-    border-radius: 12px;
-    font-size: 1.02rem;
-    font-weight: 600;
-    color: var(--text-2);
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--border);
-    /* Items stagger in behind the panel. */
-    opacity: 0;
-    transform: translateY(-6px);
-}
-.mobile-menu.open a { animation: itemIn 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-.mobile-menu.open a:nth-child(1) { animation-delay: 0.04s; }
-.mobile-menu.open a:nth-child(2) { animation-delay: 0.09s; }
-.mobile-menu.open a:nth-child(3) { animation-delay: 0.14s; }
-.mobile-menu.open a:nth-child(4) { animation-delay: 0.19s; }
-.mobile-menu.open a:nth-child(5) { animation-delay: 0.24s; }
-.mobile-menu.open a:nth-child(6) { animation-delay: 0.29s; }
-
-@keyframes itemIn { to { opacity: 1; transform: none; } }
-
-.mobile-menu a::after { content: '→'; opacity: 0.35; font-size: 0.9rem; }
-.mobile-menu a:hover, .mobile-menu a.active { color: var(--accent); background: var(--accent-soft); }
-.mobile-menu a.active::after { opacity: 1; }
-
-.mobile-menu .btn-hire {
-    margin-top: 0.9rem;
-    justify-content: center;
-    border-bottom: 0;
-    color: var(--on-accent);
-    font-size: 1rem;
-    padding: 0.9rem 1.2rem;
-}
-.mobile-menu .btn-hire::after { content: none; }
-.mobile-menu .btn-hire:hover { background: var(--accent-hover); color: var(--on-accent); }
 
 /* ═══════════════ RESPONSIVE ═══════════════ */
 @media (max-width: 1024px) {
@@ -293,8 +224,7 @@ body {
 
 /* Someone who asked for less motion gets a static bar, not a jittery one. */
 @media (prefers-reduced-motion: reduce) {
-    .site-header, .header-inner, .nav-pill, .mobile-menu,
-    .brand > span, .mobile-menu.open a { transition: none; animation: none; }
+    .site-header, .header-inner, .nav-pill,
+    .brand > span { transition: none; animation: none; }
     .brand > span { opacity: 1; transform: none; }
-    .mobile-menu.open a { opacity: 1; transform: none; }
 }

@@ -10,24 +10,11 @@
         'type' => 'profile',
         'themeColor' => '#fdf4ea',
     ])
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('fonts/newsreader-latin.woff2') }}">
-    <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('fonts/figtree-latin.woff2') }}">
-    {{-- Entrance animations start hidden only when scripts run. If the script
-         file never arrives, the class comes off again and everything shows. --}}
-    <script>
-        if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.documentElement.classList.add('js');
-            setTimeout(function () { if (!window.homeReady) document.documentElement.classList.remove('js'); }, 4000);
-        }
-    </script>
+    @include('layouts.partials.premium-head')
     @styles('welcome')
 </head>
 @php
     $art = fn (string $name) => asset("images/home/{$name}.webp");
-    $nav = [
-        ['Home', url('/'), 'home'], ['Work', '#work', 'work'], ['Services', '#services', 'services'],
-        ['Process', '#process', 'process'], ['About', route('about'), ''], ['Contact', route('contact'), ''],
-    ];
     $arrow = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h17m-6-6 6 6-6 6"/></svg>';
     $swoosh = '<svg class="swoosh" viewBox="0 0 440 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13C90 3 250-3 440 14 280 5 130 8 3 17Z" fill="url(#g-gold)"/></svg>';
     $products = [
@@ -55,29 +42,7 @@
     $barsWide = [[30, 18], [82, 34], [48, 36], [66, 36], [54, 32], [84, 36], [80, 50], [68, 40], [100, 58]];
 @endphp
 <body class="home">
-<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
-    <linearGradient id="g-gold" x1="0" x2="1"><stop stop-color="#f3d59b"/><stop offset=".3" stop-color="#b9782f"/><stop offset=".6" stop-color="#e9bb72"/><stop offset="1" stop-color="#d9a55c" stop-opacity=".25"/></linearGradient>
-    <linearGradient id="g-ico" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e3ab63"/><stop offset="1" stop-color="#9f6426"/></linearGradient>
-    <linearGradient id="g-orbit" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe6b0"/><stop offset=".35" stop-color="#c98433"/><stop offset=".65" stop-color="#ffdf9f"/><stop offset="1" stop-color="#a6651f"/></linearGradient>
-</defs></svg>
-
-<a class="skip-link" href="#main-content">Skip to content</a>
-<header class="site-header" id="mainHeader">
-    <div class="wrap bar">
-        <a href="{{ url('/') }}" class="brand" aria-label="Ahsan Nawaz, Laravel CRM and SaaS developer, home">
-            <img src="{{ asset('images/brand/ai-header-580.webp') }}" srcset="{{ asset('images/brand/ai-header-290.webp') }} 290w, {{ asset('images/brand/ai-header-580.webp') }} 580w, {{ asset('images/brand/ai-header-870.webp') }} 870w" sizes="290px" width="290" height="51" alt="Ahsan Nawaz" fetchpriority="high">
-        </a>
-        <nav class="nav" id="nav" aria-label="Primary">
-            @foreach ($nav as [$label, $href, $spy])
-                <a href="{{ $href }}" @if ($spy) data-spy="{{ $spy }}" @endif @class(['on' => $spy === 'home'])>{{ $label }}</a>
-            @endforeach
-            <a href="{{ route('contact') }}" class="btn btn-burg nav-cta">Start a Project</a>
-        </nav>
-        <a href="{{ route('contact') }}" class="btn btn-burg hire" data-magnet>Hire Me <span class="coin">{!! $arrow !!}</span></a>
-        <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="nav"><i></i><i></i></button>
-    </div>
-    <span class="progress" id="progress" aria-hidden="true"></span>
-</header>
+@include('layouts.partials.premium-header', ['active' => 'home'])
 
 <main id="main-content">
 
@@ -312,18 +277,7 @@
 </section>
 </main>
 
-<footer class="foot">
-    <div class="wrap">
-        <a href="{{ url('/') }}" class="foot-logo" aria-label="Ahsan Nawaz, home"><img src="{{ asset('images/brand/ai-footer-580.webp') }}" width="580" height="102" loading="lazy" decoding="async" alt="Ahsan Nawaz"></a>
-        <nav aria-label="Footer">@foreach ($nav as [$label, $href, $spy])<a href="{{ $href }}">{{ $label }}</a>@endforeach</nav>
-        <div class="social">
-            <a href="{{ config('social.linkedin') }}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 9H8v11H4.500zM6.250 3.800a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.300v1.500c.6-1 1.8-1.8 3.5-1.8 3 0 4.2 1.8 4.2 5V20h-3.500v-5.700c0-1.6-.5-2.6-1.9-2.6-1.5 0-2.1 1.1-2.1 2.600V20H10z"/></svg></a>
-            <a href="{{ config('social.github') }}" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.500a10.5 10.5 0 0 0-3.3 20.500c.5.1.7-.2.7-.5v-2c-2.9.6-3.5-1.2-3.5-1.2-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1 .1 1.6 1.1 1.6 1.1 1 1.6 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.4-2.4-.3-4.8-1.2-4.8-5.2 0-1.2.4-2.1 1.1-2.8-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 2.9 1.100a10 10 0 0 1 5.3 0c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.6.1 2.9.7.7 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 1.900v2.900c0 .3.2.6.7.5A10.5 10.5 0 0 0 12 1.500z"/></svg></a>
-            <a href="{{ route('contact') }}" aria-label="Send a message"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v.6l-10 6-10-6V6a1 1 0 0 1 1-1zm-1 4 10 6 10-6v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></a>
-        </div>
-        <p class="copy"><span>&copy; {{ date('Y') }} Ahsan Nawaz</span></p>
-    </div>
-</footer>
+@include('layouts.partials.premium-footer')
 
 @js('js/vendor/lenis.min.js')
 @js('js/premium.js')

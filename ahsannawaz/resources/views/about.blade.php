@@ -1,328 +1,277 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="home-root">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', [
         'title' => 'About',
-        'titleFull' => "About Ahsan Nawaz — Laravel Developer in Pakistan",
-        "description" => "About Ahsan Nawaz — a full-stack developer with 2+ years building Laravel backends, React frontends and custom WordPress solutions for clients worldwide.",
-        'keywords' => 'about Ahsan Nawaz, Laravel developer Pakistan, full stack developer experience',
+        'titleFull' => 'About Ahsan Nawaz | Laravel CRM & SaaS Developer',
+        'description' => 'Meet Ahsan Nawaz, the Laravel CRM and SaaS developer behind Harboify, PargoAds, Lootism and PurrQuery. Clean, secure systems for leads, campaigns and follow-up.',
+        'keywords' => 'about Ahsan Nawaz, Laravel CRM developer, SaaS developer, Laravel developer Pakistan, Harboify, PargoAds, Lootism, PurrQuery',
         'type' => 'profile',
+        'themeColor' => '#fdf4ea',
     ])
-    <link rel="preload" as="font" type="font/woff2" crossorigin
-          href="{{ asset('fonts/sora-latin.woff2') }}">
-    <link rel="preload" as="font" type="font/woff2" crossorigin
-          href="{{ asset('fonts/dm-sans-latin.woff2') }}">
-    {{-- Critical CSS inline; the rest loads without blocking paint. --}}
+    @include('layouts.partials.premium-head')
     @styles('about')
 </head>
-<body>
+@php
+    $art = fn (string $name) => asset("images/about/{$name}.webp");
+    $arrow = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h17m-6-6 6 6-6 6"/></svg>';
+    $swoosh = '<svg class="swoosh" viewBox="0 0 440 18" preserveAspectRatio="none" aria-hidden="true"><path d="M0 13C90 1 250-2 440 16 280 5 130 7 6 18 2 18-1 16 0 13Z" fill="url(#g-gold)"/></svg>';
+    $star = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 6.3 3.2 9.3 10 10.5-6.8 1.2-9.1 4.2-10 10.5-.9-6.3-3.2-9.3-10-10.5 6.8-1.2 9.1-4.2 10-10.5z"/></svg>';
+    $story = [
+        'I build real products — not just code. My work focuses on Laravel systems that solve practical business problems, from CRM and email outreach to campaign platforms, deals and content tools.',
+        'I think like a founder. I care about how a system will be used, how it will grow, and how it helps a business run more clearly and more efficiently every day.',
+        'For me, good development is about business outcomes. Clean structure, secure logic and a clear user experience come first — because the right system makes work easier, not harder.',
+    ];
+    $products = [
+        ['harboify', 'Harboify', 'CRM & Email Outreach', 'https://harboify.com'], ['pargoads', 'PargoAds', 'Campaign Platform', 'https://pargoads.com'],
+        ['lootism', 'Lootism', 'Deals Platform', null], ['purrquery', 'PurrQuery', 'Cat Guides & Tools', 'https://purrquery.com'],
+    ];
+    $best = [
+        ['net', 'Custom CRM', 'Systems', 'Leads, pipelines and follow-up in one clean system.', 'laravel'],
+        ['layers', 'Multi-Tenant', 'SaaS', 'Secure, scalable SaaS for multiple teams & clients.', 'laravel'],
+        ['chain', 'REST APIs', 'and Integrations', 'Reliable APIs that connect your tools and data.', 'api'],
+        ['chart', 'Admin Panels', 'and Dashboards', 'Powerful insights and control at a glance.', 'admin'],
+    ];
+    $beyond = [
+        ['target', 'burg', 'Languages', 'English, Urdu and Punjabi.'],
+        ['shield', 'dark', 'Working Remotely', 'With agencies and founders.'],
+        ['bulb', 'burg', 'Founder Mindset', 'Business outcomes first, not just features.'],
+    ];
+@endphp
+<body class="home about">
+@include('layouts.partials.premium-header', ['active' => 'about'])
 
-    @include('layouts.partials.header')
+<main id="main-content">
 
-    <main id="main-content">
-
-    {{-- ══════════════════════════════════════
-         PAGE HERO
-    ══════════════════════════════════════ --}}
-    <section class="ab-hero">
-        <div class="ab-blob ab-blob-1"></div>
-        <div class="ab-blob ab-blob-2"></div>
-        <div class="ab-grid-bg"></div>
-
-        <div class="ab-hero-inner">
-            <nav class="ab-crumb ab-rv">
-                <a href="{{ url('/') }}">Home</a>
-                <span>/</span>
-                <span class="ab-crumb-current">About</span>
-            </nav>
-
-            <h1 class="ab-hero-title ab-rv" style="transition-delay:0.08s">
-                About <em>Me</em>
+{{-- ═════════ HERO ═════════ --}}
+<section class="hero ah" id="top" data-live>
+    <div class="scene" aria-hidden="true">
+        <span class="arc arc-1"></span>
+        <div class="silk ah-swirl" data-p=".1"><img src="{{ $art('swirl') }}" alt="" width="700" height="700"></div>
+        <div class="silk ah-waves" data-p=".05"><img src="{{ $art('waves') }}" alt="" width="1600" height="340"></div>
+        <div class="silk ah-waves w2" data-p=".09"><img src="{{ $art('waves') }}" alt="" width="1600" height="340"></div>
+        <i class="pearl k1"></i><i class="pearl k2"></i><i class="pearl k3"></i>
+    </div>
+    <div class="wrap hero-grid">
+        <div class="hero-copy">
+            <p class="pill in" style="--i:0">{!! $star !!}About Me</p>
+            <h1>
+                <span class="ln h-1"><span style="--i:1">The Developer</span></span>
+                <span class="ln h-2"><span style="--i:2">Behind the</span></span>
+                <span class="ln h-3"><span style="--i:3">Systems.</span></span>{!! $swoosh !!}
             </h1>
-
-            <p class="ab-hero-sub ab-rv" style="transition-delay:0.16s">
-                Developer, problem-solver, and lifelong learner — here's the story behind the code.
-            </p>
+            <p class="lead in" style="--i:5">I am Ahsan Nawaz, a Laravel CRM and SaaS developer who builds clean, secure systems for leads, pipelines, campaigns and follow-up.</p>
+            <div class="cta in" style="--i:6">
+                <a href="{{ route('contact') }}" class="btn btn-burg big" data-magnet>Start a Project {!! $arrow !!}</a>
+                <a href="{{ url('/#work') }}" class="btn btn-line" data-magnet>View My Work <span class="ringed">{!! $arrow !!}</span></a>
+            </div>
+            <ul class="ticks in" style="--i:7">
+                <li><svg viewBox="0 0 24 24"><path d="M12 2c3 2 6 3 9 3 0 8-2 14-9 17C5 19 3 13 3 5c3 0 6-1 9-3zM8 12l3 3 5-6"/></svg>Clean Code</li>
+                <li><svg viewBox="0 0 24 24"><path d="M5 10.5h14V21H5zM8 10.5V7a4 4 0 0 1 8 0v3.5M12 14.5v3"/></svg>Secure Build</li>
+                <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.3 3 3 6-6.5"/></svg>Built to Scale</li>
+                <li><svg viewBox="0 0 24 24"><path d="M6 4h12l4 5.5L12 21 2 9.5zM2 9.5h20M8.5 9.5 12 21l3.5-11.5L12 4z"/></svg>Built for Growth</li>
+            </ul>
         </div>
-    </section>
 
-    {{-- ══════════════════════════════════════
-         STORY
-    ══════════════════════════════════════ --}}
-    <section class="ab-story">
-        <div class="ab-inner">
-            <div class="ab-story-grid">
+        <div class="stage" id="stage">
+            <div class="o r1" data-m="14" data-p=".1"><img class="float f1" src="{{ $art('ring-a') }}" alt="" width="560" height="560"></div>
+            <div class="o r2" data-m="26" data-p=".18"><img class="float f2" src="{{ $art('ring-b') }}" alt="" width="320" height="320"></div>
+            <div class="o b1" data-m="20" data-p=".14"><img class="float f3" src="{{ $art('ball-burg') }}" alt="" width="260" height="260"></div>
+            <div class="o gate" data-m="6"><div class="gate-in">
+                <div class="room" data-m="-9"><img src="{{ $art('room') }}" alt="" width="716" height="1280"></div>
+                <div class="me" data-m="7"><img src="{{ $art('me') }}" srcset="{{ $art('me-480') }} 480w, {{ $art('me') }} 601w" sizes="(max-width: 860px) 56vw, 430px" width="601" height="1088" alt="Ahsan Nawaz, Laravel CRM and SaaS developer, in a black suit with his arms crossed" fetchpriority="high"></div>
+            </div><span class="shine" aria-hidden="true"></span></div>
+            <div class="o b2" data-m="34" data-p=".12"><img class="float f3" src="{{ $art('ball-burg') }}" alt="" width="260" height="260"></div>
+            <div class="o chip c-lar" data-m="24" style="--i:0"><div class="float f4"><div class="face">
+                <svg class="lar" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.642 5.43a.364.364 0 01.014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.378.378 0 01-.188.326L9.93 23.949a.316.316 0 01-.066.027c-.008.002-.016.008-.024.01a.348.348 0 01-.192 0c-.011-.002-.02-.008-.03-.012-.02-.008-.042-.014-.062-.025L.533 18.755a.376.376 0 01-.189-.326V2.974c0-.033.005-.066.014-.098.003-.012.01-.02.014-.032a.369.369 0 01.023-.058c.004-.013.015-.022.023-.033l.033-.045c.012-.01.025-.018.037-.027.014-.012.027-.024.041-.034H.53L5.043.05a.375.375 0 01.375 0L9.93 2.647h.002c.015.01.027.021.04.033l.038.027c.013.014.02.03.033.045.008.011.02.021.025.033.01.02.017.038.024.058.003.011.01.021.013.032.01.031.014.064.014.098v9.652l3.76-2.164V5.527c0-.033.004-.066.013-.098.003-.01.01-.02.013-.032a.487.487 0 01.024-.059c.007-.012.018-.02.025-.033.012-.015.021-.03.033-.043.012-.012.025-.02.037-.028.014-.01.026-.023.041-.032h.001l4.513-2.598a.375.375 0 01.375 0l4.513 2.598c.016.01.027.021.042.031.012.01.025.018.036.028.013.014.022.03.034.044.008.012.019.021.024.033.011.02.018.04.024.06.006.01.012.021.015.032zm-.74 5.032V6.179l-1.578.908-2.182 1.256v4.283zm-4.51 7.75v-4.287l-2.147 1.225-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445-.002-.003H5.04c-.014-.01-.025-.021-.04-.031-.011-.01-.024-.018-.035-.027l-.001-.002c-.013-.012-.021-.025-.031-.04-.01-.011-.021-.022-.028-.036h-.002c-.008-.014-.013-.031-.02-.047-.006-.016-.014-.027-.018-.043a.49.49 0 01-.008-.057c-.002-.014-.006-.027-.006-.041V5.789l-2.18-1.257zM5.23.81L1.47 2.974l3.76 2.164 3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163 3.76 2.163 3.759-2.164zm-.376 4.978L16.21 7.087 14.63 6.18v4.283l2.182 1.256 1.58.908zm-8.65 9.654l5.514-3.148 2.756-1.572-3.757-2.163-4.323 2.489-3.941 2.27z"/></svg>
+                <b>Laravel CRM</b><small>Leads • Pipelines • Follow-up</small></div></div></div>
+            <div class="o chip c-saas" data-m="30" style="--i:1"><div class="float f5"><div class="face"><img src="{{ $art('layers') }}" alt="" width="320" height="320"><b>SaaS Products</b><small>Multi-tenant • Scalable</small></div></div></div>
+            <div class="o chip c-rest" data-m="20" style="--i:2"><div class="float f4"><div class="face"><img src="{{ $art('chain') }}" alt="" width="320" height="320"><b>REST APIs</b><small>Clean • Secure • Connected</small></div></div></div>
+            <div class="o b3" data-m="38" data-p=".08"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260"></div>
+        </div>
+    </div>
+</section>
 
-                {{-- LEFT — PHOTO --}}
-                <div class="ab-photo-col ab-rv">
-                    <div class="ab-photo-deco ab-photo-deco-1"></div>
-                    <div class="ab-photo-deco ab-photo-deco-2"></div>
+{{-- ═════════ MY STORY ═════════ --}}
+<section class="tale" id="story" data-live>
+    <span class="crest" aria-hidden="true"></span>
+    <div class="scene" aria-hidden="true">
+        <div class="silk ta-swirl" data-p=".12"><img src="{{ $art('swirl') }}" alt="" width="700" height="700" loading="lazy" decoding="async"></div>
+        <div class="silk ta-swirl ta-2" data-p="-.08"><img src="{{ $art('swirl') }}" alt="" width="700" height="700" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="wrap">
+        <div class="head lined" data-r="up"><p class="eyebrow"><span>{!! $star !!}My Story{!! $star !!}</span></p><h2>My <em>Story</em></h2>{!! $swoosh !!}</div>
 
-                    <div class="ab-photo-frame">
-                        <img src="{{ asset('images/ahsannawaz-540.webp') }}" srcset="{{ asset('images/ahsannawaz-360.webp') }} 360w, {{ asset('images/ahsannawaz-420.webp') }} 420w, {{ asset('images/ahsannawaz-540.webp') }} 540w, {{ asset('images/ahsannawaz-640.webp') }} 640w, {{ asset('images/ahsannawaz-720.webp') }} 720w" sizes="(max-width: 640px) 78vw, 390px" width="390" height="490" alt="Ahsan Nawaz, full-stack web developer specialising in Laravel, PHP and React" class="ab-photo">
-                        <div class="ab-photo-glow"></div>
+        <div class="album">
+            <div class="o al-ring1" data-p=".1"><img class="float f1" src="{{ $art('ring-a') }}" alt="" width="560" height="560" loading="lazy" decoding="async"></div>
+            <div class="o al-ring2" data-p=".16"><img class="float f2" src="{{ $art('ring-c') }}" alt="" width="620" height="620" loading="lazy" decoding="async"></div>
+            <div class="o al-frame" data-r="swing"><div class="frame"><div class="pic">
+                <img src="{{ $art('office') }}" alt="" width="840" height="1098" loading="lazy" decoding="async">
+                <img class="man" src="{{ $art('me-480') }}" alt="Ahsan Nawaz at his desk" width="480" height="869" loading="lazy" decoding="async">
+                <img class="desk" src="{{ $art('desk') }}" alt="" width="840" height="297" loading="lazy" decoding="async">
+            </div></div></div>
+            {{-- A drawn example screen with neutral labels, not a client's data. --}}
+            <div class="o al-dash" data-r="swing2" style="--i:3" aria-hidden="true"><div class="float f5"><div class="slate"><div class="ui ui-harb">
+                <aside>@foreach (['Overview', 'Leads', 'Pipeline', 'Campaigns', 'Inbox', 'Clients', 'Tasks', 'Reports', 'Team', 'Settings'] as $i => $l)<span @class(['on' => $i === 1 || $i === 7])><i></i>{{ $l }}</span>@endforeach</aside>
+                <div class="ui-main">
+                    <div class="ui-top"><b>Key Metrics</b><i></i></div>
+                    <div class="tri">
+                        <div class="card-ui"><b>Next step</b><p class="call">Follow up with new leads<br>and confirm the demo</p><u></u><u class="w6"></u></div>
+                        <div class="card-ui"><b>Activity</b>@foreach (['Emails', 'Calls', 'Meetings', 'Replies'] as $i => $l)<span class="row"><i class="dot"></i><small>{{ $l }}</small><u class="prog" style="--w:{{ 82 - $i * 16 }}%"></u></span>@endforeach</div>
+                        <div class="card-ui"><b>Sources</b><div class="pie"><svg viewBox="0 0 42 42">@foreach ([['#7a1433', 27, 0], ['#54504e', 13, 27], ['#d9a75f', 32, 40], ['#c58a43', 28, 72]] as [$c, $v, $o])<circle r="15.9" cx="21" cy="21" pathLength="100" stroke="{{ $c }}" stroke-dasharray="{{ $v - .7 }} 100" stroke-dashoffset="-{{ $o }}"/>@endforeach</svg></div></div>
                     </div>
-
-                    <div class="ab-photo-badge">
-                        <span class="ab-badge-num">5+</span>
-                        <span class="ab-badge-txt">Years<br>Experience</span>
-                    </div>
-
-                    <div class="ab-float-chip ab-chip-1">
-                        <span class="ab-chip-ico">⚡</span>
-                        <span>
-                            <b>Laravel</b>
-                            <i>Backend Expert</i>
-                        </span>
-                    </div>
-
-                    <div class="ab-float-chip ab-chip-2">
-                        <span class="ab-chip-ico">⭐</span>
-                        <span>
-                            <b>5-Star Rated</b>
-                            <i>On Fiverr</i>
-                        </span>
-                    </div>
-                </div>
-
-                {{-- RIGHT — TEXT --}}
-                <div class="ab-story-col">
-                    <span class="ab-label ab-rv">My Story</span>
-
-                    <h2 class="ab-h2 ab-rv" style="transition-delay:0.08s">
-                        Turning complex ideas into<br><em>elegant solutions</em>
-                    </h2>
-
-                    <p class="ab-text ab-rv" style="transition-delay:0.14s">
-                        Hi, I'm <strong>Ahsan Nawaz</strong> — a full-stack web developer based in Pakistan with
-                        over {{ $siteStats['years'] }} years of hands-on experience building robust, scalable, and visually compelling
-                        web applications. I specialise in Laravel, PHP, React JS, and WordPress.
-                    </p>
-
-                    <p class="ab-text ab-rv" style="transition-delay:0.2s">
-                        I've worked with clients across the globe — from early-stage startups to established
-                        businesses — delivering clean architecture, well-tested code, and pixel-perfect
-                        frontends. Whether it's a custom WordPress plugin, a full-scale Laravel SaaS, or a
-                        lightning-fast React interface, I bring the same craft to every project.
-                    </p>
-
-                    <p class="ab-text ab-rv" style="transition-delay:0.26s">
-                        I care about the details most people never see: the query that runs in 8ms instead of
-                        800, the migration that rolls back cleanly, the component that still works at 320px.
-                        Good software feels effortless — and that's earned in the parts nobody notices.
-                    </p>
-
-                    <div class="ab-info-grid ab-rv" style="transition-delay:0.32s">
-                        <div class="ab-info">
-                            <span class="ab-info-label">Name</span>
-                            <span class="ab-info-value">Ahsan Nawaz</span>
-                        </div>
-                        <div class="ab-info">
-                            <span class="ab-info-label">Location</span>
-                            <span class="ab-info-value">Pakistan 🇵🇰</span>
-                        </div>
-                        <div class="ab-info">
-                            <span class="ab-info-label">Experience</span>
-                            <span class="ab-info-value">5+ Years</span>
-                        </div>
-                        <div class="ab-info">
-                            <span class="ab-info-label">Availability</span>
-                            <span class="ab-info-value ab-open">● Open to Work</span>
-                        </div>
-                        <div class="ab-info">
-                            <span class="ab-info-label">Email</span>
-                            <span class="ab-info-value"><a href="mailto:ahsannawaz.ahsanai@gmail.com">ahsannawaz.ahsanai@gmail.com</a></span>
-                        </div>
-                        <div class="ab-info">
-                            <span class="ab-info-label">Languages</span>
-                            <span class="ab-info-value">English · Urdu</span>
-                        </div>
-                    </div>
-
-                    <div class="ab-cta-row ab-rv" style="transition-delay:0.38s">
-                        <a href="{{ url('/#contact') }}" class="ab-btn-primary">
-                            ✉ Hire Me
-                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </a>
-                        @if ($hasCv)
-                            <a href="{{ route('cv.download') }}" class="ab-btn-ghost">↓ Download CV</a>
-                        @endif
+                    <div class="two">
+                        <div class="card-ui"><b>Pipeline</b><svg class="wave" viewBox="0 0 200 52" preserveAspectRatio="none"><path class="area" d="M0 40 22 28 44 36 66 20 92 34 118 10 142 24 168 14 200 4V52H0Z"/><path class="line" pathLength="100" d="M0 40 22 28 44 36 66 20 92 34 118 10 142 24 168 14 200 4"/></svg><div class="bars">@foreach ([[34, 22], [46, 36], [70, 48], [40, 28], [78, 30], [52, 46], [60, 88]] as [$a, $b])<span><i style="--h:{{ $a }}%"></i><i style="--h:{{ $b }}%"></i></span>@endforeach</div></div>
+                        <div class="card-ui"><b>Growth</b><u class="w6"></u><svg class="wave tall" viewBox="0 0 200 100" preserveAspectRatio="none"><path class="area" d="M0 88 18 80 34 84 50 66 66 74 84 58 100 64 118 48 134 56 150 42 164 46 178 22 200 6V100H0Z"/><path class="line" pathLength="100" d="M0 88 18 80 34 84 50 66 66 74 84 58 100 64 118 48 134 56 150 42 164 46 178 22 200 6"/></svg></div>
                     </div>
                 </div>
+            </div></div></div></div>
+            <div class="o al-ball" data-p=".2"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+            <div class="o al-pearl" data-p=".26"><img class="float f3" src="{{ $art('ball-pearl') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></div>
+            <div class="o al-code" data-r="pop" style="--i:6"><div class="float f4"><div class="face"><img src="{{ $art('codeb') }}" alt="" width="320" height="320" loading="lazy" decoding="async"><p>Clean Code.<br>Secure Build.<br>Built to Scale.</p></div></div></div>
+        </div>
 
+        <div class="words">
+            @foreach ($story as $i => $p)
+                <p data-r="left" style="--i:{{ $i * 2 }}"><i class="seal"></i>{{ $p }}</p>
+                @if ($i < 2)<span class="rule" data-r="rule" style="--i:{{ $i * 2 + 1 }}" aria-hidden="true"></span>@endif
+            @endforeach
+            <div class="sign" data-r="sign">
+                <svg viewBox="-40 60 5400 1240" role="img" aria-label="Ahsan Nawaz, signature">@foreach (config('signature.strokes') as $i => $d)<path pathLength="100" style="--s:{{ $i }}" d="{{ $d }}"/>@endforeach</svg>
+                <span class="sign-line" aria-hidden="true"></span>
+                <small>Laravel CRM &amp; SaaS Developer</small>
+                @if ($hasCv)<a href="{{ route('cv.download') }}" class="cv">Download my CV {!! $arrow !!}</a>@endif
             </div>
         </div>
-    </section>
+    </div>
+</section>
 
-    {{-- ══════════════════════════════════════
-         STATS
-    ══════════════════════════════════════ --}}
-    <section class="ab-stats">
-        <div class="ab-inner">
-            <div class="ab-stats-grid">
-                <div class="ab-stat ab-rv">
-                    <span class="ab-stat-num" data-count="{{ $siteStats['years'] }}">{{ $siteStats['years'] }}+</span>
-                    <span class="ab-stat-label">Years Experience</span>
-                </div>
-                <div class="ab-stat ab-rv" style="transition-delay:0.08s">
-                    <span class="ab-stat-num" data-count="{{ $siteStats['projects'] }}">{{ $siteStats['projects'] }}+</span>
-                    <span class="ab-stat-label">Projects Delivered</span>
-                </div>
-                <div class="ab-stat ab-rv" style="transition-delay:0.16s">
-                    <span class="ab-stat-num" data-count="{{ $siteStats['clients'] }}">{{ $siteStats['clients'] }}+</span>
-                    <span class="ab-stat-label">Happy Clients</span>
-                </div>
-                <div class="ab-stat ab-rv" style="transition-delay:0.24s">
-                    <span class="ab-stat-num" data-count="{{ $siteStats['skills'] }}">{{ $siteStats['skills'] }}+</span>
-                    <span class="ab-stat-label">Technologies</span>
-                </div>
-            </div>
+{{-- ═════════ PRODUCTS ═════════ --}}
+<section class="made" id="products" data-live>
+    <span class="crest" aria-hidden="true"></span>
+    <div class="scene" aria-hidden="true">
+        <div class="silk ma-l" data-p=".1"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
+        <div class="silk ma-r" data-p="-.1"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="wrap">
+        <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}Real Products I Have Built{!! $star !!}</span></p><h2>Real Products I Have Built</h2>{!! $swoosh !!}</div>
+        <div class="made-row">
+            @foreach ($products as $i => [$ico, $name, $what, $url])
+                <a class="tablet" href="{{ $url ?? route('projects') }}" @if ($url) target="_blank" rel="noopener" @endif data-r="flip" style="--i:{{ $i }}" data-tilt>
+                    <img class="bob" src="{{ $art($ico) }}" alt="" width="320" height="320" loading="lazy" decoding="async"><b>{{ $name }}</b><span>{{ $what }}</span>
+                </a>
+            @endforeach
         </div>
-    </section>
+    </div>
+</section>
 
-    {{-- ══════════════════════════════════════
-         WHAT I BRING
-    ══════════════════════════════════════ --}}
-    <section class="ab-values">
-        <div class="ab-inner">
-            <div class="ab-head ab-rv">
-                <span class="ab-label">What I Bring</span>
-                <h2 class="ab-h2 ab-center">More than just <em>writing code</em></h2>
-                <p class="ab-head-desc">
-                    Shipping software is the easy part. Here's what I actually bring to a project.
-                </p>
-            </div>
+{{-- ═════════ JOURNEY ═════════ --}}
+<section class="road" id="journey" data-live>
+    <div class="scene" aria-hidden="true">
+        <canvas id="dust" data-dust="flow"></canvas>
+        <div class="silk ro-l" data-p=".03"><img src="{{ $art('jour') }}" alt="" width="620" height="620" loading="lazy" decoding="async"></div>
+        <div class="silk ro-r" data-p=".03"><img src="{{ $art('jour') }}" alt="" width="620" height="620" loading="lazy" decoding="async"></div>
+        <div class="o ro-b1" data-p=".2"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+        <div class="o ro-b2" data-p=".3"><img class="float f2" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+        <div class="o ro-b3" data-p=".14"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+        <div class="o ro-ring" data-p=".18"><img class="float f1" src="{{ $art('ring-c') }}" alt="" width="620" height="620" loading="lazy" decoding="async"></div>
+    </div>
+    <svg class="edge road-top" viewBox="0 0 1024 48" preserveAspectRatio="none" aria-hidden="true"><path d="M0-1V0Q512 96 1024 0V-1Z" fill="#fdf5ed"/><path d="M0 0Q512 96 1024 0" fill="none" stroke="url(#g-gold)" stroke-width="1.6"/></svg>
+    <div class="wrap">
+        <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}Journey{!! $star !!}</span></p><h2>My <em>Journey</em></h2>{!! $swoosh !!}</div>
+        <ol class="stops" data-track>
+            <li class="beam" data-bar aria-hidden="true"><i></i></li>
+            <li class="stop s1" data-at=".12"><span class="orb"><img src="{{ $art('cap') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span><b class="when">2021 to 2025</b><h3>BSCS</h3><p>Arid Agriculture<br>University Rawalpindi</p></li>
+            <li class="mark m1" data-at=".32" aria-hidden="true"></li>
+            <li class="stop s2" data-at=".48"><span class="orb"><img src="{{ $art('code') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span><h3>Building<br>Real Products</h3><p>CRM, SaaS, deals and<br>content platforms.</p></li>
+            <li class="mark m2" data-at=".64" aria-hidden="true"></li>
+            <li class="stop s3" data-at=".8"><span class="orb"><img src="{{ $art('rocket') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span><b class="when">Now</b><h3>Laravel CRM and<br>SaaS Systems</h3><p>for agencies and founders.</p></li>
+        </ol>
+    </div>
+    <svg class="edge road-bot" viewBox="0 0 1024 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q512 16 1024 0V15H0Z" fill="#fdf3ea"/></svg>
+</section>
 
-            <div class="ab-val-grid">
-                @php
-                    $values = [
-                        ['icon' => '🏗', 'title' => 'Clean Architecture', 'desc' => 'Code organised so the next developer — often future you — can change it without fear.', 'color' => '#c2410c'],
-                        ['icon' => '⚡', 'title' => 'Performance First', 'desc' => 'Optimised queries, cached where it counts, and pages that load before you notice.', 'color' => '#0e7490'],
-                        ['icon' => '📱', 'title' => 'Truly Responsive', 'desc' => 'Every layout tested from 320px phones up to ultrawide monitors. No excuses.', 'color' => '#6d28d9'],
-                        ['icon' => '🔒', 'title' => 'Security Minded', 'desc' => 'Validation, rate limiting, and escaping applied by default — not bolted on later.', 'color' => '#15803d'],
-                        ['icon' => '💬', 'title' => 'Clear Communication', 'desc' => 'Honest timelines and plain-English updates. You always know where things stand.', 'color' => '#b45309'],
-                        ['icon' => '🤝', 'title' => 'Long-Term Support', 'desc' => "I don't disappear at launch. Handover, docs, and help when you need it.", 'color' => '#1d4ed8'],
-                    ];
-                @endphp
-
-                @foreach ($values as $i => $v)
-                    <div class="ab-val-card ab-rv" data-delay="{{ $i }}" style="--vc:{{ $v['color'] }}">
-                        <span class="ab-val-ico">{{ $v['icon'] }}</span>
-                        <h3 class="ab-val-title">{{ $v['title'] }}</h3>
-                        <p class="ab-val-desc">{{ $v['desc'] }}</p>
-                    </div>
-                @endforeach
-            </div>
+{{-- ═════════ WHAT I DO BEST ═════════ --}}
+<section class="best" id="best" data-live>
+    <div class="scene" aria-hidden="true">
+        <div class="silk be-l" data-p=".1"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
+        <div class="silk be-r" data-p="-.08"><img src="{{ $art('swirl') }}" alt="" width="700" height="700" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="wrap">
+        <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}What I Do Best{!! $star !!}</span></p><h2>What I Do Best</h2>{!! $swoosh !!}</div>
+        <div class="best-row">
+            @foreach ($best as $i => [$ico, $a, $b, $text, $key])
+                <a class="skill" href="{{ route('contact') }}?service={{ $key }}" data-r="rise" style="--i:{{ $i }}" data-tilt>
+                    <span class="medal"><img src="{{ $art($ico) }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span>
+                    <h3>{{ $a }}<br>{{ $b }}</h3><p>{{ $text }}</p>{!! $arrow !!}
+                </a>
+            @endforeach
         </div>
-    </section>
+    </div>
+</section>
 
-    {{-- ══════════════════════════════════════
-         JOURNEY TIMELINE
-    ══════════════════════════════════════ --}}
-    <section class="ab-journey">
-        <div class="ab-blob ab-blob-3"></div>
-        <div class="ab-inner">
-            <div class="ab-head ab-rv">
-                <span class="ab-label">The Journey</span>
-                <h2 class="ab-h2 ab-center">How I got <em>here</em></h2>
-            </div>
+{{-- ═════════ TECH STACK ═════════ --}}
+<section class="kit" id="stack" data-live>
+    <div class="scene" aria-hidden="true">
+        <div class="silk ki-l" data-p=".1"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
+        <div class="silk ki-r" data-p="-.1"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="wrap">
+        <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}Tech Stack{!! $star !!}</span></p><h2>My Tech Stack</h2>{!! $swoosh !!}</div>
+        <ul class="keys">
+            @foreach (['Laravel', 'PHP', 'MySQL', 'REST API', 'React', 'JavaScript', 'Tailwind CSS', 'Stripe'] as $i => $name)
+                <li data-r="key" style="--i:{{ $i % 4 * 1.3 + intdiv($i, 4) * 2 }}" data-tilt><i class="bead"></i>{{ $name }}</li>
+            @endforeach
+        </ul>
+    </div>
+</section>
 
-            <div class="ab-timeline">
-                @php
-                    $timeline = [
-                        ['year' => '2019', 'title' => 'First Lines of Code', 'org' => 'Self-taught', 'desc' => 'Started with HTML, CSS and PHP — building small sites for local businesses and breaking a lot of things along the way.'],
-                        ['year' => '2020', 'title' => 'WordPress Developer', 'org' => 'Freelance', 'desc' => 'Moved into custom themes and plugins. Learned how real clients think, and that requirements always change.'],
-                        ['year' => '2021', 'title' => 'Discovered Laravel', 'org' => 'Full-Stack Shift', 'desc' => 'Laravel changed everything. Eloquent, migrations, queues — I finally had structure for ambitious projects.'],
-                        ['year' => '2022', 'title' => 'React & Modern Frontend', 'org' => 'Full-Stack', 'desc' => 'Paired Laravel APIs with React frontends. Started shipping SPAs and dashboards for international clients.'],
-                        ['year' => '2023', 'title' => 'SaaS & Scale', 'org' => 'Senior Work', 'desc' => 'Built multi-tenant SaaS platforms with Stripe billing, role-based access and real-time notifications.'],
-                        ['year' => 'Now', 'title' => 'Open for Projects', 'org' => 'Freelance & Contract', 'desc' => "Taking on freelance work and long-term collaborations. If you're building something, let's talk.", 'current' => true],
-                    ];
-                @endphp
-
-                <div class="ab-tl-line"><i class="ab-tl-fill"></i></div>
-
-                @foreach ($timeline as $i => $t)
-                    <div class="ab-tl-item ab-rv {{ ($t['current'] ?? false) ? 'is-current' : '' }}" data-delay="{{ $i }}">
-                        <div class="ab-tl-dot"></div>
-                        <div class="ab-tl-card">
-                            <span class="ab-tl-year">{{ $t['year'] }}</span>
-                            <h3 class="ab-tl-title">{{ $t['title'] }}</h3>
-                            <span class="ab-tl-org">{{ $t['org'] }}</span>
-                            <p class="ab-tl-desc">{{ $t['desc'] }}</p>
-                        </div>
-                    </div>
-                @endforeach
-            </div>
+{{-- ═════════ BEYOND THE CODE ═════════ --}}
+<section class="why more" id="beyond" data-live>
+    <span class="crest" aria-hidden="true"></span>
+    <div class="scene" aria-hidden="true">
+        <div class="silk mo-l" data-p=".06"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
+        <div class="silk mo-r" data-p="-.06"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
+        <div class="o mo-ring1" data-p=".14"><img class="float f1" src="{{ $art('ring-c') }}" alt="" width="620" height="620" loading="lazy" decoding="async"></div>
+        <div class="o mo-ring2" data-p=".2"><img class="float f2" src="{{ $art('ring-c') }}" alt="" width="620" height="620" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="wrap">
+        <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}Personal Touch{!! $star !!}</span></p><h2>Beyond the Code</h2>{!! $swoosh !!}</div>
+        <div class="more-row">
+            @foreach ($beyond as $i => [$ico, $tone, $title, $text])
+                <article class="trait" data-r="rise" style="--i:{{ $i }}" data-tilt>
+                    <span class="medal {{ $tone }}"><img src="{{ $art($ico) }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span>
+                    <h3>{{ $title }}</h3><p>{{ $text }}</p>
+                </article>
+            @endforeach
         </div>
-    </section>
+    </div>
+</section>
 
-    {{-- ══════════════════════════════════════
-         SKILLS — LIVE FROM THE DATABASE
-    ══════════════════════════════════════ --}}
-    @if ($skills->isNotEmpty())
-    <section class="ab-skills">
-        <div class="ab-inner">
-            <div class="ab-head ab-rv">
-                <span class="ab-label">My Toolkit</span>
-                <h2 class="ab-h2 ab-center">Technologies I <em>work with</em></h2>
-                <p class="ab-head-desc">The stack I reach for, and how confident I am in each.</p>
-            </div>
+{{-- ═════════ CALL TO ACTION ═════════ --}}
+<section class="final fin" data-live>
+    <div class="fin-bg" aria-hidden="true">
+        <div class="silk fn-burg" data-p=".04"><img src="{{ $art('burg') }}" alt="" width="1000" height="640" loading="lazy" decoding="async"></div>
+        <div class="silk fn-l" data-p=".06"><img src="{{ $art('gold') }}" alt="" width="900" height="480" loading="lazy" decoding="async"></div>
+        <div class="silk fn-r" data-p=".06"><img src="{{ $art('gold') }}" alt="" width="900" height="480" loading="lazy" decoding="async"></div>
+        <div class="o fn-ring" data-p=".1"><img class="float f1" src="{{ $art('ring-d') }}" alt="" width="620" height="620" loading="lazy" decoding="async"></div>
+        <div class="o fn-b1" data-p=".16"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+        <div class="o fn-b2" data-p=".22"><img class="float f2" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+    </div>
+    <svg class="edge fin-line" viewBox="0 0 1024 90" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q512 168 1024 14" fill="none" stroke="url(#g-gold)" stroke-width="2"/></svg>
+    <div class="wrap" data-r="up">
+        <h2>Let’s Build Something<em>Great Together</em></h2>{!! $swoosh !!}
+        <p>Tell me about your CRM, SaaS or API project.</p>
+        <a href="{{ route('contact') }}" class="btn btn-burg big" data-magnet>Start a Project {!! $arrow !!}</a>
+    </div>
+</section>
+</main>
 
-            <div class="ab-skill-cats">
-                @foreach ($skills as $category => $group)
-                    <div class="ab-skill-cat ab-rv" data-delay="{{ $loop->index }}">
-                        <div class="ab-skill-cat-head">
-                            <h3>{{ ucfirst($category) }}</h3>
-                            <span class="ab-skill-count">{{ $group->count() }}</span>
-                        </div>
+@include('layouts.partials.premium-footer')
 
-                        @foreach ($group as $skill)
-                            <div class="ab-skill">
-                                <div class="ab-skill-top">
-                                    <span class="ab-skill-name">
-                                        <span class="ab-skill-ico">{{ $skill->icon }}</span>{{ $skill->name }}
-                                    </span>
-                                    <span class="ab-skill-pct">{{ $skill->percentage }}%</span>
-                                </div>
-                                <div class="ab-skill-bar">
-                                    <i data-width="{{ $skill->percentage }}" style="background:{{ $skill->color_gradient }}"></i>
-                                </div>
-                            </div>
-                        @endforeach
-                    </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-    @endif
-
-    {{-- ══════════════════════════════════════
-         CTA
-    ══════════════════════════════════════ --}}
-    <section class="ab-cta">
-        <div class="ab-inner">
-            <div class="ab-cta-banner ab-rv">
-                <div class="ab-cta-text">
-                    <h3>Have a project in mind? Let's <em>build it together.</em></h3>
-                    <p>Whether it's a quick fix or a full-scale application, I'm ready to bring your vision to life.</p>
-                </div>
-                <div class="ab-cta-btns">
-                    <a href="{{ url('/#contact') }}" class="ab-btn-primary">
-                        ✉ Start a Project
-                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                    <a href="{{ url('/') }}" class="ab-btn-ghost">← Back Home</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    </main>
-
-    @include('layouts.partials.footer')
-
-    @js('js/about.js')
+@js('js/vendor/lenis.min.js')
+@js('js/premium.js')
 </body>
 </html>

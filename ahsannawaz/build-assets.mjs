@@ -24,17 +24,18 @@ const OUT = 'public/dist/css';
 // header/footer come last: they were inline at the end of the document, so
 // that is where they sat in the cascade.
 const BUNDLES = {
-  // The home page has its own design and shares no stylesheet with the rest.
-  welcome: ['premium'],
-  about: ['fonts', 'theme', 'welcome', 'about', 'header', 'footer'],
-  skills: ['fonts', 'theme', 'welcome', 'about', 'projects', 'skills', 'header', 'footer'],
-  projects: ['fonts', 'theme', 'welcome', 'about', 'projects', 'header', 'footer'],
-  contact: ['fonts', 'theme', 'welcome', 'about', 'contact', 'popup', 'header', 'footer'],
-  blog: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer'],
-  faq: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer'],
-  privacy: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer'],
-  terms: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer'],
-  sitemap: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer'],
+  // Pages with the 3D design share no stylesheet with the older ones,
+  // apart from the side menu.
+  welcome: ['drawer', 'premium'],
+  about: ['drawer', 'premium', 'premium-about'],
+  skills: ['fonts', 'theme', 'welcome', 'about', 'projects', 'skills', 'header', 'drawer', 'footer'],
+  projects: ['fonts', 'theme', 'welcome', 'about', 'projects', 'header', 'drawer', 'footer'],
+  contact: ['fonts', 'theme', 'welcome', 'about', 'contact', 'popup', 'header', 'drawer', 'footer'],
+  blog: ['fonts', 'theme', 'welcome', 'home', 'header', 'drawer', 'footer'],
+  faq: ['fonts', 'theme', 'welcome', 'home', 'header', 'drawer', 'footer'],
+  privacy: ['fonts', 'theme', 'welcome', 'home', 'header', 'drawer', 'footer'],
+  terms: ['fonts', 'theme', 'welcome', 'home', 'header', 'drawer', 'footer'],
+  sitemap: ['fonts', 'theme', 'welcome', 'home', 'header', 'drawer', 'footer'],
   admin: ['fonts', 'theme', 'admin'],
 };
 
