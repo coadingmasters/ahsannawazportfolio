@@ -24,7 +24,7 @@ const OUT = 'public/dist/css';
 const BUNDLES = {
   // Pages with the 3D design share no stylesheet with the older ones,
   // apart from the header, the footer and the side menu, which every page has.
-  welcome: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-say'],
+  welcome: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-say', 'premium-hero'],
   about: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about'],
   skills: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills'],
   projects: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-projects', 'select'],

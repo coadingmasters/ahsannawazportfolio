@@ -44,61 +44,58 @@
 <main id="main-content">
 
 {{-- ═════════ HERO ═════════ --}}
-<section class="hero" id="home" data-live>
-    <div class="scene" aria-hidden="true">
-        <span class="arc arc-1"></span><span class="arc arc-2"></span>
-        <div class="silk silk-hero" data-p=".07"><img src="{{ $art('silk-cream') }}" alt="" width="1100" height="460"></div>
-        <div class="silk silk-hero-r" data-p=".1"><img src="{{ $art('silk-gold') }}" alt="" width="860" height="860"></div>
-    </div>
-    <div class="wrap hero-grid">
-        <div class="hero-copy">
-            <p class="pill in" style="--i:0"><i class="bead"></i><b>Laravel</b> CRM &amp; SaaS Developer</p>
+@php
+    $cols = [
+        ['New Leads', '#a30f2d', [['people', 'Agency CRM', 'CRM and SaaS'], ['mail', 'Email Setup', 'Postal SMTP']]],
+        ['In Progress', '#d9a24c', [['layers', 'Data Platform', 'Imports and search'], ['house', 'Property Site', 'Listings']]],
+        ['Won', '#33101a', [['card', 'Billing', 'Stripe and PayPal'], ['code', 'REST API', 'Integrations']]],
+    ];
+    $facts = [['gear', 'CRM and SaaS', 'Pipelines and Dashboards'], ['mail', 'Email Systems', 'Outreach and Automation'], ['card', 'Payments', 'Stripe and PayPal'], ['code', 'APIs', 'REST and Integrations'], ['shield', 'Security', 'Hardening and Care']];
+@endphp
+<section class="hero hx hx-home tall" id="home" data-live>
+    @include('layouts.partials.hero-back')
+    <div class="hx-in">
+        <div class="hx-copy">
+            <p class="hx-pill in" style="--i:0"><i class="hx-dot"></i>Available for <b>New Projects</b></p>
             <h1>
-                <span class="ln l1"><span style="--i:1">I Build CRM &amp;</span></span>
-                <span class="ln l2"><span style="--i:2">SaaS Systems</span></span>{!! $swoosh !!}
-                <span class="ln l3"><span style="--i:3">That Help Agencies</span></span>
-                <span class="ln l3"><span style="--i:4">Close Deals</span></span>{!! $swoosh !!}
+                <span class="ln"><span style="--i:1">I Build</span></span>
+                <span class="ln"><span style="--i:2"><em>CRM and SaaS</em></span></span>
+                <span class="ln"><span style="--i:3">Systems That</span></span>
+                <span class="ln"><span style="--i:4">Close <em class="au">Deals.</em></span></span>
+                {!! str_replace('class="swoosh"', 'class="swoosh" style="--x:.55em;--y:1.800em;--w:2.900em"', $swoosh) !!}{!! str_replace('class="swoosh"', 'class="swoosh" style="--x:2.300em;--y:3.620em;--w:2.600em"', $swoosh) !!}
             </h1>
-            <p class="lead in" style="--i:5">Custom Laravel systems for leads, pipelines, campaigns and follow-up — built clean, secure and ready to grow.</p>
-            <div class="cta in" style="--i:6">
-                <a href="{{ route('contact') }}" class="btn btn-burg big" data-magnet>Start a Project <span class="coin line">{!! $arrow !!}</span></a>
-                <a href="#work" class="btn btn-line" data-magnet>View My Work {!! $arrow !!}</a>
-                @if ($hasCv)<a href="{{ route('cv.download') }}" class="btn btn-line get-cv" data-magnet>Download CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500v12m-5-5 5 5 5-5M4.500 20.500h15"/></svg></a>@endif
+            <p class="hx-lead in" style="--i:5">Laravel systems for agencies: lead pipeline, email outreach, payments and dashboards in one place.</p>
+            <div class="hx-cta in" style="--i:6">
+                <a href="{{ route('contact') }}" class="btn btn-burg" data-magnet>Start a Project <x-hi n="arrow"/></a>
+                <a href="{{ route('projects') }}" class="btn btn-line" data-magnet>View Projects <x-hi n="arrow"/></a>
+                @if ($hasCv)<a href="{{ route('cv.download') }}" class="btn btn-line get-cv" data-magnet>Download CV <x-hi n="down"/></a>@endif
             </div>
-            <ul class="ticks in" style="--i:7">
-                <li><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Clean Code</li>
-                <li><svg viewBox="0 0 24 24"><path d="M12 2c3 2 6 3 9 3 0 8-2 14-9 17C5 19 3 13 3 5c3 0 6-1 9-3zM8 12l3 3 5-6"/></svg>Secure Build</li>
-                <li><svg viewBox="0 0 24 24"><path d="M3 21v-5h3v5zM8.5 21v-8h3v8zM14 21V10h3v11zM19.5 21V7h2v14zM3 11l6-4 4 1 8-6"/></svg>Built to Scale</li>
-            </ul>
+            @if ($products->isNotEmpty())
+                <div class="hx-own in" style="--i:7"><small>See the case studies</small><ul>@foreach ($products->take(4) as $project)<li><a href="{{ $project->url }}">@include('layouts.partials.project-logo')<div><b>{{ $project->title }}</b><span>{{ $project->line }}</span></div></a></li>@endforeach</ul></div>
+            @endif
         </div>
 
-        <div class="stage" id="stage">
-            <div class="o ring-a" data-m="14" data-p=".1"><img class="float f1" src="{{ $art('ring-a') }}" alt="" width="560" height="560"></div>
-            <div class="o ring-b" data-m="26" data-p=".18"><img class="float f2" src="{{ $art('ring-b') }}" alt="" width="320" height="320"></div>
-            <div class="o arch" data-m="6">
-                <div class="arch-in">
-                    <img src="{{ $art('ahsan-hero') }}" srcset="{{ $art('ahsan-hero-640') }} 640w, {{ $art('ahsan-hero') }} 1024w" sizes="(max-width: 860px) 80vw, 680px" width="1024" height="1280" alt="Ahsan Nawaz, Laravel CRM and SaaS developer, in a black suit with his arms crossed" fetchpriority="high">
-                </div>
-            </div>
-            <div class="o ball-c" data-m="34" data-p=".14"><img class="float f3" src="{{ $art('ball-copper') }}" alt="" width="260" height="260"></div>
-
+        <div class="hx-stage">
             {{-- A drawn example of the kind of system on offer, not a real client's screen. --}}
-            <div class="o board-w" data-m="10" aria-hidden="true"><div class="board" id="board"><div class="ui ui-hero">
-                <aside>@foreach (['Home', 'Leads', 'Pipeline', 'Campaigns', 'Follow-up', 'Clients', 'Reports', 'Settings'] as $i => $l)<span @class(['on' => $i === 0])><i></i>{{ $l }}</span>@endforeach</aside>
-                <div class="ui-main">
-                    <div class="ui-top"><b>Pipeline Overview</b><img src="{{ $art('ahsan-face') }}" alt="" width="96" height="96"></div>
-                    <div class="kan">@foreach (['New Leads', 'In Discussion', 'Proposal', 'Won'] as $i => $c)<div><b>{{ $c }}</b><p><i class="av a{{ $i }}"></i><span><u></u><u></u></span></p><u class="w8"></u><u class="w6"></u><em></em></div>@endforeach</div>
-                    <div class="duo">
-                        <div class="card-ui"><b>Monthly Pipeline</b><div class="bars">@foreach ($bars as [$a, $b])<span><i style="--h:{{ $a }}%"></i><i style="--h:{{ $b }}%"></i></span>@endforeach</div></div>
-                        <div class="card-ui"><b>Lead Sources</b><div class="pie"><svg viewBox="0 0 42 42">@foreach ([['#6d0f2c', 24, 0], ['#d9a75f', 20, 24], ['#c58a43', 18, 44], ['#e8c48c', 20, 62], ['#efb6a2', 18, 82]] as [$c, $v, $o])<circle r="15.9" cx="21" cy="21" pathLength="100" stroke="{{ $c }}" stroke-dasharray="{{ $v - .7 }} 100" stroke-dashoffset="-{{ $o }}"/>@endforeach</svg><ul><li>Email</li><li>Referral</li><li>Website</li><li>Social</li></ul></div></div>
+            <div class="hx-mid" data-m="10" aria-hidden="true"><div class="hx-board">
+                <div class="hx-top"><i></i><i></i><i></i><span class="hx-find"><x-hi n="search"/>Search leads, deals…</span><span class="who"><x-hi n="bell"/><img src="{{ $art('ahsan-face') }}" alt="" width="96" height="96"><b>Ahsan</b></span></div>
+                <div class="bb">
+                    <div class="bb-h"><b>CRM Pipeline</b><small>Example view <i class="hx-dot"></i></small><span>This Month</span></div>
+                    <div class="bb-cols">@foreach ($cols as $c => [$name, $tone, $deals])<div style="--c:{{ $tone }}"><h4><i></i>{{ $name }}<span>{{ count($deals) }}</span></h4>@foreach ($deals as [$icon, $deal, $kind])<p><x-hi :n="$icon"/><span><b>{{ $deal }}</b><small>{{ $kind }}</small></span>@if ($c === 2)<x-hi n="tick" class="ok"/>@endif</p>@endforeach</div>@endforeach</div>
+                    <div class="bb-low">
+                        <div class="bb-chart"><b>Revenue Growth<small>Example</small></b><div class="hx-chartbox">@include('layouts.partials.hero-wave')<i class="hx-point"></i></div><div class="bb-months">@foreach (['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'] as $m)<span>{{ $m }}</span>@endforeach</div></div>
+                        <ul class="bb-side">@foreach ([['mail', 'Emails Sent', 82], ['card', 'Payments', 64], ['bars', 'Conversion', 48]] as [$icon, $l, $w])<li><x-hi :n="$icon"/><span>{{ $l }}<u style="--w:{{ $w }}%"></u></span></li>@endforeach</ul>
                     </div>
                 </div>
-            </div></div></div>
-
-            <div class="o glass g-lead" data-m="24" aria-hidden="true"><div class="float f4"><img src="{{ $art('people') }}" alt="" width="320" height="320"><b>Lead Pipeline</b><small>Deals in progress</small><span class="meter"><i></i></span></div></div>
-            <div class="o glass g-camp" data-m="30" aria-hidden="true"><div class="float f5"><img src="{{ $art('envelope') }}" alt="" width="320" height="320"><b>Campaigns</b><small>Email &amp; Follow-up</small><span class="dots"><i></i><i></i><i></i><i></i></span></div></div>
-            <p class="o tag3" data-m="18"><i class="bead"></i>Laravel <s>•</s> SaaS <s>•</s> CRM</p>
+            </div></div>
+            <div class="hx-me" data-m="-6">
+                @include('layouts.partials.hero-me')
+            </div>
+            <div class="hx-chip up hk1" style="--i:0" data-m="16" aria-hidden="true"><div><em>stripe</em><span><b>Payments</b><small>Stripe and PayPal</small></span></div></div>
+            <div class="hx-chip up hk2" style="--i:1" data-m="22" aria-hidden="true"><div><x-hi n="mail"/><span><b>Postal SMTP</b><small>Email Delivery</small></span></div></div>
+            <div class="hx-chip up hk3" style="--i:2" data-m="18" aria-hidden="true"><div><x-hi n="code"/><span><b>REST APIs</b><small>Fast and Secure</small></span></div></div>
         </div>
+        <ul class="hx-strip">@foreach ($facts as [$icon, $t, $s])<li class="in" style="--i:{{ $loop->index + 8 }}"><span class="disc-i"><x-hi :n="$icon"/></span><span><b>{{ $t }}</b><small>{{ $s }}</small></span></li>@endforeach</ul>
     </div>
 </section>
 
