@@ -1,81 +1,52 @@
-/* ══════════════════════════════════════
-   CONTACT PAGE
-   Reveals + counters come from about.js;
-   this file owns the FAQ and the form behaviour.
-══════════════════════════════════════ */
+/* Contact page: the questions, the three steps above the form and sending.
+   Reveals and parallax come from premium.js. */
 (() => {
-    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const $ = (s, el = document) => [...el.querySelectorAll(s)];
 
-    /* ── FAQ accordion ── */
-    const items = document.querySelectorAll('.cp-faq-item');
-
-    const close = (item) => {
-        const panel = item.querySelector('.cp-faq-a');
-        const btn = item.querySelector('.cp-faq-q');
-        item.classList.remove('open');
-        btn.setAttribute('aria-expanded', 'false');
-        panel.style.maxHeight = null;
-    };
-
-    const open = (item) => {
-        const panel = item.querySelector('.cp-faq-a');
-        const btn = item.querySelector('.cp-faq-q');
-        item.classList.add('open');
-        btn.setAttribute('aria-expanded', 'true');
-        // Explicit px height so the transition has something to animate to.
-        panel.style.maxHeight = panel.scrollHeight + 'px';
-    };
-
-    items.forEach(item => {
-        const btn = item.querySelector('.cp-faq-q');
+    /* ── Questions: one open at a time ── */
+    const rows = $('.qa');
+    rows.forEach((row) => {
+        const btn = row.querySelector('button');
         btn.addEventListener('click', () => {
-            const isOpen = item.classList.contains('open');
-            items.forEach(close);          // accordion: only one open at a time
-            if (!isOpen) open(item);
+            const open = !row.classList.contains('open');
+            rows.forEach((r) => {
+                const on = r === row && open;
+                r.classList.toggle('open', on);
+                r.querySelector('button').setAttribute('aria-expanded', on);
+            });
         });
     });
 
-    // Re-measure the open panel if the viewport reflows the text.
-    let resizeTimer;
-    window.addEventListener('resize', () => {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(() => {
-            const openItem = document.querySelector('.cp-faq-item.open');
-            if (openItem) {
-                const panel = openItem.querySelector('.cp-faq-a');
-                panel.style.maxHeight = panel.scrollHeight + 'px';
-            }
-        }, 150);
+    const form = document.getElementById('ask');
+    if (!form) return;
+
+    /* ── Steps: a ring runs out from a step when its part is filled in ── */
+    const steps = $('.st', form);
+    const text = ['name', 'email', 'message'].map((n) => form.elements[n]);
+    let touched = false;
+    const sync = () => {
+        const filled = text.every((f) => f.value.trim() !== '' && f.checkValidity());
+        steps[0].classList.toggle('ok', touched);
+        steps[1].classList.toggle('ok', filled);
+        steps[2].classList.toggle('ok', filled);
+    };
+    form.addEventListener('input', () => { touched = true; sync(); });
+    form.addEventListener('change', () => { touched = true; sync(); });
+
+    const time = form.elements.timeline;
+    time.addEventListener('change', () => time.classList.toggle('has', time.value !== ''));
+
+    /* ── Sending: the plane leaves, and a second click sends nothing ── */
+    const btn = form.querySelector('.send');
+    const label = btn.querySelector('.send-t');
+    form.addEventListener('submit', (e) => {
+        if (btn.classList.contains('busy')) { e.preventDefault(); return; }
+        btn.classList.add('busy');
+        label.textContent = 'Sending…';
     });
-
-    /* ── Live character counter ── */
-    const msg = document.getElementById('ct-message');
-    const count = document.getElementById('ct-count');
-    if (msg && count) {
-        const sync = () => { count.textContent = msg.value.length; };
-        msg.addEventListener('input', sync);
-        sync();
-    }
-
-    /* ── Submit feedback — prevents double-posting ── */
-    const form = document.querySelector('.ct-form');
-    if (form) {
-        form.addEventListener('submit', () => {
-            const btn = form.querySelector('.ct-submit');
-            const txt = form.querySelector('.ct-submit-txt');
-            if (btn && txt) {
-                btn.classList.add('sending');
-                txt.textContent = 'Sending…';
-            }
-        });
-    }
-
-    /* ── Bring a success/error alert into view after redirect ── */
-    const alertEl = document.querySelector('.ct-alert');
-    if (alertEl) {
-        alertEl.scrollIntoView({
-            behavior: reduceMotion ? 'auto' : 'smooth',
-            block: 'center',
-        });
-    }
+    // Coming back with the browser's Back button must not leave it stuck.
+    addEventListener('pageshow', () => {
+        btn.classList.remove('busy');
+        label.textContent = 'Send Message';
+    });
 })();

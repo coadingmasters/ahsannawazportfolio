@@ -5,9 +5,26 @@ namespace App\Http\Controllers;
 use App\Models\ContactMessage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Validation\Rule;
 
 class ContactController extends Controller
 {
+    /** The choices under "What are you building?". */
+    public const PROJECTS = [
+        'crm' => 'Custom CRM',
+        'saas' => 'SaaS MVP',
+        'api' => 'REST API',
+        'fix' => 'Fix My System',
+    ];
+
+    public const TIMELINES = [
+        'As soon as possible',
+        'Within 1 month',
+        '1 to 3 months',
+        'More than 3 months',
+        'Not decided yet',
+    ];
+
     public function show()
     {
         return view('contact');
@@ -32,20 +49,35 @@ class ContactController extends Controller
                 ->withFragment('contact');
         }
 
-        $data = $request->validate([
-            'name'    => 'required|string|max:100',
-            'email'   => 'required|email|max:150',
-            'subject' => 'required|string|max:200',
-            'message' => 'required|string|min:10|max:5000',
-            'budget'  => 'nullable|string|max:50',
+        $validator = validator($request->all(), [
+            'name'     => 'required|string|max:100',
+            'email'    => 'required|email|max:150',
+            'project'  => ['required', Rule::in(array_keys(self::PROJECTS))],
+            'timeline' => ['nullable', Rule::in(self::TIMELINES)],
+            'message'  => 'required|string|min:10|max:5000',
         ], [
-            'message.min' => 'Please add a little more detail (at least 10 characters).',
+            'project.*'    => 'Please choose what you are building.',
+            'timeline.in'  => 'Please choose a timeline from the list.',
+            'message.min'  => 'Please add a little more detail (at least 10 characters).',
         ]);
+
+        if ($validator->fails()) {
+            return back()->withErrors($validator)->withInput()->withFragment('contact');
+        }
+
+        $data = $validator->validated();
 
         RateLimiter::hit($key, 3600);
 
-        $data['ip_address'] = $request->ip();
-        ContactMessage::create($data);
+        // The inbox has no column for the timeline, so it goes on top of the message.
+        $timeline = $data['timeline'] ?? null;
+        ContactMessage::create([
+            'name' => $data['name'],
+            'email' => $data['email'],
+            'subject' => self::PROJECTS[$data['project']] . ' project',
+            'message' => ($timeline ? "Timeline: {$timeline}\n\n" : '') . $data['message'],
+            'ip_address' => $request->ip(),
+        ]);
 
         return back()
             ->with('contact_success', "Thanks {$data['name']}! Your message has been sent — I'll get back to you soon.")

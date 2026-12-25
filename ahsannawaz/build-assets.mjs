@@ -30,7 +30,7 @@ const BUNDLES = {
   about: ['drawer', 'premium', 'premium-about'],
   skills: ['fonts', 'theme', 'welcome', 'about', 'projects', 'skills', 'header', 'drawer', 'footer'],
   projects: ['fonts', 'theme', 'welcome', 'about', 'projects', 'header', 'drawer', 'footer'],
-  contact: ['fonts', 'theme', 'welcome', 'about', 'contact', 'popup', 'header', 'drawer', 'footer'],
+  contact: ['drawer', 'premium', 'premium-about', 'premium-contact'],
   blog: ['fonts', 'theme', 'welcome', 'home', 'header', 'drawer', 'footer'],
   faq: ['fonts', 'theme', 'welcome', 'home', 'header', 'drawer', 'footer'],
   privacy: ['fonts', 'theme', 'welcome', 'home', 'header', 'drawer', 'footer'],

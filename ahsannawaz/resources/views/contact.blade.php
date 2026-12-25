@@ -1,311 +1,291 @@
 <!DOCTYPE html>
-<html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
+<html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="home-root">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', [
         'title' => 'Contact',
-        'titleFull' => "Hire a Laravel Developer | Contact Ahsan Nawaz",
-        "description" => "Hire Ahsan Nawaz for Laravel, PHP, React or WordPress work. Free for freelance projects and long-term contracts — every message answered within 24 hours.",
-        'keywords' => 'hire Laravel developer, hire PHP developer, freelance WordPress developer, contact web developer Pakistan',
+        'titleFull' => 'Contact Ahsan Nawaz | Laravel CRM & SaaS Developer',
+        'description' => 'Tell me about your CRM, SaaS or API project. I read every message and reply within 24 hours with honest next steps. Working remotely with clients worldwide.',
+        'keywords' => 'hire Laravel developer, Laravel CRM developer, SaaS developer, REST API developer, contact Ahsan Nawaz',
         'type' => 'website',
+        'themeColor' => '#fdf4ea',
     ])
-    <link rel="preload" as="font" type="font/woff2" crossorigin
-          href="{{ asset('fonts/sora-latin.woff2') }}">
-    <link rel="preload" as="font" type="font/woff2" crossorigin
-          href="{{ asset('fonts/dm-sans-latin.woff2') }}">
-    {{-- Critical CSS inline; the rest loads without blocking paint. --}}
+    @include('layouts.partials.premium-head')
     @styles('contact')
 </head>
-<body>
+@php
+    $art = fn (string $name) => asset("images/about/{$name}.webp");
+    $pic = fn (string $name) => asset("images/contact/{$name}.webp");
+    $arrow = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h17m-6-6 6 6-6 6"/></svg>';
+    $swoosh = '<svg class="swoosh" viewBox="0 0 440 34" preserveAspectRatio="none" aria-hidden="true"><path d="M3 32C-3 29 1 24 8 22 120-6 300-10 440 22 300 0 140 2 14 31 9 33 6 33 3 32Z" fill="url(#g-gold)"/></svg>';
+    $star = '<svg class="star" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 1.5c.9 6.3 3.2 9.3 10 10.5-6.8 1.2-9.1 4.2-10 10.5-.9-6.3-3.2-9.3-10-10.5 6.8-1.2 9.1-4.2 10-10.500z"/></svg>';
+    // Hand-written words: shapes that draw themselves, with the real word next to them for readers and search engines.
+    $script = function (string $key, string $tone, string $class = '') {
+        $word = config("lettering.{$key}");
+        $paths = collect($word['letters'])->map(fn ($d, $i) => "<path pathLength=\"100\" style=\"--s:{$i}\" d=\"{$d}\"/>")->implode('');
 
-    @include('layouts.partials.header')
+        return "<svg class=\"script {$tone} {$class}\" preserveAspectRatio=\"none\" viewBox=\"{$word['box']}\" aria-hidden=\"true\">{$paths}</svg>";
+    };
 
-    <main id="main-content">
+    $builds = App\Http\Controllers\ContactController::PROJECTS;
+    $icons = [
+        'crm' => '<svg class="ico-crm" viewBox="0 0 48 44" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="24" cy="6" r="4"/><path d="M17.500 16a6.500 5.500 0 0 1 13 0M19 9.500C12 11 8.500 15 8 21M29 9.500c7 1.500 10.500 5.500 11 11.500"/><circle cx="8" cy="27" r="3.700"/><circle cx="40" cy="27" r="3.700"/><path d="M1.500 41a6.500 7 0 0 1 13 0zM33.500 41a6.500 7 0 0 1 13 0zM15 41h3m12 0h3"/><path d="M28 25a5 5 0 1 0 .5 4H25M20 35h8"/></svg>',
+        'saas' => '<img src="'.$art('layers').'" alt="" width="320" height="320">',
+        'api' => '<img src="'.$art('chain').'" alt="" width="320" height="320">',
+        'fix' => '<img src="'.$pic('gear').'" alt="" width="320" height="320">',
+    ];
+    // Links such as /contact?service=api arrive with the matching choice ticked.
+    $from = ['laravel' => 'crm', 'admin' => 'crm', 'api' => 'api', 'performance' => 'fix', 'wordpress' => 'fix'];
+    $chosen = old('project', $from[request()->string('service')->toString()] ?? 'crm');
+    $github = Str::afterLast(rtrim(config('social.github'), '/'), '/');
+    $ways = [
+        ['env', 'Email Me', 'ahsannawaz.ahsanai@gmail.com', 'For project inquiries<br>&amp; collaborations', 'mailto:ahsannawaz.ahsanai@gmail.com'],
+        ['in', 'Connect on LinkedIn', 'Ahsan Nawaz', 'Let’s connect and discuss<br>your project', config('social.linkedin')],
+        ['gh', 'See My Code', 'GitHub '.$github, 'Explore my work, projects<br>&amp; repositories', config('social.github')],
+    ];
+    $next = [
+        ['genv', 'You Send the Details', 'Share your project idea through the form — it takes less than a minute.'],
+        ['screen', 'I Reply Within 24 Hours', 'I’ll review your message and reply with honest feedback and next steps.'],
+        ['deal', 'We Plan the Build Together', 'We’ll discuss scope, timeline and the best approach for your system.'],
+    ];
+    $faqs = [
+        ['Can you build a custom CRM for my agency?', 'Yes. Custom Laravel CRMs are the main thing I build: leads, pipelines, follow-up and email outreach, shaped around the way your team already works. Tell me how you handle leads today and I will tell you honestly what is worth building first.', '<path d="M8.200 8.500a4 4 0 1 1 6.200 3.400c-1.500 1-2.400 1.800-2.400 3.600"/><path d="M12 19.500v.010"/>'],
+        ['Can you fix or extend my existing Laravel system?', 'Yes, and often. I am comfortable taking over a project someone else started, whether that means adding features, fixing bugs or untangling something that grew faster than its structure.', '<path d="M10.300 2.500h3.400l.5 2.700 1.900.8 2.300-1.600 2.400 2.400-1.600 2.300.8 1.900 2.700.5v3.400l-2.700.5-.8 1.900 1.600 2.300-2.400 2.400-2.300-1.600-1.900.8-.5 2.700h-3.400l-.5-2.700-1.900-.8-2.300 1.600-2.400-2.400 1.600-2.300-.8-1.900-2.700-.5v-3.400l2.700-.5.8-1.900-1.600-2.300 2.400-2.400 2.300 1.600 1.900-.8z" transform="translate(0 -1.200)"/><circle cx="12" cy="12" r="3.700"/>'],
+        ['Do you work with clients remotely?', 'Yes. I am based in Pakistan (PKT, UTC+5) and work remotely with clients in US and European time zones. My hours for calls are flexible and I answer every message within 24 hours.', '<circle cx="12" cy="12" r="9.500"/><path d="M2.500 12h19M4.300 6.800h15.400M4.300 17.200h15.400M12 2.500c-3 2.600-4.200 5.800-4.200 9.500s1.200 6.900 4.200 9.500c3-2.600 4.200-5.800 4.200-9.500S15 5.100 12 2.500z"/>'],
+    ];
+@endphp
+<body class="home about contact">
+@include('layouts.partials.premium-header', ['active' => 'contact'])
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs>
+    <linearGradient id="g-burg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b30f32"/><stop offset=".5" stop-color="#8c0b2c"/><stop offset="1" stop-color="#5a0721"/></linearGradient>
+    <linearGradient id="g-pen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe3a6"/><stop offset=".55" stop-color="#e2a552"/><stop offset="1" stop-color="#b97a30"/></linearGradient>
+</defs></svg>
 
-    {{-- ══════════════════════════════════════
-         PAGE HERO
-    ══════════════════════════════════════ --}}
-    <section class="ab-hero">
-        <div class="ab-blob ab-blob-1"></div>
-        <div class="ab-blob ab-blob-2"></div>
-        <div class="ab-grid-bg"></div>
+<main id="main-content">
 
-        <div class="ab-hero-inner">
-            <nav class="ab-crumb ab-rv">
-                <a href="{{ url('/') }}">Home</a>
-                <span>/</span>
-                <span class="ab-crumb-current">Contact</span>
-            </nav>
-
-            <h1 class="ab-hero-title ab-rv" style="transition-delay:0.08s">
-                Let's <em>Talk</em>
+{{-- ═════════ HERO ═════════ --}}
+<section class="hero ah kh" id="top" data-live>
+    <div class="scene" aria-hidden="true">
+        <span class="arc arc-1"></span>
+        <div class="silk ah-swirl" data-p=".1"><img src="{{ $art('swirl') }}" alt="" width="700" height="700"></div>
+        <i class="pearl k1"></i><i class="pearl k2"></i><i class="pearl k3"></i>
+    </div>
+    <div class="silk ah-waves" data-p=".03" aria-hidden="true"><img src="{{ $pic('flow') }}" alt="" width="1600" height="380"></div>
+    <div class="wrap hero-grid">
+        <div class="hero-copy">
+            <p class="pill in" style="--i:0">{!! $star !!}Contact{!! $star !!}</p>
+            <h1>
+                <span class="ln kh-1"><span style="--i:1">Let’s Build</span></span>
+                <span class="ln kh-2"><span style="--i:2">Your Next</span></span>
+                <span class="hand kh-3"><span class="sr">System.</span>{!! $script('system', 'is-burg', 'now') !!}<i class="stop-dot" aria-hidden="true"></i></span>{!! $swoosh !!}
             </h1>
-
-            <p class="ab-hero-sub ab-rv" style="transition-delay:0.16s">
-                Have a project, an idea, or just a question? I read every message and reply within 24 hours.
-            </p>
-
-            <div class="cp-hero-status ab-rv" style="transition-delay:0.22s">
-                <span class="ct-status-dot"></span>
-                Currently available for new projects
-            </div>
+            <p class="lead in" style="--i:6">Tell me about your CRM, SaaS or API project.<br class="wide-only"> I reply with honest next steps, no pressure.</p>
+            <p class="free in" style="--i:7"><i aria-hidden="true"></i>Available for New Projects</p>
+            <ul class="ticks in" style="--i:8">
+                <li><svg viewBox="0 0 24 24"><path d="M12 2c3 2 6 3 9 3 0 8-2 14-9 17C5 19 3 13 3 5c3 0 6-1 9-3zM8 12l3 3 5-6"/></svg>Clean Code</li>
+                <li><svg viewBox="0 0 24 24"><path d="M5 10.500h14V21H5zM8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v3"/></svg>Secure Build</li>
+                <li><svg viewBox="0 0 24 24"><path d="M3 21v-6h3.500v6zM10 21V11h3.500v10zM17 21V7h3.500v14zM3 9.500 9 5l3.500 2L20 2m-4 0h4v4"/></svg>Built to Scale</li>
+                <li><svg viewBox="0 0 24 24"><path d="M3.500 20.500 20 4M10.500 4H20v9.500"/></svg>Built for Growth</li>
+            </ul>
         </div>
-    </section>
 
-    {{-- ══════════════════════════════════════
-         CONTACT METHODS
-    ══════════════════════════════════════ --}}
-    <section class="cp-methods">
-        <div class="ab-inner">
-            <div class="cp-method-grid">
-
-                <a href="mailto:ahsannawaz.ahsanai@gmail.com" class="cp-method ab-rv" data-delay="0" style="--mc:var(--accent)">
-                    <span class="cp-method-ico">✉</span>
-                    <h3 class="cp-method-title">Email Me</h3>
-                    <p class="cp-method-desc">The fastest way to reach me. I reply to everything.</p>
-                    <span class="cp-method-value">ahsannawaz.ahsanai@gmail.com</span>
-                </a>
-
-                <div class="cp-method ab-rv" data-delay="1" style="--mc:var(--accent)">
-                    <span class="cp-method-ico">◎</span>
-                    <h3 class="cp-method-title">Location</h3>
-                    <p class="cp-method-desc">Based in Pakistan, working with clients worldwide.</p>
-                    <span class="cp-method-value">Pakistan 🇵🇰 · Remote</span>
-                </div>
-
-                <div class="cp-method ab-rv" data-delay="2" style="--mc:var(--accent)">
-                    <span class="cp-method-ico">◷</span>
-                    <h3 class="cp-method-title">Response Time</h3>
-                    <p class="cp-method-desc">No message goes unanswered for more than a day.</p>
-                    <span class="cp-method-value">Within 24 hours</span>
-                </div>
-
-                @if (config('social.fiverr'))
-                <a href="{{ config('social.fiverr') }}" target="_blank" rel="noopener noreferrer"
-                   class="cp-method ab-rv" data-delay="3" style="--mc:var(--accent)">
-                    <span class="cp-method-ico">⭐</span>
-                    <h3 class="cp-method-title">Hire on Fiverr</h3>
-                    <p class="cp-method-desc">Prefer an escrow platform? Find me there.</p>
-                    <span class="cp-method-value">5-Star Rated →</span>
-                </a>
-                @endif
-
-            </div>
+        <div class="stage" id="stage">
+            <div class="o r1" data-m="14" data-p=".1"><img class="float f1" src="{{ $art('ring-a') }}" alt="" width="560" height="560"></div>
+            <div class="o r2" data-m="26" data-p=".18"><img class="float f2" src="{{ $art('ring-b') }}" alt="" width="320" height="320"></div>
+            <div class="o b1" data-m="20" data-p=".14"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
+            <div class="o b2" data-m="34" data-p=".12"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
+            <div class="o kh-pearl" data-m="30" data-p=".16"><img class="float f3" src="{{ $pic('pearl') }}" alt="" width="160" height="160"></div>
+            <div class="o plinth" data-m="6" aria-hidden="true"></div>
+            <div class="o gate" data-m="6"><div class="gate-in">
+                <div class="room" data-m="-9"><img src="{{ $art('room') }}" alt="" width="716" height="1280"></div>
+                <div class="me" data-m="7"><img src="{{ $art('me') }}" srcset="{{ $art('me-480') }} 480w, {{ $art('me') }} 601w" sizes="(max-width: 860px) 56vw, 430px" width="601" height="1088" alt="Ahsan Nawaz, Laravel CRM and SaaS developer, in a black suit with his arms crossed" fetchpriority="high"></div>
+            </div><span class="shine" aria-hidden="true"></span></div>
+            <div class="o b3" data-m="38" data-p=".08"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260"></div>
+            <div class="o chip kc-time" data-m="24" style="--i:0"><div class="float f4"><div class="face"><img src="{{ $pic('clock') }}" alt="" width="320" height="320"><b>Replies Within</b><span>24 Hours</span></div></div></div>
+            <div class="o chip kc-globe" data-m="30" style="--i:1"><div class="float f5"><div class="face"><img src="{{ $pic('globe') }}" alt="" width="320" height="320"><b>Remote</b><span>Worldwide</span></div></div></div>
+            <div class="o chip kc-code" data-m="20" style="--i:2"><div class="float f4"><div class="face"><img src="{{ $pic('code') }}" alt="" width="320" height="320"><b>Laravel CRM</b><b>and SaaS</b></div></div></div>
         </div>
-    </section>
+    </div>
+</section>
 
-    {{-- ══════════════════════════════════════
-         FORM + ASIDE
-    ══════════════════════════════════════ --}}
-    <section class="cp-form-section" id="contact">
-        <div class="ab-blob ab-blob-3"></div>
-        <div class="ab-inner">
-
-            <div class="ab-head ab-rv">
-                <span class="ab-label">Send a Message</span>
-                <h2 class="ab-h2 ab-center">Tell me about your <em>project</em></h2>
-                <p class="ab-head-desc">
-                    The more detail you share, the more useful my first reply will be.
-                </p>
-            </div>
-
-            <div class="cp-grid">
-
-                {{-- ── FORM ── --}}
-                <div class="ct-form-wrap ab-rv">
-
-                    <form method="POST" action="{{ route('contact.store') }}" class="ct-form">
-                        @csrf
-
-                        {{-- Honeypot — hidden from humans, catches bots --}}
-                        <div class="ct-hp" aria-hidden="true">
-                            <label for="website">Website</label>
-                            <input id="website" type="text" name="website" tabindex="-1" autocomplete="off">
-                        </div>
-
-                        <div class="ct-row">
-                            <div class="ct-field">
-                                <label for="ct-name">Your Name <span>*</span></label>
-                                <input id="ct-name" type="text" name="name" value="{{ old('name') }}"
-                                       placeholder="John Doe" maxlength="100" required>
-                                @error('name') <div class="ct-err">{{ $message }}</div> @enderror
-                            </div>
-
-                            <div class="ct-field">
-                                <label for="ct-email">Email <span>*</span></label>
-                                <input id="ct-email" type="email" name="email" value="{{ old('email') }}"
-                                       placeholder="john@company.com" maxlength="150" required>
-                                @error('email') <div class="ct-err">{{ $message }}</div> @enderror
-                            </div>
-                        </div>
-
-                        <div class="ct-row">
-                            <div class="ct-field">
-                                <label for="ct-subject">Subject <span>*</span></label>
-                                <input id="ct-subject" type="text" name="subject" value="{{ old('subject') }}"
-                                       placeholder="Laravel project enquiry" maxlength="200" required>
-                                @error('subject') <div class="ct-err">{{ $message }}</div> @enderror
-                            </div>
-
-                            <div class="ct-field">
-                                <label for="ct-budget">Budget <span class="ct-opt">(optional)</span></label>
-                                <select id="ct-budget" name="budget">
-                                    <option value="">Select a range</option>
-                                    @foreach (['< $500', '$500 – $1k', '$1k – $5k', '$5k – $10k', '$10k+'] as $range)
-                                        <option value="{{ $range }}" @selected(old('budget') === $range)>{{ $range }}</option>
-                                    @endforeach
-                                </select>
-                                @error('budget') <div class="ct-err">{{ $message }}</div> @enderror
-                            </div>
-                        </div>
-
-                        <div class="ct-field">
-                            <label for="ct-message">Message <span>*</span></label>
-                            <textarea id="ct-message" name="message" rows="6" maxlength="5000"
-                                      placeholder="Tell me about your project, timeline, and what you're hoping to achieve…" required>{{ old('message') }}</textarea>
-                            <div class="ct-meta">
-                                <span class="ct-count"><b id="ct-count">0</b> / 5000</span>
-                            </div>
-                            @error('message') <div class="ct-err">{{ $message }}</div> @enderror
-                        </div>
-
-                        <button type="submit" class="ct-submit">
-                            <span class="ct-submit-txt">✉ Send Message</span>
-                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                        </button>
-
-                        <p class="ct-note">Your details stay private — never shared with anyone.</p>
-                    </form>
-                </div>
-
-                {{-- ── ASIDE ── --}}
-                <aside class="cp-aside ab-rv" style="transition-delay:0.1s">
-
-                    <div class="cp-aside-card">
-                        <h3 class="cp-aside-title">What happens next?</h3>
-                        <ol class="cp-steps">
-                            <li>
-                                <span class="cp-step-num">1</span>
-                                <span class="cp-step-body">
-                                    <b>I read your message</b>
-                                    <i>Usually within a few hours, always within 24.</i>
-                                </span>
-                            </li>
-                            <li>
-                                <span class="cp-step-num">2</span>
-                                <span class="cp-step-body">
-                                    <b>We scope it together</b>
-                                    <i>A quick call or email thread to pin down what you actually need.</i>
-                                </span>
-                            </li>
-                            <li>
-                                <span class="cp-step-num">3</span>
-                                <span class="cp-step-body">
-                                    <b>You get a plan &amp; quote</b>
-                                    <i>Clear deliverables, honest timeline, no surprises later.</i>
-                                </span>
-                            </li>
-                            <li>
-                                <span class="cp-step-num">4</span>
-                                <span class="cp-step-body">
-                                    <b>We build it</b>
-                                    <i>Regular updates so you always know where things stand.</i>
-                                </span>
-                            </li>
-                        </ol>
-                    </div>
-
-                    <div class="cp-aside-card">
-                        <h3 class="cp-aside-title">Good fits for me</h3>
-                        <ul class="cp-fits">
-                            <li>Laravel apps, APIs &amp; SaaS platforms</li>
-                            <li>React frontends &amp; dashboards</li>
-                            <li>Custom WordPress plugins &amp; themes</li>
-                            <li>Rescuing a project that stalled</li>
-                            <li>Performance &amp; database optimisation</li>
-                        </ul>
-                    </div>
-
-                    <div class="cp-aside-card cp-socials-card">
-                        <h3 class="cp-aside-title">Find me elsewhere</h3>
-                        <div class="ct-socials-row">
-                @include('layouts.partials.socials', ['class' => 'ct-social'])
-            
-                        </div>
-                    </div>
-
-                </aside>
-            </div>
+{{-- ═════════ GET IN TOUCH ═════════ --}}
+<section class="touch" data-live>
+    <span class="crest" aria-hidden="true"></span>
+    <div class="scene" aria-hidden="true">
+        <div class="silk to-r" data-p="-.07"><img src="{{ $art('swirl') }}" alt="" width="700" height="700" loading="lazy" decoding="async"></div>
+        <div class="silk to-r2" data-p="-.05"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
+        <div class="silk to-l" data-p=".04"><img src="{{ $art('swirl') }}" alt="" width="700" height="700" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="wrap">
+        <div class="post" aria-hidden="true">
+            <div class="o po-env" data-r="pop" data-p="-.05"><img class="float f4" src="{{ $pic('env') }}" alt="" width="320" height="320"></div>
+            <div class="o po-chat" data-p="-.09"><div data-r="pop" style="--i:2"><img class="float f3" src="{{ $pic('chat') }}" alt="" width="320" height="320"></div></div>
+            <div class="o po-cal" data-p="-.03"><div data-r="swing" style="--i:3"><img class="float f5" src="{{ $pic('cal') }}" alt="" width="460" height="466"></div></div>
+            <div class="trail tr-1" data-r="trail" aria-hidden="true"><svg viewBox="0 0 80 110"><path pathLength="1" d="M62 0C60 10 54 13 46 13 30 13 22 22 22 32 22 44 34 48 44 46 56 44 62 36 58 27 53 16 38 14 30 22"/><path pathLength="1" d="M46 47C58 62 52 88 4 104"/></svg></div>
+            <div class="o po-plane" data-p="-.12"><div data-r="glide"><img class="float f5" src="{{ $pic('plane') }}" alt="" width="320" height="320"></div></div>
         </div>
-    </section>
 
-    {{-- ══════════════════════════════════════
-         FAQ
-    ══════════════════════════════════════ --}}
-    <section class="cp-faq">
-        <div class="ab-inner">
-            <div class="ab-head ab-rv">
-                <span class="ab-label">FAQ</span>
-                <h2 class="ab-h2 ab-center">Questions I get <em>a lot</em></h2>
+        <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}Get in Touch{!! $star !!}</span></p>
+            <h2>Start the <span class="hand"><span class="sr">Conversation.</span>{!! $script('conversation', 'is-burg') !!}<i class="stop-dot" aria-hidden="true"></i></span></h2>{!! $swoosh !!}
+            <p class="sub">Share a few details and<br> I’ll get back to you with clear next steps.</p>
+        </div>
+
+        <div class="desk" id="contact">
+            {{-- ── The form ── --}}
+            <div class="slab-w" data-r="left3">
+                <form method="POST" action="{{ route('contact.store') }}" class="slab-in" id="ask">
+                    @csrf
+                    {{-- Honeypot: people never see it, bots fill it in. --}}
+                    <div class="pot" aria-hidden="true"><label for="website">Website</label><input id="website" type="text" name="website" tabindex="-1" autocomplete="off"></div>
+
+                    <ol class="steps" aria-hidden="true">
+                        <li class="s-line"><i></i></li>
+                        @foreach (['Project', 'Details', 'Send'] as $i => $label)<li class="st" data-step="{{ $i + 1 }}"><span class="coin3">{{ $i + 1 }}</span><b>{{ $label }}</b></li>@endforeach
+                        <li class="s-dots"><i></i><i></i><i></i><i></i><i></i></li>
+                    </ol>
+                    <div class="trail tr-2" data-r="trail" aria-hidden="true"><svg viewBox="0 0 160 30"><path pathLength="1" d="M156 2C140 14 116 20 88 16 60 14 40 28 4 26"/></svg></div>
+                    <div class="o fo-plane" aria-hidden="true"><div data-r="glide" style="--i:4"><img class="float f5" src="{{ $pic('plane') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></div></div>
+
+                    <fieldset class="pick">
+                        <legend>What are you building?</legend>
+                        <div class="picks">
+                            @foreach ($builds as $key => $label)
+                                <label data-r="key" style="--i:{{ $loop->index * 1.4 + 3 }}"><input type="radio" name="project" value="{{ $key }}" @checked($chosen === $key) required><span class="opt">{!! $icons[$key] !!}<b>{{ $label }}</b></span></label>
+                            @endforeach
+                        </div>
+                        @error('project')<p class="oops">{{ $message }}</p>@enderror
+                    </fieldset>
+
+                    <div class="pair">
+                        <div class="fld" data-r="up" style="--i:2"><label for="ct-name">Your Name</label>
+                            <span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="7.500" r="4.700"/><path d="M3.500 21c.6-5.500 4-7.200 8.500-7.200s7.900 1.700 8.500 7.200z"/></svg><input id="ct-name" type="text" name="name" value="{{ old('name') }}" placeholder="e.g. John Smith" maxlength="100" autocomplete="name" required @error('name') aria-invalid="true" aria-describedby="e-name" @enderror></span>
+                            @error('name')<p class="oops" id="e-name">{{ $message }}</p>@enderror</div>
+                        <div class="fld" data-r="up" style="--i:4"><label for="ct-email">Your Email</label>
+                            <span class="box"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4.500h20v15H2zM2.500 5l9.500 8 9.500-8"/></svg><input id="ct-email" type="email" name="email" value="{{ old('email') }}" placeholder="you@company.com" maxlength="150" autocomplete="email" required @error('email') aria-invalid="true" aria-describedby="e-email" @enderror></span>
+                            @error('email')<p class="oops" id="e-email">{{ $message }}</p>@enderror</div>
+                    </div>
+
+                    <div class="fld lined-t" data-r="up" style="--i:2"><label for="ct-time">Project Timeline</label>
+                        <span class="box"><svg viewBox="0 0 26 24" aria-hidden="true"><path d="M11 20.500H2V4h19v6M2 9h19M7 1.500V6m9-4.500V6M6 13h2m3 0h1M6 16.500h2"/><circle cx="18.500" cy="16.500" r="5.500"/><path d="M18.500 13.500v3.200l2 1"/></svg>
+                            <select id="ct-time" name="timeline" class="{{ old('timeline') ? 'has' : '' }}">
+                                <option value="">Select a timeline</option>
+                                @foreach (App\Http\Controllers\ContactController::TIMELINES as $time)<option value="{{ $time }}" @selected(old('timeline') === $time)>{{ $time }}</option>@endforeach
+                            </select><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 8 8 8 8-8"/></svg></span>
+                        @error('timeline')<p class="oops">{{ $message }}</p>@enderror</div>
+
+                    <div class="fld lined-t" data-r="up" style="--i:2"><label for="ct-message">Tell Me About Your Project</label>
+                        <span class="box tall"><textarea id="ct-message" name="message" minlength="10" maxlength="5000" placeholder="Tell me about your goals, features, timeline — anything that helps me understand your project..." required @error('message') aria-invalid="true" aria-describedby="e-message" @enderror>{{ old('message') }}</textarea></span>
+                        @error('message')<p class="oops" id="e-message">{{ $message }}</p>@enderror</div>
+
+                    <button type="submit" class="btn btn-burg send" data-r="up"><span class="send-t">Send Message</span><img src="{{ $pic('plane') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></button>
+                    <p class="safe"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h16v12H4z"/><path d="M7.500 10V7a4.500 4.500 0 0 1 9 0v3" fill="none"/></svg>Your details stay private.<br>I only use them to reply to your project inquiry.</p>
+                </form>
+                <div class="trail tr-3" data-r="trail" aria-hidden="true"><svg viewBox="0 0 160 100"><path pathLength="1" d="M66 6C50 20 36 32 20 32 6 32 4 16 14 14 26 12 30 26 18 38"/><path pathLength="1" d="M8 48C30 92 110 104 148 62"/></svg></div>
+                <div class="o fo-plane2" data-p="-.05" aria-hidden="true"><div data-r="glide"><img class="float f4" src="{{ $pic('plane') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></div></div>
             </div>
 
-            @php
-                $faqs = [
-                    ['q' => 'How much does a project cost?', 'a' => 'It depends entirely on scope. A small WordPress plugin might be a few hundred dollars; a full Laravel SaaS runs into five figures. Tell me what you need and I\'ll give you an honest number — not a placeholder that doubles later.'],
-                    ['q' => 'How long will it take?', 'a' => 'A landing page can ship in a week. A complex application takes months. I\'d rather quote a realistic timeline and hit it than promise something fast and miss it. You\'ll get a schedule before we start.'],
-                    ['q' => 'Do you work with existing codebases?', 'a' => 'Yes — and often. I\'m comfortable inheriting a project someone else started, whether that means adding features, fixing bugs, or untangling something that grew faster than its architecture.'],
-                    ['q' => 'What are your working hours?', 'a' => 'I\'m in Pakistan (PKT, UTC+5), but I work with clients across US and European time zones. I keep flexible hours for calls and I\'m responsive over email regardless of where you are.'],
-                    ['q' => 'Do you offer support after launch?', 'a' => 'Always. Every project includes a handover and documentation, and I stay available afterwards for fixes and improvements. I don\'t disappear the day the invoice clears.'],
-                    ['q' => 'What do you need from me to start?', 'a' => 'A description of the problem you\'re solving, any designs or references you have, and your rough budget and deadline. If you don\'t have all of that yet, that\'s fine — figuring it out is part of the job.'],
-                ];
-            @endphp
-
-            <div class="cp-faq-list">
-                @foreach ($faqs as $i => $faq)
-                    <div class="cp-faq-item ab-rv" data-delay="{{ $i }}">
-                        <button type="button" class="cp-faq-q" aria-expanded="false">
-                            <span>{{ $faq['q'] }}</span>
-                            <span class="cp-faq-icon" aria-hidden="true"></span>
-                        </button>
-                        <div class="cp-faq-a">
-                            <p>{{ $faq['a'] }}</p>
-                        </div>
-                    </div>
+            {{-- ── Other ways ── --}}
+            <div class="ways">
+                @foreach ($ways as $i => [$ico, $title, $who, $text, $url])
+                    <a class="way" href="{{ $url }}" @if ($i) target="_blank" rel="noopener" @endif data-r="right3" style="--i:{{ $i }}" data-tilt>
+                        <span class="oval" aria-hidden="true"></span><img class="bob" src="{{ $pic($ico) }}" alt="" width="320" height="320" loading="lazy" decoding="async">
+                        <span class="go">{!! $arrow !!}</span>
+                        <h3>{{ $title }}</h3><b>{{ $who }}</b><p>{!! $text !!}</p>
+                        <span class="go g2">{!! $arrow !!}</span>
+                    </a>
                 @endforeach
             </div>
+
+            <div class="silk de-wrap" aria-hidden="true"><img src="{{ $pic('wrap') }}" alt="" width="1000" height="1160" loading="lazy" decoding="async"></div>
+            <div class="o de-b1" data-p=".05" aria-hidden="true"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+            <div class="o de-b2" data-p=".07" aria-hidden="true"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+            <div class="o de-b3" data-p=".1" aria-hidden="true"><img class="float f2" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+            <div class="o de-b4" data-p=".08" aria-hidden="true"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+            <div class="o de-b5" data-p=".06" aria-hidden="true"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
         </div>
-    </section>
+    </div>
+</section>
 
-    {{-- ══════════════════════════════════════
-         CTA
-    ══════════════════════════════════════ --}}
-    <section class="ab-cta">
-        <div class="ab-inner">
-            <div class="ab-cta-banner ab-rv">
-                <div class="ab-cta-text">
-                    <h3>Not ready to write a brief? <em>Just say hi.</em></h3>
-                    <p>A two-line message is enough to start. We can figure out the details together.</p>
+{{-- ═════════ WHAT HAPPENS NEXT ═════════ --}}
+<section class="road then" id="next" data-live>
+    <div class="scene" aria-hidden="true">
+        <canvas id="dust" data-dust="flow"></canvas>
+        <div class="silk th-l" data-p=".03"><img src="{{ $pic('side') }}" alt="" width="520" height="760" loading="lazy" decoding="async"></div>
+        <div class="silk th-r" data-p=".03"><img src="{{ $pic('side') }}" alt="" width="520" height="760" loading="lazy" decoding="async"></div>
+        <div class="o th-ring" data-p=".18"><img class="float f1" src="{{ $art('ring-c') }}" alt="" width="620" height="620" loading="lazy" decoding="async"></div>
+        <div class="o th-b1" data-p=".2"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+        <div class="o th-b2" data-p=".3"><img class="float f2" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+        <div class="o th-b3" data-p=".14"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+        <i class="spark sp-1"></i><i class="spark sp-2"></i><i class="spark sp-3"></i><i class="spark sp-4"></i>
+    </div>
+    <svg class="edge road-top" viewBox="0 0 1024 36" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q512 72 1024 0" fill="none" stroke="url(#g-gold)" stroke-width="1.6"/></svg>
+    <div class="wrap">
+        <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}Simple Process{!! $star !!}</span></p><h2>What Happens <span class="hand"><span class="sr">Next</span>{!! $script('next', 'is-gold') !!}</span></h2>{!! $swoosh !!}
+            <p class="sub">A clear, pressure-free process from<br> first message to final build.</p></div>
+        <ol class="trip" data-track>
+            <li class="beam" data-bar aria-hidden="true"><i></i></li>
+            <li class="chevs v1" data-at=".38" aria-hidden="true"><i></i><i></i></li><li class="chevs v2" data-at=".72" aria-hidden="true"><i></i><i></i></li>
+            @foreach ($next as $i => [$ico, $title, $text])
+                <li class="leg" data-at="{{ [.1, .5, .84][$i] }}"><span class="coin4"><b>{{ $i + 1 }}</b><img src="{{ $pic($ico) }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span><div class="pane"><h3>{{ $title }}</h3><p>{{ $text }}</p></div></li>
+            @endforeach
+        </ol>
+    </div>
+    <svg class="edge road-bot" viewBox="0 0 1024 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q420 16 1024 5V15H0Z" fill="#fdf4ec"/></svg>
+</section>
+
+{{-- ═════════ BEFORE YOU ASK ═════════ --}}
+<section class="know" id="faq" data-live>
+    <div class="scene" aria-hidden="true">
+        <div class="silk kn-l" data-p=".08"><img src="{{ $art('swirl') }}" alt="" width="700" height="700" loading="lazy" decoding="async"></div>
+        <div class="silk kn-l2" data-p=".05"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
+        <div class="silk kn-r" data-p="-.08"><img src="{{ $art('swirl') }}" alt="" width="700" height="700" loading="lazy" decoding="async"></div>
+    </div>
+    <div class="wrap">
+        <div class="o kn-ball" data-p=".12" aria-hidden="true"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+        <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}Good to Know{!! $star !!}</span></p><h2>Before You <span class="hand"><span class="sr">Ask</span>{!! $script('ask', 'is-burg') !!}</span></h2>
+            <p class="sub">Quick answers to common questions before we start.</p></div>
+        <div class="qas">
+            @foreach ($faqs as $i => [$q, $a, $d])
+                <div class="qa" data-r="flip" style="--i:{{ $i * 1.5 }}">
+                    <h3><button type="button" aria-expanded="false" aria-controls="qa-{{ $i }}"><span class="q-ico i{{ $i }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ $i ? 1.5 : 3 }}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $d !!}</svg></span>{{ $q }}<span class="plus" aria-hidden="true"></span></button></h3>
+                    <div class="ans" id="qa-{{ $i }}"><div><p>{{ $a }}</p></div></div>
                 </div>
-                <div class="ab-cta-btns">
-                    <a href="mailto:ahsannawaz.ahsanai@gmail.com" class="ab-btn-primary">
-                        ✉ Email Me Directly
-                        <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-                    </a>
-                    <a href="{{ route('about') }}" class="ab-btn-ghost">About Me →</a>
-                </div>
-            </div>
+            @endforeach
         </div>
-    </section>
+    </div>
+</section>
 
-    @include('layouts.partials.popup')
+{{-- ═════════ CALL TO ACTION ═════════ --}}
+<section class="last" data-live>
+    <div class="last-bg" aria-hidden="true">
+        <span class="halo2"></span>
+        <div class="silk la-fall" data-r="wipe"><img src="{{ $pic('fall') }}" alt="" width="900" height="420" loading="lazy" decoding="async"></div>
+        <div class="silk la-river" data-r="wipe"><img src="{{ $pic('river') }}" alt="" width="1000" height="480" loading="lazy" decoding="async"></div>
+        <i class="spark sp-5"></i><i class="spark sp-6"></i><i class="spark sp-7"></i>
+    </div>
+    <svg class="edge last-line" viewBox="0 0 1024 80" preserveAspectRatio="none" aria-hidden="true"><path d="M0 16C60 52 150 68 250 56 330 46 400 38 470 46 580 60 700 84 800 76 900 68 970 40 1024 2" fill="none" stroke="url(#g-gold)" stroke-width="2.400"/></svg>
+    <div class="wrap">
+        <div class="o la-b1" data-p=".1" aria-hidden="true"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+        <div class="o la-b2" data-p=".16" aria-hidden="true"><img class="float f2" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
+        <div class="last-t" data-r="up">
+            <h2>Your Idea. <span class="hand"><span class="sr">One Message Away.</span>{!! $script('away', 'is-gold') !!}<svg class="curl" viewBox="0 0 60 24" aria-hidden="true"><path d="M2 20C20 24 52 22 56 12 58 5 50 2 47 5" fill="none" stroke="url(#g-pen)" stroke-width="1.600" stroke-linecap="round"/></svg></span></h2>
+            <p>Have a CRM, SaaS or API idea?<br>Let’s turn it into a system that works<br>for your business.</p>
+            <a href="#contact" class="btn btn-burg big" data-magnet>Start a Project <span class="coin">{!! $arrow !!}</span></a>
+        </div>
+        <div class="trail tr-4" data-r="trail" aria-hidden="true"><svg viewBox="0 0 100 50"><path pathLength="1" d="M96 6C80 28 58 38 40 34 20 30 26 6 14 6 0 6-2 30 14 36 30 40 40 24 32 14"/></svg></div>
+        <div class="o la-plane" data-p="-.06" aria-hidden="true"><div data-r="glide"><img class="float f5" src="{{ $pic('plane') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></div></div>
+        <div class="o la-coin" aria-hidden="true"><div class="coin5" data-r="spin"><img src="{{ $pic('shake') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></div></div>
+    </div>
+</section>
+</main>
 
-    </main>
+@include('layouts.partials.popup')
+@include('layouts.partials.premium-footer')
 
-    @include('layouts.partials.footer')
-
-    @js('js/about.js')
-    @js('js/popup.js')
-    @js('js/contact-page.js')
+@js('js/vendor/lenis.min.js')
+@js('js/premium.js')
+@js('js/popup.js')
+@js('js/contact-page.js')
 </body>
 </html>

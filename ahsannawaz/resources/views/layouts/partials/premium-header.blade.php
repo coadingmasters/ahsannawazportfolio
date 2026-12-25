@@ -25,7 +25,7 @@
                 <a href="{{ $href }}" @if ($home && ! in_array($spy, ['about', 'contact'])) data-spy="{{ $spy }}" @endif @class(['on' => $spy === $active])>{{ $label }}</a>
             @endforeach
         </nav>
-        @if ($home)<a href="{{ route('contact') }}" class="btn btn-burg hire" data-magnet>Hire Me <span class="coin">{!! $arrow !!}</span></a>@endif
+        @if ($home || $active === 'contact')<a href="{{ $home ? route('contact') : '#contact' }}" class="btn btn-burg hire" data-magnet>Hire Me <span class="coin">{!! $arrow !!}</span></a>@endif
         <button class="burger" data-drawer-open aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
     </div>
     <span class="progress" id="progress" aria-hidden="true"></span>

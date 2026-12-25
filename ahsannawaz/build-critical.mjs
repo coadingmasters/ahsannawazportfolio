@@ -36,7 +36,6 @@ const PAGES = {
   sitemap: '/sitemap',
   skills: '/skills',
   projects: '/projects',
-  contact: '/contact',
 };
 
 const VIEWPORTS = [
