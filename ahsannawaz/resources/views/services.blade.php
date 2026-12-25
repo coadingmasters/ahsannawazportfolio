@@ -13,12 +13,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', [
         'title' => 'Services',
-        'titleFull' => 'Laravel CRM, SaaS & API Development Services | Ahsan Nawaz',
-        'description' => 'Custom Laravel CRM systems, multi-tenant SaaS, REST APIs, admin panels, email outreach, Stripe billing, security, servers and rescue work for agencies.',
-        'keywords' => 'Laravel CRM development, multi-tenant SaaS development, REST API development, Laravel admin panel, Stripe billing Laravel, fix Laravel application',
+        'titleFull' => 'Custom CRM, SaaS and Email System Development Services | Ahsan Nawaz',
+        'description' => 'Custom CRM, multi-tenant SaaS, Stripe and PayPal billing, Postal SMTP, REST APIs, dashboards, login security and Laravel rescue services.',
+        'keywords' => 'custom CRM development services, SaaS development services, Laravel development services, email outreach system development',
         'type' => 'website',
         'themeColor' => '#fdf4ea',
         'faqs' => $faqs,
+        'page' => 'CollectionPage',
+        'schema' => [[
+            '@type' => 'ItemList',
+            '@id' => route('services').'#list',
+            'name' => 'Services by Ahsan Nawaz',
+            'itemListElement' => collect(config('offer.services') + ['fix-and-rescue-laravel' => config('offer.rescue')])->map(fn ($s, $key) => ['@type' => 'Service', 'name' => implode(' ', $s[1]), 'description' => $s[2], 'url' => route('services').'#'.$key, 'areaServed' => 'Worldwide', 'provider' => ['@id' => url('/').'#person']])->values()->map(fn ($s, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'item' => $s])->all(),
+        ]],
     ])
     @include('layouts.partials.premium-head')
     @styles('services')
@@ -38,21 +45,7 @@
         return "<svg class=\"script {$tone} {$class}\" preserveAspectRatio=\"none\" viewBox=\"{$word['box']}\" aria-hidden=\"true\">{$paths}</svg>";
     };
 
-    // Picture, title (two lines), text, points, and which choice the contact form starts with.
-    $services = [
-        [$own('team'), ['Custom CRM', 'Systems'], 'Leads, pipelines and follow-up in one clean system.', ['Lead Management', 'Sales Pipeline', 'Follow-Up Reminders'], 'crm'],
-        [$art('layers'), ['Multi-Tenant', 'SaaS'], 'Secure SaaS products ready for many teams.', ['Workspaces', 'Roles and Permissions', 'Subscriptions'], 'saas'],
-        [$art('code'), ['REST APIs', 'and Integrations'], 'Connect your tools with reliable APIs.', ['API Development', 'Third-Party Integrations', 'Webhooks'], 'api'],
-        [$art('chart'), ['Admin Panels', 'and Dashboards'], 'Clear control and insight at a glance.', ['Reports', 'User Management', 'Data Views'], 'admin'],
-        [$pic('genv'), ['Email Outreach', 'Systems'], 'Campaigns, replies and tracking in one place.', ['Campaigns', 'Reply Tracking', 'Email Verification'], 'crm'],
-        [$own('tools'), ['Fix and Rescue', 'Laravel'], 'Repair, speed up and extend existing systems.', ['Bug Fixes', 'Performance', 'New Features'], 'fix'],
-        [$art('rocket'), ['SaaS MVP', 'Development'], 'From idea to a launch-ready product.', ['Idea to Launch', 'Core Features First', 'Clean Architecture'], 'saas'],
-        [$own('card'), ['Stripe Billing', 'and Subscriptions'], 'Plans, checkout and billing without friction.', ['Plans and Pricing', 'Checkout', 'Invoices'], 'saas'],
-        [$own('lock'), ['Login Security', 'and Access'], 'Protect accounts and control who sees what.', ['Two-Step Login', 'Role-Based Access', 'Secure Sessions'], 'fix'],
-        [$pic('genv'), ['Postal SMTP', 'and Deliverability'], 'Send more emails that actually land.', ['SPF DKIM DMARC', 'Sending Servers', 'Inbox Placement'], 'fix'],
-        [$own('db'), ['Database Design', 'and Speed'], 'Faster queries and data that scales.', ['MySQL and PostgreSQL', 'Redis and Queues', 'Query Optimization'], 'fix'],
-        [$own('cloud'), ['Server Setup', 'and Deployment'], 'Reliable hosting, secured and monitored.', ['Linux VPS', 'Cloudflare and SSL', 'Backups and Monitoring'], 'fix'],
-    ];
+    $services = config('offer.services');
 
     // The seven example screens. The notes open with the three round + buttons.
     $screens = [
@@ -80,12 +73,6 @@
     $views = [['Dashboard', 'dash', 'reports'], ['Pipeline', 'pipe', 'crm'], ['Campaigns', 'camp', 'email'], ['Replies', 'chat', 'inbox']];
     $kinds = [['CRM', 'crm', 'crm'], ['SaaS', 'saas', 'saas'], ['Email', 'mail', 'email'], ['APIs', 'api', 'api'], ['Dashboards', 'bars', 'reports'], ['Security', 'lock', 'security']];
 
-    $process = [
-        [$art('target'), 'Understand', 'We talk about your goals, users and workflows, so the system supports your growth.'],
-        [$own('doc'), 'Plan', 'I map the features, the structure and the right approach, easy to maintain and extend.'],
-        [$art('code'), 'Build', 'Clean, secure development with clear progress — you always know what is happening.'],
-        [$art('rocket'), 'Launch and Support', 'Testing, launch and ongoing support as you grow.'],
-    ];
     $products = App\Models\Project::front();
 @endphp
 <body class="home about contact svp">
@@ -110,7 +97,7 @@
                 <span class="ln"><span style="--i:2">Help You</span></span>
                 <span class="ln"><span style="--i:3"><em>Close</em> <em class="au">Deals.</em></span></span>{!! str_replace('class="swoosh"', 'class="swoosh" style="--x:2.250em;--y:2.780em;--w:2.500em"', $swoosh) !!}
             </h1>
-            <p class="hx-lead in" style="--i:5">{{ count($services) }} services, from custom CRM and SaaS to payments, email servers and rescue work.</p>
+            <p class="hx-lead in" style="--i:5">{{ count($services) }} services, from custom CRM and SaaS to payments and email servers, plus rescue work for existing Laravel systems.</p>
             <div class="hx-cta in" style="--i:6">
                 <a href="{{ route('contact') }}" class="btn btn-burg" data-magnet>Start a Project <x-hi n="arrow"/></a>
                 <a href="{{ route('projects') }}" class="btn btn-line" data-magnet>View Projects <x-hi n="arrow"/></a>
@@ -151,10 +138,11 @@
         <div class="o of-b1" data-p=".12" aria-hidden="true"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
         <div class="o of-b2" data-p=".18" aria-hidden="true"><img class="float f2" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
         <div class="cards">
-            @foreach ($services as $i => [$img, $title, $text, $points, $key])
-                <a class="sv" href="{{ route('contact') }}?service={{ $key }}" data-r="rise" style="--i:{{ $i % 3 }}" data-tilt>
+            @foreach ($services + ['fix-and-rescue-laravel' => config('offer.rescue')] as $id => [$img, $title, $text, $points, $key])
+                @php $i = $loop->index; @endphp
+                <a @class(['sv', 'wide' => $loop->last]) id="{{ $id }}" href="{{ route('contact') }}?service={{ $key }}" data-r="rise" style="--i:{{ $i % 3 }}" data-tilt>
                     <svg class="lip" viewBox="0 0 293 60" preserveAspectRatio="none" aria-hidden="true"><path d="M70 0H275Q293 0 293 18V25C268 9 232 10 198 18 160 28 136 38 92 34Z" fill="url(#g-lip)"/><path d="M293 25C268 9 232 10 198 18 160 28 136 38 92 34" fill="none" stroke="#fff6e6" stroke-width="2"/></svg>
-                    <span class="gem"><img src="{{ $img }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span>
+                    <span class="gem"><img src="{{ asset("images/{$img}.webp") }}" alt="{{ implode(' ', $title) }} icon" width="320" height="320" loading="lazy" decoding="async"></span>
                     <h3>{{ $title[0] }}<br> {{ $title[1] }}</h3>
                     <p>{!! preg_replace('/\w+-\w+/', '<span class="nb">$0</span>', e($text)) !!}</p>
                     <ul>@foreach ($points as $n => $point)<li style="--n:{{ $n }}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path pathLength="1" d="m6.500 12.500 4 4L19 7"/></svg>{{ $point }}</li>@endforeach</ul>
@@ -232,11 +220,11 @@
             <h2>How We <span class="hand"><span class="sr">Work Together.</span>{!! $script('together', 'is-burg') !!}<i class="stop-dot" aria-hidden="true"></i></span></h2></div>
         <div class="o te-b1" data-p=".14" aria-hidden="true"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
         <div class="o te-b2" data-p=".2" aria-hidden="true"><img class="float f2" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
-        <ol class="podia">
-            @foreach ($process as $i => [$img, $title, $text])
+        <ol class="podia six">
+            @foreach (config('offer.steps') as $i => [$title, $text, , $img])
                 <li>
                     <div class="stand" data-r="up" style="--i:{{ $i * 2 }}" aria-hidden="true"><img src="{{ $own('stand') }}" alt="" width="480" height="215" loading="lazy" decoding="async"></div>
-                    <div class="plq" data-r="rise" style="--i:{{ $i * 2 + 1 }}" data-tilt><span class="gem"><img src="{{ $img }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span><h3>{{ $title }}</h3><p>{{ $text }}</p></div>
+                    <div class="plq" data-r="rise" style="--i:{{ $i * 2 + 1 }}" data-tilt><span class="gem"><img src="{{ asset("images/{$img}.webp") }}" alt="{{ $title }} step icon" width="320" height="320" loading="lazy" decoding="async"></span><h3>{{ $title }}</h3><p>{{ $text }}</p></div>
                     @unless ($loop->last)<div class="step-a" data-r="key" style="--i:{{ $i * 2 + 4 }}" aria-hidden="true"><img src="{{ $own('arrow') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></div>@endunless
                 </li>
             @endforeach

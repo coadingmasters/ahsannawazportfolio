@@ -4,6 +4,6 @@
     <p class="jl-pill">{{ $post->topic['name'] }}</p>
     <h3>{{ $post->title }}</h3>
     <p class="jl-text">{{ Str::limit($post->summary, 105, '…', true) }}</p>
-    <div class="jl-foot"><img src="{{ asset('images/blog/author.webp') }}" alt="" width="160" height="160" loading="lazy" decoding="async"><p><b>Ahsan Nawaz</b><span>{{ $post->read_minutes }} min read</span></p>
+    <div class="jl-foot"><img src="{{ asset('images/blog/author.webp') }}" alt="Ahsan Nawaz, author" width="160" height="160" loading="lazy" decoding="async"><p><b>Ahsan Nawaz</b><span>{{ $post->read_minutes }} min read</span></p>
         <a href="{{ route('post', $post) }}" class="jl-go cover-a">Read More<span class="sr">: {{ $post->title }}</span> <i>{!! $arrow !!}</i></a></div>
 </article>

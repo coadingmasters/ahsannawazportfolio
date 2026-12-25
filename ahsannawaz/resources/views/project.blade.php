@@ -13,8 +13,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', array_filter([
         'title' => $project->title,
-        'titleFull' => $project->tell('seo_title') ? Str::limit($project->tell('seo_title'), 70, '') : Str::limit("{$project->title}: ".($project->tagline ?: $project->type['name']), 44, '').' | Ahsan Nawaz',
-        'description' => Str::limit($project->tell('seo_text', $project->tell('intro', $project->description)), 157),
+        'titleFull' => $project->tell('seo_title') ? Str::limit($project->tell('seo_title'), 70, '') : "{$project->title} Case Study, {$project->type['name']} | Ahsan Nawaz",
+        'description' => $project->tell('seo_text') ? Str::limit($project->tell('seo_text'), 157, '', true) : ($project->has_real_image || $project->shots->isNotEmpty() ? 'Problem, solution, key features and screenshots of ' : 'Problem, solution and key features of ').$project->title.($project->tech_stack ? ', built with '.Arr::join(array_slice($project->tech_stack, 0, 5), ', ', ' and ') : '').'.',
         'keywords' => implode(', ', array_filter([$project->title, $project->tagline, $project->type['name'], ...($project->tech_stack ?? [])])),
         'image' => $project->image_url,
         'type' => 'article',
@@ -99,7 +99,7 @@
         <div class="hero-copy">
             <p class="case in" style="--i:1">{!! $star !!}Case Study{!! $star !!}</p>
             <h1 style="--fs:{{ round($size, 2) }}rem;--fv:{{ round($size * 2.02, 2) }}vw"><span class="sr">{{ $project->title }}</span>
-                <span class="dn" aria-hidden="true">@if ($cap)<svg class="script is-cap now" viewBox="{{ $cap['box'] }}" style="width:{{ round($bw / 1000, 3) }}em;height:{{ round($bh / 1000, 3) }}em;margin-bottom:{{ round(-($bh + $by) / 1000, 3) }}em">@foreach ($cap['letters'] as $s => $d)<path pathLength="100" style="--s:{{ $s }}" d="{{ $d }}"/>@endforeach</svg>@endif<span class="dn-r"><span>{{ $rest }}</span></span></span>{!! $swoosh !!}
+                <span class="dn" aria-hidden="true">@if ($cap)<svg class="script is-cap now" viewBox="{{ $cap['box'] }}" style="width:{{ round($bw / 1000, 3) }}em;height:{{ round($bh / 1000, 3) }}em;margin-bottom:{{ round(-($bh + $by) / 1000, 3) }}em">@foreach ($cap['letters'] as $s => $d)<path pathLength="100" style="--s:{{ $s }}" d="{{ $d }}"/>@endforeach</svg>@endif<span class="dn-r"><span data-t="{{ $rest }}"></span></span></span>{!! $swoosh !!}
             </h1>
             <p class="dl in" style="--i:5">{{ $line }}</p>
             <p class="lead in" style="--i:6">{{ $project->tell('intro', $project->description) }}</p>
@@ -205,7 +205,7 @@
             <button type="button" class="turn t-prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.500 7.500 12l7.500 7.500"/></svg></button>
             <div class="deck" tabindex="0" aria-label="Screens. Use the left and right arrow keys.">
                 @if ($shots->isNotEmpty())
-                    @foreach ($shots as [$src, $name])<div class="scr" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ $slides }}: {{ $name }}"><div class="scr-in"><img class="pshot" src="{{ $src }}" alt="{{ $name }}" loading="lazy" decoding="async"></div><p class="cap-p">{{ $name }}</p></div>@endforeach
+                    @foreach ($shots as [$src, $name])<div class="scr" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ $slides }}: {{ $name }}"><div class="scr-in"><img class="pshot" src="{{ $src }}" alt="{{ $project->title }} screenshot: {{ $name }}" loading="lazy" decoding="async"></div><p class="cap-p">{{ $name }}</p></div>@endforeach
                 @else
                     @foreach ($drawn as $key => $name)<div class="scr" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ $slides }}: {{ $name }}" data-key="{{ $key }}"><div class="scr-in">
                         @if ($key === 'own')@include('layouts.partials.project-screen', ['draw' => true])@else<div class="ui" aria-hidden="true">@include('layouts.partials.example-screen')</div>@endif

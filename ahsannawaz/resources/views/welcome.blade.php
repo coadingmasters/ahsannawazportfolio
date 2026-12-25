@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', [
-        'titleFull' => 'Laravel CRM & SaaS Developer | Ahsan Nawaz',
-        'description' => 'Ahsan Nawaz builds custom Laravel CRM and SaaS systems for agencies: lead pipelines, email campaigns, REST APIs, admin panels and dashboards. Start a project.',
-        'keywords' => 'Laravel CRM developer, SaaS developer, custom CRM development, multi-tenant SaaS, Laravel developer Pakistan, REST API developer, admin panel development',
+        'titleFull' => 'Laravel CRM and SaaS Developer for Agencies | Ahsan Nawaz',
+        'description' => 'I build custom CRM, SaaS, email outreach and payment systems in Laravel for agencies and teams. Real products, clear process, direct developer.',
+        'keywords' => 'Laravel CRM developer, custom CRM development, SaaS developer for agencies, hire Laravel developer',
         'type' => 'profile',
         'themeColor' => '#fdf4ea',
     ])
@@ -26,10 +26,8 @@
         ['code', 'gold', 'REST APIs & Integrations', 'Reliable APIs that connect your tools and data.', 'api'],
         ['dash', 'burg', 'Admin Panels & Dashboards', 'Powerful insights and control at a glance.', 'admin'],
     ];
-    $steps = [
-        ['search', 'Discover', 'We define goals, features & scope.', 'n1'], ['design', 'Design', 'Clean UI & system structure.', 'n2'],
-        ['code', 'Build', 'Laravel development & integrations.', 'n3'], ['rocket', 'Launch & Support', 'Deploy, test & grow with confidence.', 'n4'],
-    ];
+    // The four above have a card of their own, the rest of the list stands below them.
+    $others = Illuminate\Support\Arr::except(config('offer.services'), ['custom-crm', 'multi-tenant-saas', 'rest-apis', 'admin-dashboards']);
     $why = [
         ['target', 'Business First', 'I build around your workflow and revenue goals — not just features.'],
         ['shield', 'Clean, Secure Code', 'Structured Laravel code that is maintainable, secure and ready to scale.'],
@@ -115,10 +113,14 @@
         <div class="svc-row">
             @foreach ($services as $i => [$ico, $tone, $title, $text, $key])
                 <a class="svc" href="{{ route('contact') }}?service={{ $key }}" data-r="rise" style="--i:{{ $i }}" data-tilt>
-                    <span class="disc {{ $tone }}"><img src="{{ $art($ico) }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span>
+                    <span class="disc {{ $tone }}"><img src="{{ $art($ico) }}" alt="{{ $title }} icon" width="320" height="320" loading="lazy" decoding="async"></span>
                     <h3>{{ $title }}</h3><p>{{ $text }}</p>{!! $arrow !!}
                 </a>
             @endforeach
+        </div>
+        <div class="svc-all" data-r="up">
+            <ul>@foreach ($others as $key => [, $title])<li><a href="{{ route('services') }}#{{ $key }}">{{ implode(' ', $title) }}</a></li>@endforeach</ul>
+            <a href="{{ route('services') }}" class="btn btn-burg">See All {{ count(config('offer.services')) }} Services {!! $arrow !!}</a>
         </div>
     </div>
 </section>
@@ -158,7 +160,7 @@
     <div class="wrap">
         <div class="head" data-r="up"><p class="eyebrow"><span>Process</span></p><h2>From Idea To Launch</h2>{!! $swoosh !!}</div>
         <div class="orbit" data-r="orbit">
-            <svg viewBox="0 0 720 340" aria-hidden="true">
+            <svg viewBox="0 0 720 340" preserveAspectRatio="none" aria-hidden="true">
                 <g transform="rotate(-3 354 170)" fill="none">
                     <ellipse class="t1" cx="354" cy="172" rx="262" ry="138"/><ellipse class="t1" cx="380" cy="166" rx="236" ry="112"/><ellipse class="t1" cx="340" cy="176" rx="284" ry="150"/>
                     <ellipse class="glow" cx="354" cy="170" rx="246" ry="126" pathLength="100"/><ellipse class="main" cx="354" cy="170" rx="246" ry="126" pathLength="100"/>
@@ -166,8 +168,8 @@
                 </g>
             </svg>
             <ol>
-                @foreach ($steps as $i => [$ico, $title, $text, $pos])
-                    <li class="node {{ $pos }}" style="--i:{{ $i }}"><img src="{{ $art($ico) }}" alt="" width="320" height="320" loading="lazy" decoding="async"><h3>{{ $title }}</h3><p>{{ $text }}</p></li>
+                @foreach (config('offer.steps') as $i => [$title, $text, $src])
+                    <li class="node" style="--i:{{ $i }}"><em>{{ $i + 1 }}</em><img src="{{ asset("images/{$src}.webp") }}" alt="{{ $title }} step icon" width="320" height="320" loading="lazy" decoding="async"><h3>{{ $title }}</h3><p>{{ $text }}</p></li>
                 @endforeach
             </ol>
         </div>
@@ -187,7 +189,7 @@
         <ul class="tiles">
             @foreach ($stack as $i => $skill)
                 @php $big = in_array($skill->icon, ['laravel', 'php', 'mysql', 'api', 'react', 'js', 'tailwind', 'stripe'], true) && ! $skill->logo; @endphp
-                <li @class(['tile', 'long' => mb_strlen($skill->name) > 11]) data-r="flip" style="--i:{{ $i % 4 }}" data-tilt>@if ($big)<img class="bob b-{{ $skill->icon }}" src="{{ $art($skill->icon) }}" alt="" width="320" height="320" loading="lazy" decoding="async">@elseif ($skill->art_url)<img @class(['bob', 'pa-own' => $skill->logo]) src="{{ $skill->art_url }}" alt="" width="320" height="320" loading="lazy" decoding="async">@else<x-skill-icon :skill="$skill" class="bob pa-own"/>@endif<b>{{ $skill->name }}</b></li>
+                <li @class(['tile', 'long' => mb_strlen($skill->name) > 11]) data-r="flip" style="--i:{{ $i % 4 }}" data-tilt>@if ($big)<img class="bob b-{{ $skill->icon }}" src="{{ $art($skill->icon) }}" alt="{{ $skill->name }} logo" width="320" height="320" loading="lazy" decoding="async">@elseif ($skill->art_url)<img @class(['bob', 'pa-own' => $skill->logo]) src="{{ $skill->art_url }}" alt="{{ $skill->name }} logo" width="320" height="320" loading="lazy" decoding="async">@else<x-skill-icon :skill="$skill" class="bob pa-own"/>@endif<b>{{ $skill->name }}</b></li>
             @endforeach
         </ul>
     </div>
@@ -209,7 +211,7 @@
             @foreach ($why as $i => [$ico, $title, $text])
                 <article class="reason" data-r="rise" style="--i:{{ $i }}" data-tilt>
                     <svg class="slab" viewBox="0 0 272 236" preserveAspectRatio="none" aria-hidden="true"><path class="s3" d="M34 14H84C120 14 150 38 236 44Q266 46 268 74V196Q268 220 240 226C190 238 120 226 60 220 24 216 8 206 6 184V46Q8 16 34 14Z"/><path class="s2" d="M34 10H84C120 10 150 34 236 40Q266 42 268 68V188Q268 212 240 218C190 230 120 218 60 212 24 208 8 198 6 176V42Q8 12 34 10Z"/><path class="s1" d="M46 22H92C126 22 150 44 230 50Q256 52 258 76V180Q258 202 234 208C188 220 124 208 66 202 34 199 20 190 18 170V52Q20 24 46 22Z"/></svg>
-                    <span class="disc pale"><img src="{{ $art($ico) }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span>
+                    <span class="disc pale"><img src="{{ $art($ico) }}" alt="{{ $title }} icon" width="320" height="320" loading="lazy" decoding="async"></span>
                     <h3>{{ $title }}</h3><p>{{ $text }}</p>
                 </article>
             @endforeach

@@ -34,7 +34,8 @@
     $desc = trim($description ?? 'Ahsan Nawaz builds custom Laravel CRM and SaaS systems for agencies and founders: clean code, secure data and a clear process from first call to launch.');
 
     $canonical = url()->current();
-    $ogImage   = $image ?? asset('images/ahsannawaz.webp');
+    // The picture of a shared link: 1200 x 630, the size LinkedIn, Facebook, WhatsApp and X ask for.
+    $ogImage   = $image ?? asset('images/og-ahsan-nawaz.jpg');
     $ogType    = $type ?? 'website';
     $social    = App\Support\Social::all();
 
@@ -66,6 +67,11 @@
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ $canonical }}">
 <meta property="og:image" content="{{ $ogImage }}">
+@empty($image)
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+@endempty
 <meta property="og:image:alt" content="{{ $brand }}, {{ $tagline }}">
 <meta property="og:locale" content="en_US">
 
@@ -74,6 +80,7 @@
 <meta name="twitter:title" content="{{ $pageTitle }}">
 <meta name="twitter:description" content="{{ $desc }}">
 <meta name="twitter:image" content="{{ $ogImage }}">
+<meta name="twitter:image:alt" content="{{ $brand }}, {{ $tagline }}">
 
 {{-- Structured data: one connected graph, so search engines see who made the
      site, which page this is, where it sits and what it answers. --}}
@@ -89,6 +96,8 @@
             'name' => $brand,
             'url' => url('/'),
             'image' => asset('images/ahsannawaz.webp'),
+            'knowsLanguage' => ['English', 'Urdu', 'Punjabi'],
+            'alumniOf' => ['@type' => 'CollegeOrUniversity', 'name' => 'Arid Agriculture University Rawalpindi'],
             'jobTitle' => $tagline,
             'description' => 'Laravel developer from Pakistan who builds custom CRM and SaaS systems, REST APIs and email platforms for agencies and founders.',
             'nationality' => 'Pakistani',

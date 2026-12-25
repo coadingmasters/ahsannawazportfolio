@@ -13,9 +13,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', [
         'title' => 'Skills',
-        'titleFull' => 'Laravel, PHP, Payments & Email Server Skills | Ahsan Nawaz',
-        'description' => 'The stack behind my CRM and SaaS work: Laravel, PHP, MySQL, PostgreSQL, Redis, React, Vue, Stripe, PayPal, Postal SMTP, Cloudflare and Linux servers.',
-        'keywords' => 'Laravel skills, PHP developer, Stripe integration, Postal SMTP, PostgreSQL, Redis, React, Vue, Linux VPS',
+        'titleFull' => 'Laravel, CRM, SaaS, Stripe, PayPal and Postal SMTP Skills | Ahsan Nawaz',
+        'description' => 'Backend, CRM and SaaS, payments, email servers, frontend, APIs, security and delivery skills behind real production systems.',
+        'keywords' => 'Laravel developer skills, Stripe developer, PayPal integration developer, Postal SMTP expert',
         'type' => 'website',
         'themeColor' => '#fdf4ea',
         'faqs' => $faqs,
@@ -147,7 +147,7 @@
         @foreach ($strip as $n => $row)
             <ul @class(['keysr', 'kr-'.$n, 'alone' => $strip->count() === 1])>
                 @foreach ($row as $i => $skill)
-                    <li data-r="flip" style="--i:{{ $i * .8 + $n * 3 }}" data-tilt>@if ($skill->art_url)<img @class(['up' => $skill->logo]) src="{{ $skill->art_url }}" alt="" width="320" height="320" loading="lazy" decoding="async">@else<x-skill-icon :skill="$skill" class="up"/>@endif<b>{{ $skill->name }}</b></li>
+                    <li data-r="flip" style="--i:{{ $i * .8 + $n * 3 }}" data-tilt>@if ($skill->art_url)<img @class(['up' => $skill->logo]) src="{{ $skill->art_url }}" alt="{{ $skill->name }} logo" width="320" height="320" loading="lazy" decoding="async">@else<x-skill-icon :skill="$skill" class="up"/>@endif<b>{{ $skill->name }}</b></li>
                 @endforeach
             </ul>
         @endforeach
@@ -174,7 +174,7 @@
         <div class="cards sgs">
             @foreach ($groups as $i => $group)
                 <a @class(['sv', 'sg', 'long' => $group->items->count() > 7]) href="{{ route('contact') }}?service={{ $group->contact }}" data-r="rise" style="--i:{{ $i % 4 }}" data-tilt>
-                    <span class="gem"><img src="{{ $group->picture_url }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span>
+                    <span class="gem"><img src="{{ $group->picture_url }}" alt="{{ implode(' ', $group->lines) }} skills icon" width="320" height="320" loading="lazy" decoding="async"></span>
                     <h3 @class(['one' => count($group->lines) === 1])>@foreach ($group->lines as $line){{ $line }}@unless ($loop->last)<br> @endunless @endforeach</h3><span class="hr" aria-hidden="true"></span>
                     <ul>@foreach ($group->items as $n => $skill)
                         <li style="--n:{{ $n }}"><x-skill-icon :skill="$skill" @class(['own' => $skill->colour || $skill->logo])/><span>{{ $skill->name }}@if ($skill->is_featured)<i class="fav" title="One of my main skills">★</i>@endif</span>@if ($skill->facts || $skill->description)<span class="tip">@if ($skill->facts)<b>{{ $skill->facts }}</b>@endif {{ $skill->description }}</span>@endif</li>
@@ -259,7 +259,7 @@
             <p class="sub">Every part connected — from the interface you see to the servers and email that power it.</p></div>
         <ol class="chain">
             @foreach ($chain as $i => [$img, $title, $text])
-                <li><div class="node-c" data-r="rise" style="--i:{{ $i * 2 }}" data-tilt><img src="{{ $tech($img) }}" alt="" width="320" height="320" loading="lazy" decoding="async"><h3>{{ $title }}</h3><p>{{ $text }}</p></div>
+                <li><div class="node-c" data-r="rise" style="--i:{{ $i * 2 }}" data-tilt><img src="{{ $tech($img) }}" alt="{{ $title }} icon" width="320" height="320" loading="lazy" decoding="async"><h3>{{ $title }}</h3><p>{{ $text }}</p></div>
                     @unless ($loop->last)<div class="step-a" data-r="key" style="--i:{{ $i * 2 + 3 }}" aria-hidden="true"><img src="{{ $own('arrow') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></div>@endunless</li>
             @endforeach
         </ol>
@@ -277,7 +277,7 @@
             <h2>Skills That Solve <span class="hand w-prob"><span class="sr">Real Problems.</span>{!! $script('problems', 'is-burg') !!}<i class="stop-dot" aria-hidden="true"></i></span></h2>
             <p class="sub">Skills are only useful when they solve real business problems.</p></div>
         <div class="gains">
-            @foreach ($wins as $i => [$img, $title, $text])<div class="gain-c" data-r="flip" style="--i:{{ $i * 2 }}" data-tilt><img src="{{ $tech($img) }}" alt="" width="320" height="320" loading="lazy" decoding="async"><h3>{{ $title }}</h3><p>{{ $text }}</p></div>@endforeach
+            @foreach ($wins as $i => [$img, $title, $text])<div class="gain-c" data-r="flip" style="--i:{{ $i * 2 }}" data-tilt><img src="{{ $tech($img) }}" alt="{{ $title }} icon" width="320" height="320" loading="lazy" decoding="async"><h3>{{ $title }}</h3><p>{{ $text }}</p></div>@endforeach
         </div>
     </div>
 </section>

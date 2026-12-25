@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', [
         'title' => 'Projects',
-        'titleFull' => 'Laravel CRM, SaaS, Email & Data Projects | Ahsan Nawaz',
-        'description' => 'Real products and real systems: CRM, SaaS, email and data platforms built by Ahsan Nawaz and running in production. Search, filter and open the case studies.',
-        'keywords' => 'Laravel projects, CRM development, SaaS case studies, email platform, data platform, '.$projects->pluck('title')->implode(', '),
+        'titleFull' => 'Laravel CRM, SaaS and Email Platform Projects | Ahsan Nawaz',
+        'description' => 'Real products and case studies: Harboify, PargoAds, Lootism, Gharro.com, PurrQuery, Naeem Foundation and more, with problem, solution and screenshots.',
+        'keywords' => 'Laravel CRM projects, SaaS portfolio, custom CRM case study, '.$projects->pluck('title')->implode(', '),
         'type' => 'website',
         'themeColor' => '#fdf4ea',
         'page' => 'CollectionPage',
@@ -41,13 +41,6 @@
         ['email', 'mail', 'Email Systems', 'Campaigns, sending and deliverability.'],
         ['data', 'db', 'Data Platforms', 'Clean structures that keep large data organized.'],
         ['content', 'doc', 'Content and Tools', 'Guides, generators and practical utilities.'],
-    ];
-    $road = [
-        ['bulb', 'Idea', 'We define the goal, users and core features.'],
-        ['pencil', 'Build', 'Clean Laravel development and integrations.'],
-        ['shieldcheck', 'Test', 'Checked for performance, security and reliability.'],
-        ['rocket', 'Launch', 'Deployed, monitored and ready for real users.'],
-        ['grow', 'Grow', 'Support, improvements and new features over time.'],
     ];
     $proof = [
         ['people', 'Built for Real Users', 'Interfaces that are clear, fast and designed around how people actually work.', 'Every screen starts with the daily work of the people who use it, so there is less to learn and less to click.'],
@@ -227,8 +220,8 @@
 <section class="rdm drk" id="process" data-live>
     <div class="wrap">
         <div class="head flat" data-r="up"><p class="eyebrow"><span>{!! $star !!}From Idea to Live Product{!! $star !!}</span></p><h2>How a Project Goes Live.</h2></div>
-        <ol class="steps5">
-            @foreach ($road as $i => [$icon, $title, $text])
+        <ol class="steps5 six">
+            @foreach (config('offer.steps') as $i => [$title, $text, , , $icon])
                 <li><div data-r="rise" style="--i:{{ $i * 2.4 }}"><b class="num">{{ $i + 1 }}</b><i class="mdl">{!! $ico($icon) !!}</i><h3>{{ $title }}</h3><p>{{ $text }}</p></div>
                     @unless ($loop->last)<div class="wy" data-r="trail" style="--i:{{ $i * 2.4 + 3 }}" aria-hidden="true"><svg viewBox="0 0 140 34"><path pathLength="100" d="M2 8C40-6 62 32 126 27"/><path class="tip" d="m122 20 13 5-12 7 2-6.500z"/></svg></div>@endunless</li>
             @endforeach

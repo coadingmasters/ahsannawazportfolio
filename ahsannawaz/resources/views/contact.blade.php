@@ -13,9 +13,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', [
         'title' => 'Contact',
-        'titleFull' => 'Contact Ahsan Nawaz | Laravel CRM & SaaS Developer',
-        'description' => 'Tell me about your CRM, SaaS or API project. I read every message and reply within 24 hours with honest next steps. Working remotely with clients worldwide.',
-        'keywords' => 'hire Laravel developer, Laravel CRM developer, SaaS developer, REST API developer, contact Ahsan Nawaz',
+        'titleFull' => 'Hire a Laravel CRM and SaaS Developer | Contact Ahsan Nawaz',
+        'description' => 'Tell me about your CRM, SaaS, API or email system project. Replies within 24 hours.',
+        'keywords' => 'hire Laravel developer, hire CRM developer, Laravel developer for hire',
         'type' => 'website',
         'themeColor' => '#fdf4ea',
         'faqs' => $faqs,
@@ -80,7 +80,7 @@
             <h1>
                 <span class="ln"><span style="--i:1">Let’s Build</span></span>
                 <span class="ln"><span style="--i:2"><em>Your Next</em></span></span>
-                <span class="ln"><span style="--i:3">System<em class="au">.</em></span></span>{!! str_replace('class="swoosh"', 'class="swoosh" style="--x:.600em;--y:1.800em;--w:3.500em"', $swoosh) !!}
+                <span class="ln"><span style="--i:3">System<em class="au" aria-hidden="true" data-dot="."></em></span></span>{!! str_replace('class="swoosh"', 'class="swoosh" style="--x:.600em;--y:1.800em;--w:3.500em"', $swoosh) !!}
             </h1>
             <p class="hx-lead in" style="--i:4">Tell me about your project, timeline and goals. I reply with a clear plan and next steps. <b>Replies within 24 hours.</b></p>
             <div class="hx-type in" style="--i:5"><small id="hx-type">Project type</small><div class="hx-kinds" role="group" aria-labelledby="hx-type">@foreach ($builds as $key => $label)<button type="button" data-kind="{{ $key }}" aria-pressed="{{ $chosen === $key ? 'true' : 'false' }}"><x-hi :n="$short[$key][0] ?? 'dots'"/>{{ $short[$key][1] ?? $label }}</button>@endforeach</div></div>
@@ -188,7 +188,7 @@
             <div class="ways">
                 @foreach ($ways as $i => [$ico, $title, $who, $text, $url])
                     <a class="way" href="{{ $url }}" @if ($i) target="_blank" rel="noopener" @endif data-r="right3" style="--i:{{ $i }}" data-tilt>
-                        <span class="oval" aria-hidden="true"></span><img class="bob" src="{{ $pic($ico) }}" alt="" width="320" height="320" loading="lazy" decoding="async">
+                        <span class="oval" aria-hidden="true"></span><img class="bob" src="{{ $pic($ico) }}" alt="{{ $title }} icon" width="320" height="320" loading="lazy" decoding="async">
                         <span class="go">{!! $arrow !!}</span>
                         <h3>{{ $title }}</h3><b>{{ $who }}</b><p>{!! $text !!}</p>
                         <span class="go g2">{!! $arrow !!}</span>
@@ -234,7 +234,7 @@
             <li class="beam" data-bar aria-hidden="true"><i></i></li>
             <li class="chevs v1" data-at=".38" aria-hidden="true"><i></i><i></i></li><li class="chevs v2" data-at=".72" aria-hidden="true"><i></i><i></i></li>
             @foreach ($next as $i => [$ico, $title, $text])
-                <li class="leg" data-at="{{ [.1, .5, .84][$i] }}"><span class="coin4"><b>{{ $i + 1 }}</b><img src="{{ $pic($ico) }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span><div class="pane"><h3>{{ $title }}</h3><p>{{ $text }}</p></div></li>
+                <li class="leg" data-at="{{ [.1, .5, .84][$i] }}"><span class="coin4"><b>{{ $i + 1 }}</b><img src="{{ $pic($ico) }}" alt="{{ $title }} icon" width="320" height="320" loading="lazy" decoding="async"></span><div class="pane"><h3>{{ $title }}</h3><p>{{ $text }}</p></div></li>
             @endforeach
         </ol>
     </div>

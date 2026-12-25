@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', [
         'title' => 'About',
-        'titleFull' => 'About Ahsan Nawaz | Laravel CRM & SaaS Developer',
-        'description' => 'Meet Ahsan Nawaz, the Laravel CRM and SaaS developer behind Harboify, PargoAds, Lootism and PurrQuery. Clean, secure systems for leads, campaigns and follow-up.',
-        'keywords' => 'about Ahsan Nawaz, Laravel CRM developer, SaaS developer, Laravel developer Pakistan, Harboify, PargoAds, Lootism, PurrQuery',
+        'titleFull' => 'About Ahsan Nawaz | Laravel CRM and SaaS Developer',
+        'description' => 'Laravel developer behind Harboify, PargoAds, Lootism and PurrQuery. BSCS, remote worldwide, English Urdu Punjabi.',
+        'keywords' => 'Laravel developer, CRM developer, SaaS developer, Ahsan Nawaz',
         'type' => 'profile',
         'themeColor' => '#fdf4ea',
     ])
@@ -169,11 +169,11 @@
         <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}Journey{!! $star !!}</span></p><h2>My <em>Journey</em></h2>{!! $swoosh !!}</div>
         <ol class="stops" data-track>
             <li class="beam" data-bar aria-hidden="true"><i></i></li>
-            <li class="stop s1" data-at=".12"><span class="orb"><img src="{{ $art('cap') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span><b class="when">2021 to 2025</b><h3>BSCS</h3><p>Arid Agriculture<br>University Rawalpindi</p></li>
+            <li class="stop s1" data-at=".12"><span class="orb"><img src="{{ $art('cap') }}" alt="Graduation cap for the BSCS degree" width="320" height="320" loading="lazy" decoding="async"></span><b class="when">2021 to 2025</b><h3>BSCS</h3><p>Arid Agriculture<br>University Rawalpindi</p></li>
             <li class="mark m1" data-at=".32" aria-hidden="true"></li>
-            <li class="stop s2" data-at=".48"><span class="orb"><img src="{{ $art('code') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span><h3>Building<br>Real Products</h3><p>CRM, SaaS, deals and<br>content platforms.</p></li>
+            <li class="stop s2" data-at=".48"><span class="orb"><img src="{{ $art('code') }}" alt="Code window for building real products" width="320" height="320" loading="lazy" decoding="async"></span><h3>Building<br>Real Products</h3><p>CRM, SaaS, deals and<br>content platforms.</p></li>
             <li class="mark m2" data-at=".64" aria-hidden="true"></li>
-            <li class="stop s3" data-at=".8"><span class="orb"><img src="{{ $art('rocket') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span><b class="when">Now</b><h3>Laravel CRM and<br>SaaS Systems</h3><p>for agencies and founders.</p></li>
+            <li class="stop s3" data-at=".8"><span class="orb"><img src="{{ $art('rocket') }}" alt="Rocket for Laravel CRM and SaaS systems" width="320" height="320" loading="lazy" decoding="async"></span><b class="when">Now</b><h3>Laravel CRM and<br>SaaS Systems</h3><p>for agencies and founders.</p></li>
         </ol>
     </div>
     <svg class="edge road-bot" viewBox="0 0 1024 14" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q512 16 1024 0V15H0Z" fill="#fdf3ea"/></svg>
@@ -190,7 +190,7 @@
         <div class="best-row">
             @foreach ($best as $i => [$ico, $a, $b, $text, $key])
                 <a class="skill" href="{{ route('contact') }}?service={{ $key }}" data-r="rise" style="--i:{{ $i }}" data-tilt>
-                    <span class="medal"><img src="{{ $art($ico) }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span>
+                    <span class="medal"><img src="{{ $art($ico) }}" alt="{{ $a }} {{ $b }} icon" width="320" height="320" loading="lazy" decoding="async"></span>
                     <h3>{{ $a }}<br>{{ $b }}</h3><p>{{ $text }}</p>{!! $arrow !!}
                 </a>
             @endforeach
@@ -228,7 +228,7 @@
         <div class="more-row">
             @foreach ($beyond as $i => [$ico, $tone, $title, $text])
                 <article class="trait" data-r="rise" style="--i:{{ $i }}" data-tilt>
-                    <span class="medal {{ $tone }}"><img src="{{ $art($ico) }}" alt="" width="320" height="320" loading="lazy" decoding="async"></span>
+                    <span class="medal {{ $tone }}"><img src="{{ $art($ico) }}" alt="{{ $title }} icon" width="320" height="320" loading="lazy" decoding="async"></span>
                     <h3>{{ $title }}</h3><p>{{ $text }}</p>
                 </article>
             @endforeach

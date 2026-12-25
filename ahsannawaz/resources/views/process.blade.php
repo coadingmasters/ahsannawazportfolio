@@ -32,9 +32,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', [
         'title' => 'Process',
-        'titleFull' => 'Laravel Development Process in 6 Steps | Ahsan Nawaz',
-        'description' => 'How Ahsan Nawaz builds CRM, SaaS and API projects: understand, plan, design, build, launch and support. A clear, honest process with no surprises.',
-        'keywords' => 'Laravel development process, how a CRM is built, SaaS development steps, software project plan, hire Laravel developer',
+        'titleFull' => 'Laravel CRM and SaaS Development Process | Ahsan Nawaz',
+        'description' => 'From first call to launch: understand, plan, design, build, test and launch, support and grow. Clear milestones and weekly updates.',
+        'keywords' => 'Laravel development process, CRM development process, SaaS development steps, hire Laravel developer',
         'themeColor' => '#fdf4ea',
         'faqs' => $faqs,
         'schema' => [[
@@ -58,7 +58,7 @@
 @php
     $way = [
         ['home/search', 'Understand', 'Goals, users and requirements'], ['services/doc', 'Plan', 'Roadmap, scope and milestones'], ['home/design', 'Design', 'Clean UI and clear flows'],
-        ['home/code', 'Build', 'Laravel, CRM and SaaS development'], ['home/shield', 'Test', 'Quality, security and speed'], ['home/rocket', 'Launch', 'Go live with confidence'],
+        ['home/code', 'Build', 'Laravel, CRM and SaaS development'], ['home/shield', 'Test and Launch', 'Security, speed, then go live'], ['home/rocket', 'Support and Grow', 'Fixes and new features'],
     ];
 @endphp
 <section class="hero hx hx-way" id="top" data-live>
@@ -83,7 +83,7 @@
             <div class="hx-me" data-m="-6">@include('layouts.partials.hero-me', ['alt' => 'Ahsan Nawaz, who leads your project from first call to launch'])</div>
             <div class="hx-path" data-m="8">
                 <svg viewBox="0 0 970 420" fill="none" aria-hidden="true"><path class="wa" pathLength="100" d="M0 216C30 218 50 214 67 205S180 170 233 160 340 106 399 98 510 84 565 78 680 52 731 48 850 52 897 55 960 70 972 78"/><path class="wb" pathLength="100" d="M0 216C30 218 50 214 67 205S180 170 233 160 340 106 399 98 510 84 565 78 680 52 731 48 850 52 897 55 960 70 972 78"/></svg>
-                <ol>@foreach ($way as $i => [$pic6, $t, $s])<li style="--n:{{ $i }};--i:{{ $i }}"><em>0{{ $i + 1 }}</em><img src="{{ asset("images/{$pic6}.webp") }}" alt="" width="320" height="320"><b>{{ $t }}</b><small>{{ $s }}</small></li>@endforeach</ol>
+                <ol>@foreach ($way as $i => [$pic6, $t, $s])<li style="--n:{{ $i }};--i:{{ $i }}"><em>0{{ $i + 1 }}</em><img src="{{ asset("images/{$pic6}.webp") }}" alt="{{ $t }} step icon" width="320" height="320"><b>{{ $t }}</b><small>{{ $s }}</small></li>@endforeach</ol>
             </div>
             <div class="hx-chip hk1" style="--i:0" data-m="16" aria-hidden="true"><div><x-hi n="plan"/><span><b>Clear Plan</b><small>Scope and milestones</small></span></div></div>
             <div class="hx-chip hk2" style="--i:1" data-m="22" aria-hidden="true"><div><x-hi n="cal"/><span><b>Weekly Updates</b><small>Progress you can see</small></span></div></div>
@@ -135,7 +135,7 @@
                     @if ($i < 5 && $i !== 3){!! $ribbon !!}@endif
                     @switch($i)
                         @case(0)
-                            <div class="wy-win"><p><i></i><i></i><i></i></p><div class="wy-talk"><aside>@for ($k = 0; $k < 7; $k++)<u @class(['on' => ! $k])></u>@endfor</aside><div class="wy-call"><img src="{{ $art('me-480') }}" alt="" width="480" height="869" {!! $lazy !!}></div></div></div>
+                            <div class="wy-win"><p><i></i><i></i><i></i></p><div class="wy-talk"><aside>@for ($k = 0; $k < 7; $k++)<u @class(['on' => ! $k])></u>@endfor</aside><div class="wy-call"><img src="{{ $art('me-480') }}" alt="Ahsan Nawaz on a first project call" width="480" height="869" {!! $lazy !!}></div></div></div>
                             <ul class="wy-card c1">@foreach (['Goals', 'Users', 'Workflow', 'Success'] as $n => $l)<li style="--n:{{ $n }}">{!! $ico('ticksquare') !!}{{ $l }}</li>@endforeach</ul>
                             {!! $img('contact/chat', 'p1 bob') !!}{!! $img('about/ball-gold', 'p2 float f3', 260, 260) !!}{!! $img('about/bulb', 'p3') !!}
                             @break

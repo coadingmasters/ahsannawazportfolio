@@ -13,9 +13,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', [
         'title' => 'Blog',
-        'titleFull' => 'Laravel, API, Server & CRM Blog | Ahsan Nawaz',
-        'description' => 'Practical lessons on Laravel, REST APIs, databases, servers, CRM and SaaS from Ahsan Nawaz. Written from real projects, with code you can use today.',
-        'keywords' => 'Laravel blog, Laravel tutorials, REST API guide, Laravel deployment, MySQL performance, CRM development, SaaS development',
+        'titleFull' => 'Laravel CRM, SaaS, Payments and Email Deliverability Blog | Ahsan Nawaz',
+        'description' => 'Practical guides for agencies and SaaS founders on custom CRM, Laravel, Stripe, PayPal, Postal SMTP and email deliverability.',
+        'keywords' => 'custom CRM guide, Laravel SaaS blog, email deliverability guide',
         'themeColor' => '#fdf4ea',
         'page' => 'CollectionPage',
         'faqs' => $faqs,
@@ -104,7 +104,7 @@
                 <p class="jl-kind">{{ $lead->topic['name'] }}</p>
                 <h2>{{ $before }}@if ($word)<em class="jl-pen">{{ $word }}</em>@endif{{ $after }}</h2>
                 <p class="jl-lead-x">{{ Str::limit($lead->summary, 150, '…', true) }}</p>
-                <div class="jl-by"><img src="{{ asset('images/blog/author.webp') }}" alt="" width="160" height="160" loading="lazy" decoding="async"><p><b>Ahsan Nawaz</b><span>Laravel CRM &amp; SaaS Developer</span><small>{{ $lead->read_minutes }} min read <i></i> Updated {{ $lead->updated_at->format('F Y') }}</small></p></div>
+                <div class="jl-by"><img src="{{ asset('images/blog/author.webp') }}" alt="Ahsan Nawaz, author" width="160" height="160" loading="lazy" decoding="async"><p><b>Ahsan Nawaz</b><span>Laravel CRM &amp; SaaS Developer</span><small>{{ $lead->read_minutes }} min read <i></i> Updated {{ $lead->updated_at->format('F Y') }}</small></p></div>
                 <a href="{{ route('post', $lead) }}" class="btn btn-burg big cover-a">Read Article<span class="sr">: {{ $lead->title }}</span> {!! $arrow !!}</a>
             </div>
             <div class="jl-lead-art" aria-hidden="true">

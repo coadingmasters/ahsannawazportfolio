@@ -31,7 +31,7 @@ class ArticleTest extends TestCase
             ->getContent();
 
         preg_match('/<script type="application\/ld\+json">(.*?)<\/script>/s', $html, $found);
-        $article = collect(json_decode($found[1], true)['@graph'])->firstWhere('@type', 'BlogPosting');
+        $article = collect(json_decode($found[1], true)['@graph'])->firstWhere('@type', ['Article', 'BlogPosting']);
         $this->assertSame($post->title, $article['headline']);
         $this->assertSame(route('post', $post), $article['mainEntityOfPage']);
     }

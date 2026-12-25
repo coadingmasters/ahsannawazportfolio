@@ -5,6 +5,11 @@
     $published = $post->published_at ?? $post->created_at;
     $words = str_word_count(strip_tags($post->body));
 
+    // Every article leads to one service and one project that fit its topic.
+    [$key, $name] = config('offer.reading')[$post->topics[0] ?? ''] ?? ['custom-crm', 'harboify'];
+    $service = [$key, config("offer.services.{$key}")];
+    $proof = App\Models\Project::showcase()->first(fn ($project) => $project->key_name === $name) ?? App\Models\Project::front(1)->first();
+
     // Every h2 gets an id, so the list of contents and the headings always agree.
     $toc = [];
     $body = preg_replace_callback('/<h2>(.*?)<\/h2>/is', function ($m) use (&$toc) {
@@ -36,7 +41,7 @@
         'title' => $post->title,
         // The headline itself is the search title: with the name behind it the end would be cut off.
         'titleFull' => $post->seo_title ? Str::limit($post->seo_title, 70, '') : (mb_strlen($post->title) < 47 ? $post->title.' | Ahsan Nawaz' : Str::limit($post->title, 62, '')),
-        'description' => $post->seo_description ?: Str::limit($post->summary, 155, '…', true),
+        'description' => $post->seo_description ?: rtrim(Str::limit(preg_replace('/\s+/', ' ', $post->summary), 155, '', true), ' ,;:—–-'),
         'keywords' => collect($post->topics)->map(fn ($t) => config("blog.topics.{$t}.name"))->prepend($post->keyword)->concat($post->tags ?? [])->push('Laravel developer')->filter()->unique()->implode(', '),
         'image' => $post->image_url,
         'type' => 'article',
@@ -44,7 +49,7 @@
         'crumbs' => [['Blog', route('blog')]],
         'page' => 'WebPage',
         'schema' => [array_filter([
-            '@type' => 'BlogPosting',
+            '@type' => ['Article', 'BlogPosting'],
             '@id' => $url.'#article',
             'headline' => Str::limit($post->title, 107),
             'description' => $post->summary,
@@ -161,6 +166,12 @@
             {{-- Cleaned on save by App\Support\PostHtml, so it is safe to print. --}}
             <div class="ar-body" id="ar-body">{!! $body !!}</div>
             <div class="ar-tags">{!! $ico('tag') !!}<ul>@foreach ($post->topics as $t)<li><a href="{{ route('blog') }}?topic={{ $t }}#articles">{{ config("blog.topics.{$t}.name") }}</a></li>@endforeach</ul></div>
+            @if ($service)
+            <aside class="ar-do" aria-label="Related service and project">
+                <a href="{{ route('services') }}#{{ $service[0] }}"><img src="{{ asset("images/{$service[1][0]}.webp") }}" alt="{{ implode(' ', $service[1][1]) }} icon" width="320" height="320" loading="lazy" decoding="async"><span><small>Related Service</small><b>{{ implode(' ', $service[1][1]) }}</b><em>{{ $service[1][2] }}</em></span></a>
+                @if ($proof)<a href="{{ $proof->url }}">@include('layouts.partials.project-logo', ['project' => $proof])<span><small>Related Project</small><b>{{ $proof->title }}</b><em>{{ $proof->line }}</em></span></a>@endif
+            </aside>
+            @endif
             <div class="ar-share low"><svg class="ar-nodes" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.700" aria-hidden="true"><circle cx="6" cy="12" r="2.600"/><circle cx="17.500" cy="5.500" r="2.600"/><circle cx="17.500" cy="18.500" r="2.600"/><path d="m8.300 10.800 6.900-4M8.300 13.200l6.900 4"/></svg><span>Share This Article</span>
                 @foreach ($share as $i => [$name, $to, $d])<a class="ar-sh" href="{{ $to }}" target="_blank" rel="noopener" aria-label="Share on {{ $name }}"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{ $d }}"/></svg></a>@endforeach
                 <button type="button" class="ar-sh is-wa" data-copy="{{ $url }}" aria-label="Copy the link">{!! $link !!}</button><em id="ar-said" role="status"></em>
@@ -175,7 +186,7 @@
     <div class="wrap">
         <div class="ar-card" data-r="rise">
             <div class="ar-card-bg" aria-hidden="true"><img src="{{ $pic('river') }}" alt="" width="1000" height="480" loading="lazy" decoding="async"></div>
-            <div class="ar-arch" aria-hidden="true"><span><img src="{{ $art('me-480') }}" alt="" width="480" height="869" loading="lazy" decoding="async"></span></div>
+            <div class="ar-arch" aria-hidden="true"><span><img src="{{ $art('me-480') }}" alt="Ahsan Nawaz, Laravel CRM and SaaS developer" width="480" height="869" loading="lazy" decoding="async"></span></div>
             <img class="ar-a1" src="{{ $pic('ball') }}" alt="" width="260" height="260" loading="lazy" decoding="async"><img class="ar-a2" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"><img class="ar-a3" src="{{ $pic('ball') }}" alt="" width="260" height="260" loading="lazy" decoding="async">
             <div class="ar-bio">
                 <p class="ar-eye">Written By</p><h2>Ahsan Nawaz</h2><p class="ar-job">Laravel CRM &amp; SaaS Developer</p>
