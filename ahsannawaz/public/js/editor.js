@@ -26,7 +26,7 @@
     canvas.spellcheck = true;
     canvas.setAttribute('role', 'textbox');
     canvas.setAttribute('aria-multiline', 'true');
-    canvas.setAttribute('aria-label', 'Article body');
+    canvas.setAttribute('aria-label', area.getAttribute('aria-label') || 'Article body');
     canvas.innerHTML = area.value.trim() || '<p><br></p>';
 
     const icon = (n) => document.querySelector(`#editor-icons`)?.content.querySelector(`[data-n="${n}"]`)?.innerHTML ?? n;
@@ -99,6 +99,7 @@
     // Used by the picker of internal links: links the selected words, or adds the title as a link.
     window.Editor = {
         canvas,
+        insert,
         link(url, title) {
             back();
             if (!getSelection().isCollapsed) return cmd('createLink', url);

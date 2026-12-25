@@ -262,12 +262,16 @@ const Modal = (() => {
             document.getElementById('error-text').textContent = message;
             open(el);
         },
-        confirm(message, onConfirm) {
+        confirm(message, onConfirm, yes = 'Yes, delete') {
             const el = document.getElementById('confirm-modal');
-            document.getElementById('confirm-text').innerHTML = message;
+            // Names in the question come from visitors, so only <b> stays a tag.
+            const text = document.getElementById('confirm-text');
+            text.textContent = message;
+            text.innerHTML = text.innerHTML.replace(/&lt;(\/?)b&gt;/g, '<$1b>');
             const ok = document.getElementById('confirm-ok');
             // Replace the node to drop any listener from a previous call.
             const fresh = ok.cloneNode(true);
+            fresh.textContent = yes;
             ok.parentNode.replaceChild(fresh, ok);
             fresh.addEventListener('click', () => { close(el); onConfirm(); });
             open(el);

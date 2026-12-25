@@ -4,8 +4,10 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
+use App\Support\Newsletter;
 use App\Support\Social;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\Storage;
 
 class SettingController extends Controller
@@ -40,6 +42,46 @@ class SettingController extends Controller
         Setting::put(Social::KEY, json_encode(['whatsapp_on' => $request->boolean('whatsapp_on')] + array_map(fn ($value) => (string) $value, $data)));
 
         return redirect()->route('admin.settings.index')->with('success', 'Saved. Your website shows it now.');
+    }
+
+    /** The mailbox the newsletter is sent from. The password is locked with the key of this site and never shown again. */
+    public function mail(Request $request)
+    {
+        $old = Newsletter::box();
+        $data = $request->validateWithBag('mail', [
+            'mail_address' => 'required|email|max:150',
+            'mail_name' => 'required|string|max:80',
+            'mail_host' => ['required', 'max:150', 'regex:/^[a-z0-9]([a-z0-9.-]*[a-z0-9])?$/i'],
+            'mail_port' => 'required|integer|in:465,587,2525',
+            'mail_password' => [$old ? 'nullable' : 'required', 'string', 'max:300'],
+        ], ['mail_host.regex' => 'Only the name of the server, for example smtp.hostinger.com.'],
+            ['mail_address' => 'address', 'mail_name' => 'name', 'mail_host' => 'server', 'mail_port' => 'port', 'mail_password' => 'password']);
+
+        // The saved password belongs to the saved server and address only.
+        $same = $old && $old['host'] === $data['mail_host'] && $old['address'] === $data['mail_address'];
+        if (blank($data['mail_password'] ?? null) && ! $same) {
+            return back()->withInput($request->except('mail_password'))->withErrors(['mail_password' => 'Please write the password of this mailbox.'], 'mail')->withFragment('mail');
+        }
+
+        $box = [
+            'address' => $data['mail_address'], 'name' => $data['mail_name'], 'host' => $data['mail_host'], 'port' => (int) $data['mail_port'],
+            'password' => filled($data['mail_password'] ?? null) ? Crypt::encryptString($data['mail_password']) : $old['password'],
+        ];
+
+        if ($why = Newsletter::check($box)) {
+            return back()->withInput($request->except('mail_password'))->withErrors(['mail_host' => $why], 'mail')->withFragment('mail');
+        }
+
+        Setting::put(Newsletter::MAIL, json_encode($box));
+
+        return redirect()->to(route('admin.settings.index').'#mail')->with('success', 'The mailbox works. You can send emails now.');
+    }
+
+    public function forgetMail()
+    {
+        Setting::forget(Newsletter::MAIL);
+
+        return redirect()->to(route('admin.settings.index').'#mail')->with('success', 'The mailbox is removed.');
     }
 
     public function uploadCv(Request $request)

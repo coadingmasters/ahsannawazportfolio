@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AuthController;
+use App\Http\Controllers\Admin\CampaignController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\MessageController;
@@ -48,6 +49,8 @@ Route::get('/blog/{post}', [BlogController::class, 'show'])->name('post');
 
 // The emails of the blog: joining, and the personal link to leave again.
 Route::post('/newsletter', [NewsletterController::class, 'join'])->name('newsletter.join');
+Route::get('/newsletter/open/{send}.gif', [NewsletterController::class, 'open'])->name('newsletter.open');
+Route::get('/newsletter/go/{send}', [NewsletterController::class, 'click'])->name('newsletter.click');
 Route::get('/newsletter/leave/{subscriber:token}', [NewsletterController::class, 'ask'])->name('newsletter.leave');
 Route::post('/newsletter/leave/{subscriber:token}', [NewsletterController::class, 'leave'])->name('newsletter.left');
 
@@ -155,6 +158,8 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Site settings (CV upload)
         Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
         Route::post('settings/social', [SettingController::class, 'social'])->name('settings.social');
+        Route::post('settings/mail', [SettingController::class, 'mail'])->name('settings.mail');
+        Route::delete('settings/mail', [SettingController::class, 'forgetMail'])->name('settings.mail.forget');
         Route::post('settings/cv', [SettingController::class, 'uploadCv'])->name('settings.cv.upload');
         Route::delete('settings/cv', [SettingController::class, 'deleteCv'])->name('settings.cv.delete');
 
@@ -186,6 +191,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Newsletter
         Route::get('subscribers', [SubscriberController::class, 'index'])->name('subscribers.index');
         Route::get('subscribers/list.csv', [SubscriberController::class, 'export'])->name('subscribers.export');
+        Route::post('subscribers/work', [SubscriberController::class, 'work'])->name('subscribers.work');
+        Route::post('subscribers/automations/{kind}', [SubscriberController::class, 'automation'])->whereIn('kind', array_keys(config('newsletter.automations')))->name('subscribers.automation');
+        Route::post('campaigns', [CampaignController::class, 'store'])->name('campaigns.store');
+        Route::put('campaigns/{campaign}', [CampaignController::class, 'update'])->name('campaigns.update');
+        Route::delete('campaigns/{campaign}', [CampaignController::class, 'destroy'])->name('campaigns.destroy');
+        Route::get('campaigns/{campaign}/preview', [CampaignController::class, 'preview'])->name('campaigns.preview');
+        Route::post('campaigns/{campaign}/copy', [CampaignController::class, 'copy'])->name('campaigns.copy');
+        Route::post('campaigns/{campaign}/stop', [CampaignController::class, 'stop'])->name('campaigns.stop');
         Route::delete('subscribers/{subscriber}', [SubscriberController::class, 'destroy'])->name('subscribers.destroy');
 
         // Testimonials

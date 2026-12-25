@@ -89,12 +89,12 @@
         const steps = JSON.parse(plot.dataset.steps), n = steps.length;
         i = Math.max(0, Math.min(n - 1, i ?? n - 1));
         const s = steps[i], x = n > 1 ? i / (n - 1) * 100 : 100;
-        const spot = $('.spot', plot), tip = $('.tip', plot);
+        const spot = $('.spot', plot), tip = $('.tip', plot), names = (plot.dataset.names ?? 'Visitors|Project Views').split('|');
         spot.style.left = x + '%';
         spot.style.top = 100 - s.visitors / plot.dataset.scale * 100 + '%';
         spot.classList.toggle('last', i === n - 1);
         const line = (t, v) => { const p = document.createElement('p'); p.append(t, Object.assign(document.createElement('b'), { textContent: number.format(v) })); return p; };
-        tip.replaceChildren(line('Visitors', s.visitors), line('Project Views', s.projects), Object.assign(document.createElement('small'), { textContent: s.full }));
+        tip.replaceChildren(line(names[0], s.visitors), line(names[1], s.projects), Object.assign(document.createElement('small'), { textContent: s.full }));
         tip.style.left = x + '%';
         tip.classList.toggle('left', x > 50);
         return i;

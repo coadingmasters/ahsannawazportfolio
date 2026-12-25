@@ -43,7 +43,7 @@
                 <p>This information is used to reply to you and, if we work together, to carry out the project. It is never sold, rented or shared with anyone for marketing.</p>
 
                 <h3>Email list</h3>
-                <p>If you ask for the emails of the blog, your email address is stored for that purpose only. Every email has a link to leave the list, and you can also ask me to delete your address.</p>
+                <p>If you ask for the emails of the blog, your email address is stored for that purpose only, together with the page where you signed up and your name if you gave it in a message before. The emails count if they were opened and if a link was clicked, so I can see what is useful. Every email has a link to leave the list, and you can also ask me to delete your address.</p>
 
                 <h3>Session cookie</h3>
                 <p>The site sets one functional cookie. Laravel uses it to keep your form session valid and to protect the form against cross-site request forgery. It carries no identifying information and is not used to track you across other sites.</p>

@@ -38,7 +38,7 @@ const BUNDLES = {
   privacy: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'chat', 'older'],
   terms: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'chat', 'older'],
   sitemap: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'chat', 'older'],
-  admin: ['theme', 'admin', 'select', 'admin-shell', 'admin-dash', 'admin-work', 'admin-post', 'admin-skill', 'admin-say'],
+  admin: ['theme', 'admin', 'select', 'admin-shell', 'admin-dash', 'admin-work', 'admin-post', 'admin-skill', 'admin-say', 'admin-news'],
 };
 
 mkdirSync(OUT, { recursive: true });

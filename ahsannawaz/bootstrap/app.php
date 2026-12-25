@@ -16,7 +16,8 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
 
         // The visitor counter is a beacon without a form, it only adds a number.
-        $middleware->validateCsrfTokens(except: ['hit']);
+        // Mail programs take people off the list with one click, their secret address is the key.
+        $middleware->validateCsrfTokens(except: ['hit', 'newsletter/leave/*']);
 
         // Likewise, send already-authenticated users to the admin dashboard
         // rather than the framework's default "/dashboard".

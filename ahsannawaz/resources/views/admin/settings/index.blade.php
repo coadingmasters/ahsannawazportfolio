@@ -2,7 +2,7 @@
 
 @section('title', 'Settings')
 @section('heading', 'Settings')
-@section('crumb', 'WhatsApp button, profile links and your CV. Changes are live as soon as you save.')
+@section('crumb', 'WhatsApp button, profile links, newsletter mailbox and your CV. Changes are live as soon as you save.')
 @section('actions')
     <a href="{{ url('/') }}" class="btn btn-ghost" target="_blank" rel="noopener"><x-ai n="eyes"/> Preview Website</a>
 @endsection
@@ -31,6 +31,30 @@
             <p class="se-btn"><i><x-soc n="whatsapp"/></i><span><small data-show="whatsapp_label">{{ $social['whatsapp_label'] }}</small><b data-show="whatsapp">{{ $social['whatsapp'] ? App\Support\Social::pretty($social['whatsapp']) : 'Your number' }}</b></span></p>
             <p class="se-say" data-show="whatsapp_message">{{ $social['whatsapp_message'] }}</p>
             @if ($social['whatsapp'])<a class="btn btn-ghost" href="{{ App\Support\Social::chat($social) }}" target="_blank" rel="noopener">Test your number <x-ai n="out"/></a>@endif
+        </section>
+
+        @php
+            $box = App\Support\Newsletter::box();
+            $wrong = $errors->getBag('mail');
+        @endphp
+        <section class="ash-card" id="mail" aria-labelledby="mail-t">
+            <h2 id="mail-t">Mailbox for the Newsletter</h2>
+            <p>Your emails go out from this address. Your host shows the server and the port next to the mailbox.</p>
+            <form class="wk-form se-mail" style="padding:0;margin-top:14px" method="POST" action="{{ route('admin.settings.mail') }}">
+                @csrf
+                @if ($box)<p class="on"><x-ai n="check"/> Ready to send</p>@endif
+                <div class="wk-fields">
+                    @foreach ([
+                        ['mail_address', 'Email Address', 'email', $box['address'] ?? '', 'hello@your-domain.com'], ['mail_name', 'Name of the Sender', 'text', $box['name'] ?? 'Ahsan Nawaz', ''],
+                        ['mail_host', 'Server', 'text', $box['host'] ?? 'smtp.hostinger.com', ''], ['mail_port', 'Port', 'number', $box['port'] ?? 465, ''],
+                    ] as [$name, $label, $type, $value, $hold])
+                        <div class="wf"><label for="{{ $name }}">{{ $label }} <i>*</i></label><input class="input" id="{{ $name }}" name="{{ $name }}" type="{{ $type }}" value="{{ old($name, $value) }}" placeholder="{{ $hold }}" required autocomplete="off">@if ($wrong->has($name))<small class="field-error">{{ $wrong->first($name) }}</small>@endif</div>
+                    @endforeach
+                    <div class="wf wide"><label for="mail_password">Password of the Mailbox</label><input class="input" id="mail_password" name="mail_password" type="password" autocomplete="new-password" placeholder="{{ $box ? 'Saved. Write a new one only to change it.' : '' }}">@if ($wrong->has('mail_password'))<small class="field-error">{{ $wrong->first('mail_password') }}</small>@endif<small class="hint">It is stored locked and never shown again.</small></div>
+                </div>
+                <button class="btn btn-primary"><x-ai n="tick"/> Check and Save</button>
+            </form>
+            @if ($box)<form method="POST" action="{{ route('admin.settings.mail.forget') }}" data-confirm="Remove the mailbox? The newsletter cannot send emails then." style="margin-top:10px">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Remove the mailbox</button></form>@endif
         </section>
 
         <section class="ash-card" aria-labelledby="cv-t">

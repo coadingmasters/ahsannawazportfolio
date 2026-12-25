@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Post;
 use App\Models\Project;
 use App\Models\Visit;
+use App\Support\Newsletter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -20,6 +21,7 @@ class VisitController extends Controller
 
     public function store(Request $request)
     {
+        Newsletter::nudge();
         $agent = (string) $request->userAgent();
         $page = $this->page((string) $request->input('path'));
 

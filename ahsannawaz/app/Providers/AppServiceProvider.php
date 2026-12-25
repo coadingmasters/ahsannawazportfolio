@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Database\PatientMySqlConnector;
 use App\Models\ContactMessage;
 use App\Support\Cv;
 use App\Support\Social;
@@ -17,7 +18,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->bind('db.connector.mysql', PatientMySqlConnector::class);
     }
 
     /**
