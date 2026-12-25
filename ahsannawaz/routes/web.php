@@ -164,6 +164,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Projects CRUD (no show() on the controller — index is the detail view)
         // bulk-destroy must sit before the resource so it isn't caught by projects/{project}
+        Route::post('projects/order', [ProjectController::class, 'order'])->name('projects.order');
+        Route::post('projects/{project}/featured', [ProjectController::class, 'toggleFeatured'])->name('projects.featured');
+        Route::post('projects/{project}/copy', [ProjectController::class, 'copy'])->name('projects.copy');
         Route::post('projects/starters', [ProjectController::class, 'starters'])->name('projects.starters');
         Route::post('projects/bulk-destroy', [ProjectController::class, 'bulkDestroy'])->name('projects.bulk-destroy');
         Route::resource('projects', ProjectController::class)->except('show');

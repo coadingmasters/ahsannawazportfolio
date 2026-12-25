@@ -194,10 +194,41 @@ final class Stats
         ];
     }
 
-    /** All project views so far: slug => number. */
-    public function projectViews(): Collection
+    /**
+     * How a number grew over the last months: all entries up to the end of each month.
+     *
+     * @param  Collection<int, \DateTimeInterface>  $dates
+     */
+    public static function growth(Collection $dates, int $months = 8): array
     {
-        return DB::table('visits')->where('kind', 'project')->groupBy('item')->selectRaw('item, count(*) as n')->pluck('n', 'item');
+        $start = now()->startOfMonth();
+
+        return collect(range($months - 1, 0))->map(function (int $back) use ($dates, $start) {
+            $end = $start->copy()->subMonthsNoOverflow($back - 1);
+
+            return $dates->filter(fn ($date) => $date < $end)->count();
+        })->all();
+    }
+
+    /** Views of one kind of page day by day, with the change against the days before. */
+    public static function views(string $kind, int $days = 7): array
+    {
+        $stats = new self($days);
+        $line = $stats->range($stats->visits->where('kind', $kind))->map(fn ($step) => $step['rows']->count())->all();
+
+        return ['line' => $line, 'change' => self::change(array_sum($line), $stats->before->where('kind', $kind)->count())];
+    }
+
+    /** All project views so far: slug => number. */
+    public static function projectViews(): Collection
+    {
+        return self::viewsOf('project');
+    }
+
+    /** All views so far of the projects or the articles: slug => number. */
+    public static function viewsOf(string $kind): Collection
+    {
+        return DB::table('visits')->where('kind', $kind)->groupBy('item')->selectRaw('item, count(*) as n')->pluck('n', 'item');
     }
 
     /** The middle load time of the last seven days in seconds. */

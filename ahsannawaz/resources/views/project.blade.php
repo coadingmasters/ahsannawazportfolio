@@ -13,8 +13,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', array_filter([
         'title' => $project->title,
-        'titleFull' => Str::limit("{$project->title}: ".($project->tagline ?: $project->type['name']), 44, '').' | Ahsan Nawaz',
-        'description' => Str::limit($project->tell('intro', $project->description), 157),
+        'titleFull' => $project->tell('seo_title') ? Str::limit($project->tell('seo_title'), 70, '') : Str::limit("{$project->title}: ".($project->tagline ?: $project->type['name']), 44, '').' | Ahsan Nawaz',
+        'description' => Str::limit($project->tell('seo_text', $project->tell('intro', $project->description)), 157),
         'keywords' => implode(', ', array_filter([$project->title, $project->tagline, $project->type['name'], ...($project->tech_stack ?? [])])),
         'image' => $project->image_url,
         'type' => 'article',

@@ -72,6 +72,28 @@ class ProjectsTest extends TestCase
         }
     }
 
+    public function test_projects_can_be_sorted_featured_copied_and_kept_as_a_draft(): void
+    {
+        $this->actingAs(User::query()->firstOrFail());
+        Project::saveStarters();
+        [$a, $b, $c] = Project::orderBy('sort_order')->take(3)->get()->all();
+
+        $this->postJson('/admin/projects/order', ['ids' => [$c->id, $a->id, $b->id]])->assertOk();
+        $this->assertSame([$c->id, $a->id, $b->id], Project::orderBy('sort_order')->take(3)->pluck('id')->all());
+
+        $was = $a->is_featured;
+        $this->postJson("/admin/projects/{$a->id}/featured")->assertOk()->assertJson(['is_active' => ! $was]);
+
+        $this->post("/admin/projects/{$a->id}/copy")->assertRedirect();
+        $copy = Project::latest('id')->first();
+        $this->assertSame([$a->title.' copy', false], [$copy->title, $copy->is_active]);
+
+        $this->put("/admin/projects/{$a->id}", ['title' => $a->title, 'slug' => 'new-address', 'description' => 'Text', 'category' => 'crm', 'is_active' => 1, 'go' => 'draft'])->assertSessionHasNoErrors();
+        $this->assertSame(['new-address', false, 2], [$a->fresh()->slug, $a->fresh()->is_active, $a->fresh()->sort_order]);
+        $this->put("/admin/projects/{$b->id}", ['title' => 'B', 'slug' => 'new-address', 'description' => 'Text', 'category' => 'crm'])->assertSessionHasErrors('slug');
+        $this->get('/admin/projects?category=crm&state=draft')->assertOk()->assertSee('Draft');
+    }
+
     public function test_the_form_takes_only_a_known_kind_and_real_links(): void
     {
         $this->actingAs(User::query()->firstOrFail());

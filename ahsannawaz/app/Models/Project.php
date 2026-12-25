@@ -19,7 +19,7 @@ class Project extends Model
     ];
 
     /** The parts of a case study: plain texts, and lists of ['title', 'text']. */
-    public const STORY_TEXTS = ['headline', 'intro', 'overview', 'problem_title', 'problem_text', 'solution_title', 'solution_text', 'parts_title', 'parts_text', 'gallery_text', 'for'];
+    public const STORY_TEXTS = ['headline', 'intro', 'overview', 'problem_title', 'problem_text', 'solution_title', 'solution_text', 'parts_title', 'parts_text', 'gallery_text', 'for', 'seo_title', 'seo_text'];
 
     public const STORY_LISTS = ['chips', 'points', 'problems', 'steps', 'parts'];
 
