@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Post;
+use Illuminate\Support\Facades\Auth;
 
 class BlogController extends Controller
 {
@@ -25,10 +26,12 @@ class BlogController extends Controller
 
     public function show(Post $post)
     {
-        abort_unless($post->is_published && ($post->published_at === null || $post->published_at->isPast()), 404);
+        // Signed in, a draft can be looked at before it is published.
+        abort_unless($post->state === 'published' || Auth::check(), 404);
 
         $others = Post::published()->latestFirst()->get();
         $at = $others->search(fn ($other) => $other->is($post));
+        $at = $at === false ? -1 : $at;
 
         return view('post', [
             'post' => $post,

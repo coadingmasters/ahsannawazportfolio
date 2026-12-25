@@ -18,14 +18,6 @@
             ['overview', 'Text', 'Who it was built for and what it does.', 4],
             ['points', 'Three points next to it', "Built for small sales teams | Designed around how small teams actually sell.\nUsers bring their own leads | Import CSV files or build lists.", 3],
         ]],
-        ['The problem', [
-            ['problem_title', 'Heading', 'Leads Everywhere, System Nowhere.', 1],
-            ['problems', 'Three cards', "Leads in Spreadsheets | Contact details scattered across files.\nFollow-Up Forgotten | No clear reminders.", 3],
-        ]],
-        ['The solution', [
-            ['solution_title', 'Heading', 'One System From Lead to Reply.', 1],
-            ['steps', 'Up to five steps', "Import Leads | Bring contacts in from CSV or lists.\nTrack Replies | See who responded.", 5],
-        ]],
         ['Cards with the features', [
             ['parts_title', 'Heading', 'Built for Daily Agency Work.', 1],
             ['parts_text', 'Short text', 'Everything a team needs to run outreach.', 1],
@@ -93,8 +85,18 @@
     <x-field name="live_url" label="Live URL" type="url" :value="$project?->live_url" max="500" placeholder="https://"/>
     <x-field name="github_url" label="GitHub URL" type="url" :value="$project?->github_url" max="500" placeholder="https://github.com/"/>
 
-    <x-field name="story[problem_text]" label="The Problem" :value="$told('problem_text')" rows="2" max="5000" wide placeholder="What was not working before."/>
-    <x-field name="story[solution_text]" label="The Solution" :value="$told('solution_text')" rows="2" max="5000" wide placeholder="What was built and why it helps."/>
+    <fieldset class="wide wk-part">
+        <legend>The Problem <small>its own section on the case study page</small></legend>
+        <x-field name="story[problem_title]" label="Heading" :value="$told('problem_title')" max="200" wide placeholder="Leads Everywhere, System Nowhere."/>
+        <x-field name="story[problem_text]" label="Text" :value="$told('problem_text')" rows="3" max="5000" wide placeholder="What was not working before."/>
+        <x-field name="story[problems]" label="Problem cards" :value="$told('problems')" rows="3" max="5000" wide data-rows="card" data-most="6" data-one="Leads in Spreadsheets" data-two="Contact details scattered across files." placeholder="Title | text"/>
+    </fieldset>
+    <fieldset class="wide wk-part">
+        <legend>The Solution <small>its own section on the case study page</small></legend>
+        <x-field name="story[solution_title]" label="Heading" :value="$told('solution_title')" max="200" wide placeholder="One System From Lead to Reply."/>
+        <x-field name="story[solution_text]" label="Text" :value="$told('solution_text')" rows="3" max="5000" wide placeholder="What was built and why it helps."/>
+        <x-field name="story[steps]" label="Solution steps" :value="$told('steps')" rows="4" max="5000" wide data-rows="step" data-most="5" data-one="Import Leads" data-two="Bring contacts in from CSV or lists." placeholder="Title | text"/>
+    </fieldset>
     <x-field name="features" label="Key Features" :value="implode(', ', $project?->features ?? [])" max="300" wide placeholder="Add feature..." data-tags="list" hint="The website shows the first four."/>
 
     <details class="wide wk-more" @if ($more) open @endif>
@@ -108,11 +110,10 @@
                 <small class="hint">Square, up to 1 MB. Without one the page shows the first letter.</small>
                 @error('logo')<small class="field-error">{{ $message }}</small>@enderror
             </div>
-            <p class="wide hint">In the lists write one entry per line, like this: Title | text</p>
             @foreach ($parts as [$heading, $fields])
                 <h3 class="wide">{{ $heading }}</h3>
                 @foreach ($fields as [$key, $label, $example, $rows])
-                    <x-field name="story[{{ $key }}]" :label="$label" :value="$told($key)" :rows="$rows" max="5000" wide :placeholder="$example"/>
+                    <x-field name="story[{{ $key }}]" :label="$label" :value="$told($key)" :rows="$rows" max="5000" wide :placeholder="$example" :data-two="$key === 'parts' ? 'First point; second point' : null" :data-rows="['chips' => 'card', 'points' => 'point', 'parts' => 'card'][$key] ?? false" :data-most="['chips' => 3, 'points' => 3][$key] ?? 8"/>
                 @endforeach
             @endforeach
         </div>

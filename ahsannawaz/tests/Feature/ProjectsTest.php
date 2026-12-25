@@ -54,6 +54,11 @@ class ProjectsTest extends TestCase
         $this->get('/projects')->assertSee('Test Desk')->assertSee('Harboify');
         $this->get('/projects/test-desk')->assertOk()->assertSee('Tickets got lost.')->assertSee('Nobody felt responsible.')->assertSee('Ticket List');
 
+        // The problem and the solution show as soon as one of their fields is filled in.
+        $this->put("/admin/projects/{$project->id}", ['title' => 'Test Desk', 'description' => 'Text', 'category' => 'crm', 'is_active' => 1, 'story' => ['problem_text' => 'Only the problem.', 'solution_text' => 'Only the solution.', 'steps' => 'First step | Do it.']]);
+        $this->get('/projects/test-desk')->assertOk()->assertSee('Only the problem.')->assertSee('Only the solution.')->assertSee('First step');
+        $project->refresh();
+
         // Hidden projects have no page; deleted ones leave no files behind.
         $project->update(['is_active' => false]);
         $this->get('/projects/test-desk')->assertNotFound();

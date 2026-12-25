@@ -29,25 +29,60 @@
     canvas.setAttribute('aria-label', 'Article body');
     canvas.innerHTML = area.value.trim() || '<p><br></p>';
 
-    const TOOLS = [
-        ['H2', 'Heading', () => block('h2')],
-        ['H3', 'Sub-heading', () => block('h3')],
-        ['P', 'Paragraph', () => block('p')],
-        ['sep'],
-        ['<b>B</b>', 'Bold (Ctrl+B)', () => cmd('bold')],
-        ['<i>I</i>', 'Italic (Ctrl+I)', () => cmd('italic')],
-        ['sep'],
-        ['&bull; List', 'Bullet list', () => cmd('insertUnorderedList')],
-        ['1. List', 'Numbered list', () => cmd('insertOrderedList')],
-        ['&ldquo;&rdquo;', 'Quote', () => block('blockquote')],
-        ['&lt;/&gt;', 'Code block', () => block('pre')],
-        ['sep'],
-        ['Link', 'Add link (Ctrl+K)', link],
-        ['Unlink', 'Remove link', () => cmd('unlink')],
-        ['sep'],
-        ['Clear', 'Strip formatting from the selection', () => cmd('removeFormat')],
-    ];
+    const icon = (n) => document.querySelector(`#editor-icons`)?.content.querySelector(`[data-n="${n}"]`)?.innerHTML ?? n;
 
+    // Groups of [label, title, action, state the browser can tell us].
+    const TOOLS = [
+        [['<b>B</b>', 'Bold (Ctrl+B)', () => cmd('bold'), 'bold'], ['<i>I</i>', 'Italic (Ctrl+I)', () => cmd('italic'), 'italic'], ['<u>U</u>', 'Underline (Ctrl+U)', () => cmd('underline'), 'underline'], ['<s>S</s>', 'Strike', () => cmd('strikeThrough'), 'strikeThrough']],
+        [[icon('chain'), 'Link (Ctrl+K)', link]],
+        [[icon('quote'), 'Quote', () => block('blockquote')], [icon('list'), 'Bullet list', () => cmd('insertUnorderedList'), 'insertUnorderedList'], [icon('nums'), 'Numbered list', () => cmd('insertOrderedList'), 'insertOrderedList'], [icon('code'), 'Code block', () => block('pre')]],
+        [[icon('pic'), 'Picture', () => picker.click()]],
+        [['H2', 'Heading', () => block('h2')], ['H3', 'Sub-heading', () => block('h3')], ['Paragraph', 'Normal text', () => block('p')]],
+        [['Clear', 'Strip formatting from the selection', () => { cmd('removeFormat'); cmd('unlink'); }]],
+        [[icon('big'), 'Large editor', () => { wrap.classList.toggle('full'); document.body.classList.toggle('rte-open', wrap.classList.contains('full')); }]],
+    ];
+    const marks = [];
+
+    const picker = Object.assign(document.createElement('input'), { type: 'file', accept: 'image/jpeg,image/png,image/webp', hidden: true });
+    picker.addEventListener('change', async () => {
+        const file = picker.files[0];
+        picker.value = '';
+        if (file) upload(file);
+    });
+    async function upload(file) {
+        if (file.size > 4 * 1048576) return Modal.error('Please use a picture up to 4 MB.');
+        const form = new FormData();
+        form.append('picture', file);
+        wrap.classList.add('busy');
+        try {
+            const r = await fetch(area.dataset.upload, { method: 'POST', body: form, headers: { Accept: 'application/json', 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content } });
+            if (!r.ok) throw 0;
+            const alt = prompt('Describe the picture in a few words (for Google and for people who cannot see it):', file.name.replace(/\.\w+$/, '').replace(/[-_]+/g, ' ')) || '';
+            const img = Object.assign(document.createElement('img'), { src: (await r.json()).url, alt });
+            insert(img.outerHTML + '<p><br></p>');
+        } catch { Modal.error('The picture could not be uploaded. JPG, PNG and WebP work.'); }
+        wrap.classList.remove('busy');
+    }
+
+    // The caret is kept, so a click outside the text does not lose the place.
+    let place = null;
+    document.addEventListener('selectionchange', () => {
+        const sel = getSelection();
+        if (!sel.rangeCount || !canvas.contains(sel.anchorNode)) return;
+        place = sel.getRangeAt(0).cloneRange();
+        marks.forEach(([b, name]) => { try { b.classList.toggle('on', document.queryCommandState(name)); } catch { /* not known here */ } });
+    });
+    function back() {
+        canvas.focus();
+        const sel = getSelection();
+        if (place) { sel.removeAllRanges(); sel.addRange(place); }
+        else { sel.selectAllChildren(canvas); sel.collapseToEnd(); }
+    }
+    function insert(html) {
+        back();
+        document.execCommand('insertHTML', false, html);
+        sync();
+    }
     function cmd(name, value) {
         canvas.focus();
         document.execCommand(name, false, value ?? null);
@@ -57,37 +92,52 @@
 
     function link() {
         const sel = window.getSelection();
-        if (!sel || sel.isCollapsed) { alert('Select the words you want to link first.'); return; }
+        if (!sel || sel.isCollapsed) return Modal.error('Select the words you want to link first.');
         const url = prompt('Link to:', 'https://');
-        if (url) cmd('createLink', url.trim());
+        if (url && url.trim() !== 'https://') cmd('createLink', url.trim());
     }
+    // Used by the picker of internal links: links the selected words, or adds the title as a link.
+    window.Editor = {
+        canvas,
+        link(url, title) {
+            back();
+            if (!getSelection().isCollapsed) return cmd('createLink', url);
+            const a = Object.assign(document.createElement('a'), { textContent: title });
+            a.setAttribute('href', url);
+            insert(a.outerHTML + '&nbsp;');
+        },
+    };
 
-    TOOLS.forEach(([label, title, fn]) => {
-        if (label === 'sep') {
-            const s = document.createElement('span');
-            s.className = 'rte-sep';
-            bar.appendChild(s);
-            return;
-        }
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'rte-btn';
-        b.innerHTML = label;
-        b.title = title;
-        b.addEventListener('click', fn);
-        bar.appendChild(b);
+    TOOLS.forEach((group) => {
+        const box = document.createElement('span');
+        box.className = 'rte-group';
+        group.forEach(([label, title, fn, state]) => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'rte-btn';
+            b.innerHTML = label;
+            b.title = title;
+            b.setAttribute('aria-label', title);
+            b.addEventListener('mousedown', (e) => e.preventDefault());   // keep the selection
+            b.addEventListener('click', fn);
+            if (state) marks.push([b, state]);
+            box.appendChild(b);
+        });
+        bar.appendChild(box);
     });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { wrap.classList.remove('full'); document.body.classList.remove('rte-open'); } });
+    canvas.addEventListener('drop', (e) => { const f = e.dataTransfer?.files[0]; if (f?.type.startsWith('image/')) { e.preventDefault(); upload(f); } });
 
     const count = document.createElement('span');
     count.className = 'rte-count';
-    bar.appendChild(count);
 
     // The textarea is the thing that submits; the canvas just edits it.
     function sync() {
         area.value = canvas.innerHTML.trim();
         const words = canvas.textContent.trim().split(/\s+/).filter(Boolean).length;
         count.textContent = words + (words === 1 ? ' word' : ' words')
-            + ' · ~' + Math.max(1, Math.round(words / 200)) + ' min read';
+            + ' • ' + Math.max(1, Math.round(words / 200)) + ' min read';
+        document.dispatchEvent(new Event('editor:change'));
     }
 
     canvas.addEventListener('input', sync);
@@ -101,8 +151,26 @@
         document.execCommand('insertText', false, text);
     });
 
+    document.execCommand('defaultParagraphSeparator', false, 'p');
     canvas.addEventListener('keydown', (e) => {
-        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); link(); }
+        // Enter at the end of a heading or quote goes on with normal text.
+        if (e.key === 'Enter' && !e.shiftKey) {
+            const sel = getSelection(), node = sel.anchorNode, head = (node?.nodeType === 1 ? node : node?.parentElement)?.closest('h2, h3, blockquote');
+            if (head && canvas.contains(head) && sel.isCollapsed) {
+                const rest = document.createRange();
+                rest.selectNodeContents(head);
+                rest.setStart(sel.anchorNode, sel.anchorOffset);
+                if (!rest.toString().trim()) {
+                    e.preventDefault();
+                    const p = document.createElement('p');
+                    p.innerHTML = '<br>';
+                    head.after(p);
+                    sel.collapse(p, 0);
+                    sync();
+                }
+            }
+        }
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); e.stopPropagation(); link(); }
     });
 
     // Keep the textarea current if the form is submitted by any route.
@@ -114,6 +182,8 @@
     area.parentNode.insertBefore(wrap, area);
     wrap.appendChild(bar);
     wrap.appendChild(canvas);
+    wrap.appendChild(count);
+    wrap.appendChild(picker);
     wrap.appendChild(area);
     sync();
 })();

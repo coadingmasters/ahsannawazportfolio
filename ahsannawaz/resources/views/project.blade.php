@@ -152,7 +152,7 @@
 </section>
 
 {{-- ═════════ PROBLEM ═════════ --}}
-@if ($project->tell('problem_title') || $project->tell('problems'))
+@if ($project->tell('problem_title') || $project->tell('problem_text') || $project->tell('problems'))
 <section class="pb" data-live>
     <div class="scene" aria-hidden="true"><div class="silk pb-r" data-p="-.05"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div></div>
     <div class="wrap">
@@ -163,7 +163,7 @@
 @endif
 
 {{-- ═════════ SOLUTION ═════════ --}}
-@if ($project->tell('solution_title') || $project->tell('steps'))
+@if ($project->tell('solution_title') || $project->tell('solution_text') || $project->tell('steps'))
 <section class="so" data-live>
     <div class="scene" aria-hidden="true">
         <div class="silk so-l" data-p=".05"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>

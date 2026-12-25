@@ -16,6 +16,7 @@ class Post extends Model
             'is_published' => 'boolean',
             'is_featured' => 'boolean',
             'published_at' => 'datetime',
+            'tags' => 'array',
         ];
     }
 
@@ -38,6 +39,12 @@ class Post extends Model
     {
         return $query->where('is_published', true)
             ->where(fn ($q) => $q->whereNull('published_at')->orWhere('published_at', '<=', now()));
+    }
+
+    /** published, scheduled or draft. */
+    public function getStateAttribute(): string
+    {
+        return ! $this->is_published ? 'draft' : ($this->published_at?->isFuture() ? 'scheduled' : 'published');
     }
 
     public function scopeLatestFirst($query)
@@ -71,6 +78,12 @@ class Post extends Model
     public function getTopicAttribute(): array
     {
         return config('blog.topics.'.$this->topics[0]);
+    }
+
+    /** The cover, or the 3D picture of the topic. */
+    public function getPictureAttribute(): string
+    {
+        return $this->image_url ?? asset("images/{$this->topic['art'][0]}.webp");
     }
 
     public function getSummaryAttribute(): string

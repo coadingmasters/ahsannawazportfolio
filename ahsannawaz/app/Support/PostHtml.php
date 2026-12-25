@@ -31,7 +31,7 @@ class PostHtml
             'ul', 'ol', 'li',
             'blockquote', 'pre', 'code',
             'a[href|title|target|rel]',
-            'img[src|alt|width|height|loading]',
+            'img[src|alt|width|height]',
             'hr',
         ]));
 

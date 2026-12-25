@@ -173,6 +173,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('projects/{project}/toggle', [ProjectController::class, 'toggleActive'])->name('projects.toggle');
 
         // Blog posts
+        Route::post('posts/picture', [PostController::class, 'picture'])->name('posts.picture');
         Route::resource('posts', PostController::class)->except('show');
         Route::post('posts/{post}/toggle', [PostController::class, 'toggleActive'])->name('posts.toggle');
 

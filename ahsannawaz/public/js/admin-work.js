@@ -60,6 +60,33 @@
         draw();
     });
 
+    /* lists with a title and a text each; the real field keeps one "Title | text" per line */
+    $$('[data-rows]').forEach((field) => {
+        const kind = field.dataset.rows, most = +field.dataset.most, box = make('div', { className: 'wk-rows' });
+        const plus = make('button', { type: 'button', className: 'btn btn-ghost', textContent: `+ Add ${kind}` });
+        const clean = (s) => s.replace(/\s*[\r\n|]\s*/g, ' ').trim();
+        const save = () => {
+            field.value = $$('.one', box).map((row) => { const [a, b] = $$('input', row).map((el) => clean(el.value)); return a ? (b ? `${a} | ${b}` : a) : (b ? `${b}` : ''); }).filter(Boolean).join('\n');
+            plus.hidden = $$('.one', box).length >= most;
+        };
+        const add = (title = '', text = '') => {
+            const x = make('button', { type: 'button', textContent: '×' }), n = $$('.one', box).length + 1;
+            const a = make('input', { className: 'input', value: title, placeholder: field.dataset.one || 'Title' }), b = make('input', { className: 'input', value: text, placeholder: field.dataset.two || 'Text' });
+            a.setAttribute('aria-label', `Title of ${kind} ${n}`); b.setAttribute('aria-label', `Text of ${kind} ${n}`); x.setAttribute('aria-label', `Remove ${kind} ${n}`);
+            const row = make('div', { className: 'one' }, a, b, x);
+            x.onclick = () => { row.remove(); save(); field.dispatchEvent(new Event('change', { bubbles: true })); plus.focus(); };
+            row.addEventListener('input', save);
+            plus.before(row);
+            return a;
+        };
+        box.append(plus); field.after(box); field.hidden = true;
+        field.value.split('\n').filter((l) => l.trim()).forEach((l) => { const [a, ...b] = l.split('|'); add(a.trim(), b.join('|').trim()); });
+        if (!$('.one', box)) add();
+        plus.onclick = () => { add().focus(); save(); };
+        box.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.matches('input')) { e.preventDefault(); if (!plus.hidden) plus.click(); } });
+        save();
+    });
+
     /* picture fields: drop, check the size, show */
     const tooBig = (input, files) => {
         const max = +input.dataset.max, big = files.find((f) => f.size > max * 1048576);
