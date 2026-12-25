@@ -48,58 +48,53 @@
 <main id="main-content">
 
 {{-- ═════════ HERO ═════════ --}}
-<section class="hero ah sh ph jl-hero" id="top" data-live>
-    <div class="scene" aria-hidden="true">
-        <span class="arc arc-1"></span>
-        <div class="silk ah-swirl" data-p=".1"><img src="{{ $art('swirl') }}" alt="" width="700" height="700"></div>
-        <i class="pearl k1"></i><i class="pearl k2"></i><i class="pearl k3"></i>
-    </div>
-    <div class="wrap hero-grid">
-        <div class="hero-copy">
-            <p class="tick-l in" style="--i:0">{!! $star !!}Blog{!! $star !!}</p>
+@php
+    // The big article is shown below, so the newest others stand up here.
+    $fresh = $posts->reject(fn ($post) => $lead && $post->is($lead))->values();
+    $new = $fresh->shift() ?? $lead;
+@endphp
+<section class="hero hx hx-blo three" id="top" data-live>
+    @include('layouts.partials.hero-back')
+    <div class="hx-in">
+        <div class="hx-copy">
+            <p class="hx-pill lab in" style="--i:0"><x-hi n="doc"/>Blog<span>Insights, Guides and Real Lessons</span></p>
             <h1>
-                <span class="ln ph-1"><span style="--i:1">Notes From</span></span>
-                <span class="ln ph-1"><span style="--i:2">Building Real</span></span>
-                <span class="hand ph-2"><span class="sr">Systems.</span>{!! $script('systems', 'is-burg', 'now') !!}<i class="stop-dot" aria-hidden="true"></i></span>{!! $swoosh !!}
+                <span class="ln"><span style="--i:1">Notes From</span></span>
+                <span class="ln"><span style="--i:2">Building <em>Real</em></span></span>
+                <span class="ln"><span style="--i:3"><em>Systems.</em></span></span>{!! str_replace('class="swoosh"', 'class="swoosh" style="--x:.050em;--y:2.830em;--w:3.700em"', $swoosh) !!}
             </h1>
-            <p class="lead in" style="--i:6">Practical lessons on Laravel CRM, SaaS, email <br class="wide-only">deliverability and the systems behind growing agencies.</p>
-            <span class="hrd in" style="--i:7" aria-hidden="true"><i></i></span>
-            <form class="jl-find in" id="jl-find" role="search" action="{{ route('blog') }}#articles" style="--i:7">
-                {!! $ico('search') !!}<label class="sr" for="jl-q">Search the articles</label><input type="search" id="jl-q" name="q" placeholder="Search articles, topics and guides…" autocomplete="off" enterkeyhint="search">
-                <button type="submit" class="btn btn-burg big">Search <span class="coin">{!! $arrow !!}</span></button>
-            </form>
-            <ul class="ticks in" style="--i:8">@foreach (['Real Experience', 'No Fluff', 'Built From Production'] as $l)<li>{!! $ico('tickring') !!}{{ $l }}</li>@endforeach</ul>
+            <p class="hx-lead in" style="--i:5">Laravel CRM, SaaS, email deliverability and servers. Lessons from real products.</p>
+            <form class="hx-search in" id="jl-find" role="search" action="{{ route('blog') }}#articles" style="--i:6"><x-hi n="search"/><label class="sr" for="jl-q">Search the articles</label><input type="search" id="jl-q" name="q" placeholder="Search articles, topics, guides…" autocomplete="off" enterkeyhint="search"><button type="submit" class="btn btn-burg">Search <x-hi n="arrow"/></button></form>
+            @if ($topics->isNotEmpty())
+                <div class="hx-kinds in" id="jl-chips" role="group" aria-label="Show articles about" style="--i:7"><button type="button" data-topic="" aria-pressed="true">{!! $ico('grid') !!}All</button>@foreach ($topics as $topic)<button type="button" data-topic="{{ $topic['key'] }}" aria-pressed="false">{!! $ico($topic['icon']) !!}{{ $topic['name'] }}</button>@endforeach</div>
+            @endif
         </div>
 
-        <div class="stage" id="stage">
-            <div class="o r2" data-m="26" data-p=".18"><img class="float f2" src="{{ $art('ring-b') }}" alt="" width="320" height="320"></div>
-            <div class="o b1" data-m="20" data-p=".14"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            <div class="o gate" data-m="6"><div class="gate-in">
-                <div class="room"><span class="rays"></span></div>
-                <div class="me" data-m="7"><img src="{{ $art('me') }}" srcset="{{ $art('me-480') }} 480w, {{ $art('me') }} 601w" sizes="(max-width: 860px) 56vw, 430px" width="601" height="1088" alt="Ahsan Nawaz, Laravel CRM and SaaS developer, who writes this blog" fetchpriority="high"></div>
-            </div><span class="shine" aria-hidden="true"></span></div>
-            <div class="o b2" data-m="34" data-p=".12"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            <div class="o b4" data-m="30" data-p=".1"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260"></div>
-            <div class="o b5" data-m="36" data-p=".08"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260"></div>
-            <div class="o b3" data-m="42" data-p=".1"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            @foreach ([['crm', '', 'Laravel Guides', 'Clean Code & Patterns', 24], ['saas', 'mail', 'Email Deliverability', 'SPF • DKIM • DMARC', 30], ['mail', 'cubes', 'SaaS Lessons', 'Architecture & Growth', 20]] as $i => [$key, $icon, $t, $s, $m])
-                <div class="o chip pc-{{ $key }}" data-m="{{ $m }}" style="--i:{{ $i }}"><div class="float f{{ $i === 1 ? 5 : 4 }}"><div class="face"><i class="mdl">{!! $icon ? $ico($icon) : '<em>L</em>' !!}</i><b>{{ $t }}</b><span>{{ $s }}</span></div></div></div>
-            @endforeach
+        <div class="hx-stage">
+            <div class="hx-me" data-m="-6">@include('layouts.partials.hero-me', ['plate' => false, 'alt' => 'Ahsan Nawaz, Laravel CRM and SaaS developer, who writes this blog'])</div>
+            @if ($new)
+                @php [$before, $word, $after] = $new->title_parts; @endphp
+                <div class="hx-mid" data-m="8"><article class="hx-board bl">
+                    <div class="bl-pic"><span class="bl-tag">Newest Article</span>@if ($new->image_url)<img src="{{ $new->image_url }}" alt="">@else<div class="hx-pane" aria-hidden="true"><div class="psc"><div class="ui">@include('layouts.partials.example-screen', ['key' => $new->topic['screen']])</div></div></div>@endif</div>
+                    <p class="bl-meta"><i></i><b>{{ $new->topic['name'] }}</b><s></s>{{ $new->read_minutes }} min read<s></s>{{ $new->date_label }}</p>
+                    <h2>{{ $before }}@if ($word)<em>{{ $word }}</em>@endif{{ $after }}</h2>
+                    <p class="bl-x">{{ Str::limit($new->summary, 130, '…', true) }}</p>
+                    <a class="cover-a bl-go" href="{{ route('post', $new) }}">Read Article<span class="sr">: {{ $new->title }}</span><i><x-hi n="arrow"/></i></a>
+                </article></div>
+                @foreach ($fresh->take(2) as $i => $post)
+                    <div class="bl-mini bm{{ $i }}" data-m="{{ 16 + $i * 6 }}"><article class="hx-fly" style="--i:{{ $i + 3 }}"><span class="bl-art"><img @class(['own' => ! $post->image_url]) src="{{ $post->image_url ?: asset("images/{$post->topic['art'][0]}.webp") }}" alt="" width="320" height="320"></span><div><p class="bl-meta"><b>{{ $post->topic['name'] }}</b><s></s>{{ $post->read_minutes }} min read</p><h3>{{ $post->title }}</h3></div><a class="cover-a bl-go" href="{{ route('post', $post) }}"><span class="sr">Read {{ $post->title }}</span><i><x-hi n="arrow"/></i></a></article></div>
+                @endforeach
+            @endif
+            <div class="hx-chip upr hk1" style="--i:0" data-m="16" aria-hidden="true"><div><x-hi n="cal"/><span><b>New Articles</b><small>When there is a lesson</small></span></div></div>
+            <div class="hx-chip upr hk2" style="--i:1" data-m="22" aria-hidden="true"><div><x-hi n="doc"/><span><b>Buyer Guides</b><small>Practical, no fluff</small></span></div></div>
         </div>
     </div>
-    <div class="silk ah-waves" data-p=".03" aria-hidden="true"><img src="{{ $pic('flow') }}" alt="" width="1600" height="380"></div>
-    <div class="wrap over" aria-hidden="true"><div class="o ph-plane" data-p="-.03"><img class="float" src="{{ $pic('plane') }}" alt="" width="320" height="320"></div></div>
 </section>
 
 @if ($lead)
 {{-- ═════════ TOPICS AND THE BIG ARTICLE ═════════ --}}
 <section class="jl-top" data-live>
     <div class="wrap">
-        <div class="jl-chips" id="jl-chips" role="group" aria-label="Show articles about" data-r="up">
-            <button type="button" data-topic="" aria-pressed="true">{!! $star !!}All Articles</button>
-            @foreach ($topics as $topic)<button type="button" data-topic="{{ $topic['key'] }}" aria-pressed="false">{!! $ico($topic['icon']) !!}{{ $topic['name'] }}</button>@endforeach
-        </div>
-        <span class="rule-d" aria-hidden="true"></span>
 
         @php [$before, $word, $after] = $lead->title_parts; @endphp
         <article @class(['jl-lead', 'long' => mb_strlen($lead->title) > 52]) id="jl-lead" data-topics="{{ implode(' ', $lead->topics) }}" data-r="rise">

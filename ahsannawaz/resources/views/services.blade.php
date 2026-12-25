@@ -99,51 +99,40 @@
 <main id="main-content">
 
 {{-- ═════════ HERO ═════════ --}}
-<section class="hero ah sh" id="top" data-live>
-    <div class="scene" aria-hidden="true">
-        <span class="arc arc-1"></span>
-        <div class="silk ah-swirl" data-p=".1"><img src="{{ $art('swirl') }}" alt="" width="700" height="700"></div>
-        <i class="pearl k1"></i><i class="pearl k2"></i><i class="pearl k3"></i>
-    </div>
-    <div class="wrap hero-grid">
-        <div class="hero-copy">
-            <p class="pill in" style="--i:0">{!! $star !!}Services{!! $star !!}</p>
+@php $offer = [['gear', 'Custom CRM', 'Pipelines'], ['cube', 'SaaS MVP', 'Idea to launch'], ['card', 'Payments', 'Stripe and PayPal'], ['mail', 'Postal SMTP', 'Email delivery'], ['code', 'APIs', 'Integrations'], ['shield', 'Security', 'Login and access']]; @endphp
+<section class="hero hx hx-ser three tall" id="top" data-live>
+    @include('layouts.partials.hero-back', ['corner' => 'right'])
+    <div class="hx-in">
+        <div class="hx-copy">
+            <p class="hx-pill lab in" style="--i:0"><i class="hx-dot"></i>Services</p>
             <h1>
-                <span class="ln sh-1"><span style="--i:1">Systems That</span></span>
-                <span class="ln sh-1"><span style="--i:2">Help You</span></span>
-                <span class="hand sh-3"><span class="sr">Close Deals.</span>{!! $script('deals', 'is-burg', 'now') !!}<i class="stop-dot" aria-hidden="true"></i></span>{!! $swoosh !!}
+                <span class="ln"><span style="--i:1">Systems That</span></span>
+                <span class="ln"><span style="--i:2">Help You</span></span>
+                <span class="ln"><span style="--i:3"><em>Close</em> <em class="au">Deals.</em></span></span>{!! str_replace('class="swoosh"', 'class="swoosh" style="--x:2.250em;--y:2.780em;--w:2.500em"', $swoosh) !!}
             </h1>
-            <p class="lead in" style="--i:6">Custom Laravel CRM, SaaS and API development <br class="wide-only">for agencies and founders who want clean, <br class="wide-only">secure systems that grow.</p>
-            <div class="cta in" style="--i:7">
-                <a href="{{ route('contact') }}" class="btn btn-burg big" data-magnet>Start a Project <span class="coin">{!! $arrow !!}</span></a>
-                <a href="{{ route('projects') }}" class="btn btn-line" data-magnet>View My Work <svg class="win" viewBox="0 0 20 16" aria-hidden="true"><path d="M7.500 1.500h-6v13h17v-5M11 1.500h7.500v4.500M18 2 10 9"/></svg></a>
+            <p class="hx-lead in" style="--i:5">{{ count($services) }} services, from custom CRM and SaaS to payments, email servers and rescue work.</p>
+            <div class="hx-cta in" style="--i:6">
+                <a href="{{ route('contact') }}" class="btn btn-burg" data-magnet>Start a Project <x-hi n="arrow"/></a>
+                <a href="{{ route('projects') }}" class="btn btn-line" data-magnet>View Projects <x-hi n="arrow"/></a>
             </div>
-            <ul class="ticks in" style="--i:8">
-                <li><svg viewBox="0 0 24 24"><path d="M21 9.500A9.500 9.500 0 1 1 16 3.400M8 11l4 4 9-11"/></svg>Clean Code</li>
-                <li><svg viewBox="0 0 24 24"><path d="M5 10.500h14V21H5zM8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v3"/></svg>Secure Build</li>
-                <li><svg viewBox="0 0 24 24"><path d="M3 21v-6h3.500v6zM10 21V11h3.500v10zM17 21V7h3.500v14zM3 9.500 9 5l3.500 2L20 2m-4 0h4v4"/></svg>Built to Scale</li>
-                <li><svg viewBox="0 0 24 24"><path d="m4 14 5 5L20.500 5"/></svg>Built for Growth</li>
-            </ul>
         </div>
 
-        <div class="stage" id="stage">
-            <div class="o r2" data-m="26" data-p=".18"><img class="float f2" src="{{ $art('ring-b') }}" alt="" width="320" height="320"></div>
-            <div class="o b1" data-m="20" data-p=".14"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            <div class="o b2" data-m="34" data-p=".12"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            <div class="o gate" data-m="6"><div class="gate-in">
-                <div class="room"><span class="rays"></span></div>
-                <div class="me" data-m="7"><img src="{{ $art('me') }}" srcset="{{ $art('me-480') }} 480w, {{ $art('me') }} 601w" sizes="(max-width: 860px) 56vw, 430px" width="601" height="1088" alt="Ahsan Nawaz, Laravel CRM and SaaS developer, in a black suit with his arms crossed" fetchpriority="high"></div>
-            </div><span class="shine" aria-hidden="true"></span></div>
-            <div class="o b4" data-m="30" data-p=".1"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260"></div>
-            <div class="o b5" data-m="36" data-p=".08"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260"></div>
-            <div class="o b3" data-m="42" data-p=".1"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            <div class="o chip sc-crm" data-m="24" style="--i:0"><div class="float f4"><div class="face"><img src="{{ $own('disc') }}" alt="" width="320" height="320"><b>Custom CRM</b><span>Tailored to your<br>workflow</span></div></div></div>
-            <div class="o chip sc-saas" data-m="30" style="--i:1"><div class="float f5"><div class="face"><img src="{{ $own('layers') }}" alt="" width="320" height="320"><b>Multi-Tenant<br>SaaS</b><span>Built for many<br>teams</span></div></div></div>
-            <div class="o chip sc-api" data-m="20" style="--i:2"><div class="float f4"><div class="face"><img src="{{ $own('code') }}" alt="" width="320" height="320"><b>REST APIs</b><span>Secure &amp; reliable</span></div></div></div>
+        <div class="hx-stage">
+            <div class="hx-wheel" data-wheel role="group" aria-label="Example screens">
+                @foreach (['crm' => 'CRM', 'email' => 'Email Systems', 'saas' => 'SaaS'] as $key => $name)
+                    <div class="hx-scr" data-pos="{{ [0, 1, -1][$loop->index] }}" aria-hidden="true"><div class="hx-fly" style="--i:{{ $loop->first ? 0 : 2 }}">
+                        <div class="hx-bar"><i></i><i></i><i></i><span>{{ $name }}</span></div>
+                        <div class="hx-pane"><div class="psc"><div class="ui">@include('layouts.partials.example-screen', ['key' => $key])</div></div></div>
+                    </div></div>
+                @endforeach
+                <button type="button" class="hx-turn prev" aria-label="Previous screen"><x-hi n="left"/></button><button type="button" class="hx-turn next" aria-label="Next screen"><x-hi n="right"/></button>
+            </div>
+            <div class="hx-me" data-m="-6">@include('layouts.partials.hero-me')</div>
+            <div class="hx-chip hk1" style="--i:0" data-m="16" aria-hidden="true"><div><x-hi n="layers"/><span><b>{{ count($services) }} Services</b><small>CRM to Rescue Work</small></span></div></div>
+            <div class="hx-chip hk2" style="--i:1" data-m="22" aria-hidden="true"><div><x-hi n="pic"/><span><b>Example Screens</b><small>What I can build for you</small></span></div></div>
         </div>
+        <ul class="hx-strip">@foreach ($offer as [$line, $t, $s])<li class="in" style="--i:{{ $loop->index + 8 }}"><span class="disc-i"><x-hi :n="$line"/></span><span><b>{{ $t }}</b><small>{{ $s }}</small></span></li>@endforeach</ul>
     </div>
-    <div class="silk ah-waves" data-p=".03" aria-hidden="true"><img src="{{ $pic('flow') }}" alt="" width="1600" height="380"></div>
-    <div class="wrap over" aria-hidden="true"><div class="o sh-plane" data-p="-.12"><img class="float f5" src="{{ $pic('plane') }}" alt="" width="320" height="320"></div></div>
 </section>
 
 {{-- ═════════ WHAT I OFFER ═════════ --}}
@@ -327,6 +316,7 @@
 
 @js('js/vendor/lenis.min.js')
 @js('js/premium.js')
+@js('js/hero.js')
 @js('js/contact-page.js')
 @js('js/screens.js')
 </body>

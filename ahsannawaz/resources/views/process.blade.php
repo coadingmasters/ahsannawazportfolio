@@ -55,43 +55,40 @@
 <main id="main-content">
 
 {{-- ═════════ HERO ═════════ --}}
-<section class="hero ah sh ph wy-hero" id="top" data-live>
-    <div class="scene" aria-hidden="true">
-        <span class="arc arc-1"></span>
-        <div class="silk ah-swirl" data-p=".1"><img src="{{ $art('swirl') }}" alt="" width="700" height="700"></div>
-        <i class="pearl k1"></i><i class="pearl k2"></i><i class="pearl k3"></i>
-    </div>
-    <div class="wrap hero-grid">
-        <div class="hero-copy">
-            <p class="tick-l in" style="--i:0">{!! $star !!}Process{!! $star !!}</p>
+@php
+    $way = [
+        ['home/search', 'Understand', 'Goals, users and requirements'], ['services/doc', 'Plan', 'Roadmap, scope and milestones'], ['home/design', 'Design', 'Clean UI and clear flows'],
+        ['home/code', 'Build', 'Laravel, CRM and SaaS development'], ['home/shield', 'Test', 'Quality, security and speed'], ['home/rocket', 'Launch', 'Go live with confidence'],
+    ];
+@endphp
+<section class="hero hx hx-way" id="top" data-live>
+    @include('layouts.partials.hero-back')
+    <div class="hx-in">
+        <div class="hx-copy">
+            <p class="hx-pill lab in" style="--i:0"><i class="hx-dot red"></i>Process</p>
             <h1>
-                <span class="ln ph-1"><span style="--i:1">From First Call</span></span>
-                <span class="hand ph-2"><span class="sr">to Launch,</span>{!! $script('tolaunch', 'is-burg', 'now') !!}</span>{!! $swoosh !!}
-                <span class="ln ph-3"><span style="--i:5">Without the Chaos<b>.</b></span></span>
+                <span class="ln"><span style="--i:1">From First Call</span></span>
+                <span class="ln"><span style="--i:2">to Launch,</span></span>
+                <span class="ln"><span style="--i:3">Without the <em>Chaos.</em></span></span>{!! str_replace('class="swoosh"', 'class="swoosh" style="--x:3.900em;--y:2.700em;--w:2.500em"', $swoosh) !!}
             </h1>
-            <p class="lead in" style="--i:6">A clear, honest process for CRM, SaaS and API <br class="wide-only">projects, you always know what is happening and <br class="wide-only">what comes next.</p>
-            <div class="cta in" style="--i:7"><a href="{{ route('contact') }}" class="btn btn-burg big" data-magnet>Start a Project {!! $arrow !!}</a><a href="{{ route('projects') }}" class="btn btn-line" data-magnet>View Projects</a></div>
-            <ul class="ticks in" style="--i:8">@foreach ([['code', 'Clean Code'], ['shieldcheck', 'Secure Build'], ['grow', 'Built to Scale'], ['target', 'Built for Growth']] as [$i, $l])<li>{!! $ico($i) !!}{{ $l }}</li>@endforeach</ul>
+            <p class="hx-lead in" style="--i:5">Clear plan, weekly updates and a secure launch for CRM, SaaS and API projects.</p>
+            <div class="hx-cta in" style="--i:6">
+                <a href="{{ route('contact') }}" class="btn btn-burg" data-magnet>Start a Project <x-hi n="arrow"/></a>
+                <a href="{{ route('projects') }}" class="btn btn-line" data-magnet>View Projects <x-hi n="arrow"/></a>
+            </div>
+            <ul class="hx-notes in" style="--i:7">@foreach ([['plan', 'Clear Scope', 'No surprises'], ['cal', 'Weekly Updates', 'Always in the loop'], ['shield', 'Secure Launch', 'Tested first']] as [$icon, $t, $s])<li><span class="disc-i"><x-hi :n="$icon"/></span><span><b>{{ $t }}</b><small>{{ $s }}</small></span></li>@endforeach</ul>
         </div>
 
-        <div class="stage" id="stage">
-            <div class="o r2" data-m="26" data-p=".18"><img class="float f2" src="{{ $art('ring-b') }}" alt="" width="320" height="320"></div>
-            <div class="o b1" data-m="20" data-p=".14"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            <div class="o gate" data-m="6"><div class="gate-in">
-                <div class="room"><span class="rays"></span></div>
-                <div class="me" data-m="7"><img src="{{ $art('me') }}" srcset="{{ $art('me-480') }} 480w, {{ $art('me') }} 601w" sizes="(max-width: 860px) 56vw, 430px" width="601" height="1088" alt="Ahsan Nawaz, who leads your project from first call to launch" fetchpriority="high"></div>
-            </div><span class="shine" aria-hidden="true"></span></div>
-            <div class="o b2" data-m="34" data-p=".12"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            <div class="o b4" data-m="30" data-p=".1"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260"></div>
-            <div class="o b5" data-m="36" data-p=".08"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260"></div>
-            <div class="o b3" data-m="42" data-p=".1"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            @foreach ([['crm', 'list', 'Clear Plan', 'Scope, features<br>&amp; milestones', 24], ['saas', 'chat', 'Weekly Updates', 'Progress you can see', 30], ['mail', 'shieldcheck', 'Secure Launch', 'Tested. Deployed.<br>Ready.', 20]] as $i => [$key, $icon, $t, $s, $m])
-                <div class="o chip pc-{{ $key }}" data-m="{{ $m }}" style="--i:{{ $i }}"><div class="float f{{ $i === 1 ? 5 : 4 }}"><div class="face"><i class="wy-gi">{!! $ico($icon) !!}</i><b>{{ $t }}</b><span>{!! $s !!}</span></div></div></div>
-            @endforeach
+        <div class="hx-stage">
+            <div class="hx-me" data-m="-6">@include('layouts.partials.hero-me', ['alt' => 'Ahsan Nawaz, who leads your project from first call to launch'])</div>
+            <div class="hx-path" data-m="8">
+                <svg viewBox="0 0 970 420" fill="none" aria-hidden="true"><path class="wa" pathLength="100" d="M0 216C30 218 50 214 67 205S180 170 233 160 340 106 399 98 510 84 565 78 680 52 731 48 850 52 897 55 960 70 972 78"/><path class="wb" pathLength="100" d="M0 216C30 218 50 214 67 205S180 170 233 160 340 106 399 98 510 84 565 78 680 52 731 48 850 52 897 55 960 70 972 78"/></svg>
+                <ol>@foreach ($way as $i => [$pic6, $t, $s])<li style="--n:{{ $i }};--i:{{ $i }}"><em>0{{ $i + 1 }}</em><img src="{{ asset("images/{$pic6}.webp") }}" alt="" width="320" height="320"><b>{{ $t }}</b><small>{{ $s }}</small></li>@endforeach</ol>
+            </div>
+            <div class="hx-chip hk1" style="--i:0" data-m="16" aria-hidden="true"><div><x-hi n="plan"/><span><b>Clear Plan</b><small>Scope and milestones</small></span></div></div>
+            <div class="hx-chip hk2" style="--i:1" data-m="22" aria-hidden="true"><div><x-hi n="cal"/><span><b>Weekly Updates</b><small>Progress you can see</small></span></div></div>
         </div>
     </div>
-    <div class="silk ah-waves" data-p=".03" aria-hidden="true"><img src="{{ $pic('flow') }}" alt="" width="1600" height="380"></div>
-    <div class="wrap over" aria-hidden="true"><div class="o ph-plane" data-p="-.03"><img class="float" src="{{ $pic('plane') }}" alt="" width="320" height="320"></div></div>
 </section>
 
 {{-- ═════════ THE LINE OF SIX ═════════ --}}

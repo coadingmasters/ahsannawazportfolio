@@ -91,9 +91,9 @@
             <div class="hx-me" data-m="-6">
                 @include('layouts.partials.hero-me')
             </div>
-            <div class="hx-chip up hk1" style="--i:0" data-m="16" aria-hidden="true"><div><em>stripe</em><span><b>Payments</b><small>Stripe and PayPal</small></span></div></div>
-            <div class="hx-chip up hk2" style="--i:1" data-m="22" aria-hidden="true"><div><x-hi n="mail"/><span><b>Postal SMTP</b><small>Email Delivery</small></span></div></div>
-            <div class="hx-chip up hk3" style="--i:2" data-m="18" aria-hidden="true"><div><x-hi n="code"/><span><b>REST APIs</b><small>Fast and Secure</small></span></div></div>
+            <div class="hx-chip upr hk1" style="--i:0" data-m="16" aria-hidden="true"><div><em>stripe</em><span><b>Payments</b><small>Stripe and PayPal</small></span></div></div>
+            <div class="hx-chip upr hk2" style="--i:1" data-m="22" aria-hidden="true"><div><x-hi n="mail"/><span><b>Postal SMTP</b><small>Email Delivery</small></span></div></div>
+            <div class="hx-chip upr hk3" style="--i:2" data-m="18" aria-hidden="true"><div><x-hi n="code"/><span><b>REST APIs</b><small>Fast and Secure</small></span></div></div>
         </div>
         <ul class="hx-strip">@foreach ($facts as [$icon, $t, $s])<li class="in" style="--i:{{ $loop->index + 8 }}"><span class="disc-i"><x-hi :n="$icon"/></span><span><b>{{ $t }}</b><small>{{ $s }}</small></span></li>@endforeach</ul>
     </div>

@@ -100,50 +100,37 @@
 <main id="main-content">
 
 {{-- ═════════ HERO ═════════ --}}
-<section class="hero ah sh qh" id="top" data-live>
-    <div class="scene" aria-hidden="true">
-        <span class="arc arc-1"></span>
-        <div class="silk ah-swirl" data-p=".1"><img src="{{ $art('swirl') }}" alt="" width="700" height="700"></div>
-        <i class="pearl k1"></i><i class="pearl k2"></i><i class="pearl k3"></i><i class="spark qs-1"></i><i class="spark qs-2"></i>
-    </div>
-    <div class="wrap hero-grid">
-        <div class="hero-copy">
-            <p class="pill in" style="--i:0">{!! $star !!}Skills{!! $star !!}</p>
+<section class="hero hx hx-ski three" id="top" data-live>
+    @include('layouts.partials.hero-back')
+    <div class="hx-in">
+        <div class="hx-copy">
+            <p class="hx-pill lab in" style="--i:0"><i class="hx-dot red"></i>Skills</p>
             <h1>
-                <span class="ln qh-1"><span style="--i:1">The Stack</span></span>
-                <span class="ln qh-2"><span style="--i:2">Behind the</span></span>
-                <span class="hand qh-3"><span class="sr">Systems.</span>{!! $script('systems', 'is-burg', 'now') !!}<i class="stop-dot" aria-hidden="true"></i><svg class="loop" viewBox="0 0 170 50" aria-hidden="true"><path pathLength="1" d="M4 40C50 26 110 42 146 24 170 10 150-2 130 4 108 12 100 32 118 38"/></svg></span>{!! $swoosh !!}
+                <span class="ln"><span style="--i:1">The Stack</span></span>
+                <span class="ln"><span style="--i:2">Behind the</span></span>
+                <span class="ln"><span style="--i:3"><em>Systems</em></span></span>{!! str_replace('class="swoosh"', 'class="swoosh" style="--x:.150em;--y:2.830em;--w:4.100em"', $swoosh) !!}
             </h1>
-            <p class="lead in" style="--i:6">Laravel, payments, email servers and the tools <br class="wide-only">I use to build CRM and SaaS products <br class="wide-only">that run in production.</p>
-            <div class="cta in" style="--i:7">
-                <a href="{{ route('contact') }}" class="btn btn-burg big" data-magnet>Start a Project <span class="coin">{!! $arrow !!}</span></a>
-                <a href="{{ route('services') }}" class="btn btn-line" data-magnet>View Services</a>
+            <p class="hx-lead in" style="--i:5">Backend, payments, email servers, frontend and security. One developer for the full system.</p>
+            <div class="hx-cta in" style="--i:6">
+                <a href="{{ route('projects') }}" class="btn btn-burg" data-magnet>View Projects <x-hi n="arrow"/></a>
+                <a href="{{ route('contact') }}" class="btn btn-line" data-magnet>Start a Project <x-hi n="arrow"/></a>
             </div>
-            <ul class="ticks in" style="--i:8">
-                <li><svg viewBox="0 0 24 24"><path d="M21 9.500A9.500 9.500 0 1 1 16 3.400M8 11l4 4 9-11"/></svg>Clean Code</li>
-                <li><svg viewBox="0 0 24 24"><path d="M5 10.500h14V21H5zM8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v3"/></svg>Secure Build</li>
-                <li><svg viewBox="0 0 24 24"><path d="M3 21v-6h3.500v6zM10 21V11h3.500v10zM17 21V7h3.500v14zM3 9.500 9 5l3.500 2L20 2m-4 0h4v4"/></svg>Built to Scale</li>
-                <li><svg viewBox="0 0 24 24"><path d="m4 14 5 5L20.500 5"/></svg>Built for Growth</li>
-            </ul>
         </div>
 
-        <div class="stage" id="stage">
-            <div class="o r2" data-m="26" data-p=".18"><img class="float f2" src="{{ $art('ring-b') }}" alt="" width="320" height="320"></div>
-            <div class="o b1" data-m="20" data-p=".14"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            <div class="o b2" data-m="34" data-p=".12"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            <div class="o gate" data-m="6"><div class="gate-in">
-                <div class="room"><span class="drapes"></span></div>
-                <div class="me" data-m="7"><img src="{{ $art('me') }}" srcset="{{ $art('me-480') }} 480w, {{ $art('me') }} 601w" sizes="(max-width: 860px) 56vw, 430px" width="601" height="1088" alt="Ahsan Nawaz, Laravel CRM and SaaS developer, in a black suit with his arms crossed" fetchpriority="high"></div>
-            </div><span class="shine" aria-hidden="true"></span></div>
-            <div class="o b4" data-m="30" data-p=".1"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260"></div>
-            <div class="o b5" data-m="36" data-p=".08"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260"></div>
-            <div class="o b3" data-m="42" data-p=".1"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            <div class="o chip qc-lar" data-m="24" style="--i:0"><div class="float f4"><div class="face"><img src="{{ $tech('laravel') }}" alt="" width="320" height="320"><b>Laravel</b><span>Core Framework</span></div></div></div>
-            <div class="o chip qc-pay" data-m="30" style="--i:1"><div class="float f5"><div class="face"><div class="two-l"><i class="s-tile"><svg viewBox="0 0 24 24"><use href="{{ $sprite }}#stripe"/></svg></i><img src="{{ $tech('paypal') }}" alt="" width="320" height="320"></div><b>PayPal and<br>Stripe Payments</b><span>Secure Checkout &amp; Billing</span></div></div></div>
-            <div class="o chip qc-smtp" data-m="20" style="--i:2"><div class="float f4"><div class="face"><img src="{{ $tech('tenv') }}" alt="" width="320" height="320"><b>Postal SMTP</b><span>Email Systems</span></div></div></div>
+        {{-- Drawn examples without figures, not real results. --}}
+        <div class="hx-stage">
+            <div class="hx-trio" aria-hidden="true">
+                <div class="tc-w tc-dash" data-m="8"><div class="hx-fly" style="--i:0"><div class="hx-top"><i></i><i></i><i></i><span class="hx-find"><x-hi n="search"/>Search…</span></div><div class="tc-d"><b>CRM Dashboard</b><div><div class="bb-chart">@include('layouts.partials.hero-wave')</div><ul>@foreach (['Leads' => 78, 'Deals' => 62] as $l => $w)<li>{{ $l }}<u style="--w:{{ $w }}%"></u></li>@endforeach</ul></div></div></div></div>
+                <div class="tc-w tc-mail" data-m="14"><div class="hx-fly" style="--i:1"><p class="tc-h"><x-hi n="mail"/><b>Email Campaigns</b><span class="on"><i class="hx-dot"></i>Active</span></p>@foreach ([['mail', 'Welcome Sequence', 88], ['doc', 'Lead Nurture', 64], ['card', 'Invoices and Receipts', 46]] as [$icon, $l, $w])<p class="tc-r"><x-hi :n="$icon"/><b>{{ $l }}</b><u style="--w:{{ $w }}%"></u></p>@endforeach<p class="tc-f"><span><x-hi n="gear"/>Postal SMTP</span><span><x-hi n="shield"/>SPF DKIM DMARC</span></p></div></div>
+                <div class="tc-w tc-pay" data-m="20"><div class="hx-fly" style="--i:2"><p class="tc-h"><x-hi n="lock"/><b>Secure Checkout</b><span class="on"><i class="hx-dot"></i>Example</span></p><div class="tc-plan"><b>CRM Subscription</b><small>Monthly plan</small></div>
+                    <p class="tc-stripe"><x-hi n="card"/><em>stripe</em><span>Pay with Card</span></p><p class="tc-pp"><svg viewBox="0 0 24 24"><use href="{{ $sprite }}#paypal"/></svg><em>PayPal</em><span>Continue</span></p><p class="tc-or">or pay with <svg viewBox="0 0 24 24"><use href="{{ $sprite }}#paddle"/></svg>Paddle</p>
+                    <p class="tc-f"><span><x-hi n="shield"/>SSL</span><span><x-hi n="bolt"/>Webhooks</span><span><x-hi n="doc"/>Invoices</span></p></div></div>
+            </div>
+            <div class="hx-me" data-m="-6">@include('layouts.partials.hero-me')</div>
+            <div class="hx-chip upr hk1" style="--i:0" data-m="16" aria-hidden="true"><div><span class="disc-i"><x-hi n="card"/></span><span><b>Payments</b><small>Stripe and PayPal</small></span></div></div>
+            <div class="hx-chip upr hk2" style="--i:1" data-m="22" aria-hidden="true"><div><span class="disc-i"><x-hi n="mail"/></span><span><b>Email Deliverability</b><small>Postal SMTP</small></span></div></div>
         </div>
     </div>
-    <div class="silk ah-waves" data-p=".03" aria-hidden="true"><img src="{{ $pic('flow') }}" alt="" width="1600" height="380"></div>
 </section>
 
 {{-- ═════════ THE TOOLS ═════════ --}}

@@ -32,7 +32,7 @@
     const more = document.getElementById('more');
     const word = document.getElementById('f-q');
     const sort = document.getElementById('f-sort');
-    const kinds = $('.f-kinds button');
+    const kinds = $('.hx-kinds button');
     const views = $('.f-view button');
     const FIRST = 5, NEXT = 4;
     let kind = '', limit = FIRST;
@@ -66,9 +66,8 @@
 
     let wait = 0;
     word.addEventListener('input', () => { clearTimeout(wait); wait = setTimeout(() => { limit = FIRST; draw(); }, 160); });
-    word.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
     sort.addEventListener('change', () => draw());
-    kinds.forEach((b) => b.addEventListener('click', () => pick(b.dataset.type)));
+    kinds.forEach((b) => b.addEventListener('click', () => { pick(b.dataset.type); go(); }));
     views.forEach((b) => b.addEventListener('click', () => {
         const from = new Map(cards.map((c) => [c, c.getBoundingClientRect()]));
         works.dataset.view = b.dataset.view;
@@ -84,6 +83,8 @@
     /* ── The dark cards further down choose a kind and go back up ── */
     const go = () => document.getElementById('work').scrollIntoView({ behavior: still ? 'auto' : 'smooth' });
     $('.kd').forEach((a) => a.addEventListener('click', (e) => { e.preventDefault(); word.value = ''; pick(a.dataset.type); go(); }));
+
+    document.getElementById('hx-find').addEventListener('submit', (e) => { e.preventDefault(); clearTimeout(wait); limit = FIRST; draw(); go(); });
 
     const asked = new URLSearchParams(location.search).get('type');
     if (asked && /^[a-z]+$/.test(asked)) kind = asked;

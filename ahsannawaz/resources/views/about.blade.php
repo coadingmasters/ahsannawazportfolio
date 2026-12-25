@@ -43,54 +43,39 @@
 <main id="main-content">
 
 {{-- ═════════ HERO ═════════ --}}
-<section class="hero ah" id="top" data-live>
-    <div class="scene" aria-hidden="true">
-        <span class="arc arc-1"></span>
-        <div class="silk ah-swirl" data-p=".1"><img src="{{ $art('swirl') }}" alt="" width="700" height="700"></div>
-        <div class="silk ah-waves" data-p=".05"><img src="{{ $art('waves') }}" alt="" width="1600" height="340"></div>
-        <div class="silk ah-waves w2" data-p=".09"><img src="{{ $art('waves') }}" alt="" width="1600" height="340"></div>
-        <i class="pearl k1"></i><i class="pearl k2"></i><i class="pearl k3"></i>
-    </div>
-    <div class="wrap hero-grid">
-        <div class="hero-copy">
-            <p class="pill in" style="--i:0">{!! $star !!}About Me</p>
+<section class="hero hx hx-abo three" id="top" data-live>
+    @include('layouts.partials.hero-back')
+    <div class="hx-in">
+        <div class="hx-copy">
+            <p class="hx-pill lab in" style="--i:0"><i class="hx-dot red"></i>About</p>
             <h1>
-                <span class="ln h-1"><span style="--i:1">The Developer</span></span>
-                <span class="ln h-2"><span style="--i:2">Behind the</span></span>
-                <span class="ln h-3"><span style="--i:3">Systems.</span></span>{!! $swoosh !!}
+                <span class="ln"><span style="--i:1">The Developer</span></span>
+                <span class="ln"><span style="--i:2">Behind the</span></span>
+                <span class="ln"><span style="--i:3"><em>Systems</em></span></span>{!! str_replace('class="swoosh"', 'class="swoosh" style="--x:.050em;--y:2.830em;--w:4.200em"', $swoosh) !!}
             </h1>
-            <p class="lead in" style="--i:5">I am Ahsan Nawaz, a Laravel CRM and SaaS developer who builds clean, secure systems for leads, pipelines, campaigns and follow-up.</p>
-            <div class="cta in" style="--i:6">
-                <a href="{{ route('contact') }}" class="btn btn-burg big" data-magnet>Start a Project {!! $arrow !!}</a>
-                @if ($hasCv)
-                    <a href="{{ route('cv.download') }}" class="btn btn-line get-cv" data-magnet>Download CV <span class="ringed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500v12m-5-5 5 5 5-5M4.500 20.500h15"/></svg></span></a>
-                @else
-                    <a href="{{ url('/#work') }}" class="btn btn-line" data-magnet>View My Work <span class="ringed">{!! $arrow !!}</span></a>
-                @endif
+            <p class="hx-lead in" style="--i:5">I am Ahsan Nawaz, a Laravel CRM and SaaS developer building real products <b>for agencies and teams.</b></p>
+            <div class="hx-cta in" style="--i:6">
+                <a href="{{ route('projects') }}" class="btn btn-burg" data-magnet>View Projects <x-hi n="arrow"/></a>
+                <a href="{{ route('contact') }}" class="btn btn-line" data-magnet>Start a Project <x-hi n="arrow"/></a>
+                @if ($hasCv)<a href="{{ route('cv.download') }}" class="btn btn-line get-cv" data-magnet>Download CV <x-hi n="down"/></a>@endif
             </div>
-            <ul class="ticks in" style="--i:7">
-                <li><svg viewBox="0 0 24 24"><path d="M12 2c3 2 6 3 9 3 0 8-2 14-9 17C5 19 3 13 3 5c3 0 6-1 9-3zM8 12l3 3 5-6"/></svg>Clean Code</li>
-                <li><svg viewBox="0 0 24 24"><path d="M5 10.5h14V21H5zM8 10.5V7a4 4 0 0 1 8 0v3.5M12 14.5v3"/></svg>Secure Build</li>
-                <li><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path d="m7.5 12.3 3 3 6-6.5"/></svg>Built to Scale</li>
-                <li><svg viewBox="0 0 24 24"><path d="M6 4h12l4 5.5L12 21 2 9.5zM2 9.5h20M8.5 9.5 12 21l3.5-11.5L12 4z"/></svg>Built for Growth</li>
-            </ul>
+            <p class="hx-tags in" style="--i:7">Laravel<i></i>CRM<i></i>SaaS<i></i>Real Products</p>
         </div>
 
-        <div class="stage" id="stage">
-            <div class="o r1" data-m="14" data-p=".1"><img class="float f1" src="{{ $art('ring-a') }}" alt="" width="560" height="560"></div>
-            <div class="o r2" data-m="26" data-p=".18"><img class="float f2" src="{{ $art('ring-b') }}" alt="" width="320" height="320"></div>
-            <div class="o b1" data-m="20" data-p=".14"><img class="float f3" src="{{ $art('ball-burg') }}" alt="" width="260" height="260"></div>
-            <div class="o gate" data-m="6"><div class="gate-in">
-                <div class="room" data-m="-9"><img src="{{ $art('room') }}" alt="" width="716" height="1280"></div>
-                <div class="me" data-m="7"><img src="{{ $art('me') }}" srcset="{{ $art('me-480') }} 480w, {{ $art('me') }} 601w" sizes="(max-width: 860px) 56vw, 430px" width="601" height="1088" alt="Ahsan Nawaz, Laravel CRM and SaaS developer, in a black suit with his arms crossed" fetchpriority="high"></div>
-            </div><span class="shine" aria-hidden="true"></span></div>
-            <div class="o b2" data-m="34" data-p=".12"><img class="float f3" src="{{ $art('ball-burg') }}" alt="" width="260" height="260"></div>
-            <div class="o chip c-lar" data-m="24" style="--i:0"><div class="float f4"><div class="face">
-                <svg class="lar" viewBox="0 0 24 24" aria-hidden="true"><path d="M23.642 5.43a.364.364 0 01.014.1v5.149c0 .135-.073.26-.189.326l-4.323 2.49v4.934a.378.378 0 01-.188.326L9.93 23.949a.316.316 0 01-.066.027c-.008.002-.016.008-.024.01a.348.348 0 01-.192 0c-.011-.002-.02-.008-.03-.012-.02-.008-.042-.014-.062-.025L.533 18.755a.376.376 0 01-.189-.326V2.974c0-.033.005-.066.014-.098.003-.012.01-.02.014-.032a.369.369 0 01.023-.058c.004-.013.015-.022.023-.033l.033-.045c.012-.01.025-.018.037-.027.014-.012.027-.024.041-.034H.53L5.043.05a.375.375 0 01.375 0L9.93 2.647h.002c.015.01.027.021.04.033l.038.027c.013.014.02.03.033.045.008.011.02.021.025.033.01.02.017.038.024.058.003.011.01.021.013.032.01.031.014.064.014.098v9.652l3.76-2.164V5.527c0-.033.004-.066.013-.098.003-.01.01-.02.013-.032a.487.487 0 01.024-.059c.007-.012.018-.02.025-.033.012-.015.021-.03.033-.043.012-.012.025-.02.037-.028.014-.01.026-.023.041-.032h.001l4.513-2.598a.375.375 0 01.375 0l4.513 2.598c.016.01.027.021.042.031.012.01.025.018.036.028.013.014.022.03.034.044.008.012.019.021.024.033.011.02.018.04.024.06.006.01.012.021.015.032zm-.74 5.032V6.179l-1.578.908-2.182 1.256v4.283zm-4.51 7.75v-4.287l-2.147 1.225-6.126 3.498v4.325zM1.093 3.624v14.588l8.273 4.761v-4.325l-4.322-2.445-.002-.003H5.04c-.014-.01-.025-.021-.04-.031-.011-.01-.024-.018-.035-.027l-.001-.002c-.013-.012-.021-.025-.031-.04-.01-.011-.021-.022-.028-.036h-.002c-.008-.014-.013-.031-.02-.047-.006-.016-.014-.027-.018-.043a.49.49 0 01-.008-.057c-.002-.014-.006-.027-.006-.041V5.789l-2.18-1.257zM5.23.81L1.47 2.974l3.76 2.164 3.758-2.164zm1.956 13.505l2.182-1.256V3.624l-1.58.91-2.182 1.255v9.435zm11.581-10.95l-3.76 2.163 3.76 2.163 3.759-2.164zm-.376 4.978L16.21 7.087 14.63 6.18v4.283l2.182 1.256 1.58.908zm-8.65 9.654l5.514-3.148 2.756-1.572-3.757-2.163-4.323 2.489-3.941 2.27z"/></svg>
-                <b>Laravel CRM</b><small>Leads • Pipelines • Follow-up</small></div></div></div>
-            <div class="o chip c-saas" data-m="30" style="--i:1"><div class="float f5"><div class="face"><img src="{{ $art('layers') }}" alt="" width="320" height="320"><b>SaaS Products</b><small>Multi-tenant • Scalable</small></div></div></div>
-            <div class="o chip c-rest" data-m="20" style="--i:2"><div class="float f4"><div class="face"><img src="{{ $art('chain') }}" alt="" width="320" height="320"><b>REST APIs</b><small>Clean • Secure • Connected</small></div></div></div>
-            <div class="o b3" data-m="38" data-p=".08"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260"></div>
+        <div class="hx-stage">
+            <div class="hx-mid" data-m="8"><div class="hx-board jo">
+                <div class="jo-h"><span class="disc-i"><x-hi n="cap"/></span><p><b>My Journey</b><small>Education to Real-World Products</small></p></div>
+                <div class="jo-way"><p><span class="disc-i"><x-hi n="cap"/></span><b>BSCS</b><small>2021 to 2025</small></p><i aria-hidden="true"><u></u></i><p><span class="disc-i"><x-hi n="case"/></span><b>Building Products</b><small>For Agencies and Teams</small></p></div>
+                <div class="jo-two">
+                    <div><h2 class="jo-t">Real Products</h2><ul>@foreach ($products as $project)<li><a href="{{ $project->url }}">@include('layouts.partials.project-logo')<span><b>{{ $project->title }}</b><small>{{ $project->line }}</small></span><x-hi n="right"/></a></li>@endforeach</ul></div>
+                    <div class="jo-l"><h2 class="jo-t">Languages</h2><ul>@foreach (['English', 'Urdu', 'Punjabi'] as $l)<li><x-hi n="globe"/><b>{{ $l }}</b></li>@endforeach</ul></div>
+                </div>
+            </div></div>
+            <div class="hx-me" data-m="-6">
+                @include('layouts.partials.hero-me')
+            </div>
+            <div class="hx-chip hk1" style="--i:0" data-m="16" aria-hidden="true"><div><span class="disc-i"><x-hi n="globe"/></span><span><b>Remote</b><small>Worldwide</small></span></div></div>
+            <div class="hx-chip hk2" style="--i:1" data-m="22" aria-hidden="true"><div><span class="disc-i"><x-hi n="gear"/></span><span><b>CRM and SaaS</b><small>Laravel Developer</small></span></div></div>
         </div>
     </div>
 </section>

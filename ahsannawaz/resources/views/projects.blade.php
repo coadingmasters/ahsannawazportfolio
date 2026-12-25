@@ -63,62 +63,44 @@
 <main id="main-content">
 
 {{-- ═════════ HERO ═════════ --}}
-<section class="hero ah sh ph" id="top" data-live>
-    <div class="scene" aria-hidden="true">
-        <span class="arc arc-1"></span>
-        <div class="silk ah-swirl" data-p=".1"><img src="{{ $art('swirl') }}" alt="" width="700" height="700"></div>
-        <i class="pearl k1"></i><i class="pearl k2"></i><i class="pearl k3"></i>
-    </div>
-    <div class="wrap hero-grid">
-        <div class="hero-copy">
-            <p class="tick-l in" style="--i:0">{!! $star !!}Projects{!! $star !!}<i></i></p>
+@php $front = ($moving->isNotEmpty() ? $moving : $projects)->take(5)->values(); @endphp
+<section class="hero hx hx-pro three" id="top" data-live>
+    @include('layouts.partials.hero-back', ['corner' => 'left'])
+    <div class="hx-in">
+        <div class="hx-copy">
+            <p class="hx-pill lab in" style="--i:0"><i class="hx-dot red"></i>Projects</p>
             <h1>
-                <span class="ln ph-1"><span style="--i:1">Real Products<b>.</b></span></span>
-                <span class="hand ph-2"><span class="sr">Real Systems.</span>{!! $script('realsys', 'is-burg', 'now') !!}<i class="stop-dot" aria-hidden="true"></i></span>{!! $swoosh !!}
-                <span class="ln ph-3"><span style="--i:5">Real Results<b>.</b></span></span>
+                <span class="ln"><span style="--i:1">Real Products.</span></span>
+                <span class="ln"><span style="--i:2">Real <em>Systems.</em></span></span>{!! str_replace('class="swoosh"', 'class="swoosh" style="--x:1.900em;--y:1.850em;--w:2.900em"', $swoosh) !!}
             </h1>
-            <p class="lead in" style="--i:6">CRM, SaaS, email and data platforms built <br class="wide-only">and running in production, new projects <br class="wide-only">added regularly.</p>
-            <span class="hrd in" style="--i:7" aria-hidden="true"><i></i></span>
-            <div class="cta in" style="--i:7">
-                <a href="#work" class="btn btn-burg big" data-magnet>Browse Projects {!! $arrow !!}</a>
-                <a href="{{ route('services') }}" class="btn btn-line" data-magnet>View Services {!! $arrow !!}</a>
-            </div>
-            <ul class="ticks in" style="--i:8">@foreach (['Clean Code', 'Secure Build', 'Built to Scale', 'Built for Growth'] as $l)<li>{!! $ico('ticksquare') !!}{{ $l }}</li>@endforeach</ul>
-        </div>
-
-        <div class="stage" id="stage">
-            <div class="o r2" data-m="26" data-p=".18"><img class="float f2" src="{{ $art('ring-b') }}" alt="" width="320" height="320"></div>
-            <div class="o b1" data-m="20" data-p=".14"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            <div class="o gate" data-m="6"><div class="gate-in">
-                <div class="room"><span class="rays"></span></div>
-                <div class="me" data-m="7"><img src="{{ $art('me') }}" srcset="{{ $art('me-480') }} 480w, {{ $art('me') }} 601w" sizes="(max-width: 860px) 56vw, 430px" width="601" height="1088" alt="Ahsan Nawaz, Laravel CRM and SaaS developer, in a black suit with his arms crossed" fetchpriority="high"></div>
-            </div><span class="shine" aria-hidden="true"></span></div>
-            <div class="o b2" data-m="34" data-p=".12"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            <div class="o b4" data-m="30" data-p=".1"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260"></div>
-            <div class="o b5" data-m="36" data-p=".08"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260"></div>
-            <div class="o b3" data-m="42" data-p=".1"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            @foreach ([['crm', 'bars', 'CRM Systems', 'Pipeline & Reporting', 24], ['saas', 'cubes', 'SaaS Products', 'Multi-Tenant Builds', 30], ['mail', 'mail', 'Email Platforms', 'Sending & Deliverability', 20]] as $i => [$key, $icon, $t, $s, $m])
-                <div class="o chip pc-{{ $key }}" data-m="{{ $m }}" style="--i:{{ $i }}"><div class="float f{{ $i === 1 ? 5 : 4 }}"><div class="face"><i class="mdl">{!! $ico($icon) !!}</i><b>{{ $t }}</b><span>{{ $s }}</span></div></div></div>
-            @endforeach
-        </div>
-    </div>
-    <div class="silk ah-waves" data-p=".03" aria-hidden="true"><img src="{{ $pic('flow') }}" alt="" width="1600" height="380"></div>
-    <div class="wrap over" aria-hidden="true"><div class="o ph-plane" data-p="-.03"><img class="float" src="{{ $pic('plane') }}" alt="" width="320" height="320"></div></div>
-</section>
-
-{{-- ═════════ SEARCH AND FILTERS ═════════ --}}
-<section class="find" aria-label="Find a project" data-live>
-    <div class="wrap">
-        <form class="finder" id="finder" role="search" data-r="rise" onsubmit="return false">
-            <label class="f-in">{!! $ico('search') !!}<span class="sr">Search projects</span><input type="search" id="f-q" placeholder="Search projects…" autocomplete="off" enterkeyhint="search"></label>
-            <div class="f-sort"><label for="f-sort">Sort by</label><select id="f-sort"><option value="new">Newest First</option><option value="old">Oldest First</option><option value="az">Name A–Z</option></select>{!! $ico('calendar') !!}</div>
-            <div class="f-kinds" role="group" aria-label="Kind of project">
+            <p class="hx-lead in" style="--i:4">CRM, SaaS, email and data platforms that are built and running. New projects appear here as soon as they are added.</p>
+            <form class="hx-search in" id="hx-find" role="search" style="--i:5"><x-hi n="search"/><label class="sr" for="f-q">Search projects</label><input type="search" id="f-q" placeholder="Search projects…" autocomplete="off" enterkeyhint="search"><button type="submit" class="btn btn-burg">Search</button></form>
+            <div class="hx-kinds in" style="--i:6" role="group" aria-label="Kind of project">
                 <button type="button" data-type="" aria-pressed="true">{!! $ico('grid') !!}All Projects</button>
                 @foreach ($types as $key => $type)<button type="button" data-type="{{ $key }}" aria-pressed="false">{!! $ico($type['icon']) !!}{{ $type['name'] }}</button>@endforeach
             </div>
-            <div class="f-view" role="group" aria-label="Layout"><button type="button" data-view="grid" aria-pressed="true">{!! $ico('grid') !!}Grid</button><button type="button" data-view="list" aria-pressed="false">{!! $ico('rows') !!}List</button></div>
-        </form>
-        <p class="f-note" data-r="up"><i></i>Projects load dynamically, new work appears here automatically.</p>
+        </div>
+
+        <div class="hx-stage">
+            @if ($front->isNotEmpty())
+            <div class="hx-wheel" data-wheel role="group" aria-label="Some of my projects">
+                @foreach ($front as $i => $project)
+                    <div class="hx-scr dark" data-pos="{{ $i === 0 ? 0 : ($i === 1 ? 1 : ($i === $front->count() - 1 ? -1 : 'off')) }}"><div class="hx-fly" style="--i:{{ $i ? 2 : 0 }}">
+                        <div class="hx-bar" aria-hidden="true"><i></i><i></i><i></i><span><x-hi n="lock"/>{{ parse_url((string) $project->live_url, PHP_URL_HOST) ?: $project->title }}</span></div>
+                        <div class="hx-pane">@include('layouts.partials.project-screen')</div>
+                        <a class="hx-cap" href="{{ $project->url }}">@include('layouts.partials.project-logo')<span><b>{{ $project->title }}</b><small>{{ $project->type['name'] }}</small></span><em>Case Study <x-hi n="arrow"/></em></a>
+                    </div></div>
+                @endforeach
+                @if ($front->count() > 1)
+                    <button type="button" class="hx-turn prev" aria-label="Previous project"><x-hi n="left"/></button><button type="button" class="hx-turn next" aria-label="Next project"><x-hi n="right"/></button>
+                    <div class="hx-tabs">@foreach ($front as $i => $project)<button type="button" data-to="{{ $i }}" aria-pressed="{{ $i ? 'false' : 'true' }}">{{ $project->title }}</button>@endforeach</div>
+                @endif
+            </div>
+            @endif
+            <div class="hx-me" data-m="-6">@include('layouts.partials.hero-me')</div>
+            <div class="hx-chip hk1" style="--i:0" data-m="16" aria-hidden="true"><div><span class="disc-i"><x-hi n="bolt"/></span><span><b>Always Current</b><small>New work appears here</small></span></div></div>
+            <div class="hx-chip hk2" style="--i:1" data-m="22" aria-hidden="true"><div><span class="disc-i red"><x-hi n="doc"/></span><span><b>Case Studies</b><small>The story of each build</small></span></div></div>
+        </div>
     </div>
 </section>
 
@@ -178,6 +160,10 @@
         <div class="head flat" data-r="up"><p class="eyebrow"><span>{!! $star !!}Dynamic Grid{!! $star !!}</span></p>
             <h2>All <span class="hand w-all"><span class="sr">Projects.</span>{!! $script('projects', 'is-burg') !!}<i class="stop-dot" aria-hidden="true"></i></span></h2>
             <p class="sub">Live from the database — search, filter and <br class="wide-only">explore real systems built for real business.</p></div>
+        <div class="hx-order" data-r="up">
+            <div class="f-sort"><label for="f-sort">Sort by</label><select id="f-sort"><option value="new">Newest First</option><option value="old">Oldest First</option><option value="az">Name A–Z</option></select>{!! $ico('calendar') !!}</div>
+            <div class="f-view" role="group" aria-label="Layout"><button type="button" data-view="grid" aria-pressed="true">{!! $ico('grid') !!}Grid</button><button type="button" data-view="list" aria-pressed="false">{!! $ico('rows') !!}List</button></div>
+        </div>
 
         <div class="works" id="works" data-view="grid">
             @if ($project = $lead)
@@ -287,6 +273,7 @@
 
 @js('js/vendor/lenis.min.js')
 @js('js/premium.js')
+@js('js/hero.js')
 @js('js/screens.js')
 @js('js/select.js')
 @js('js/projects.js')

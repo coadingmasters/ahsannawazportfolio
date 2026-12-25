@@ -71,46 +71,39 @@
 <main id="main-content">
 
 {{-- ═════════ HERO ═════════ --}}
-<section class="hero ah kh" id="top" data-live>
-    <div class="scene" aria-hidden="true">
-        <span class="arc arc-1"></span>
-        <div class="silk ah-swirl" data-p=".1"><img src="{{ $art('swirl') }}" alt="" width="700" height="700"></div>
-        <i class="pearl k1"></i><i class="pearl k2"></i><i class="pearl k3"></i>
-    </div>
-    <div class="silk ah-waves" data-p=".03" aria-hidden="true"><img src="{{ $pic('flow') }}" alt="" width="1600" height="380"></div>
-    <div class="wrap hero-grid">
-        <div class="hero-copy">
-            <p class="pill in" style="--i:0">{!! $star !!}Contact{!! $star !!}</p>
+@php $short = ['crm' => ['gear', 'Custom CRM'], 'saas' => ['layers', 'SaaS MVP'], 'api' => ['code', 'REST API'], 'fix' => ['tool', 'Fix My System']]; @endphp
+<section class="hero hx hx-con" id="top" data-live>
+    @include('layouts.partials.hero-back')
+    <div class="hx-in">
+        <div class="hx-copy">
+            <p class="hx-pill lab in" style="--i:0"><x-hi n="mail"/>Contact</p>
             <h1>
-                <span class="ln kh-1"><span style="--i:1">Let’s Build</span></span>
-                <span class="ln kh-2"><span style="--i:2">Your Next</span></span>
-                <span class="hand kh-3"><span class="sr">System.</span>{!! $script('system', 'is-burg', 'now') !!}<i class="stop-dot" aria-hidden="true"></i></span>{!! $swoosh !!}
+                <span class="ln"><span style="--i:1">Let’s Build</span></span>
+                <span class="ln"><span style="--i:2"><em>Your Next</em></span></span>
+                <span class="ln"><span style="--i:3">System<em class="au">.</em></span></span>{!! str_replace('class="swoosh"', 'class="swoosh" style="--x:.600em;--y:1.800em;--w:3.500em"', $swoosh) !!}
             </h1>
-            <p class="lead in" style="--i:6">Tell me about your CRM, SaaS or API project.<br class="wide-only"> I reply with honest next steps, no pressure.</p>
-            <p class="free in" style="--i:7"><i aria-hidden="true"></i>Available for New Projects</p>
-            <ul class="ticks in" style="--i:8">
-                <li><svg viewBox="0 0 24 24"><path d="M12 2c3 2 6 3 9 3 0 8-2 14-9 17C5 19 3 13 3 5c3 0 6-1 9-3zM8 12l3 3 5-6"/></svg>Clean Code</li>
-                <li><svg viewBox="0 0 24 24"><path d="M5 10.500h14V21H5zM8 10.500V7a4 4 0 0 1 8 0v3.500M12 14.500v3"/></svg>Secure Build</li>
-                <li><svg viewBox="0 0 24 24"><path d="M3 21v-6h3.500v6zM10 21V11h3.500v10zM17 21V7h3.500v14zM3 9.500 9 5l3.500 2L20 2m-4 0h4v4"/></svg>Built to Scale</li>
-                <li><svg viewBox="0 0 24 24"><path d="M3.500 20.500 20 4M10.500 4H20v9.500"/></svg>Built for Growth</li>
-            </ul>
+            <p class="hx-lead in" style="--i:4">Tell me about your project, timeline and goals. I reply with a clear plan and next steps. <b>Replies within 24 hours.</b></p>
+            <div class="hx-type in" style="--i:5"><small id="hx-type">Project type</small><div class="hx-kinds" role="group" aria-labelledby="hx-type">@foreach ($builds as $key => $label)<button type="button" data-kind="{{ $key }}" aria-pressed="{{ $chosen === $key ? 'true' : 'false' }}"><x-hi :n="$short[$key][0] ?? 'dots'"/>{{ $short[$key][1] ?? $label }}</button>@endforeach</div></div>
+            <div class="hx-cta in" style="--i:6">
+                <a href="#contact" class="btn btn-burg" data-magnet>Start a Project <x-hi n="arrow"/></a>
+                <div class="hx-mailme"><span class="disc-i"><x-hi n="mail"/></span><a href="mailto:{{ config('legal.email') }}"><small>Email me directly</small><b>{{ config('legal.email') }}</b></a><button type="button" data-mail="{{ config('legal.email') }}" aria-label="Copy the email address"><x-hi n="copy"/><x-hi n="tick"/></button></div>
+            </div>
+            <div class="hx-social in" style="--i:7"><small>Connect with me</small>@foreach (App\Support\Social::LINKS as $key => $name)@if ($social[$key]) <a class="s-{{ $key }}" href="{{ $social[$key] }}" target="_blank" rel="noopener" aria-label="{{ $name }}"><x-soc :n="$key"/></a>@endif @endforeach<p>Pakistan time<br>(PKT, UTC+5)</p></div>
         </div>
 
-        <div class="stage" id="stage">
-            <div class="o r1" data-m="14" data-p=".1"><img class="float f1" src="{{ $art('ring-a') }}" alt="" width="560" height="560"></div>
-            <div class="o r2" data-m="26" data-p=".18"><img class="float f2" src="{{ $art('ring-b') }}" alt="" width="320" height="320"></div>
-            <div class="o b1" data-m="20" data-p=".14"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            <div class="o b2" data-m="34" data-p=".12"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260"></div>
-            <div class="o kh-pearl" data-m="30" data-p=".16"><img class="float f3" src="{{ $pic('pearl') }}" alt="" width="160" height="160"></div>
-            <div class="o plinth" data-m="6" aria-hidden="true"></div>
-            <div class="o gate" data-m="6"><div class="gate-in">
-                <div class="room" data-m="-9"><img src="{{ $art('room') }}" alt="" width="716" height="1280"></div>
-                <div class="me" data-m="7"><img src="{{ $art('me') }}" srcset="{{ $art('me-480') }} 480w, {{ $art('me') }} 601w" sizes="(max-width: 860px) 56vw, 430px" width="601" height="1088" alt="Ahsan Nawaz, Laravel CRM and SaaS developer, in a black suit with his arms crossed" fetchpriority="high"></div>
-            </div><span class="shine" aria-hidden="true"></span></div>
-            <div class="o b3" data-m="38" data-p=".08"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260"></div>
-            <div class="o chip kc-time" data-m="24" style="--i:0"><div class="float f4"><div class="face"><img src="{{ $pic('clock') }}" alt="" width="320" height="320"><b>Replies Within</b><span>24 Hours</span></div></div></div>
-            <div class="o chip kc-globe" data-m="30" style="--i:1"><div class="float f5"><div class="face"><img src="{{ $pic('globe') }}" alt="" width="320" height="320"><b>Remote</b><span>Worldwide</span></div></div></div>
-            <div class="o chip kc-code" data-m="20" style="--i:2"><div class="float f4"><div class="face"><img src="{{ $pic('code') }}" alt="" width="320" height="320"><b>Laravel CRM</b><b>and SaaS</b></div></div></div>
+        <div class="hx-stage">
+            <div class="hx-mid" data-m="8"><form class="hx-board co" id="hx-ask" novalidate>
+                <div class="hx-top" aria-hidden="true"><i></i><i></i><i></i><span class="co-in"><i class="hx-dot"></i>Response within 24 hours</span></div>
+                <ol class="co-steps">@foreach ([['case', 'Project', 'What are you building?'], ['cal', 'Details', 'Timeline and goals'], ['plane', 'Send', 'I reply within 24 hours']] as $i => [$icon, $t, $s])<li><span class="disc-i"><x-hi :n="$icon"/><em>{{ $i + 1 }}</em></span><b>{{ $t }}</b><small>{{ $s }}</small></li>@endforeach</ol>
+                <div class="co-two"><label><b>Your Name</b><span><x-hi n="user"/><input name="name" maxlength="100" autocomplete="name" placeholder="John Smith"></span></label><label><b>Email Address</b><span><x-hi n="mail"/><input type="email" name="email" maxlength="150" autocomplete="email" placeholder="john@company.com"></span></label></div>
+                <label class="co-msg"><b>Tell me about your project</b><textarea name="message" maxlength="5000" placeholder="I need a CRM for my agency with lead pipeline, email automation and Stripe payments…"></textarea></label>
+                <div class="co-low"><ul aria-hidden="true">@foreach ([['mail', 'Fast Reply', 'Within 24 hours'], ['chat', 'Honest Advice', 'No pressure'], ['plan', 'Clear Next Steps', 'Plan and scope']] as [$icon, $t, $s])<li><x-hi :n="$icon"/><span><b>{{ $t }}</b><small>{{ $s }}</small></span></li>@endforeach</ul><button type="submit" class="btn btn-burg">Continue <x-hi n="plane"/></button></div>
+            </form></div>
+            <div class="hx-me" data-m="-6">
+                @include('layouts.partials.hero-me')
+                <div class="hx-chip upr hk1" style="--i:0" data-m="16" aria-hidden="true"><div><span class="disc-i"><x-hi n="clock"/></span><span><small>Replies in</small><b>24 Hours</b></span></div></div>
+            </div>
+            <div class="hx-chip hk2" style="--i:1" data-m="22" aria-hidden="true"><div><i class="hx-dot"></i><span><small>Available for</small><b>New Projects</b></span></div></div>
         </div>
     </div>
 </section>
@@ -299,6 +292,7 @@
 
 @js('js/vendor/lenis.min.js')
 @js('js/premium.js')
+@js('js/hero.js')
 @js('js/popup.js')
 @js('js/select.js')
 @js('js/contact-page.js')
