@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\ContactMessage;
 use App\Support\Cv;
 use App\Support\SiteStats;
 use Illuminate\Support\Facades\Blade;
@@ -24,20 +25,29 @@ class AppServiceProvider extends ServiceProvider
      */
     public function boot(): void
     {
+        // The unread messages for the bell, the side menu and the dashboard.
+        View::composer(['admin.layout', 'admin.dashboard', 'admin.messages.*'], fn ($view) => $view->with([
+            'inbox' => ContactMessage::unread()->latest()->latest('id')->take(4)->get(),
+            'unread' => ContactMessage::unread()->count(),
+        ]));
+
         // Every view can ask whether a CV exists, so the Download CV buttons
         // can hide themselves when there is none.
         View::composer('*', function ($view) {
-            $hasCv = false;
+            static $request, $data;
 
-            // Guard the table check: migrations run before this table exists.
-            if (Schema::hasTable('settings')) {
-                $hasCv = Cv::path() !== null;
+            // One look per request: a page is made of many small views.
+            if ($request !== request()) {
+                $request = request();
+                $data = [
+                    // Guard the table check: migrations run before this table exists.
+                    'hasCv' => Schema::hasTable('settings') && Cv::path() !== null,
+                    // Every page quotes the same figures, see App\Support\SiteStats.
+                    'siteStats' => SiteStats::all(),
+                ];
             }
 
-            $view->with('hasCv', $hasCv);
-
-            // Every page quotes the same figures — see App\Support\SiteStats.
-            $view->with('siteStats', SiteStats::all());
+            $view->with($data);
         });
 
         // @css('css/theme.css') — a stylesheet link stamped with the file's

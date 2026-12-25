@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\SettingController;
@@ -14,6 +16,7 @@ use App\Http\Controllers\CvController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\ProjectPageController;
+use App\Http\Controllers\VisitController;
 use App\Models\Post;
 use App\Models\Project;
 use App\Models\Skill;
@@ -57,6 +60,9 @@ Route::get('/sitemap', function () {
         'posts' => Post::published()->latestFirst()->get(),
     ]);
 })->name('sitemap.page');
+
+// The visitor counter of the dashboard (js/visit.js).
+Route::post('/hit', [VisitController::class, 'store'])->middleware('throttle:60,1')->name('hit');
 
 Route::get('/cv', [CvController::class, 'download'])->name('cv.download');
 
@@ -136,6 +142,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::middleware('auth')->group(function () {
 
         Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+        Route::get('/search', [DashboardController::class, 'search'])->name('search');
+
+        // Messages from the contact form
+        Route::resource('messages', MessageController::class)->only(['index', 'show', 'destroy']);
+        Route::post('messages/{message}/unread', [MessageController::class, 'unread'])->name('messages.unread');
+
+        // Uploaded pictures
+        Route::get('media', [MediaController::class, 'index'])->name('media');
 
         // Site settings (CV upload)
         Route::get('settings', [SettingController::class, 'index'])->name('settings.index');

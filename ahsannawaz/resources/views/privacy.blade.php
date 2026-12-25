@@ -32,7 +32,7 @@
                 <p class="legal-lead">
                     This site is a personal portfolio run by {{ $l['entity'] }}, a freelance web
                     developer based in {{ $l['country'] }}. It collects as little as possible:
-                    there is no analytics script, no advertising and no tracking cookies. The
+                    there is no Google Analytics, no advertising and no tracking cookies. The site counts its own visits, without a cookie and without keeping your IP address. The
                     only personal data reaching me is what you type into the contact form, and
                     your email address if you join the email list of the blog.
                 </p>
@@ -50,6 +50,9 @@
                 @unless ($l['uses_analytics'])
                     <p>There is no Google Analytics, no Meta pixel and no third-party advertising or tracking script on this site.</p>
                 @endunless
+
+                <h3>Visit counter</h3>
+                <p>To see which pages are useful, the site counts visits by itself. For each page that is opened it keeps the page, the site the visit came from (for example Google), the country that belongs to the time zone of the browser, how fast the page loaded and the time. To count one person once a day, the server makes a code from the date, the IP address and the browser name with a secret key. Only this code is kept, never the IP address, and the next day it is a different code, so nobody can be followed from one day to the next. Nothing is stored on your device and nothing goes to another company. Entries are deleted after about 13 months. Browsers that send the “Global Privacy Control” signal are not counted.</p>
 
                 <h3>Server logs</h3>
                 <p>The hosting provider keeps standard web server logs — IP address, requested URL, timestamp and browser user agent. These are generated automatically by the server, are used for security and diagnostics, and are subject to the host's own retention policy.</p>

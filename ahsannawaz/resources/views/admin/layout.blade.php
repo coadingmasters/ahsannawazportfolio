@@ -1,114 +1,152 @@
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}">
 <head>
-    {{-- Applied before the first paint, otherwise the panel flashes light
-         then snaps to dark on every page load. --}}
-    <script>
-        (function () {
-            var t = localStorage.getItem('admin-theme');
-            if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-theme', t);
-        })();
-    </script>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'Dashboard') — Admin</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#050811">
+    <title>@yield('title', 'Dashboard') | Admin</title>
+    <link rel="icon" href="{{ asset('images/brand/favicon-32.png') }}" sizes="32x32" type="image/png">
+    <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
     @css('dist/css/page-admin.css')
 </head>
-<body>
+@php
+    $menu = [
+        ['Dashboard', 'grid', 'admin.dashboard', 'admin.dashboard'],
+        ['Projects', 'folder', 'admin.projects.index', 'admin.projects.*'],
+        ['Blog Articles', 'doc', 'admin.posts.index', 'admin.posts.*'],
+        ['Messages', 'mail', 'admin.messages.index', 'admin.messages.*'],
+        ['Testimonials', 'quote', 'admin.testimonials.index', 'admin.testimonials.*'],
+        ['Skills', 'bars', 'admin.skills.index', 'admin.skills.*'],
+        ['Media', 'image', 'admin.media', 'admin.media'],
+        ['Newsletter', 'people', 'admin.subscribers.index', 'admin.subscribers.*'],
+        ['Settings', 'gear', 'admin.settings.index', 'admin.settings.*'],
+    ];
+@endphp
+<body class="fresh">
+<a class="ash-skip" href="#content">Skip to the content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+        <linearGradient id="ash-gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe3b0"/><stop offset="1" stop-color="#c98a3c"/></linearGradient>
+        <linearGradient id="ash-silk" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#c98234" stop-opacity=".1"/><stop offset=".5" stop-color="#f3b765" stop-opacity=".9"/><stop offset="1" stop-color="#c98234" stop-opacity=".25"/></linearGradient>
+    </defs>
+</svg>
 <div class="admin">
 
-    {{-- ── SIDEBAR ── --}}
-    <aside class="sidebar">
+    {{-- ── SIDE MENU ── --}}
+    <aside class="sidebar" id="sidebar" aria-label="Admin menu">
+        <svg class="ash-silk" viewBox="0 0 265 520" preserveAspectRatio="none" aria-hidden="true">
+            @for ($i = 0; $i < 26; $i++)
+                <path d="M-5 {{ 215 + $i * 8 }} C {{ 60 + $i * 2 }} {{ 250 + $i * 6 }} {{ 95 - $i }} {{ 330 - $i * 3 }} {{ 150 + $i * 1.5 }} {{ 250 - $i * 2 }} S {{ 222 + $i }} {{ 95 + $i * 5 }} 272 {{ 8 + $i * 11 }}" opacity="{{ round(.12 + .4 * abs(sin($i * 1.3)), 2) }}"/>
+            @endfor
+        </svg>
+        <button type="button" class="ash-x" data-nav-close aria-label="Close the menu"><x-ai n="close"/></button>
 
-        <div class="side-logo">
-            <div class="mark">AN</div>
+        <div class="ash-brand">
+            <span class="ash-mark" role="img" aria-label="Logo"></span>
+            <b>Ahsan Nawaz</b>
+            <small>Laravel CRM &amp; SaaS Developer</small>
+            <i>Admin</i>
+        </div>
+
+        <div class="ash-me">
+            <span class="ash-photo"><img src="{{ asset('images/brand/avatar.webp') }}" width="216" height="216" alt=""></span>
             <div>
-                <div class="name">Ahsan Nawaz</div>
-                <div class="role">Admin Panel</div>
+                <b>Ahsan Nawaz</b>
+                <em>Admin</em>
+                <small>Portfolio Owner</small>
             </div>
         </div>
+        <span class="ash-line" aria-hidden="true"></span>
 
-        <div class="nav-label">Menu</div>
+        <nav class="ash-nav">
+            @foreach ($menu as [$name, $icon, $route, $match])
+                <a href="{{ route($route) }}" class="nav-item {{ request()->routeIs($match) ? 'active' : '' }}" @if (request()->routeIs($match)) aria-current="page" @endif>
+                    <x-ai :n="$icon" gold/> <span>{{ $name }}</span>
+                    @if ($route === 'admin.messages.index')
+                        <span class="ash-count" data-part="count">@if ($unread)<b>{{ $unread }}</b>@endif</span>
+                    @endif
+                </a>
+            @endforeach
+        </nav>
 
-        <a href="{{ route('admin.dashboard') }}"
-           class="nav-item {{ request()->routeIs('admin.dashboard') ? 'active' : '' }}">
-            <span class="ico">▤</span> Dashboard
-        </a>
+        <a href="{{ url('/') }}" target="_blank" rel="noopener" class="ash-site">View Website <x-ai n="out"/></a>
+        <form method="POST" action="{{ route('admin.logout') }}">
+            @csrf
+            <button type="submit" class="ash-out"><x-ai n="exit"/> Logout</button>
+        </form>
 
-        <a href="{{ route('admin.skills.index') }}"
-           class="nav-item {{ request()->routeIs('admin.skills.*') ? 'active' : '' }}">
-            <span class="ico">⚡</span> Skills
-        </a>
-
-        <a href="{{ route('admin.projects.index') }}"
-           class="nav-item {{ request()->routeIs('admin.projects.*') ? 'active' : '' }}">
-            <span class="ico">◧</span> Projects
-        </a>
-
-        <a href="{{ route('admin.posts.index') }}"
-           class="nav-item {{ request()->routeIs('admin.posts.*') ? 'active' : '' }}">
-            <span class="ico">✎</span> Blog
-        </a>
-
-        <a href="{{ route('admin.subscribers.index') }}"
-           class="nav-item {{ request()->routeIs('admin.subscribers.*') ? 'active' : '' }}">
-            <span class="ico">✉</span> Newsletter
-        </a>
-
-        <a href="{{ route('admin.testimonials.index') }}"
-           class="nav-item {{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}">
-            <span class="ico">❝</span> Testimonials
-        </a>
-
-        <div class="nav-label">Site</div>
-
-        <a href="{{ route('admin.settings.index') }}"
-           class="nav-item {{ request()->routeIs('admin.settings.*') ? 'active' : '' }}">
-            <span class="ico">⚙</span> Settings
-        </a>
-
-        <a href="{{ url('/') }}" target="_blank" rel="noopener" class="nav-item">
-            <span class="ico">↗</span> View Portfolio
-        </a>
-
-        <div class="side-foot">
-            <div class="side-user">
-                <div class="avatar">{{ strtoupper(substr(auth()->user()->name ?? 'A', 0, 2)) }}</div>
-                <div>
-                    <div class="u-name">{{ auth()->user()->name ?? 'Admin' }}</div>
-                    <div class="u-mail">{{ auth()->user()->email ?? '' }}</div>
-                </div>
-            </div>
-            <form method="POST" action="{{ route('admin.logout') }}">
-                @csrf
-                <button type="submit" class="btn btn-ghost btn-sm" style="width:100%">⎋ Sign Out</button>
-            </form>
-        </div>
+        <p class="ash-copy">© {{ date('Y') }} Ahsan Nawaz<br>All Rights Reserved.</p>
     </aside>
+    <div class="ash-shade" data-nav-close></div>
 
     {{-- ── MAIN ── --}}
     <div class="main">
+        <header class="ash-top">
+            <svg class="ash-curl" viewBox="0 0 200 180" aria-hidden="true">
+                @for ($i = 0; $i < 9; $i++)
+                    <path d="M{{ 30 + $i * 6 }} -5 C {{ 50 + $i * 9 }} {{ 40 - $i * 2 }} {{ 175 - $i * 3 }} {{ 20 + $i * 3 }} {{ 180 - $i * 2 }} {{ 75 + $i * 2 }} S {{ 150 + $i * 2 }} {{ 130 + $i * 3 }} 205 {{ 120 + $i * 9 }}"/>
+                @endfor
+            </svg>
 
-        <div class="topbar">
-            <div>
-                <h1>@yield('heading', 'Dashboard')</h1>
-                <div class="crumb">@yield('crumb', 'Overview')</div>
-            </div>
-            <div class="topbar-actions">
-                <button type="button" id="theme-toggle" class="theme-toggle"
-                        aria-label="Switch between light and dark mode" title="Light / dark">
-                    <span class="tt-sun" aria-hidden="true">☀</span>
-                    <span class="tt-moon" aria-hidden="true">☾</span>
-                </button>
-                @yield('actions')
-            </div>
-        </div>
+            <div class="ash-head">
+                <button type="button" class="ash-burger" id="nav-open" aria-controls="sidebar" aria-expanded="false" aria-label="Open the menu"><x-ai n="menu"/></button>
+                <div class="ash-title">
+                    <p class="ash-kick">@yield('kick', 'Admin Panel')</p>
+                    <h1>@yield('heading', 'Dashboard')</h1>
+                    <p class="crumb">@yield('crumb', 'Overview')</p>
+                </div>
 
-        <div class="content">
+                <details class="ash-pop ash-bell">
+                    <summary aria-label="New messages"><x-ai n="bell"/><span data-part="bell">@if ($unread)<i></i>@endif</span></summary>
+                    <div class="ash-drop" data-part="inbox">
+                        <p>{{ $unread ? $unread.' unread '.Str::plural('message', $unread) : 'No unread messages' }}</p>
+                        @foreach ($inbox as $mail)
+                            <a href="{{ route('admin.messages.show', $mail) }}"><b>{{ $mail->name }}</b><small>{{ Str::limit(Str::squish($mail->message), 60) }}</small></a>
+                        @endforeach
+                        <a class="all" href="{{ route('admin.messages.index') }}">All messages</a>
+                    </div>
+                </details>
+
+                <details class="ash-pop ash-user">
+                    <summary>
+                        <img src="{{ asset('images/brand/avatar.webp') }}" width="216" height="216" alt="">
+                        <span><b>Ahsan Nawaz</b><small>Administrator</small></span>
+                        <x-ai n="down"/>
+                    </summary>
+                    <div class="ash-drop">
+                        <a href="{{ route('admin.settings.index') }}">Settings</a>
+                        <a href="{{ url('/') }}" target="_blank" rel="noopener">View website</a>
+                        <form method="POST" action="{{ route('admin.logout') }}">
+                            @csrf
+                            <button type="submit">Logout</button>
+                        </form>
+                    </div>
+                </details>
+            </div>
+
+            <div class="ash-tools">
+                @yield('tools')
+                <div class="ash-find" role="search">
+                    <x-ai n="search"/>
+                    <input type="search" id="find" data-url="{{ route('admin.search') }}" placeholder="Search projects, articles, messages..." aria-label="Search projects, articles and messages" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="find-list">
+                    <kbd>Ctrl K</kbd>
+                    <div class="ash-drop" id="find-list" role="listbox" hidden></div>
+                </div>
+                <div class="ash-acts">
+                    @section('actions')
+                        <a href="{{ route('admin.projects.create') }}" class="btn btn-primary"><x-ai n="plus"/> Add Project</a>
+                        <a href="{{ route('admin.posts.create') }}" class="btn btn-gold"><x-ai n="plus"/> Add Article</a>
+                    @show
+                </div>
+            </div>
+        </header>
+
+        <main class="content" id="content">
             @yield('content')
-        </div>
+        </main>
     </div>
 </div>
 
@@ -151,7 +189,7 @@
 <div class="modal-backdrop" id="confirm-modal" style="--modal-accent:var(--red)" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title" hidden>
     <div class="modal">
         <button type="button" class="modal-close" data-modal-dismiss aria-label="Close">✕</button>
-        <div class="modal-ico">🗑</div>
+        <div class="modal-ico"><x-ai n="trash"/></div>
         <h3 class="modal-title" id="confirm-title">Are you sure?</h3>
         <p class="modal-text" id="confirm-text"></p>
         <div class="modal-actions">
@@ -169,19 +207,6 @@
 @endif
 
 <script>
-/* ═══════════════════════════════════════
-   THEME TOGGLE
-═══════════════════════════════════════ */
-(function () {
-    var btn = document.getElementById('theme-toggle');
-    if (!btn) return;
-    btn.addEventListener('click', function () {
-        var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-        document.documentElement.setAttribute('data-theme', next);
-        localStorage.setItem('admin-theme', next);
-    });
-})();
-
 /* ═══════════════════════════════════════
    MODALS
 ═══════════════════════════════════════ */
@@ -262,44 +287,41 @@ if (flashErr) Modal.error(readTpl(flashErr));
 
 /* ═══════════════════════════════════════
    ACTIVE / INACTIVE TOGGLE
+   Listens on the page, so rows that the dashboard loads again work too.
 ═══════════════════════════════════════ */
-document.querySelectorAll('[data-toggle-url]').forEach(function (el) {
-    el.addEventListener('click', function () {
-        el.classList.add('busy');
-        fetch(el.dataset.toggleUrl, {
+const flip = async (el) => {
+    el.classList.add('busy');
+    try {
+        const r = await fetch(el.dataset.toggleUrl, {
             method: 'POST',
-            headers: {
-                'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content,
-                'Accept': 'application/json',
-            },
-        })
-        .then(function (r) {
-            if (!r.ok) throw new Error('Request failed (' + r.status + ')');
-            return r.json();
-        })
-        .then(function (data) {
-            el.classList.toggle('on', data.is_active);
-        })
-        .catch(function () {
-            Modal.error('Could not update the status. Please reload and try again.');
-        })
-        .finally(function () {
-            el.classList.remove('busy');
+            headers: { 'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').content, 'Accept': 'application/json' },
         });
-    });
+        if (!r.ok) throw new Error(r.status);
+        const on = (await r.json()).is_active;
+        el.classList.toggle('on', on);
+        el.setAttribute('aria-checked', on);
+        document.dispatchEvent(new Event('admin:changed'));
+    } catch (e) {
+        Modal.error('Could not update the status. Please reload and try again.');
+    }
+    el.classList.remove('busy');
+};
+document.querySelectorAll('[data-toggle-url]').forEach((el) => { el.setAttribute('role', 'switch'); el.setAttribute('aria-checked', el.classList.contains('on')); if (el.tagName !== 'BUTTON') el.tabIndex = 0; });
+document.addEventListener('click', (e) => { const el = e.target.closest('[data-toggle-url]'); if (el) flip(el); });
+document.addEventListener('keydown', (e) => {
+    if ((e.key === ' ' || e.key === 'Enter') && e.target.matches?.('[data-toggle-url]:not(button)')) { e.preventDefault(); flip(e.target); }
 });
 
 /* ═══════════════════════════════════════
    CONFIRM BEFORE DESTRUCTIVE SUBMITS
 ═══════════════════════════════════════ */
-document.querySelectorAll('form[data-confirm]').forEach(function (form) {
-    form.addEventListener('submit', function (e) {
-        if (form.dataset.confirmed === 'yes') return;   // already approved
-        e.preventDefault();
-        Modal.confirm(form.dataset.confirm, function () {
-            form.dataset.confirmed = 'yes';
-            form.submit();
-        });
+document.addEventListener('submit', (e) => {
+    const form = e.target;
+    if (!form.matches('form[data-confirm]') || form.dataset.confirmed === 'yes') return;
+    e.preventDefault();
+    Modal.confirm(form.dataset.confirm, () => {
+        form.dataset.confirmed = 'yes';
+        form.submit();
     });
 });
 
@@ -379,7 +401,8 @@ document.querySelectorAll('form[data-confirm]').forEach(function (form) {
     sync();
 })();
 </script>
+@js('js/admin.js')
 @stack('scripts')
-    @js('js/select.js')
+@js('js/select.js')
 </body>
 </html>

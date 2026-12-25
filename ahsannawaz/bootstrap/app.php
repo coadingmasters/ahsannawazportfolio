@@ -15,6 +15,9 @@ return Application::configure(basePath: dirname(__DIR__))
         // "admin.login", so without this guests hit a RouteNotFoundException.
         $middleware->redirectGuestsTo(fn () => route('admin.login'));
 
+        // The visitor counter is a beacon without a form, it only adds a number.
+        $middleware->validateCsrfTokens(except: ['hit']);
+
         // Likewise, send already-authenticated users to the admin dashboard
         // rather than the framework's default "/dashboard".
         $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
