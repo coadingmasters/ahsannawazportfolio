@@ -57,6 +57,19 @@ answer() {
     fi
 }
 
+# How many articles visitors can see, and why the others wait. Only numbers: this log is public.
+"$PHP" -r '
+    require "vendor/autoload.php";
+    $app = require "bootstrap/app.php";
+    $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+    $all = App\Models\Post::all();
+    $by = $all->countBy("state");
+    printf("Articles: %d in all, %d published, %d drafts, %d scheduled\n", $all->count(), $by["published"] ?? 0, $by["draft"] ?? 0, $by["scheduled"] ?? 0);
+    if ($later = $all->where("state", "scheduled")->sortBy("published_at")->values()->all()) {
+        printf("Scheduled from %s to %s\n", $later[0]->published_at->toDateString(), end($later)->published_at->toDateString());
+    }
+' || echo "::warning::The articles could not be counted."
+
 # From the server itself, because the protection in front of the site stops robots.
 for page in /up / /about /services /skills /process /projects /blog /contact /whatsapp /cv /faq /sitemap.xml /admin/login; do
     answer "$page"
