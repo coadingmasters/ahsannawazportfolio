@@ -236,7 +236,7 @@
         <div class="wy-two">
             <div class="wy-qs">
                 @foreach ($faqs as $i => [$q, $a])
-                    <div @class(['qa', 'open' => ! $i]) data-r="left" style="--i:{{ $i * 1.5 }}"><h3><button type="button" aria-expanded="{{ $i ? 'false' : 'true' }}" aria-controls="qa-{{ $i }}"><b class="wy-qn" aria-hidden="true">0{{ $i + 1 }}</b>{{ $q }}<span class="plus" aria-hidden="true"></span></button></h3><div class="ans" id="qa-{{ $i }}"><div><p>{{ $a }}</p></div></div></div>
+                    <div class="qa" data-r="left" style="--i:{{ $i * 1.5 }}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{{ $i }}"><b class="wy-qn" aria-hidden="true">0{{ $i + 1 }}</b>{{ $q }}<span class="plus" aria-hidden="true"></span></button></h3><div class="ans" id="qa-{{ $i }}"><div><p>{{ $a }}</p></div></div></div>
                 @endforeach
             </div>
             <ul class="wy-ns" data-r="right3">

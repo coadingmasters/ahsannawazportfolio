@@ -42,7 +42,7 @@
                         {{-- <details> keeps this working with no JavaScript and
                              keeps the answer in the DOM for crawlers. The script
                              below only adds the height animation on top. --}}
-                        <details class="faq rv rv-d{{ min($i % 4, 3) }}" @if ($i === 0) open @endif>
+                        <details class="faq rv rv-d{{ min($i % 4, 3) }}">
                             <summary>
                                 <span class="faq-n">{{ str_pad($i + 1, 2, '0', STR_PAD_LEFT) }}</span>
                                 <span class="faq-q">{{ $faq['q'] }}</span>
