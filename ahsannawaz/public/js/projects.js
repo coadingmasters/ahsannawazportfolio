@@ -9,6 +9,13 @@
     if (reel) {
         const caps = $('.cap', reel);
         reel.addEventListener('front', (e) => caps.forEach((c, i) => c.classList.toggle('on', i === e.detail)));
+        // A click on the screen in front opens its case study, a drag does not.
+        let from = 0;
+        reel.addEventListener('pointerdown', (e) => { from = e.clientX; });
+        reel.addEventListener('click', (e) => {
+            const link = e.target.closest('.scr.on') && caps.find((c) => c.classList.contains('on'))?.querySelector('a');
+            if (link && Math.abs(e.clientX - from) < 8) link.click();
+        });
     }
 
     /* ── More about each point ── */

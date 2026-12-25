@@ -158,8 +158,9 @@
     <div class="wrap">
         <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}Real Products I Have Built{!! $star !!}</span></p><h2>Real Products I Have Built</h2>{!! $swoosh !!}</div>
         <div class="made-row">
+                @php $cases = App\Models\Project::links(); @endphp
             @foreach ($products as $i => [$ico, $name, $what, $url])
-                <a class="tablet" href="{{ $url ?? route('projects') }}" @if ($url) target="_blank" rel="noopener" @endif data-r="flip" style="--i:{{ $i }}" data-tilt>
+                <a class="tablet" href="{{ $cases[$name] ?? route('projects') }}" data-r="flip" style="--i:{{ $i }}" data-tilt>
                     <img class="bob" src="{{ $art($ico) }}" alt="" width="320" height="320" loading="lazy" decoding="async"><b>{{ $name }}</b><span>{{ $what }}</span>
                 </a>
             @endforeach

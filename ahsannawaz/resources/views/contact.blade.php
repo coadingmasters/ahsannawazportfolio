@@ -291,6 +291,7 @@
 @js('js/vendor/lenis.min.js')
 @js('js/premium.js')
 @js('js/popup.js')
+@js('js/select.js')
 @js('js/contact-page.js')
 </body>
 </html>

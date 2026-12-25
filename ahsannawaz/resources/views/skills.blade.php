@@ -311,8 +311,9 @@
         <div class="head flat" data-r="up"><p class="eyebrow"><span>{!! $star !!}Real Proof{!! $star !!}</span></p>
             <h2>Proven in <span class="hand w-prod"><span class="sr">Real Products.</span>{!! $script('products', 'is-burg') !!}<i class="stop-dot" aria-hidden="true"></i></span></h2></div>
         <div class="goods">
+                @php $cases = App\Models\Project::links(); @endphp
             @foreach ($products as $i => [$img, $name, $text, $url, $extra])
-                <a class="good" href="{{ $url ?? route('projects') }}" @if ($url) target="_blank" rel="noopener" @endif data-r="flip" style="--i:{{ $i * 1.5 }}" data-tilt><img src="{{ $img }}" alt="" width="320" height="320" loading="lazy" decoding="async"><b>{{ $name }}</b><span>{{ $text }}</span><i class="extra" aria-hidden="true">{!! $extra !!}</i></a>
+                <a class="good" href="{{ $cases[$name] ?? route('projects') }}" data-r="flip" style="--i:{{ $i * 1.5 }}" data-tilt><img src="{{ $img }}" alt="" width="320" height="320" loading="lazy" decoding="async"><b>{{ $name }}</b><span>{{ $text }}</span><i class="extra" aria-hidden="true">{!! $extra !!}</i></a>
             @endforeach
         </div>
     </div>

@@ -86,6 +86,12 @@ class Project extends Model
         return $projects->isEmpty() && ! self::query()->exists() ? self::starters() : $projects->toBase();
     }
 
+    /** Name => address of the case study, for the project cards on the other pages. */
+    public static function links(): Collection
+    {
+        return self::showcase()->mapWithKeys(fn ($project) => [$project->title => route('project', $project->slug)]);
+    }
+
     public function scopeActive($query)
     {
         return $query->where('is_active', true);

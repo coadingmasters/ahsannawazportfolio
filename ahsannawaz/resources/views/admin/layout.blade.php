@@ -375,5 +375,6 @@ document.querySelectorAll('form[data-confirm]').forEach(function (form) {
 })();
 </script>
 @stack('scripts')
+    @js('js/select.js')
 </body>
 </html>

@@ -63,6 +63,15 @@ class ProjectsTest extends TestCase
         Storage::disk('public')->assertMissing($files);
     }
 
+    public function test_the_project_cards_on_the_other_pages_open_the_case_studies(): void
+    {
+        foreach (['/', '/about', '/services', '/skills'] as $page) {
+            foreach (['harboify', 'pargoads', 'lootism', 'purrquery'] as $slug) {
+                $this->get($page)->assertSee('href="'.route('project', $slug).'"', false);
+            }
+        }
+    }
+
     public function test_the_form_takes_only_a_known_kind_and_real_links(): void
     {
         $this->actingAs(User::query()->firstOrFail());

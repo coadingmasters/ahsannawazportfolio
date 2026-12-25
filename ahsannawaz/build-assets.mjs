@@ -27,16 +27,16 @@ const BUNDLES = {
   welcome: ['header', 'footer', 'drawer', 'premium'],
   about: ['header', 'footer', 'drawer', 'premium', 'premium-about'],
   skills: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills'],
-  projects: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-projects'],
+  projects: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-projects', 'select'],
   project: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-projects', 'premium-project'],
-  contact: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact'],
+  contact: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact', 'select'],
   services: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact', 'premium-services'],
   blog: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'older'],
   faq: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'older'],
   privacy: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'older'],
   terms: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'older'],
   sitemap: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'older'],
-  admin: ['fonts', 'theme', 'admin'],
+  admin: ['fonts', 'theme', 'admin', 'select'],
 };
 
 mkdirSync(OUT, { recursive: true });

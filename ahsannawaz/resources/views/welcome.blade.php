@@ -148,8 +148,9 @@
         <p class="aside" data-r="left">Selected platforms built with Laravel — clean UI, solid logic.</p>
 
         {{-- The screens below are drawn illustrations with neutral labels. --}}
+        @php $cases = App\Models\Project::links(); @endphp
         <div class="work-grid">
-            <a class="job" href="https://harboify.com" target="_blank" rel="noopener" data-r="left3" data-tilt>
+            <a class="job" href="{{ $cases['Harboify'] ?? route('projects') }}" data-r="left3" data-tilt>
                 <span class="shot" aria-hidden="true"><span class="ui ui-harb">
                     <aside><strong><img src="{{ $art('harboify') }}" alt="" loading="lazy" decoding="async" width="320" height="320">Harboify</strong>@foreach (['Home', 'Leads', 'Sequences', 'Pipeline', 'Mailboxes', 'Inbox', 'Campaigns', 'Verification', 'Settings'] as $i => $l)<span @class(['on' => $i === 1])><i></i>{{ $l }}</span>@endforeach</aside>
                     <span class="ui-main"><span class="ui-bar"><small>Leads</small><em></em><img src="{{ $art('ahsan-face') }}" alt="" loading="lazy" decoding="async" width="96" height="96"></span>
@@ -159,7 +160,7 @@
                     </span></span></span>
                 <h3>Harboify — CRM &amp; Email Outreach</h3><span class="tags"><b>Laravel</b><i>SaaS</i><i>API</i></span>{!! $arrow !!}
             </a>
-            <a class="job" href="https://pargoads.com" target="_blank" rel="noopener" data-r="right3" data-tilt>
+            <a class="job" href="{{ $cases['PargoAds'] ?? route('projects') }}" data-r="right3" data-tilt>
                 <span class="shot" aria-hidden="true"><span class="ui ui-light">
                     <aside><strong><img src="{{ $art('pargoads') }}" alt="" loading="lazy" decoding="async" width="320" height="320">PargoAds</strong>@foreach (['Dashboard', 'Campaigns', 'Contacts', 'Lists', 'Templates', 'Queues', 'Servers', 'Reports', 'Settings'] as $i => $l)<span @class(['on' => $i === 0])><i></i>{{ $l }}</span>@endforeach</aside>
                     <span class="ui-main"><span class="ui-bar"><small>Campaign Platform</small><em class="gold"></em><img src="{{ $art('ahsan-face') }}" alt="" loading="lazy" decoding="async" width="96" height="96"></span>
@@ -169,7 +170,7 @@
                     </span></span></span>
                 <h3>PargoAds — Campaign Platform</h3><span class="tags"><b>Laravel</b><i>SaaS</i></span>{!! $arrow !!}
             </a>
-            <a class="job" href="{{ route('projects') }}" data-r="left3" data-tilt>
+            <a class="job" href="{{ $cases['Lootism'] ?? route('projects') }}" data-r="left3" data-tilt>
                 <span class="shot" aria-hidden="true"><span class="ui ui-light">
                     <aside><strong><img src="{{ $art('lootism') }}" alt="" loading="lazy" decoding="async" width="320" height="320">Lootism</strong>@foreach (['Deals', 'Stores', 'Coupons', 'Categories', 'Products', 'Imports', 'Reviews', 'Settings'] as $i => $l)<span @class(['on' => $i === 0])><i></i>{{ $l }}</span>@endforeach</aside>
                     <span class="ui-main"><span class="ui-bar"><small>Deals Platform</small><em class="gold"></em><img src="{{ $art('ahsan-face') }}" alt="" loading="lazy" decoding="async" width="96" height="96"></span>
@@ -178,7 +179,7 @@
                     </span></span></span>
                 <h3>Lootism — Deals Platform</h3><span class="tags"><b>Laravel</b><i>Deals</i></span>{!! $arrow !!}
             </a>
-            <a class="job" href="https://purrquery.com" target="_blank" rel="noopener" data-r="right3" data-tilt>
+            <a class="job" href="{{ $cases['PurrQuery'] ?? route('projects') }}" data-r="right3" data-tilt>
                 <span class="shot" aria-hidden="true"><span class="ui ui-light">
                     <aside><strong><img src="{{ $art('purrquery') }}" alt="" loading="lazy" decoding="async" width="320" height="320">PurrQuery</strong>@foreach (['Home', 'Guides', 'Cat Names', 'Breeds', 'Health', 'Tools', 'Articles', 'About'] as $i => $l)<span @class(['on' => $i === 0])><i></i>{{ $l }}</span>@endforeach</aside>
                     <span class="ui-main"><span class="ui-bar"><small>Home</small><em class="gold"></em><img src="{{ $art('ahsan-face') }}" alt="" loading="lazy" decoding="async" width="96" height="96"></span>

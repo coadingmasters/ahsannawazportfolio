@@ -103,7 +103,7 @@
         </div>
     </div>
     <div class="silk ah-waves" data-p=".03" aria-hidden="true"><img src="{{ $pic('flow') }}" alt="" width="1600" height="380"></div>
-    <div class="wrap over" aria-hidden="true"><div class="o ph-plane" data-p="-.12"><img class="float" src="{{ $pic('plane') }}" alt="" width="320" height="320"></div></div>
+    <div class="wrap over" aria-hidden="true"><div class="o ph-plane" data-p="-.03"><img class="float" src="{{ $pic('plane') }}" alt="" width="320" height="320"></div></div>
 </section>
 
 {{-- ═════════ SEARCH AND FILTERS ═════════ --}}
@@ -288,6 +288,7 @@
 @js('js/vendor/lenis.min.js')
 @js('js/premium.js')
 @js('js/screens.js')
+@js('js/select.js')
 @js('js/projects.js')
 </body>
 </html>

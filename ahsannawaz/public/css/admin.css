@@ -1208,3 +1208,6 @@ table.tbl tr.is-selected { background: rgba(21, 128, 61, 0.06); }
 
 /* The textarea still submits the form; it just is not the thing you type in. */
 .rte-source { display: none; }
+
+/* The drop-down lists in the colours of the panel, light and dark. */
+.dd-l { --dd-line: var(--border-strong); --dd-ink: var(--text); --dd-soft: var(--text-3); --dd-bg: var(--surface); --dd-glow: 0 0 0 transparent; --dd-over: var(--surface-2); --dd-on: var(--accent-strong); --dd-gold: var(--accent); font-family: inherit; }

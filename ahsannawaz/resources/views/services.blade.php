@@ -274,8 +274,9 @@
         <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}Real Proof{!! $star !!}</span></p>
             <h2>Real Products <span class="hand"><span class="sr">Behind the Services.</span>{!! $script('behind', 'is-burg') !!}<i class="stop-dot" aria-hidden="true"></i></span></h2></div>
         <div class="goods">
+                @php $cases = App\Models\Project::links(); @endphp
             @foreach ($products as $i => [$img, $name, $text, $url])
-                <a class="good" href="{{ $url ?? route('projects') }}" @if ($url) target="_blank" rel="noopener" @endif data-r="flip" style="--i:{{ $i * 1.5 }}" data-tilt><img src="{{ $own($img) }}" alt="" width="320" height="320" loading="lazy" decoding="async"><b>{{ $name }}</b><span>{{ $text }}</span></a>
+                <a class="good" href="{{ $cases[$name] ?? route('projects') }}" data-r="flip" style="--i:{{ $i * 1.5 }}" data-tilt><img src="{{ $own($img) }}" alt="" width="320" height="320" loading="lazy" decoding="async"><b>{{ $name }}</b><span>{{ $text }}</span></a>
             @endforeach
         </div>
         <div class="o pf-b" data-p=".12" aria-hidden="true"><img class="float f3" src="{{ $pic('ball') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>

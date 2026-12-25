@@ -1,0 +1,19 @@
+/* ============================================================
+   DROP-DOWN LISTS — made by js/select.js around a real <select>.
+   Sizes are in em: the list takes the text size of its button.
+============================================================ */
+.dd { position: relative; display: block; width: 100%; }
+.dd-s { position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; opacity: 0; pointer-events: none; }
+.dd-b { display: flex; align-items: center; justify-content: space-between; gap: .7em; width: 100%; text-align: left; cursor: pointer; }
+.dd-t { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.dd-c { flex: none; width: 1.05em; height: 1.05em; fill: none; stroke: var(--dd-gold, #b9782f); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; transition: transform .45s cubic-bezier(.16, 1, .3, 1); }
+.dd.open .dd-c { transform: rotate(180deg); }
+.dd-l { position: absolute; z-index: 90; max-height: min(20em, 60vh); overflow: auto; overscroll-behavior: contain; padding: .45em; border-radius: 1em; border: 1px solid var(--dd-line, #dca465); color: var(--dd-ink, #14100e); background: var(--dd-bg, linear-gradient(165deg, #fffdfa, #fdf3e8 60%, #fdebda)); box-shadow: var(--dd-glow, inset 0 0 0 2px #fff8ef, 0 3px 0 #ecc994), 0 24px 40px -14px rgba(110, 55, 25, .5); opacity: 0; transform: translateY(-.8em) scale(.97); transform-origin: 50% 0; transition: opacity .22s, transform .35s cubic-bezier(.16, 1, .3, 1); }
+.dd-l.up { transform: translateY(.8em) scale(.97); transform-origin: 50% 100%; } .dd-l.on { opacity: 1; transform: none; } .dd-l[hidden] { display: none; }
+.dd-o { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .8em; min-height: 2.5em; padding: .35em .9em; border-radius: .65em; line-height: 1.25; letter-spacing: -.01em; cursor: pointer; opacity: 0; transform: translateY(-.5em); transition: background .2s, color .2s, opacity .3s calc(var(--n) * 28ms), transform .45s calc(var(--n) * 28ms) cubic-bezier(.16, 1, .3, 1); }
+.dd-l.on .dd-o { opacity: 1; transform: none; } .dd-o + .dd-o { margin-top: .12em; } .dd-o svg { flex: none; width: 1.1em; height: 1.1em; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; opacity: 0; transform: scale(.3); transition: opacity .2s, transform .4s cubic-bezier(.34, 1.56, .64, 1); }
+.dd-o.none { color: var(--dd-soft, #7b6455); } .dd-o.at { background: var(--dd-over, linear-gradient(90deg, #fbe3c6, #fdefdf)); }
+.dd-o[aria-selected=true] { color: #ffe9d2; background: var(--dd-on, linear-gradient(180deg, #a8112f, #74051f 60%, #5a0419)); box-shadow: inset 0 1px 0 rgba(255, 190, 170, .4), 0 5px 10px -4px rgba(110, 30, 40, .6); } .dd-o[aria-selected=true] svg { opacity: 1; transform: none; } .dd-o[aria-selected=true].at { filter: brightness(1.14); } .dd-o[aria-disabled=true] { opacity: .45 !important; cursor: default; }
+.box > .dd { height: 100%; } .box .dd-b { height: 100%; border: 0; outline: 0; border-radius: inherit; background: none; font: 400 1.8rem/1.45 var(--sans); letter-spacing: -.02em; padding: 0 1.4rem 0 5.2rem; color: #6d5d53; } .box .dd-b.has { color: var(--ink); } .box > .dd ~ .chev { display: none; }
+@media (max-width: 860px) { .box .dd-b { font-size: 1.65rem; } }
+@media (prefers-reduced-motion: reduce) { .dd-l, .dd-o, .dd-c, .dd-o svg { transition: none; } }
