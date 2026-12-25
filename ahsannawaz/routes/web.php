@@ -27,21 +27,7 @@ Route::view('/about', 'about')->name('about');
 
 Route::view('/services', 'services')->name('services');
 
-Route::get('/skills', function () {
-    $all = Skill::active()->ordered()->get();
-
-    $stats = [
-        'total' => $all->count(),
-        'categories' => $all->groupBy('category')->count(),
-        'expert' => $all->where('level', 'expert')->count(),
-        'average' => (int) round($all->avg('percentage') ?? 0),
-    ];
-
-    // Filters built from what's actually in the DB, with live counts.
-    $categories = $all->groupBy('category')->map->count();
-
-    return view('skills', compact('all', 'categories', 'stats'));
-})->name('skills');
+Route::view('/skills', 'skills')->name('skills');
 
 Route::get('/projects', function () {
     $projects = Project::active()->ordered()->get();

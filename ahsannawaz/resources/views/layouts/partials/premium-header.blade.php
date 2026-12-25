@@ -6,6 +6,13 @@
         ['Home', url('/'), 'home'], ['Work', $at('work'), 'work'], ['Services', $home ? '#services' : route('services'), 'services'],
         ['Process', $active === 'services' ? '#process' : $at('process'), 'process'], ['About', route('about'), 'about'], ['Contact', route('contact'), 'contact'],
     ];
+    if ($active === 'skills') {
+        // The design shows these two here instead of Process and About.
+        $nav[3] = ['Skills', route('skills'), 'skills'];
+        if (App\Models\Post::published()->exists()) {
+            $nav[4] = ['Blog', route('blog'), 'blog'];
+        }
+    }
     $arrow = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h17m-6-6 6 6-6 6"/></svg>';
 @endphp
 <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
@@ -25,7 +32,7 @@
                 <a href="{{ $href }}" @if ($home && ! in_array($spy, ['about', 'contact'])) data-spy="{{ $spy }}" @endif @class(['on' => $spy === $active])>{{ $label }}</a>
             @endforeach
         </nav>
-        @if (in_array($active, ['home', 'services', 'contact']))<a href="{{ $active === 'contact' ? '#contact' : route('contact') }}" class="btn btn-burg hire" data-magnet>Hire Me <span class="coin">{!! $arrow !!}</span></a>@endif
+        @if (in_array($active, ['home', 'services', 'skills', 'contact']))<a href="{{ $active === 'contact' ? '#contact' : route('contact') }}" class="btn btn-burg hire" data-magnet>Hire Me <span class="coin">{!! $arrow !!}</span></a>@endif
         <button class="burger" data-drawer-open aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
     </div>
     <span class="progress" id="progress" aria-hidden="true"></span>

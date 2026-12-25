@@ -36,7 +36,7 @@
                         <li><a href="{{ url('/') }}">Home</a><span>Laravel developer portfolio and services</span></li>
                         <li><a href="{{ route('about') }}">About</a><span>Background, how I work, and what I focus on</span></li>
                         <li><a href="{{ route('services') }}">Services</a><span>Everything I build, with example screens</span></li>
-                        <li><a href="{{ route('skills') }}">Skills</a><span>The full stack with honest proficiency levels</span></li>
+                        <li><a href="{{ route('skills') }}">Skills</a><span>The tools I build with, and what they are good for</span></li>
                         <li><a href="{{ route('projects') }}">Projects</a><span>Selected client work with the stack behind each</span></li>
                         <li><a href="{{ route('contact') }}">Contact</a><span>Start a project or ask a question</span></li>
                     </ul>

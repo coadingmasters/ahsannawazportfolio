@@ -28,7 +28,7 @@ const BUNDLES = {
   // apart from the side menu.
   welcome: ['drawer', 'premium'],
   about: ['drawer', 'premium', 'premium-about'],
-  skills: ['fonts', 'theme', 'welcome', 'about', 'projects', 'skills', 'header', 'drawer', 'footer'],
+  skills: ['drawer', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills'],
   projects: ['fonts', 'theme', 'welcome', 'about', 'projects', 'header', 'drawer', 'footer'],
   contact: ['drawer', 'premium', 'premium-about', 'premium-contact'],
   services: ['drawer', 'premium', 'premium-about', 'premium-contact', 'premium-services'],

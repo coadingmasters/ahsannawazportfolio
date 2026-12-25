@@ -1,4 +1,6 @@
-/* Services page: the 3D wheel of example screens. `at` is where the wheel
+/* The 3D wheel of example screens on the Services and Skills pages.
+   data-step, -depth, -turn and -dim on #reel shape it, data-start picks
+   the screen that comes first. `at` is where the wheel
    stands (0 = first screen in front) and may be any number while it turns.
    Only transforms and opacity move, and nothing runs while it stands still. */
 (() => {
@@ -15,15 +17,17 @@
     const note = reel.querySelector('.note');
     const N = shots.length;
     const STAY = 6000;
+    const set = (k, d) => parseFloat(reel.dataset[k] ?? d);
+    const STEP = set('step', 56), DEPTH = set('depth', 19), TURN = set('turn', 29), DIM = set('dim', .2);
     const round = (n) => ((n % N) + N) % N;
 
-    let at = 0, goal = 0, now = -1, raf = 0, last = 0;
+    let at = set('start', 0), goal = at, now = -1, raf = 0, last = 0;
     let stopped = still, over = false, focused = false, shown = false, timer = 0;
 
     /* ── Placing every screen on the wheel ── */
     const place = () => {
         const phone = innerWidth <= 860;
-        const step = phone ? 74 : 56;          // % of a screen's own width
+        const step = phone ? 74 : STEP;          // % of a screen's own width
         shots.forEach((el, i) => {
             let d = round(i - at);
             if (d > N / 2) d -= N;
@@ -31,10 +35,10 @@
             const off = a > 1.9;
             el.style.visibility = off ? 'hidden' : '';
             if (off) return;
-            el.style.transform = `translate3d(${(s * (n * step + far * 26)).toFixed(3)}%,0,${(-n * 19 - far * 24).toFixed(2)}rem) rotateY(${(-s * (n * 29 + far * 22)).toFixed(2)}deg)`;
+            el.style.transform = `translate3d(${(s * (n * step + far * 26)).toFixed(3)}%,0,${(-n * DEPTH - far * 24).toFixed(2)}rem) rotateY(${(-s * (n * TURN + far * 22)).toFixed(2)}deg)`;
             el.style.zIndex = String(100 - Math.round(a * 20));
             el.style.opacity = String(Math.min(1, Math.max(0, 1.9 - a) * 1.6));
-            el.style.setProperty('--dim', (n * 0.2).toFixed(3));
+            el.style.setProperty('--dim', (n * DIM).toFixed(3));
         });
     };
 
