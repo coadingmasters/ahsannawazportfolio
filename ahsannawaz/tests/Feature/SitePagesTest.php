@@ -19,7 +19,7 @@ class SitePagesTest extends TestCase
     {
         $this->seed(PostSeeder::class);
 
-        foreach (['/', '/about', '/skills', '/projects', '/blog', '/faq', '/contact', '/privacy-policy', '/terms-of-service', '/sitemap', '/sitemap.xml', '/up'] as $page) {
+        foreach (['/', '/about', '/services', '/skills', '/projects', '/blog', '/faq', '/contact', '/privacy-policy', '/terms-of-service', '/sitemap', '/sitemap.xml', '/up'] as $page) {
             $this->assertSame(200, $this->get($page)->status(), $page);
         }
 

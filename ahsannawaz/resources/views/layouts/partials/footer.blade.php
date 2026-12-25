@@ -38,6 +38,7 @@
             <ul>
                 <li><a href="{{ url('/') }}">Home</a></li>
                 <li><a href="{{ route('about') }}">About</a></li>
+                <li><a href="{{ route('services') }}">Services</a></li>
                 <li><a href="{{ route('projects') }}">Projects</a></li>
                 @if (\App\Models\Post::published()->exists())
                     <li><a href="{{ route('blog') }}">Blog</a></li>

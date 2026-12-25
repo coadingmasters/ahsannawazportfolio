@@ -3,8 +3,8 @@
     $home = $active === 'home';
     $at = fn (string $id) => ($home ? '' : url('/')).'#'.$id;
     $nav = [
-        ['Home', url('/'), 'home'], ['Work', $at('work'), 'work'], ['Services', $at('services'), 'services'],
-        ['Process', $at('process'), 'process'], ['About', route('about'), 'about'], ['Contact', route('contact'), 'contact'],
+        ['Home', url('/'), 'home'], ['Work', $at('work'), 'work'], ['Services', $home ? '#services' : route('services'), 'services'],
+        ['Process', $active === 'services' ? '#process' : $at('process'), 'process'], ['About', route('about'), 'about'], ['Contact', route('contact'), 'contact'],
     ];
     $arrow = '<svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h17m-6-6 6 6-6 6"/></svg>';
 @endphp
@@ -25,7 +25,7 @@
                 <a href="{{ $href }}" @if ($home && ! in_array($spy, ['about', 'contact'])) data-spy="{{ $spy }}" @endif @class(['on' => $spy === $active])>{{ $label }}</a>
             @endforeach
         </nav>
-        @if ($home || $active === 'contact')<a href="{{ $home ? route('contact') : '#contact' }}" class="btn btn-burg hire" data-magnet>Hire Me <span class="coin">{!! $arrow !!}</span></a>@endif
+        @if (in_array($active, ['home', 'services', 'contact']))<a href="{{ $active === 'contact' ? '#contact' : route('contact') }}" class="btn btn-burg hire" data-magnet>Hire Me <span class="coin">{!! $arrow !!}</span></a>@endif
         <button class="burger" data-drawer-open aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>
     </div>
     <span class="progress" id="progress" aria-hidden="true"></span>

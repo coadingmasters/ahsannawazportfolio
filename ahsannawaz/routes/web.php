@@ -25,6 +25,8 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 
 Route::view('/about', 'about')->name('about');
 
+Route::view('/services', 'services')->name('services');
+
 Route::get('/skills', function () {
     $all = Skill::active()->ordered()->get();
 
@@ -103,6 +105,7 @@ Route::get('/sitemap.xml', function () {
 
     $pages = [
         ['loc' => url('/'), 'priority' => '1.0', 'freq' => 'weekly', 'lastmod' => $stamp($anyContent)],
+        ['loc' => route('services'), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
         ['loc' => route('projects'), 'priority' => '0.9', 'freq' => 'weekly', 'lastmod' => $stamp($projectsChanged)],
         ['loc' => route('skills'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($skillsChanged)],
         ['loc' => route('about'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],

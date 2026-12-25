@@ -36,7 +36,7 @@
         'fix' => '<img src="'.$pic('gear').'" alt="" width="320" height="320">',
     ];
     // Links such as /contact?service=api arrive with the matching choice ticked.
-    $from = ['laravel' => 'crm', 'admin' => 'crm', 'api' => 'api', 'performance' => 'fix', 'wordpress' => 'fix'];
+    $from = ['crm' => 'crm', 'saas' => 'saas', 'fix' => 'fix', 'laravel' => 'crm', 'admin' => 'crm', 'api' => 'api', 'performance' => 'fix', 'wordpress' => 'fix'];
     $chosen = old('project', $from[request()->string('service')->toString()] ?? 'crm');
     $github = Str::afterLast(rtrim(config('social.github'), '/'), '/');
     $ways = [

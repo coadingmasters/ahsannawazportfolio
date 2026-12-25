@@ -5,7 +5,7 @@
     $rows = [
         ['Home', url('/'), $home, 'M12 3.2 2.8 11h2.4v9h5v-5.5h3.6V20h5v-9h2.4z'],
         ['Projects', route('projects'), request()->is('projects'), 'M3 5.5A1.5 1.5 0 0 1 4.5 4H9l2 2.2h8.5A1.5 1.5 0 0 1 21 7.7V9H3zM3 10.5h18v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z'],
-        ['Services', $home ? '#services' : url('/').'#services', false, 'M12 3 2.5 7.7 12 12.4l9.5-4.7zM4.6 10.9l-2.1 1 9.5 4.7 9.5-4.7-2.1-1L12 14.6zM4.6 15.1l-2.1 1L12 20.8l9.5-4.7-2.1-1L12 18.8z'],
+        ['Services', route('services'), request()->is('services'), 'M12 3 2.5 7.7 12 12.4l9.5-4.7zM4.6 10.9l-2.1 1 9.5 4.7 9.5-4.7-2.1-1L12 14.6zM4.6 15.1l-2.1 1L12 20.8l9.5-4.7-2.1-1L12 18.8z'],
         ['Skills', route('skills'), request()->is('skills'), 'M8.2 6.3 6.7 4.9 0 12l6.7 7.1 1.5-1.4L2.8 12zM15.8 6.3l1.5-1.4L24 12l-6.7 7.1-1.5-1.4 5.4-5.7zM13.2 3.4l2 .5-4.4 16.7-2-.5z'],
         ['About', route('about'), request()->is('about'), 'M12 3.5a4.3 4.3 0 1 1 0 8.6 4.3 4.3 0 0 1 0-8.6zM3.8 20.5c0-4.2 3.4-6.9 8.2-6.9s8.2 2.7 8.2 6.9z'],
         ['Contact', route('contact'), request()->is('contact'), 'M3 5h18a1 1 0 0 1 1 1v.6l-10 6-10-6V6a1 1 0 0 1 1-1zm-1 4 10 6 10-6v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z'],

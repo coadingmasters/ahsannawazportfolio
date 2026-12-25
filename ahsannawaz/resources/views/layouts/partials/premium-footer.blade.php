@@ -1,8 +1,9 @@
 @php
     $home = request()->is('/');
     $at = fn (string $id) => ($home ? '' : url('/')).'#'.$id;
-    $links = ['Home' => url('/'), 'Work' => $at('work'), 'Services' => $at('services')]
-        + ($home ? ['Process' => $at('process')] : [])
+    $services = request()->is('services');
+    $links = ['Home' => url('/'), 'Work' => $at('work'), 'Services' => $home ? '#services' : route('services')]
+        + ($home || $services ? ['Process' => '#process'] : [])
         + ['About' => route('about'), 'Contact' => route('contact')];
 @endphp
 <footer class="foot">
