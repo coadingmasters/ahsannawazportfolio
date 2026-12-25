@@ -29,12 +29,25 @@ class SitePagesTest extends TestCase
     public function test_the_admin_area_opens_only_after_sign_in(): void
     {
         $this->get('/admin/dashboard')->assertRedirect(route('admin.login'));
-        $this->get('/admin/login')->assertOk();
+        $this->get('/admin/login')->assertOk()->assertSee('Show password')->assertSee('noindex, nofollow');
 
         $this->actingAs(User::query()->firstOrFail());
 
         foreach (['/admin/dashboard', '/admin/projects', '/admin/skills', '/admin/posts', '/admin/testimonials', '/admin/settings'] as $page) {
             $this->assertSame(200, $this->get($page)->status(), $page);
         }
+    }
+
+    public function test_the_sign_in_form_opens_the_admin_area_only_with_the_right_password(): void
+    {
+        $user = \App\Models\User::first();
+        $user->forceFill(['password' => \Illuminate\Support\Facades\Hash::make('right-password')])->save();
+
+        $this->post('/admin/login', ['email' => $user->email, 'password' => 'wrong-password'])->assertSessionHasErrors('email');
+        $this->assertGuest();
+
+        $this->post('/admin/login', ['email' => $user->email, 'password' => 'right-password', 'remember' => '1'])
+            ->assertRedirect(route('admin.dashboard'));
+        $this->assertAuthenticatedAs($user);
     }
 }
