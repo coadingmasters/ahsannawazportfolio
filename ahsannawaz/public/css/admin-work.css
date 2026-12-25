@@ -183,3 +183,4 @@
     .wk-fields, .wk-switches, .wk-save { grid-template-columns: minmax(0, 1fr); }
     .wk-drop { grid-template-columns: 1fr; } .wk-drop .view { border-right: 0; border-bottom: 1px solid #f0dcc7; }
 }
+.dragging { cursor: grabbing; user-select: none; }

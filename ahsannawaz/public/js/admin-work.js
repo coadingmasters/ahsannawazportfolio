@@ -124,7 +124,7 @@
             const grip = e.target.closest('.grip');
             if (!grip || e.button) return;
             const row = grip.closest('[data-id]'), first = rows().map((el) => el.dataset.id).join();
-            e.preventDefault(); grip.setPointerCapture(e.pointerId); row.classList.add('drag');
+            e.preventDefault(); row.classList.add('drag'); document.body.classList.add('dragging');
             const go = (ev) => {
                 // The layout place, not the moving picture of it: rows slide while they change places.
                 const home = (list.offsetParent === null || getComputedStyle(list).position !== 'static' ? list : list.offsetParent).getBoundingClientRect();
@@ -136,11 +136,13 @@
                 if ((at ?? null) !== row.nextElementSibling) move(row, at ?? null);
             };
             const end = () => {
-                grip.removeEventListener('pointermove', go); row.classList.remove('drag');
+                ['pointerup', 'pointercancel'].forEach((n) => removeEventListener(n, end));
+                removeEventListener('pointermove', go); row.classList.remove('drag'); document.body.classList.remove('dragging');
                 if (rows().map((el) => el.dataset.id).join() !== first) save();
             };
-            grip.addEventListener('pointermove', go);
-            grip.addEventListener('lostpointercapture', end, { once: true });
+            // On the window: a row that changes its place loses the pointer.
+            addEventListener('pointermove', go);
+            ['pointerup', 'pointercancel'].forEach((n) => addEventListener(n, end));
         });
         let later;
         list.addEventListener('keydown', (e) => {
