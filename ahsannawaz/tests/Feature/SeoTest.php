@@ -84,6 +84,16 @@ class SeoTest extends TestCase
         $this->get(route('post', $post))->assertOk()->assertSee('Related Service')->assertSee(route('services').'#custom-crm', false)->assertSee('Related Project')->assertSee($project->url, false);
     }
 
+    public function test_the_search_text_of_an_article_never_stops_in_the_middle(): void
+    {
+        $long = new Post(['excerpt' => 'Stores get slow for a handful of reasons: plugins, an unindexed table, uncached carts and large pictures in every list. Here is the order I check them in, with the tools for each one of them.']);
+        $this->assertSame('Stores get slow for a handful of reasons: plugins, an unindexed table, uncached carts and large pictures in every list.', $long->search_text);
+        $one = new Post(['excerpt' => 'Routes, resources, validation, authentication, pagination, error handling and versioning, and how to build a Laravel REST API that survives the long years with a real frontend']);
+        $this->assertStringEndsWith('.', $one->search_text);
+        $this->assertDoesNotMatchRegularExpression('/ (a|the|with)\\.$/', $one->search_text);
+        $this->assertLessThanOrEqual(156, mb_strlen($one->search_text));
+    }
+
     public function test_every_service_and_step_has_its_picture(): void
     {
         $pictures = collect(config('offer.services'))->pluck(0)->push(config('offer.rescue')[0])->concat(collect(config('offer.steps'))->flatMap(fn ($step) => [$step[2], $step[3]]));

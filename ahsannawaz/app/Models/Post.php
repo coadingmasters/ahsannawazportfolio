@@ -108,4 +108,22 @@ class Post extends Model
     {
         return ($this->published_at ?? $this->created_at)->format('M j, Y');
     }
+
+    /** The summary for search results: at most 155 characters, ending with a whole sentence or thought. */
+    public function getSearchTextAttribute(): string
+    {
+        $text = Str::squish($this->summary);
+
+        if (mb_strlen($text) <= 155) {
+            return $text;
+        }
+
+        $cut = Str::limit($text, 155, '', true);
+
+        if (preg_match('/^.{70,}[.!?](?=\s)/u', $cut, $whole)) {
+            return $whole[0];
+        }
+
+        return rtrim(preg_replace('/(\s+(a|an|the|and|or|of|to|for|with|in|on|at|by|that|how|here|contact))+$/iu', '', rtrim($cut, ' ,;:—–-')), ' ,;:—–-').'.';
+    }
 }

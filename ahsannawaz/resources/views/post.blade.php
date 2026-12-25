@@ -41,7 +41,7 @@
         'title' => $post->title,
         // The headline itself is the search title: with the name behind it the end would be cut off.
         'titleFull' => $post->seo_title ? Str::limit($post->seo_title, 70, '') : (mb_strlen($post->title) < 47 ? $post->title.' | Ahsan Nawaz' : Str::limit($post->title, 62, '')),
-        'description' => $post->seo_description ?: rtrim(Str::limit(preg_replace('/\s+/', ' ', $post->summary), 155, '', true), ' ,;:—–-'),
+        'description' => $post->seo_description ?: $post->search_text,
         'keywords' => collect($post->topics)->map(fn ($t) => config("blog.topics.{$t}.name"))->prepend($post->keyword)->concat($post->tags ?? [])->push('Laravel developer')->filter()->unique()->implode(', '),
         'image' => $post->image_url,
         'type' => 'article',
