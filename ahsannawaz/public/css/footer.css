@@ -1,159 +1,20 @@
-/* ============================================================
-   FOOTER
-   Rebuilt: the previous one carried "#" links and collapsed awkwardly
-   between breakpoints. Four columns on desktop, two on tablet, one on a
-   phone — and every link resolves to a real route.
-============================================================ */
+/* The footer of every page. Like the header it depends on no other stylesheet;
+   --u comes from header.css. */
+.ft, .ft *, .ft *::before, .ft *::after { box-sizing: border-box; margin: 0; padding: 0; }
+.ft { position: relative; z-index: 5; font: 400 calc(1.54 * var(--u)) / 1.3 'Figtree', system-ui, sans-serif; color: #fdf3e8; background: #0f0d0c; border-top: 1.300px solid #b9843f; -webkit-font-smoothing: antialiased; }
+.ft a { color: inherit; text-decoration: none; } .ft img, .ft svg { display: block; }
+.ft :focus-visible { outline: 2px solid #ecc48a; outline-offset: 4px; border-radius: 6px; }
+.ft-in { display: grid; grid-template-columns: auto 1fr auto; align-items: center; width: calc(102.4 * var(--u)); max-width: 100%; margin: 0 auto; padding: calc(1.5 * var(--u)) calc(3 * var(--u)) calc(1.5 * var(--u)); }
+.ft-logo img { width: calc(23.6 * var(--u)); height: auto; }
+.ft-nav { display: flex; justify-content: center; gap: calc(2.7 * var(--u)); }
+.ft-nav a { position: relative; padding: calc(.5 * var(--u)) 0; transition: color .3s; } .ft-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1.500px; background: #ecb96f; transform: scaleX(0); transform-origin: 0 50%; transition: transform .6s cubic-bezier(.16, 1, .3, 1); } .ft-nav a:hover { color: #ecc48a; } .ft-nav a:hover::after, .ft-nav a[aria-current]::after { transform: none; }
+.ft-social { display: flex; gap: calc(1.4 * var(--u)); } .ft-social a { display: grid; place-items: center; width: calc(3.8 * var(--u)); height: calc(3.8 * var(--u)); border-radius: 50%; border: 1.300px solid #c98f4c; color: #ecc48a; transition: background .4s, color .4s, transform .6s cubic-bezier(.16, 1, .3, 1); } .ft-social a:hover { background: #ecc48a; color: #14100e; transform: translateY(-4px); } .ft-social svg { width: calc(1.9 * var(--u)); }
+.ft-low { position: relative; grid-column: 1 / -1; display: flex; justify-content: center; align-items: center; gap: calc(2.2 * var(--u)); margin-top: calc(1.3 * var(--u)); padding-top: calc(1.2 * var(--u)); border-top: 1px solid rgba(201, 143, 76, .4); font-size: calc(1.34 * var(--u)); color: #ecd3ae; }
+.ft-low::before { content: ''; position: absolute; left: 50%; top: 0; width: calc(.8 * var(--u)); height: calc(.8 * var(--u)); margin: calc(-.45 * var(--u)) 0 0 calc(-.4 * var(--u)); rotate: 45deg; background: linear-gradient(135deg, #ffe9b8, #c98433); }
+.ft-low nav { display: flex; gap: calc(1.6 * var(--u)); } .ft-low a { padding: 4px 0; transition: color .3s; } .ft-low a:hover { color: #fff; }
 
-.site-footer {
-    background: linear-gradient(165deg, var(--accent-strong), var(--accent-deep));
-    color: rgba(255, 255, 255, 0.82);
-    padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1rem, 5vw, 2rem) 0;
-    position: relative;
-}
-
-.f-inner {
-    max-width: 1180px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
-    gap: clamp(1.5rem, 3vw, 3rem);
-    padding-bottom: clamp(2rem, 4vw, 3rem);
-}
-
-/* ── Brand column ─────────────────────────────────────────── */
-.footer-logo {
-    width: clamp(210px, 20vw, 260px);
-    height: auto;
-    display: block;
-    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s;
-}
-.brand-logo:hover .footer-logo { transform: translateY(-2px); opacity: 1; }
-
-.f-desc {
-    margin-top: 1rem;
-    font-size: var(--step--1);
-    line-height: 1.8;
-    max-width: 42ch;
-    color: rgba(255, 255, 255, 0.72);
-}
-
-.f-socials { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1.3rem; }
-.f-socials .social-link {
-    display: grid;
-    place-items: center;
-    width: 40px;
-    height: 40px;
-    border-radius: 11px;
-    background: rgba(255, 255, 255, 0.10);
-    border: 1px solid rgba(255, 255, 255, 0.18);
-    color: #fff;
-    transition: background 0.22s, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s;
-}
-.f-socials .social-link:hover {
-    background: #fff;
-    color: var(--accent-strong);
-    border-color: #fff;
-    transform: translateY(-3px);
-}
-.f-socials .social-link svg { width: 17px; height: 17px; }
-
-/* ── Link columns ─────────────────────────────────────────── */
-.f-title {
-    font-family: 'Sora', sans-serif;
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
-    color: #fff;
-    margin-bottom: 1rem;
-    position: relative;
-    padding-bottom: 0.6rem;
-}
-.f-title::after {
-    content: '';
-    position: absolute;
-    left: 0;
-    bottom: 0;
-    width: 26px;
-    height: 2px;
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.5);
-}
-
-.f-col ul { list-style: none; display: grid; gap: 0.65rem; }
-
-.f-col a {
-    position: relative;
-    font-size: var(--step--1);
-    color: rgba(255, 255, 255, 0.74);
-    transition: color 0.22s, padding-left 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-/* The arrow slides in from behind the text instead of the row jumping. */
-.f-col a::before {
-    content: '›';
-    position: absolute;
-    left: 0;
-    opacity: 0;
-    transform: translateX(-4px);
-    transition: opacity 0.22s, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.f-col a:hover { color: #fff; padding-left: 0.85rem; }
-.f-col a:hover::before { opacity: 1; transform: translateX(0); }
-
-/* ── Contact column ───────────────────────────────────────── */
-.f-contact ul { gap: 0.85rem; }
-.f-contact li { display: flex; align-items: flex-start; gap: 0.6rem; font-size: var(--step--1); line-height: 1.5; }
-.f-contact svg { width: 17px; height: 17px; flex: none; margin-top: 2px; opacity: 0.75; }
-.f-contact a { color: rgba(255, 255, 255, 0.85); border-bottom: 1px solid rgba(255, 255, 255, 0.3); }
-.f-contact a:hover { color: #fff; border-color: #fff; }
-
-/* Scoped to beat `.f-contact a`, which is more specific than a lone .f-cta
-   and was painting the label white on a white button. */
-.f-contact .f-cta {
-    margin-top: 1.3rem;
-    width: 100%;
-    background: #fff;
-    color: var(--accent-strong);
-    border: 1px solid #fff;
-}
-.f-contact .f-cta::before { background: rgba(255, 255, 255, 0.82); }
-.f-contact .f-cta:hover {
-    color: var(--accent-deep);
-    border-color: #fff;
-    box-shadow: 0 12px 26px rgba(0, 0, 0, 0.25);
-}
-
-/* ── Bottom bar ───────────────────────────────────────────── */
-.f-bar {
-    max-width: 1180px;
-    margin: 0 auto;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
-    padding: 1.2rem 0 1.4rem;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 0.8rem;
-    flex-wrap: wrap;
-    font-size: 0.82rem;
-    color: rgba(255, 255, 255, 0.6);
-}
-.f-bar-links { display: flex; align-items: center; gap: 0.55rem; }
-.f-bar-links a { color: rgba(255, 255, 255, 0.72); transition: color 0.2s; }
-.f-bar-links a:hover { color: #fff; }
-
-/* ── Responsive ───────────────────────────────────────────── */
-@media (max-width: 1000px) {
-    .f-inner { grid-template-columns: 1fr 1fr; gap: 2rem; }
-    .f-brand { grid-column: 1 / -1; }
-}
-
-@media (max-width: 620px) {
-    .f-inner { grid-template-columns: 1fr; gap: 1.9rem; }
-    .f-bar { flex-direction: column; text-align: center; }
-    .f-desc { max-width: none; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .footer-logo, .f-socials .social-link, .f-col a, .f-col a::before { transition: none; }
+@media (max-width: 860px) {
+    .ft { font-size: 16px; } .ft-in { grid-template-columns: 1fr; justify-items: center; gap: 22px; padding: 34px 20px 26px; } .ft-logo img { width: 240px; }
+    .ft-nav { flex-wrap: wrap; gap: 4px 22px; } .ft-nav a { padding: 8px 0; } .ft-social { gap: 16px; } .ft-social a { width: 44px; height: 44px; } .ft-social svg { width: 21px; }
+    .ft-low { flex-direction: column; gap: 8px; width: 100%; margin: 0; padding-top: 18px; font-size: 14px; } .ft-low a { padding: 8px 2px; }
 }

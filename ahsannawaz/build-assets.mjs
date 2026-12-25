@@ -21,22 +21,20 @@ const SRC = 'public/css';
 const OUT = 'public/dist/css';
 
 // Order matters: later files override earlier ones.
-// header/footer come last: they were inline at the end of the document, so
-// that is where they sat in the cascade.
 const BUNDLES = {
   // Pages with the 3D design share no stylesheet with the older ones,
-  // apart from the side menu.
-  welcome: ['drawer', 'premium'],
-  about: ['drawer', 'premium', 'premium-about'],
-  skills: ['drawer', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills'],
-  projects: ['fonts', 'theme', 'welcome', 'about', 'projects', 'header', 'drawer', 'footer'],
-  contact: ['drawer', 'premium', 'premium-about', 'premium-contact'],
-  services: ['drawer', 'premium', 'premium-about', 'premium-contact', 'premium-services'],
-  blog: ['fonts', 'theme', 'welcome', 'home', 'header', 'drawer', 'footer'],
-  faq: ['fonts', 'theme', 'welcome', 'home', 'header', 'drawer', 'footer'],
-  privacy: ['fonts', 'theme', 'welcome', 'home', 'header', 'drawer', 'footer'],
-  terms: ['fonts', 'theme', 'welcome', 'home', 'header', 'drawer', 'footer'],
-  sitemap: ['fonts', 'theme', 'welcome', 'home', 'header', 'drawer', 'footer'],
+  // apart from the header, the footer and the side menu, which every page has.
+  welcome: ['header', 'footer', 'drawer', 'premium'],
+  about: ['header', 'footer', 'drawer', 'premium', 'premium-about'],
+  skills: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills'],
+  projects: ['fonts', 'theme', 'welcome', 'about', 'projects', 'header', 'footer', 'drawer', 'older'],
+  contact: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact'],
+  services: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact', 'premium-services'],
+  blog: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'older'],
+  faq: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'older'],
+  privacy: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'older'],
+  terms: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'older'],
+  sitemap: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'older'],
   admin: ['fonts', 'theme', 'admin'],
 };
 

@@ -90,7 +90,7 @@
     ];
 @endphp
 <body class="home about contact svp">
-@include('layouts.partials.premium-header', ['active' => 'services'])
+@include('layouts.partials.header')
 <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
     <linearGradient id="g-burg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b30f32"/><stop offset=".5" stop-color="#8c0b2c"/><stop offset="1" stop-color="#5a0721"/></linearGradient>
     <linearGradient id="g-red" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#f04a58"/><stop offset=".5" stop-color="#cf1b36"/><stop offset="1" stop-color="#97102a"/></linearGradient>
@@ -324,7 +324,7 @@
 </section>
 </main>
 
-@include('layouts.partials.premium-footer')
+@include('layouts.partials.footer')
 
 @js('js/vendor/lenis.min.js')
 @js('js/premium.js')

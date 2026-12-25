@@ -7,11 +7,6 @@
 .star { display: inline-block; width: 1.5rem; height: 1.5rem; fill: none; stroke: #b9782f; stroke-width: 1.7; stroke-linejoin: round; }
 .pearl { position: absolute; width: 2rem; height: 2rem; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #fff, #fbe3cd 50%, #dba985); box-shadow: 0 .4rem .8rem rgba(170, 110, 70, .3); animation: bobble 7s ease-in-out infinite; font-size: 1rem; }
 
-/* ── Header ── */
-.about .nav { left: 39.8rem; gap: 0; } .about .nav a { position: absolute; top: 50%; translate: 0 -50%; white-space: nowrap; font-size: 1.64rem; } .about .nav { top: 50%; }
-.about .nav a:nth-child(2) { left: 9.1rem; } .about .nav a:nth-child(3) { left: 17.9rem; } .about .nav a:nth-child(4) { left: 29.1rem; } .about .nav a:nth-child(5) { left: 38rem; } .about .nav a:nth-child(6) { left: 50.3rem; }
-.about .nav a.on { width: 9.9rem; height: 4.2rem; padding: 0; display: grid; place-items: center; color: #fff; border-radius: 99px; background: linear-gradient(180deg, #8f1236, #6b0a27 50%, #4b0619); box-shadow: 0 0 0 .1rem #d9a55f, inset 0 .2rem .4rem rgba(255, 190, 190, .35), 0 .7rem 1.4rem -.4rem rgba(110, 10, 40, .55); } .about .nav a.on::after { display: none; }
-
 /* ── Hero ── */
 .ah { height: 85rem; background: radial-gradient(52rem 46rem at 74% 40%, #fbe6cf 0, transparent 72%), linear-gradient(180deg, #fdf6ef, #fdf3e9 60%, #fbe9d6); }
 .ah .hero-copy { left: 5.2rem; top: 17rem; width: 48rem; }
@@ -141,9 +136,6 @@
 .fn-ring { left: calc(50% + 32.2rem); top: 10.4rem; width: 17.4rem; } .fn-b1 { left: calc(50% + 31.3rem); top: 24rem; width: 6.6rem; } .fn-b2 { left: calc(50% + 42.6rem); top: 28rem; width: 3.4rem; }
 .about .final .wrap { z-index: 5; padding-top: 3.2rem; } .fin h2 { font-size: 4.72rem !important; line-height: 5rem !important; letter-spacing: -.02em; } .fin h2 em { display: block; font-style: normal !important; font-size: 5.3rem; background: var(--gold-t); -webkit-background-clip: text; background-clip: text; color: transparent !important; padding: .1em 0 .14em; margin: -.1em 0 -.14em; } .about .fin .swoosh { width: 36rem; height: .7rem; margin: -.1rem auto 0; } .fin p { font-size: 1.78rem; margin: .5rem 0 1.2rem; } .fin .big { width: 22.4rem; height: 4.9rem; padding: 0; gap: 1.7rem; font-size: 1.82rem; }
 
-/* ── Footer ── */
-.about .foot nav { left: 35.2rem; gap: 0; font-size: 1.5rem; } .about .foot nav a + a::before { content: ''; display: inline-block; width: .4rem; height: .4rem; margin: 0 1.2rem; border-radius: 50%; background: #d9b98f; vertical-align: middle; } .about .copy span::before, .about .copy span::after { display: none; } .about .copy { font-size: 1.4rem; color: #ecd3ae; }
-
 /* ══════════ MOTION ══════════ */
 .js .gate { animation: gatein 1.6s .1s var(--ease) both; } @keyframes gatein { from { opacity: 0; clip-path: inset(40% 10% 0 10% round 19em 19em 8em 8em); } to { opacity: 1; clip-path: inset(-8em round 0); } }
 .js .gate .me img { animation: mein 1.7s .3s var(--ease) both; } @keyframes mein { from { transform: translateY(9em) scale(1.06); } }
@@ -182,6 +174,5 @@
     .kit { padding-bottom: 6rem; } .keys { position: static; width: 100%; grid-template-columns: 1fr 1fr; gap: 1.6rem 1.4rem; margin-top: 2.6rem; } .keys li, .keys li:nth-child(7) { height: 7rem; font-size: min(5vw, 2.4rem); gap: 1rem; } .keys .bead { width: 2rem; height: 2rem; }
     .more { padding-bottom: 13rem; } .more-row { position: static; width: 100%; grid-template-columns: minmax(0, 34rem); justify-content: center; gap: 2.4rem; margin-top: 2.6rem; } .mo-ring1 { left: -4rem; } .mo-ring2 { left: auto; right: -5rem; top: 10rem; }
     .fin { padding-bottom: 7rem; } .about .fin h2 { font-size: min(9.6vw, 4.6rem) !important; line-height: 1.1 !important; } .fin h2 em { font-size: 1.14em; } .fn-ring { left: auto; right: -5rem; top: auto; bottom: 1.6rem; width: 13rem; } .fn-b1 { left: auto; right: 6.2rem; top: auto; bottom: 1rem; width: 4.8rem; } .fn-b2 { display: none; } .fn-l, .fn-r { width: 20rem; } .fn-l img, .fn-r img { height: 10rem; } .fn-burg { width: 30rem; }
-    .about .foot nav { gap: .4rem 0; } .about .foot nav a + a::before { margin: 0 1rem; }
 }
 @media (max-width: 379px) { .about .keys li, .about .keys li:nth-child(7) { font-size: 1.55rem; gap: .7rem; } .about .keys .bead { width: 1.6rem; height: 1.6rem; } .about .tablet b { font-size: 2.4rem; } }

@@ -16,23 +16,10 @@
         lenis = new Lenis({ lerp: 0.095, wheelMultiplier: 1, anchors: true });
     }
 
-    /* ── Sections: which are on screen, and which menu item that is ── */
+    /* ── Sections: which are on screen ── */
     const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle('live', e.isIntersecting)), { rootMargin: '80px' });
     $('[data-live]').forEach((s) => io.observe(s));
 
-    const spies = $('.nav [data-spy]').map((a) => [a, document.getElementById(a.dataset.spy)]).filter((x) => x[1]);
-    let spyOn = null;
-    const spy = () => {
-        if (!spies.length) return;
-        let best = spies[0], top = -Infinity;
-        for (const s of spies) {
-            const t = s[1].getBoundingClientRect().top;
-            if (t < innerHeight * 0.45 && t > top) { top = t; best = s; }
-        }
-        if (best[0] === spyOn) return;
-        spyOn = best[0];
-        spies.forEach(([a]) => a.classList.toggle('on', a === spyOn));
-    };
 
     /* ── Reveals ── */
     const seen = (el) => {
@@ -58,8 +45,6 @@
     }
 
     /* ── Scroll + pointer depth ── */
-    const header = document.getElementById('mainHeader');
-    const progress = document.getElementById('progress');
     const board = document.getElementById('board');
     const stage = document.getElementById('stage');
     const layers = $('[data-p], [data-m]').map((el) => ({ el, p: +el.dataset.p || 0, m: +el.dataset.m || 0, y: 0, h: 0 }));
@@ -81,9 +66,6 @@
     }
     const paint = () => {
         const y = scrollY, vh = innerHeight;
-        header.classList.toggle('stuck', y > 60);
-        progress.style.transform = `scaleX(${Math.min(1, y / Math.max(1, root.scrollHeight - vh))})`;
-        spy();
         if (still) return;
         const small = innerWidth <= 860;
         for (const l of layers) {

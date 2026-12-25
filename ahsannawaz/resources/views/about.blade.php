@@ -41,7 +41,7 @@
     ];
 @endphp
 <body class="home about">
-@include('layouts.partials.premium-header', ['active' => 'about'])
+@include('layouts.partials.header')
 
 <main id="main-content">
 
@@ -269,7 +269,7 @@
 </section>
 </main>
 
-@include('layouts.partials.premium-footer')
+@include('layouts.partials.footer')
 
 @js('js/vendor/lenis.min.js')
 @js('js/premium.js')

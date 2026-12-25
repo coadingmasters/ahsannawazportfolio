@@ -1,133 +1,23 @@
-
-
-{{-- ═══════════════════════════════════════════
-     FOOTER
-═══════════════════════════════════════════ --}}
-<footer class="site-footer">
-    <div class="f-inner">
-
-        {{-- Brand --}}
-        <div class="f-brand">
-            <a href="{{ url('/') }}" class="brand-logo" aria-label="Ahsan Nawaz — home">
-                <img class="footer-logo"
-                     src="{{ asset('images/brand/ai-footer-580.webp') }}"
-                     srcset="{{ asset('images/brand/ai-footer-290.webp') }} 290w,
-                             {{ asset('images/brand/ai-footer-580.webp') }} 580w"
-                     sizes="260px"
-                     width="260" height="46" loading="lazy" decoding="async"
-                     alt="Ahsan Nawaz — Laravel CRM and SaaS Developer">
-            </a>
-
-            <p class="f-desc">
-                Full-stack developer building Laravel applications, REST APIs and
-                WordPress sites for clients worldwide. Clean code, honest timelines,
-                support that continues after launch.
-            </p>
-
-            <div class="f-socials">
-                @include('layouts.partials.socials', ['class' => 'social-link'])
-            </div>
+{{-- The one footer of the whole site. Styles: public/css/footer.css. --}}
+@php
+    $links = [
+        'Home' => url('/'), 'Projects' => route('projects'), 'Services' => route('services'), 'Skills' => route('skills'),
+        'Blog' => route('blog'), 'About' => route('about'), 'Contact' => route('contact'),
+    ];
+    $small = ['FAQ' => route('faq'), 'Privacy' => route('privacy'), 'Terms' => route('terms'), 'Sitemap' => route('sitemap.page')];
+@endphp
+<footer class="ft">
+    <div class="ft-in">
+        <a href="{{ url('/') }}" class="ft-logo" aria-label="Ahsan Nawaz, home"><img src="{{ asset('images/brand/ai-footer-580.webp') }}" width="580" height="102" loading="lazy" decoding="async" alt="Ahsan Nawaz"></a>
+        <nav class="ft-nav" aria-label="Footer">@foreach ($links as $label => $href)<a href="{{ $href }}" @if ($href === url()->current()) aria-current="page" @endif>{{ $label }}</a>@endforeach</nav>
+        <div class="ft-social">
+            <a href="{{ config('social.linkedin') }}" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.5 9H8v11H4.500zM6.250 3.800a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM10 9h3.300v1.500c.6-1 1.8-1.8 3.5-1.8 3 0 4.2 1.8 4.2 5V20h-3.500v-5.700c0-1.6-.5-2.6-1.9-2.6-1.5 0-2.1 1.1-2.1 2.600V20H10z"/></svg></a>
+            <a href="{{ config('social.github') }}" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.500a10.5 10.5 0 0 0-3.3 20.500c.5.1.7-.2.7-.5v-2c-2.9.6-3.5-1.2-3.5-1.2-.5-1.2-1.2-1.5-1.2-1.5-1-.7.1-.7.1-.7 1 .1 1.6 1.1 1.6 1.1 1 1.6 2.5 1.2 3.1.9.1-.7.4-1.2.7-1.4-2.4-.3-4.8-1.2-4.8-5.2 0-1.2.4-2.1 1.1-2.8-.1-.3-.5-1.4.1-2.9 0 0 .9-.3 2.9 1.100a10 10 0 0 1 5.3 0c2-1.4 2.9-1.1 2.9-1.1.6 1.5.2 2.6.1 2.9.7.7 1.1 1.7 1.1 2.8 0 4-2.5 4.9-4.8 5.2.4.3.7 1 .7 1.900v2.900c0 .3.2.6.7.5A10.5 10.5 0 0 0 12 1.500z"/></svg></a>
+            <a href="{{ route('contact') }}" aria-label="Send a message"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v.6l-10 6-10-6V6a1 1 0 0 1 1-1zm-1 4 10 6 10-6v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z"/></svg></a>
         </div>
-
-        {{-- Every link here resolves to a real route; none is a "#". --}}
-        {{-- Trimmed to the pages a visitor actually goes looking for. The
-             rest are one click away on the sitemap rather than listed twice,
-             and FAQ and Contact already sit in the bottom bar. --}}
-        <nav class="f-col" aria-label="Quick links">
-            <h2 class="f-title">Quick Links</h2>
-            <ul>
-                <li><a href="{{ url('/') }}">Home</a></li>
-                <li><a href="{{ route('about') }}">About</a></li>
-                <li><a href="{{ route('services') }}">Services</a></li>
-                <li><a href="{{ route('projects') }}">Projects</a></li>
-                @if (\App\Models\Post::published()->exists())
-                    <li><a href="{{ route('blog') }}">Blog</a></li>
-                @endif
-                <li><a href="{{ route('sitemap.page') }}">All pages</a></li>
-            </ul>
-        </nav>
-
-        <nav class="f-col" aria-label="Services">
-            <h2 class="f-title">Services</h2>
-            <ul>
-                <li><a href="{{ route('contact') }}?service=laravel">Laravel Development</a></li>
-                <li><a href="{{ route('contact') }}?service=api">REST API Development</a></li>
-                <li><a href="{{ route('contact') }}?service=admin">Admin Panels</a></li>
-                <li><a href="{{ route('contact') }}?service=wordpress">WordPress &amp; WooCommerce</a></li>
-                <li><a href="{{ route('contact') }}?service=performance">Performance &amp; SEO</a></li>
-            </ul>
-        </nav>
-
-        <div class="f-col f-contact">
-            <h2 class="f-title">Get in touch</h2>
-            <ul>
-                <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v16H4z"/><path d="m4 6 8 6 8-6"/></svg>
-                    <a href="mailto:ahsannawaz.ahsanai@gmail.com">ahsannawaz.ahsanai@gmail.com</a>
-                </li>
-                <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 1 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
-                    <span>Pakistan · Working remotely</span>
-                </li>
-                <li>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
-                    <span>Replies within 24 hours</span>
-                </li>
-            </ul>
-
-            <a href="{{ route('contact') }}" class="btn-primary f-cta">
-                Start a project
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-7-7 7 7-7 7"/></svg>
-            </a>
+        <div class="ft-low">
+            <p>&copy; {{ date('Y') }} Ahsan Nawaz. All rights reserved.</p>
+            <nav aria-label="More pages">@foreach ($small as $label => $href)<a href="{{ $href }}">{{ $label }}</a>@endforeach</nav>
         </div>
-    </div>
-
-    <div class="f-bar">
-        <p>&copy; {{ date('Y') }} Ahsan Nawaz. All rights reserved.</p>
-        <p class="f-bar-links">
-            <a href="{{ route('faq') }}">FAQ</a>
-            <span aria-hidden="true">·</span>
-            <a href="{{ route('privacy') }}">Privacy Policy</a>
-            <span aria-hidden="true">·</span>
-            <a href="{{ route('terms') }}">Terms</a>
-            <span aria-hidden="true">·</span>
-            <a href="{{ route('sitemap.page') }}">Sitemap</a>
-            <span aria-hidden="true">·</span>
-            <a href="{{ route('contact') }}">Contact</a>
-        </p>
     </div>
 </footer>
-
-<script>
-function handleSubscribe() {
-    const emailInput = document.getElementById('newsletter-email');
-    const btn        = document.getElementById('subscribe-btn');
-    const label      = document.getElementById('btn-label');
-    const icon       = document.getElementById('btn-icon');
-    const formRow    = document.getElementById('newsletter-form-row');
-    const success    = document.getElementById('sub-success');
-    const email      = emailInput.value.trim();
-
-    if (!email || !email.includes('@')) {
-        emailInput.focus();
-        emailInput.style.borderColor = '#ef4444';
-        emailInput.style.boxShadow   = '0 0 0 3px rgba(239,68,68,0.15)';
-        setTimeout(() => {
-            emailInput.style.borderColor = '';
-            emailInput.style.boxShadow   = '';
-        }, 2000);
-        return;
-    }
-
-    // Loading state
-    btn.disabled = true;
-    label.textContent = 'Subscribing…';
-    icon.innerHTML = '<circle cx="12" cy="12" r="8" stroke-dasharray="50" stroke-dashoffset="0" style="animation:spin 0.8s linear infinite;transform-origin:center"/>';
-
-    setTimeout(() => {
-        btn.style.display      = 'none';
-        if (formRow) formRow.style.display = 'none';
-        success.style.display  = 'flex';
-    }, 1200);
-}
-</script>

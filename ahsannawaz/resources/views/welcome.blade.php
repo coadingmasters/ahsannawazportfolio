@@ -42,7 +42,7 @@
     $barsWide = [[30, 18], [82, 34], [48, 36], [66, 36], [54, 32], [84, 36], [80, 50], [68, 40], [100, 58]];
 @endphp
 <body class="home">
-@include('layouts.partials.premium-header', ['active' => 'home'])
+@include('layouts.partials.header')
 
 <main id="main-content">
 
@@ -277,7 +277,7 @@
 </section>
 </main>
 
-@include('layouts.partials.premium-footer')
+@include('layouts.partials.footer')
 
 @js('js/vendor/lenis.min.js')
 @js('js/premium.js')

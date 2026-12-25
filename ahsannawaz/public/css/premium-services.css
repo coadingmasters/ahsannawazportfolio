@@ -6,15 +6,6 @@
 .is-red path { fill: url(#g-red); stroke: url(#g-red); }
 .svp .hand { display: block; } .svp .hand .script { width: 100%; height: 100%; } .svp .script path { stroke-width: 6; }
 
-/* ── Header ── */
-@media (min-width: 861px) { .svp .site-header:not(.stuck) { height: 7.8rem; } }
-.svp .brand { left: 3.9rem; } .svp .brand img { width: 26.6rem; }
-.svp.contact.about .nav { left: 33.3rem; } .svp.contact.about .nav a { font-size: 1.64rem; } .svp.contact.about .nav a:nth-child(2) { left: 7.4rem; } .svp.contact.about .nav a:nth-child(3) { left: 12.9rem; } .svp.contact.about .nav a:nth-child(4) { left: 23.9rem; } .svp.contact.about .nav a:nth-child(5) { left: 32.6rem; } .svp.contact.about .nav a:nth-child(6) { left: 40.3rem; }
-.svp.contact.about .nav a.on { display: grid; width: 9.2rem; height: 3.4rem; padding: 0; color: #fff; background: linear-gradient(180deg, #a0102f, #7a0522 50%, #570317); box-shadow: 0 0 0 .12rem #e2b374, inset 0 .2rem .4rem rgba(255, 190, 190, .4), 0 .8rem 1.4rem -.4rem rgba(110, 10, 40, .55); }
-.svp.contact.about .nav a.on::after { left: 50%; right: auto; bottom: -.95rem; width: .8rem; height: .8rem; margin-left: -.4rem; border-radius: 50%; background: radial-gradient(circle at 36% 30%, #ffe0a6, #c47926); box-shadow: 0 .1rem .3rem rgba(120, 65, 25, .4); }
-.svp .nav a:last-child::after { transform: none; }
-.svp .hire { right: 4.1rem; width: 12.5rem; height: 3.6rem; font-size: 1.64rem; }
-
 /* ── Hero ── */
 .sh { height: 74rem; background: radial-gradient(52rem 46rem at 74% 44%, #fce3ca 0, transparent 72%), linear-gradient(180deg, #fdf4ec, #fdf0e6 60%, #fdf2e9); }
 .sh .hero-copy { left: 6.4rem; top: 14.7rem; z-index: 6; } .nb { white-space: nowrap; }
@@ -127,9 +118,6 @@
 .sl .la-plane { left: 36.6rem; top: 21.3rem; width: 5rem; } .sl .tr-4 { left: 28.6rem; top: 24rem; width: 9.4rem; } .sl .la-plane2 { left: 90rem; top: 5.2rem; width: 9.8rem; } .sl .la-b1 { left: 88.8rem; top: 18rem; width: 8.2rem; } .sl .la-b2 { left: 85.4rem; top: 23.4rem; width: 2.1rem; z-index: 5; }
 .sl .sp-5 { left: calc(50% + 2rem); top: 9rem; } .sl .sp-6 { left: calc(50% + 45rem); top: 14.4rem; } .sl .sp-7 { left: calc(50% - 3rem); top: 23rem; }
 
-/* ── Footer ── */
-.svp.contact .foot { height: 9rem; } .svp.contact .foot-logo { left: 2.8rem; top: .5rem; width: 22.4rem; } .svp.contact.about .foot nav { left: 32rem; top: 1.9rem; font-size: 1.54rem; } .svp.contact .foot nav a + a::before { visibility: hidden; margin: 0 1.05rem; } .svp.contact .social { right: 4rem; top: 1.2rem; gap: 1.6rem; } .svp.contact .social a { width: 3.5rem; height: 3.5rem; } .svp.contact .social svg { width: 2.1rem; } .svp.contact .copy { left: 2.8rem; right: 2.8rem; top: 6.3rem; padding-top: .5rem; font-size: 1.36rem; }
-
 /* ══════════ MOTION ══════════ */
 .js .svp .stop-dot { animation: none; } .js .svp .hero .stop-dot { animation: dot .8s 1.6s var(--ease) both; } .js .svp [data-r] .stop-dot { transform: scale(0); } .js .svp [data-r].seen .stop-dot { transform: none; transition: transform .8s 1.5s var(--ease); }
 .js .lip { clip-path: inset(0 100% 0 0); } .js .seen .lip { clip-path: inset(0); transition: clip-path 1.5s calc(var(--i) * 95ms + .4s) var(--ease); }
@@ -148,8 +136,7 @@
 
 /* ══════════ PHONES AND SMALL TABLETS ══════════ */
 @media (max-width: 860px) {
-    .sh, .show, .team, .proof, .sl, .svp.contact .foot { height: auto; }
-    .svp .brand { left: 2rem; } .svp .brand img { width: 21.5rem; } .svp .hire { display: none; }
+    .sh, .show, .team, .proof, .sl { height: auto; }
     .sh .hero-copy { left: 0; top: 0; width: 100%; padding-top: 9.4rem; } .sh .pill { font-size: 1.5rem; } .sh-1 { font-size: min(15.4vw, 8rem); line-height: .96; margin-right: 0; } .sh-3 { width: min(80vw, 41.4rem); height: min(16.8vw, 8.7rem); margin: .4rem 0 0 -.3rem; } .sh-3 .stop-dot { left: 100%; top: 70%; width: 1rem; height: 1rem; } .about .sh h1 .swoosh { width: min(72vw, 35rem); height: 1.8rem; }
     .sh .lead { margin-left: 0; font-size: 1.72rem; line-height: 1.5; } .sh .cta { gap: 1.2rem; } .sh .cta .btn { height: 4.9rem; } .sh .cta .btn-line { width: 17rem; } .sh .big { width: 19.4rem; } .sh .ticks { font-size: 1.44rem; } .sh .stage { height: 71em; margin-top: -3em; } .sh .ah-waves { bottom: -9rem; z-index: 2; } .hero .over { display: none; }
     .offer { padding: 5rem 0 8rem; } .svp.contact .head h2, .svp.contact .team .head h2 { font-size: min(12.4vw, 6rem); line-height: 1; } .offer .hand { height: 7rem; width: 21rem; margin-top: .6rem; } .offer .stop-dot { left: 21.4rem; top: 4.2rem; } .contact.svp .eyebrow, .about.contact.svp .team .eyebrow, .about.contact.svp .proof .eyebrow, .about.contact.svp .sk .eyebrow, .about.contact.svp .show .eyebrow { font-size: 1.6rem; } .svp .sub { font-size: 1.64rem; line-height: 1.5; text-wrap: balance; }
@@ -164,6 +151,5 @@
     .proof { padding-bottom: 5rem; } .proof .head { padding-top: 4rem; } .svp.contact .proof .head h2 { font-size: min(10.4vw, 4.6rem); line-height: 1; } .proof .hand { width: min(70vw, 29.4rem); height: min(9.8vw, 3.9rem); margin-top: .7rem; } .goods { position: static; width: 100%; grid-template-columns: 1fr 1fr; gap: 1.8rem 1.4rem; margin-top: 3rem; } .good { height: auto; min-height: 16.4rem; padding: .6rem .8rem 1.6rem; } .good b { font-size: 2.2rem; } .good span { font-size: 1.36rem; line-height: 1.3; } .pf-b { display: none; }
     .know.sk { padding-bottom: 8rem; } .know.sk .head { height: auto; padding: 4rem 0 2.6rem; } .svp.contact .sk .head h2 { font-size: min(11vw, 5rem); line-height: 1; } .sk .hand { width: min(38vw, 16.4rem); height: min(12.4vw, 5.3rem); margin-top: max(-.8rem, -1.6vw); } .sk .sub { margin-top: .8rem; } .sk .qas { width: 100%; margin: 0; gap: 1.2rem; } .sk .qa button { min-height: 6rem; padding: .9rem 1.2rem; gap: 1.2rem; font-size: 1.62rem; } .sk .ans p { padding: 0 1.6rem 1.8rem; }
     .sl { padding: 7.4rem 0 4rem; } .sl .last-t { left: 0; top: 0; } .svp.contact .sl h2 { font-size: min(11.4vw, 4.8rem); line-height: 1.05; } .sl .hand { width: min(80vw, 33rem); height: min(11.2vw, 4.6rem); margin-top: .5rem; } .sl .stop-dot { left: 101%; top: 66%; } .svp .sl .swoosh { margin-left: 1rem; } .sl .say-it { font-size: 1.68rem; line-height: 1.5; margin: 1.4rem 0 1.8rem; } .sl .big { height: 5.2rem; width: 21rem; font-size: 2rem; } .sl .la-coin { left: auto; top: auto; margin-top: 5rem; width: 18rem; height: 18rem; } .contact .sl .la-coin .coin5 img { width: 13.6rem; } .sl .la-plane { display: none; } .sl .la-plane2 { left: auto; right: .4rem; top: auto; bottom: 13rem; width: 7rem; } .sl .la-b1 { left: auto; right: 1rem; top: auto; bottom: 0; width: 5rem; } .sl .halo2 { left: 50%; top: auto; bottom: -3rem; } .sl .la-fall { left: auto; top: auto; bottom: 14rem; } .sl .la-river { left: auto; top: auto; }
-    .svp.contact .foot-logo { width: 24rem; } .svp.contact .foot nav { gap: .4rem 1.9rem; } .svp.contact .foot nav a + a::before { display: none; } .svp.contact .social a { width: 4.4rem; height: 4.4rem; } .svp.contact .social svg { width: 2.4rem; }
 }
 @media (max-width: 379px) { .sh .cta { flex-direction: column; align-items: flex-start; } .sh .ticks { font-size: 1.28rem; } .good span { font-size: 1.24rem; } .tabs button, .tb-1 button { padding: 0 1.1rem; font-size: 1.4rem; } .scr .ui { font-size: 1.12rem; } .dots button { padding: 0 .25rem; } }

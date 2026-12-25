@@ -25,7 +25,7 @@ import { join } from 'node:path';
 // — so the extractor now refuses anything that does not look like the site.
 const BASE = process.argv[2] || 'http://127.0.0.1:8321';
 const OUT = 'public/dist/css';
-const CHROME = '/usr/bin/google-chrome';
+const CHROME = process.env.CHROME || '/usr/bin/google-chrome';
 
 const PAGES = {
   // The pages with the 3D design are left out: their one stylesheet simply loads first.
@@ -167,7 +167,7 @@ for (const [name, path] of Object.entries(PAGES)) {
   await page.goto(BASE + path, { waitUntil: 'networkidle2', timeout: 60000 });
   reference[name] = await page.evaluate(() => {
     const m = document.querySelector('#main-content');
-    const h = document.querySelector('.site-header');
+    const h = document.querySelector('#siteHeader');
     return {
       mainTop: m ? Math.round(m.getBoundingClientRect().top) : -1,
       headerH: h ? Math.round(h.getBoundingClientRect().height) : -1,
@@ -186,7 +186,7 @@ for (const [name, path] of Object.entries(PAGES)) {
     // Guard: if this is not the real page (bot check, error page, a redirect),
     // bail loudly rather than write nonsense over good critical CSS.
     const looksRight = await page.evaluate(
-      () => !!document.querySelector('.site-header .brand') && !!document.querySelector('main#main-content')
+      () => !!document.querySelector('#siteHeader .hd-logo') && !!document.querySelector('main#main-content')
     );
     if (!looksRight) {
       const title = await page.title();
@@ -245,7 +245,7 @@ for (const [name, path] of Object.entries(PAGES)) {
   await page.goto(BASE + path, { waitUntil: 'domcontentloaded', timeout: 60000 });
   const probe = () => {
     const m = document.querySelector('#main-content');
-    const h = document.querySelector('.site-header');
+    const h = document.querySelector('#siteHeader');
     return {
       mainTop: m ? Math.round(m.getBoundingClientRect().top) : -1,
       headerH: h ? Math.round(h.getBoundingClientRect().height) : -1,

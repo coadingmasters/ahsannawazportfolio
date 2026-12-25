@@ -14,13 +14,6 @@
 
 .contact h2, .contact h3, .contact .send, .contact .last .big, .contact legend, .qa button { word-spacing: .07em; }
 
-/* ── Header ── */
-@media (min-width: 861px) { .contact .site-header:not(.stuck) { height: 9.1rem; } }
-.contact .brand { left: 2.7rem; } .contact .brand img { width: 23.9rem; }
-.contact.about .nav { left: 32.8rem; } .contact.about .nav a { font-size: 1.72rem; } .contact.about .nav a:nth-child(2) { left: 7.7rem; } .contact.about .nav a:nth-child(3) { left: 14.9rem; } .contact.about .nav a:nth-child(4) { left: 24.5rem; } .contact.about .nav a:nth-child(5) { left: 33.6rem; } .contact.about .nav a:nth-child(6) { left: 41.6rem; }
-.contact.about .nav a.on { width: auto; height: auto; display: block; color: var(--ink); background: none; box-shadow: none; padding: .8rem 0; } .contact.about .nav a.on::after { display: block; left: -.3rem; right: -.4rem; bottom: -.35rem; height: .28rem; }
-.contact .hire { right: 2.4rem; width: 13.1rem; height: 4.2rem; font-size: 1.72rem; gap: 1.1rem; padding: 0; } .contact .hire .coin { width: auto; height: auto; color: inherit; background: none; } .contact .hire .arr { width: 1.6rem; }
-
 /* ── Hero ── */
 .kh { height: 86rem; } .kh .hero-copy { left: 5.3rem; top: 17.6rem; }
 .kh .pill { height: 3.7rem; padding: 0 1.2rem; gap: 1.1rem; font-size: 2.02rem; letter-spacing: .1em; margin-left: 0; } .kh .pill .star { width: 1.7rem; height: 1.7rem; } .kh .pill .star:last-child { margin-left: -.2em; }
@@ -159,9 +152,6 @@
 .la-plane { left: 45.3rem; top: 23.3rem; width: 16.3rem; } .tr-4 { left: 41.4rem; top: 36.2rem; width: 9.4rem; stroke: #e9ad5e; } 
 .la-coin { left: 76.2rem; top: 10.3rem; width: 22.3rem; height: 22.3rem; perspective: 120rem; } .coin5 { position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; background: radial-gradient(circle at 62% 18%, #ae1237, #68041b 50%, #36010d); box-shadow: inset 0 0 0 .25rem #7a3e0f, inset 0 0 0 .95rem #f3c181, inset 0 0 0 1.2rem #a55f23, inset 0 0 0 2.1rem #540115, inset 0 0 0 2.35rem #f0b771, inset 0 0 3rem 2.5rem rgba(60, 0, 15, .5), 0 0 0 .15rem #ffe9b8, 0 0 5rem 1.2rem rgba(255, 170, 80, .55), 0 0 1.5rem .3rem rgba(255, 220, 150, .8); } .contact .la-coin .coin5 img { width: 17rem; } .coin5::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: conic-gradient(from 20deg, transparent 84%, rgba(255, 252, 235, .95) 95%, transparent); -webkit-mask: radial-gradient(closest-side, transparent 89%, #000 90%); mask: radial-gradient(closest-side, transparent 89%, #000 90%); animation: spin 8s linear infinite; }
 
-/* ── Footer ── */
-.contact .foot { height: 13.8rem; } .contact .foot-logo { left: 2.3rem; top: 1.5rem; width: 24.8rem; } .contact.about .foot nav { left: 32.9rem; top: 3.5rem; font-size: 1.66rem; } .contact .social { right: 3.6rem; top: 2.4rem; gap: 1.5rem; } .contact .social a { width: 4.2rem; height: 4.2rem; } .contact .social svg { width: 2.6rem; } .contact .copy { left: 2.3rem; right: 2.6rem; top: 9rem; padding-top: 1.2rem; font-size: 1.56rem; }
-
 /* ── Message after sending ── */
 .pop-backdrop[hidden] { display: none; } .pop-backdrop { position: fixed; inset: 0; z-index: 5000; display: grid; place-items: center; padding: 2rem; background: rgba(38, 10, 18, .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); opacity: 0; transition: opacity .4s; } .pop-backdrop.open { opacity: 1; }
 .pop { position: relative; width: 100%; max-width: 46rem; padding: 4.2rem 3.4rem 3.2rem; text-align: center; overflow: hidden; border-radius: 2.8rem; background: var(--cream-t); border: .2rem solid #dca465; box-shadow: inset 0 0 0 .3rem #ffefe3, 0 .5rem 0 #b97838, 0 4rem 6rem -1rem rgba(30, 0, 10, .6); transform: translateY(5rem) scale(.88); transition: transform .8s var(--ease); } .open .pop { transform: none; }
@@ -191,8 +181,7 @@
 /* ══════════ PHONES AND SMALL TABLETS ══════════ */
 @media (max-width: 860px) {
     .wide-only { display: none; }
-    .contact .brand { left: 2rem; } .contact .brand img { width: 21.5rem; } .contact .hire { display: none; }
-    .kh, .then, .last, .contact .foot { height: auto; }
+    .kh, .then, .last { height: auto; }
     .kh .hero-copy { left: 0; top: 0; padding-top: 9.6rem; } .kh .pill { font-size: 1.6rem; height: 3.5rem; } .kh-1, .kh-2 { font-size: min(18.8vw, 9.9rem); line-height: .94; margin-right: 0; } .kh-3 { width: min(76vw, 38.6rem); height: min(30.7vw, 15.6rem); margin: -1.6rem 0 0 -.6rem; } .kh-3 .script { width: 100%; height: 100%; } .kh-3 .stop-dot { left: 97.5%; top: 55%; width: 1.4rem; height: 1.4rem; } .contact .kh h1 .swoosh { width: min(74vw, 37rem); height: 2.8rem; margin-top: -2.8rem; }
     .kh .lead { margin-left: 0; font-size: 1.76rem; line-height: 1.55; } .free { margin-left: 0; font-size: 1.8rem; } .kh .ticks { margin-left: 0; font-size: 1.46rem; gap: 1.2rem 2.6rem; } .kh .ticks svg { width: 2.2rem; height: 2.2rem; } .kh .ticks li { gap: .7rem; }
     .kh .stage { height: 90em; margin-top: -4em; } .kh .ah-waves { bottom: -4rem; }

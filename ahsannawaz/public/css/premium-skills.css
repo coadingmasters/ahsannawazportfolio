@@ -3,12 +3,6 @@
    a 1024px-wide drawing where 1rem = 10px.
 ============================================================ */
 
-/* ── Header ── */
-@media (min-width: 861px) { .skp .site-header:not(.stuck) { height: 8.2rem; } }
-.skp .brand { left: 2.9rem; }
-.svp.skp.contact.about .nav { left: 32.5rem; } .svp.skp.contact.about .nav a:nth-child(2) { left: 7.6rem; } .svp.skp.contact.about .nav a:nth-child(3) { left: 14.7rem; } .svp.skp.contact.about .nav a:nth-child(4) { left: 23.2rem; } .svp.skp.contact.about .nav a:nth-child(5) { left: 33rem; } .svp.skp.contact.about .nav a:nth-child(6) { left: 40.4rem; } .svp.skp.contact.about .nav a.on { width: 7.3rem; }
-.skp .hire { right: 3.4rem; width: 12.2rem; height: 3.7rem; }
-
 /* ── Hero ── */
 .qh { height: 74.5rem; } .qh .hero-copy { left: 5.6rem; top: 15.5rem; } .qh .pill { height: 3.3rem; font-size: 1.9rem; }
 .contact .qh h1 { margin-top: 2.6rem; } .qh-1 { font-size: 10.2rem; line-height: 8.9rem; margin-right: -4rem; } @media (min-width: 861px) { .qh .qh-2 { margin-top: -2.8rem !important; } } .qh-2 { font-size: 7.4rem; line-height: 6.6rem; margin-right: -4rem; padding-left: .6rem !important; } .qh-1 > span, .qh-2 > span { width: max-content; scale: .885 1; transform-origin: 0 50%; }
@@ -93,7 +87,6 @@
 .qe .last-t { position: relative; left: 0; top: 0; padding-top: 5.6rem; } .about.contact.svp .qe .eyebrow { display: block; font-size: 1.62rem; color: #ecb96f; } .svp.contact .qe h2 { font-size: 4.2rem; line-height: 1; margin-top: 1.1rem; } .qe .w-build { width: 17.8rem; height: 4.6rem; --up: -.9rem; } .qe .w-build path { stroke-width: 10; } .qe .say-it { font-size: 1.62rem; line-height: 2.15rem; margin: -.1rem 0 1.1rem; } .qe .big { width: 21rem; height: 4.2rem; font-size: 1.92rem; }
 .qe-l { left: calc(50% - 62rem); bottom: -2rem; width: 48rem; } .qe-l img, .qe-r img { height: 18rem; } .qe-r { left: calc(50% + 14rem); bottom: -2rem; width: 48rem; } .qe-l img { transform: scaleX(-1); } .qe-b1 { left: 3.6rem; top: 13.4rem; width: 6.6rem; } .qe-b2 { left: 10.4rem; top: 18rem; width: 4.4rem; } .qe-b3 { left: 93.4rem; top: 13.6rem; width: 5.6rem; } .qe-b4 { left: 91.2rem; top: 18rem; width: 2.6rem; } .qe-b5 { left: 88.8rem; top: 18.8rem; width: 2rem; }
 .qe .sp-5 { left: calc(50% - 48.6rem); top: 9rem; width: 3rem; height: 3rem; } .qe .sp-6 { left: calc(50% + 30rem); top: 11.6rem; } .qe .sp-7 { left: calc(50% + 35.4rem); top: 8.2rem; }
-.svp.skp.contact .foot { height: 11.4rem; } .svp.skp.contact .foot-logo { left: 2rem; top: 1rem; } .svp.skp.contact.about .foot nav { left: 31rem; top: 2.6rem; } .svp.skp.contact .social { right: 2.4rem; top: 1.8rem; } .svp.skp.contact .copy { top: 7.5rem; left: 1.4rem; right: 1.4rem; padding-top: .9rem; } .foot nav a[aria-current] { position: relative; } .skp .foot nav a[aria-current]::after { content: ''; position: absolute; left: 2.1rem; right: 0; bottom: -.5rem; height: .16rem; background: #ecb96f; }
 
 /* ══════════ MOTION ══════════ */
 .js .loop path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: loop-d 1.6s 1.5s var(--ease) forwards; } @keyframes loop-d { to { stroke-dashoffset: 0; } }
@@ -105,7 +98,7 @@
 
 /* ══════════ PHONES AND SMALL TABLETS ══════════ */
 @media (max-width: 860px) {
-    .qh, .belt, .act, .whole, .gain, .made-in, .qe, .svp.skp.contact .foot { height: auto; }
+    .qh, .belt, .act, .whole, .gain, .made-in, .qe { height: auto; }
     .qh .hero-copy { left: 0; top: 0; } .qh-1 { font-size: min(20.6vw, 10.4rem); line-height: .92; } .qh-2 { font-size: min(15.6vw, 7.6rem); line-height: .96; padding-left: .2rem !important; } .qh-3 { width: min(80vw, 39.6rem); height: min(27vw, 13.4rem); margin: -1.4rem 0 0 -.4rem; } .qh-3 .stop-dot { left: 98.5%; top: 55%; } .loop { left: 58%; top: -1.6rem; width: 38%; } .about .qh h1 .swoosh { width: min(70vw, 34rem); margin-top: -1.8rem; } .qh .stage { height: 76em; } .qs-1, .qs-2 { display: none; } .qh .ah-waves { bottom: -7rem; }
     .belt { margin-top: -1rem; padding: 7.4rem 0 6.4rem; } .belt .wrap { height: auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem 1rem; } .orn.low { display: none; } .orn { left: 2rem; right: 2rem; top: -2.4rem; } .keysr, .kr-1 { display: contents; } .keysr li, .kr-1 li { height: 10.4rem; } .keysr img, .kr-1 img { width: 7.4rem; } .keysr b, .kr-1 b { font-size: 1.46rem; }
     .svp.contact .flat h2, .svp.contact .core .head h2 { flex-wrap: wrap; font-size: min(12vw, 5.6rem); gap: .4rem 1rem; } .svp .flat .hand { --up: 0; } .core { padding-top: 4rem; } .contact .qh h1 .qh-2 { margin-top: 0; } .contact .qh h1 { margin-top: 1.8rem; } .act .sub, .whole .sub, .gain .sub, .skp .sk .sub { margin-top: 1rem; } .svp.contact.skp .sk .head h2 { margin-top: 1rem; } .qh .hero-grid { z-index: auto; } .core .w-best { width: min(26vw, 11.8rem); height: min(13.4vw, 6rem); } .core .w-best .stop-dot { left: 103%; top: 70%; } .about.svp .core .head .swoosh { width: 72%; margin-top: .4rem; } .core .sub { margin-top: 1rem; }
@@ -116,7 +109,7 @@
     .gain { padding: 1rem 0 5rem; } .gain .head { padding-top: 3rem; } .gain .w-prob, .made-in .w-prod { width: min(66vw, 27rem); height: min(12.2vw, 5rem); } .gains { position: static; width: 100%; grid-template-columns: minmax(0, 36rem); justify-content: center; gap: 2.2rem; margin-top: 3rem; } .gain-c { height: auto; padding: .6rem 1.8rem 2.4rem; } .svp .gain-c h3 { font-size: 2.2rem; } .gain-c p { font-size: 1.6rem; line-height: 1.5; max-width: 30rem; }
     .made-in { padding-bottom: 4rem; } .made-in .goods { width: 100%; grid-template-columns: 1fr 1fr; } .made-in .good { height: 21.6rem; } .made-in .good img { width: 10.6rem; } .made-in .good b { font-size: 2.1rem; } .made-in .good > span { font-size: 1.32rem; }
     .skp .know.sk { padding-bottom: 9rem; } .skp .know.sk .head { height: auto; } .svp.contact .sk .w-ask { width: min(72vw, 28rem); height: min(14.6vw, 5.8rem); } .skp .sk .w-ask .stop-dot { left: 101.5%; top: 62%; } .skp .sk .qas { width: 100%; margin: 0; gap: 1.2rem; } .skp .sk .qa button { min-height: 5.8rem; padding: .8rem 1.2rem; font-size: 1.62rem; }
-    .qe { padding: 7rem 0 8rem; } .qe .last-t { padding-top: 0; } .qe .last-t { text-align: center; } .svp.contact .qe h2 { font-size: min(11.4vw, 5rem); } .qe .w-build { width: min(48vw, 20rem); height: min(12.4vw, 5.2rem); } .qe .say-it { font-size: 1.68rem; line-height: 1.5; margin: 1.4rem 0 2rem; } .qe .big { height: 5.2rem; } .qe-l, .qe-r { width: 34rem; } .qe-l { left: -10rem; } .qe-r { left: auto; right: -10rem; } .qe-b1 { left: 0; top: auto; bottom: -5rem; width: 5rem; } .qe-b2 { left: 5rem; top: auto; bottom: -6rem; width: 3.2rem; } .qe-b3 { left: auto; right: 0; top: auto; bottom: -5rem; width: 4.6rem; } .qe-b4, .qe-b5 { display: none; } .skp .foot nav a[aria-current]::after { left: 0; bottom: .2rem; }
+    .qe { padding: 7rem 0 8rem; } .qe .last-t { padding-top: 0; } .qe .last-t { text-align: center; } .svp.contact .qe h2 { font-size: min(11.4vw, 5rem); } .qe .w-build { width: min(48vw, 20rem); height: min(12.4vw, 5.2rem); } .qe .say-it { font-size: 1.68rem; line-height: 1.5; margin: 1.4rem 0 2rem; } .qe .big { height: 5.2rem; } .qe-l, .qe-r { width: 34rem; } .qe-l { left: -10rem; } .qe-r { left: auto; right: -10rem; } .qe-b1 { left: 0; top: auto; bottom: -5rem; width: 5rem; } .qe-b2 { left: 5rem; top: auto; bottom: -6rem; width: 3.2rem; } .qe-b3 { left: auto; right: 0; top: auto; bottom: -5rem; width: 4.6rem; } .qe-b4, .qe-b5 { display: none; }
 }
 @media (min-width: 560px) and (max-width: 860px) { .belt .wrap { grid-template-columns: repeat(6, 1fr); } }
 @media (max-width: 379px) { .svp .gain-c h3 { font-size: 2rem; } .act .dots button { padding: 0 .3rem; } .made-in .good > span { font-size: 1.2rem; } .keysr b, .kr-1 b { font-size: 1.3rem; } }

@@ -56,7 +56,7 @@
     ];
 @endphp
 <body class="home about contact">
-@include('layouts.partials.premium-header', ['active' => 'contact'])
+@include('layouts.partials.header')
 <svg width="0" height="0" class="defs" aria-hidden="true"><defs>
     <linearGradient id="g-burg" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#b30f32"/><stop offset=".5" stop-color="#8c0b2c"/><stop offset="1" stop-color="#5a0721"/></linearGradient>
     <linearGradient id="g-pen" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe3a6"/><stop offset=".55" stop-color="#e2a552"/><stop offset="1" stop-color="#b97a30"/></linearGradient>
@@ -281,7 +281,7 @@
 </main>
 
 @include('layouts.partials.popup')
-@include('layouts.partials.premium-footer')
+@include('layouts.partials.footer')
 
 @js('js/vendor/lenis.min.js')
 @js('js/premium.js')

@@ -1,0 +1,14 @@
+/* The pages without the 3D design (blog, FAQ, legal, sitemap): colours that fit
+   the shared header and footer, and room for the fixed header. Loaded after
+   theme.css, so the admin area, which shares theme.css, keeps its own colours. */
+:root {
+    --bg: #fdf6ee; --surface: #fffdfa; --surface-2: #fbeedf; --surface-3: #f3dfc8; --border: #f0dcc4; --border-strong: #dfc09a;
+    --text: #17110f; --text-2: #4d3f38; --text-3: #6f5d53;
+    --accent: #8c0b2c; --accent-strong: #6b0f2b; --accent-hover: #7a0522; --accent-deep: #2c0511; --accent-soft: #fdeee4; --accent-line: rgba(140, 11, 44, .2); --accent-glow: rgba(140, 11, 44, .14);
+    /* names older rules still use */
+    --bg-dark: var(--bg); --bg-card: var(--surface); --orange: var(--accent); --orange-light: var(--accent-hover); --orange-dim: rgba(140, 11, 44, .1); --text-white: var(--text); --text-muted: var(--text-3);
+    --header-h: calc(6.8 * var(--u));
+}
+html { scroll-padding-top: calc(9 * var(--u)); }
+body { padding-top: calc(8 * var(--u)); background: var(--bg); color: var(--text); font-family: 'DM Sans', system-ui, -apple-system, sans-serif; }
+@media (max-width: 860px) { :root { --header-h: 66px; } body { padding-top: 66px; } }
