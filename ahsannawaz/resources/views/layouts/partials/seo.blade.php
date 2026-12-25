@@ -8,13 +8,17 @@
          'keywords'    => 'optional, extra, terms',
          'image'       => asset('images/og.jpg'),  // optional social preview
          'type'        => 'website',               // or 'profile' / 'article'
+         'crumbs'      => [['Projects', $url]],    // optional levels between Home and this page
+         'page'        => 'CollectionPage',        // optional schema.org type of the page itself
+         'faqs'        => [[$question, $answer]],  // the questions a visitor can read on this page
+         'schema'      => [[...]],                 // optional extra schema.org items
      ])
 ============================================ --}}
 
 @php
     $titleFull = $titleFull ?? null;
     $brand    = 'Ahsan Nawaz';
-    $tagline  = 'Full-Stack Web Developer';
+    $tagline  = 'Laravel CRM & SaaS Developer';
     $siteName = $brand . ' — ' . $tagline;
 
     // A page can pass `titleFull` to lead with the words people search for:
@@ -23,11 +27,11 @@
     // these under ~60 characters or Google truncates them.
     $pageTitle = $titleFull
         ?: (isset($title) && $title !== ''
-            ? $title . ' | ' . $brand . ' — Web Developer'
-            : $brand . ' — Laravel, React & WordPress Developer');
+            ? $title . ' | ' . $brand . ' — '.$tagline
+            : $brand . ' — ' . $tagline);
 
     // Search engines truncate around 160 characters, so keep the useful part first.
-    $desc = trim($description ?? 'Ahsan Nawaz is a full-stack web developer from Pakistan building fast, secure and search-friendly websites with Laravel, PHP, React JS and WordPress.');
+    $desc = trim($description ?? 'Ahsan Nawaz builds custom Laravel CRM and SaaS systems for agencies and founders: clean code, secure data and a clear process from first call to launch.');
 
     $canonical = url()->current();
     $ogImage   = $image ?? asset('images/ahsannawaz.webp');
@@ -71,53 +75,52 @@
 <meta name="twitter:description" content="{{ $desc }}">
 <meta name="twitter:image" content="{{ $ogImage }}">
 
-{{-- Structured data. The Person graph is what lets Google show a knowledge
-     panel and connect the profiles below to this site. --}}
+{{-- Structured data: one connected graph, so search engines see who made the
+     site, which page this is, where it sits and what it answers. --}}
+@php
+    $me = url('/').'#person';
+    $site = url('/').'#website';
+    $here = $canonical.'#page';
+    $trail = isset($title) && $title !== '' ? [['Home', url('/')], ...($crumbs ?? []), [$title, $canonical]] : [];
+    $graph = array_values(array_filter([
+        array_filter([
+            '@type' => 'Person',
+            '@id' => $me,
+            'name' => $brand,
+            'url' => url('/'),
+            'image' => asset('images/ahsannawaz.webp'),
+            'jobTitle' => $tagline,
+            'description' => 'Laravel developer from Pakistan who builds custom CRM and SaaS systems, REST APIs and email platforms for agencies and founders.',
+            'nationality' => 'Pakistani',
+            'address' => ['@type' => 'PostalAddress', 'addressCountry' => 'PK'],
+            'knowsAbout' => ['Laravel', 'PHP', 'CRM development', 'SaaS architecture', 'REST API development', 'Email deliverability', 'MySQL', 'PostgreSQL', 'Redis', 'React', 'Vue.js', 'Stripe', 'Linux servers'],
+            'sameAs' => array_values(array_filter([
+                $social['github'] ?? null, $social['linkedin'] ?? null, $social['facebook'] ?? null, $social['fiverr'] ?? null, $social['upwork'] ?? null,
+            ])),
+        ]),
+        ['@type' => 'WebSite', '@id' => $site, 'name' => $siteName, 'alternateName' => $brand, 'url' => url('/'), 'inLanguage' => 'en', 'publisher' => ['@id' => $me]],
+        array_filter([
+            '@type' => $page ?? ($ogType === 'profile' ? 'ProfilePage' : 'WebPage'),
+            '@id' => $here,
+            'url' => $canonical,
+            'name' => $pageTitle,
+            'description' => $desc,
+            'inLanguage' => 'en',
+            'isPartOf' => ['@id' => $site],
+            'mainEntity' => $ogType === 'profile' ? ['@id' => $me] : null,
+            'about' => $trail ? null : ['@id' => $me],
+            'breadcrumb' => $trail ? ['@id' => $canonical.'#crumbs'] : null,
+        ]),
+        // The trail under a result: Home › Projects › Harboify
+        $trail ? ['@type' => 'BreadcrumbList', '@id' => $canonical.'#crumbs', 'itemListElement' => array_map(
+            fn ($c, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'name' => $c[0], 'item' => $c[1]], $trail, array_keys($trail)
+        )] : null,
+        empty($faqs) ? null : ['@type' => 'FAQPage', '@id' => $canonical.'#faq', 'mainEntity' => array_map(
+            fn ($f) => ['@type' => 'Question', 'name' => strip_tags($f[0]), 'acceptedAnswer' => ['@type' => 'Answer', 'text' => strip_tags($f[1])]], array_values($faqs)
+        )],
+        ...($schema ?? []),
+    ]));
+@endphp
 <script type="application/ld+json">
-{!! json_encode(array_filter([
-    $ctx => 'https://schema.org',
-    '@type' => 'Person',
-    'name' => $brand,
-    'url' => url('/'),
-    'image' => $ogImage,
-    'jobTitle' => $tagline,
-    'description' => $desc,
-    'nationality' => 'Pakistani',
-    'address' => ['@type' => 'PostalAddress', 'addressCountry' => 'PK'],
-    'knowsAbout' => [
-        'Laravel', 'PHP', 'React JS', 'WordPress', 'MySQL',
-        'REST API development', 'WooCommerce', 'Tailwind CSS', 'JavaScript',
-    ],
-    'sameAs' => array_values(array_filter([
-        $social['github'] ?? null,
-        $social['linkedin'] ?? null,
-        $social['facebook'] ?? null,
-        $social['fiverr'] ?? null,
-        $social['upwork'] ?? null,
-    ])),
-]), JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+{!! json_encode([$ctx => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
 </script>
-
-<script type="application/ld+json">
-{!! json_encode([
-    $ctx => 'https://schema.org',
-    '@type' => 'WebSite',
-    'name' => $siteName,
-    'url' => url('/'),
-    'inLanguage' => 'en',
-], JSON_UNESCAPED_SLASHES) !!}
-</script>
-
-{{-- Breadcrumbs on inner pages, so results show Home › Projects --}}
-@isset($title)
-<script type="application/ld+json">
-{!! json_encode([
-    $ctx => 'https://schema.org',
-    '@type' => 'BreadcrumbList',
-    'itemListElement' => [
-        ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => url('/')],
-        ['@type' => 'ListItem', 'position' => 2, 'name' => $title, 'item' => $canonical],
-    ],
-], JSON_UNESCAPED_SLASHES) !!}
-</script>
-@endisset

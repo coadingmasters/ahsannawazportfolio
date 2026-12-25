@@ -1,4 +1,4 @@
-/* The 3D wheel of example screens on the Services and Skills pages.
+/* The 3D wheel of screens on the Services, Skills and project pages.
    data-step, -depth, -turn and -dim on #reel shape it, data-start picks
    the screen that comes first. `at` is where the wheel
    stands (0 = first screen in front) and may be any number while it turns.
@@ -16,13 +16,16 @@
     const spots = $('.spot');
     const note = reel.querySelector('.note');
     const N = shots.length;
+    // With few screens the ones at the back fade out earlier, so none jumps.
+    const FAR = Math.min(1.9, N / 2), FADE = N < 4 ? 2.5 : 1.6;
+    if (N < 2) reel.classList.add('single');
     const STAY = 6000;
     const set = (k, d) => parseFloat(reel.dataset[k] ?? d);
     const STEP = set('step', 56), DEPTH = set('depth', 19), TURN = set('turn', 29), DIM = set('dim', .2);
     const round = (n) => ((n % N) + N) % N;
 
     let at = set('start', 0), goal = at, now = -1, raf = 0, last = 0;
-    let stopped = still, over = false, focused = false, shown = false, timer = 0;
+    let stopped = still || N < 2, over = false, focused = false, shown = false, timer = 0;
 
     /* ── Placing every screen on the wheel ── */
     const place = () => {
@@ -32,12 +35,12 @@
             let d = round(i - at);
             if (d > N / 2) d -= N;
             const a = Math.abs(d), s = Math.sign(d), n = Math.min(a, 1), far = Math.max(0, a - 1);
-            const off = a > 1.9;
+            const off = a > FAR;
             el.style.visibility = off ? 'hidden' : '';
             if (off) return;
             el.style.transform = `translate3d(${(s * (n * step + far * 26)).toFixed(3)}%,0,${(-n * DEPTH - far * 24).toFixed(2)}rem) rotateY(${(-s * (n * TURN + far * 22)).toFixed(2)}deg)`;
             el.style.zIndex = String(100 - Math.round(a * 20));
-            el.style.opacity = String(Math.min(1, Math.max(0, 1.9 - a) * 1.6));
+            el.style.opacity = String(Math.min(1, Math.max(0, FAR - a) * FADE));
             el.style.setProperty('--dim', (n * DIM).toFixed(3));
         });
     };
@@ -55,6 +58,7 @@
         shots.forEach((el, n) => { el.classList.toggle('on', n === i); el.setAttribute('aria-hidden', String(n !== i)); });
         dots.forEach((b, n) => { b.classList.toggle('on', n === i); if (n === i) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
         tabs.forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.go === i)));
+        reel.dispatchEvent(new CustomEvent('front', { detail: i }));
     };
 
     /* ── Turning: a soft spring towards the goal ── */
@@ -79,7 +83,7 @@
         if (still) { at = goal = round(goal); place(); return; }
         if (!raf) { last = performance.now(); raf = requestAnimationFrame(turn); }
     };
-    const by = (n) => { goal = Math.round(goal) + n; run(); wait(); };
+    const by = (n) => { if (N < 2) return; goal = Math.round(goal) + n; run(); wait(); };
     const to = (i) => {
         let d = round(i - round(Math.round(goal)));
         if (d > N / 2) d -= N;
@@ -136,7 +140,7 @@
     /* ── Dragging and swiping ── */
     let grab = null;
     deck.addEventListener('pointerdown', (e) => {
-        if (e.button) return;
+        if (e.button || N < 2) return;
         grab = { x: e.clientX, y: e.clientY, at, t: performance.now(), on: false, id: e.pointerId };
     });
     deck.addEventListener('pointermove', (e) => {

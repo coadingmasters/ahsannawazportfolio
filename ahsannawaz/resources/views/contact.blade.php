@@ -1,3 +1,11 @@
+@php
+    // Shown in the questions section and, word for word, in the data for search engines.
+    $faqs = [
+        ['Can you build a custom CRM for my agency?', 'Yes. Custom Laravel CRMs are the main thing I build: leads, pipelines, follow-up and email outreach, shaped around the way your team already works. Tell me how you handle leads today and I will tell you honestly what is worth building first.', '<path d="M8.200 8.500a4 4 0 1 1 6.200 3.400c-1.500 1-2.400 1.800-2.400 3.600"/><path d="M12 19.500v.010"/>'],
+        ['Can you fix or extend my existing Laravel system?', 'Yes, and often. I am comfortable taking over a project someone else started, whether that means adding features, fixing bugs or untangling something that grew faster than its structure.', '<path d="M10.300 2.500h3.400l.5 2.700 1.900.8 2.300-1.600 2.400 2.400-1.600 2.300.8 1.900 2.700.5v3.400l-2.700.5-.8 1.900 1.600 2.300-2.400 2.400-2.300-1.600-1.900.8-.5 2.700h-3.400l-.5-2.700-1.900-.8-2.300 1.600-2.400-2.400 1.600-2.300-.8-1.900-2.700-.5v-3.400l2.700-.5.8-1.900-1.600-2.300 2.400-2.400 2.300 1.600 1.900-.8z" transform="translate(0 -1.200)"/><circle cx="12" cy="12" r="3.700"/>'],
+        ['Do you work with clients remotely?', 'Yes. I am based in Pakistan (PKT, UTC+5) and work remotely with clients in US and European time zones. My hours for calls are flexible and I answer every message within 24 hours.', '<circle cx="12" cy="12" r="9.500"/><path d="M2.500 12h19M4.300 6.800h15.400M4.300 17.200h15.400M12 2.500c-3 2.600-4.200 5.800-4.200 9.500s1.200 6.900 4.200 9.500c3-2.600 4.200-5.800 4.200-9.500S15 5.100 12 2.500z"/>'],
+    ];
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="home-root">
 <head>
@@ -10,6 +18,8 @@
         'keywords' => 'hire Laravel developer, Laravel CRM developer, SaaS developer, REST API developer, contact Ahsan Nawaz',
         'type' => 'website',
         'themeColor' => '#fdf4ea',
+        'faqs' => $faqs,
+        'page' => 'ContactPage',
     ])
     @include('layouts.partials.premium-head')
     @styles('contact')
@@ -48,11 +58,6 @@
         ['genv', 'You Send the Details', 'Share your project idea through the form — it takes less than a minute.'],
         ['screen', 'I Reply Within 24 Hours', 'I’ll review your message and reply with honest feedback and next steps.'],
         ['deal', 'We Plan the Build Together', 'We’ll discuss scope, timeline and the best approach for your system.'],
-    ];
-    $faqs = [
-        ['Can you build a custom CRM for my agency?', 'Yes. Custom Laravel CRMs are the main thing I build: leads, pipelines, follow-up and email outreach, shaped around the way your team already works. Tell me how you handle leads today and I will tell you honestly what is worth building first.', '<path d="M8.200 8.500a4 4 0 1 1 6.200 3.400c-1.500 1-2.400 1.800-2.400 3.600"/><path d="M12 19.500v.010"/>'],
-        ['Can you fix or extend my existing Laravel system?', 'Yes, and often. I am comfortable taking over a project someone else started, whether that means adding features, fixing bugs or untangling something that grew faster than its structure.', '<path d="M10.300 2.500h3.400l.5 2.700 1.900.8 2.300-1.600 2.400 2.400-1.600 2.300.8 1.900 2.700.5v3.400l-2.700.5-.8 1.900 1.600 2.300-2.400 2.400-2.300-1.600-1.900.8-.5 2.700h-3.400l-.5-2.700-1.900-.8-2.300 1.600-2.400-2.400 1.600-2.300-.8-1.900-2.700-.5v-3.400l2.700-.5.8-1.900-1.600-2.300 2.400-2.400 2.300 1.600 1.900-.8z" transform="translate(0 -1.200)"/><circle cx="12" cy="12" r="3.700"/>'],
-        ['Do you work with clients remotely?', 'Yes. I am based in Pakistan (PKT, UTC+5) and work remotely with clients in US and European time zones. My hours for calls are flexible and I answer every message within 24 hours.', '<circle cx="12" cy="12" r="9.500"/><path d="M2.500 12h19M4.300 6.800h15.400M4.300 17.200h15.400M12 2.500c-3 2.600-4.200 5.800-4.200 9.500s1.200 6.900 4.200 9.500c3-2.600 4.200-5.800 4.200-9.500S15 5.100 12 2.500z"/>'],
     ];
 @endphp
 <body class="home about contact">

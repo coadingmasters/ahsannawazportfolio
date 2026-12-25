@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CvController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\ProjectPageController;
 use App\Models\Post;
 use App\Models\Project;
 use App\Models\Skill;
@@ -29,18 +30,8 @@ Route::view('/services', 'services')->name('services');
 
 Route::view('/skills', 'skills')->name('skills');
 
-Route::get('/projects', function () {
-    $projects = Project::active()->ordered()->get();
-
-    // The editorial spread takes the first featured project; the grid shows the rest.
-    $featured = $projects->firstWhere('is_featured', true);
-    $grid = $featured ? $projects->whereNotIn('id', [$featured->id]) : $projects;
-
-    // Filters are built from what's actually in the DB, with live counts.
-    $categories = $grid->groupBy('category')->map->count();
-
-    return view('projects', compact('grid', 'featured', 'categories'));
-})->name('projects');
+Route::get('/projects', [ProjectPageController::class, 'index'])->name('projects');
+Route::get('/projects/{slug}', [ProjectPageController::class, 'show'])->name('project');
 
 Route::get('/blog', function () {
     return view('blog', [
@@ -102,6 +93,10 @@ Route::get('/sitemap.xml', function () {
         ['loc' => route('terms'), 'priority' => '0.3', 'freq' => 'yearly', 'lastmod' => $stamp($anyContent)],
     ];
 
+    foreach (Project::showcase() as $project) {
+        $pages[] = ['loc' => route('project', $project->slug), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($project->updated_at)];
+    }
+
     if (Post::published()->exists()) {
         $pages[] = ['loc' => route('blog'), 'priority' => '0.7', 'freq' => 'weekly', 'lastmod' => $stamp($postsChanged)];
 
@@ -156,6 +151,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
 
         // Projects CRUD (no show() on the controller — index is the detail view)
         // bulk-destroy must sit before the resource so it isn't caught by projects/{project}
+        Route::post('projects/starters', [ProjectController::class, 'starters'])->name('projects.starters');
         Route::post('projects/bulk-destroy', [ProjectController::class, 'bulkDestroy'])->name('projects.bulk-destroy');
         Route::resource('projects', ProjectController::class)->except('show');
         Route::post('projects/{project}/toggle', [ProjectController::class, 'toggleActive'])->name('projects.toggle');

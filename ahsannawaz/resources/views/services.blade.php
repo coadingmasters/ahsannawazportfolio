@@ -1,3 +1,11 @@
+@php
+    // Shown in the questions section and, word for word, in the data for search engines.
+    $faqs = [
+        ['Can you build a CRM only for my agency workflow?', 'Yes. That is the main thing I build. We start from the way your team handles leads today, and the CRM gets the stages, fields and reminders you really use, without the parts you do not need.'],
+        ['Can you add features to my existing Laravel app?', 'Yes, and often. I first read the code and tell you honestly what shape it is in. Then I add the feature, fix what blocks it, and leave the rest of your system working as before.'],
+        ['How do we start a project together?', 'Send me a short message with your idea. I reply within 24 hours with questions or first thoughts. When the goal is clear, we agree on scope, timeline and price before any code is written.'],
+    ];
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="home-root">
 <head>
@@ -6,10 +14,11 @@
     @include('layouts.partials.seo', [
         'title' => 'Services',
         'titleFull' => 'Laravel CRM, SaaS & API Development Services | Ahsan Nawaz',
-        'description' => 'Custom Laravel CRM systems, multi-tenant SaaS, REST APIs, admin panels, email outreach, Stripe billing, security, servers and rescue work for agencies and founders.',
+        'description' => 'Custom Laravel CRM systems, multi-tenant SaaS, REST APIs, admin panels, email outreach, Stripe billing, security, servers and rescue work for agencies.',
         'keywords' => 'Laravel CRM development, multi-tenant SaaS development, REST API development, Laravel admin panel, Stripe billing Laravel, fix Laravel application',
         'type' => 'website',
         'themeColor' => '#fdf4ea',
+        'faqs' => $faqs,
     ])
     @include('layouts.partials.premium-head')
     @styles('services')
@@ -82,11 +91,6 @@
         ['p', 'PargoAds', 'Campaign Platform', 'https://pargoads.com'],
         ['bag', 'Lootism', 'Deals Platform', null],
         ['cat', 'PurrQuery', 'Cat Guides and Tools', 'https://purrquery.com'],
-    ];
-    $faqs = [
-        ['Can you build a CRM only for my agency workflow?', 'Yes. That is the main thing I build. We start from the way your team handles leads today, and the CRM gets the stages, fields and reminders you really use, without the parts you do not need.'],
-        ['Can you add features to my existing Laravel app?', 'Yes, and often. I first read the code and tell you honestly what shape it is in. Then I add the feature, fix what blocks it, and leave the rest of your system working as before.'],
-        ['How do we start a project together?', 'Send me a short message with your idea. I reply within 24 hours with questions or first thoughts. When the goal is clear, we agree on scope, timeline and price before any code is written.'],
     ];
 @endphp
 <body class="home about contact svp">

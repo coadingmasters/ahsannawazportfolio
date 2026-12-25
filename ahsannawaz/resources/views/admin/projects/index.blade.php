@@ -27,8 +27,14 @@
         @if ($projects->isEmpty())
             <div class="empty">
                 <div class="e-ico">◧</div>
-                <p>No projects yet. Add your first one to showcase your work.</p>
-                <a href="{{ route('admin.projects.create') }}" class="btn btn-primary btn-sm">+ New Project</a>
+                <p>Your website shows {{ count(config('projects.starters')) }} starter projects ({{ implode(', ', array_column(config('projects.starters'), 'title')) }}). Copy them here to edit them, or add a new one. They stay on the website when you do.</p>
+                <div style="display:flex;gap:0.6rem;justify-content:center;flex-wrap:wrap">
+                    <form method="POST" action="{{ route('admin.projects.starters') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-primary btn-sm">Copy the starter projects</button>
+                    </form>
+                    <a href="{{ route('admin.projects.create') }}" class="btn btn-ghost btn-sm">+ New Project</a>
+                </div>
             </div>
         @else
             <div class="table-wrap">
@@ -58,7 +64,7 @@
                                            data-group="all"
                                            aria-label="Select {{ $project->title }}">
                                 </td>
-                                <td><img src="{{ $project->image_url }}" alt="" class="thumb"></td>
+                                <td><img src="{{ $project->has_real_image ? $project->image_url : ($project->logo_url ?? asset('images/brand/logo-mark-96.webp')) }}" alt="" class="thumb" @style(['object-fit:contain' => ! $project->has_real_image])></td>
                                 <td>
                                     <div style="display:flex;align-items:center;gap:0.4rem">
                                         <strong>{{ $project->title }}</strong>
@@ -70,7 +76,7 @@
                                         {{ $project->description }}
                                     </div>
                                 </td>
-                                <td><span class="cat-tag">{{ $project->category }}</span></td>
+                                <td><span class="cat-tag">{{ $project->type['name'] }}</span></td>
                                 <td>
                                     <div class="stack-tags">
                                         @forelse (array_slice($project->tech_stack ?? [], 0, 3) as $tech)
@@ -85,6 +91,9 @@
                                 </td>
                                 <td>
                                     <div style="display:flex;gap:0.35rem">
+                                        @if ($project->is_active)
+                                            <a href="{{ route('project', $project->slug) }}" target="_blank" class="cat-tag">Page</a>
+                                        @endif
                                         @if ($project->live_url)
                                             <a href="{{ $project->live_url }}" target="_blank" rel="noopener"
                                                class="cat-tag" title="{{ $project->live_url }}">↗ Live</a>
@@ -93,7 +102,7 @@
                                             <a href="{{ $project->github_url }}" target="_blank" rel="noopener"
                                                class="cat-tag" title="{{ $project->github_url }}">⎇ Code</a>
                                         @endif
-                                        @if (!$project->live_url && !$project->github_url)
+                                        @if (! $project->is_active && ! $project->live_url && ! $project->github_url)
                                             <span style="color:var(--muted);font-size:0.75rem">—</span>
                                         @endif
                                     </div>

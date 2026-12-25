@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {{-- The answers on the page and in the FAQPage data come from the same config. --}}
+    @php $faqs = config('faq'); @endphp
     @include('layouts.partials.seo', [
+        'faqs' => array_map(fn ($f) => [$f['q'], $f['a']], $faqs),
         'title' => 'FAQ',
         'titleFull' => "Web Development FAQ | Ahsan Nawaz",
         'description' => "Costs, timelines, technologies and what happens after launch — straight answers to the questions clients ask before hiring a Laravel developer.",
@@ -13,20 +16,6 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('fonts/dm-sans-latin.woff2') }}">
     @styles('faq')
 
-    {{-- FAQPage data. Google requires the answer here to be the complete one
-         shown on the page, so both are rendered from the same config. --}}
-    @php $faqs = config('faq'); @endphp
-    <script type="application/ld+json">
-    {!! json_encode([
-        '@context' => 'https://schema.org',
-        '@type' => 'FAQPage',
-        'mainEntity' => collect($faqs)->map(fn ($f) => [
-            '@type' => 'Question',
-            'name' => $f['q'],
-            'acceptedAnswer' => ['@type' => 'Answer', 'text' => $f['a']],
-        ])->all(),
-    ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
-    </script>
 </head>
 <body>
     @include('layouts.partials.header')

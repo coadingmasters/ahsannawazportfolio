@@ -34,7 +34,6 @@ const PAGES = {
   privacy: '/privacy-policy',
   terms: '/terms-of-service',
   sitemap: '/sitemap',
-  projects: '/projects',
 };
 
 const VIEWPORTS = [

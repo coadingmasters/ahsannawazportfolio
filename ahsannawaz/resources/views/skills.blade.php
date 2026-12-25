@@ -1,3 +1,11 @@
+@php
+    // Shown in the questions section and, word for word, in the data for search engines.
+    $faqs = [
+        ['Can you work on my existing Laravel codebase?', 'Yes, and often. I first read the code and tell you honestly what shape it is in. Then I fix, extend or speed up what you need, while the rest keeps running.'],
+        ['Can you handle server and email setup too?', 'Yes. I set up Linux servers with SSL, backups and monitoring, and email with Postal SMTP, SPF, DKIM and DMARC, so the app and its emails run on solid ground.'],
+        ['Can you build the frontend as well as the backend?', 'Yes. I build the interface with React, Vue or plain HTML, CSS and JavaScript, and the Laravel backend behind it. One person for the whole system means nothing gets lost in between.'],
+    ];
+@endphp
 <!DOCTYPE html>
 <html lang="{{ str_replace('_', '-', app()->getLocale()) }}" class="home-root">
 <head>
@@ -10,6 +18,7 @@
         'keywords' => 'Laravel skills, PHP developer, Stripe integration, Postal SMTP, PostgreSQL, Redis, React, Vue, Linux VPS',
         'type' => 'website',
         'themeColor' => '#fdf4ea',
+        'faqs' => $faqs,
     ])
     @include('layouts.partials.premium-head')
     @styles('skills')
@@ -91,11 +100,6 @@
         [$tech('tp'), 'PargoAds', 'Campaign Platform', 'https://pargoads.com', '<span class="pic-b">'.collect([6, 12, 18, 28, 38, 46, 70, 40, 62, 96])->map(fn ($h, $i) => "<i style=\"--h:{$h}%;--k:{$i}\"></i>")->implode('').'</span>'],
         [$tech('tl'), 'Lootism', 'Deals Platform', null, '<svg class="pic-l" viewBox="0 0 200 44" preserveAspectRatio="none"><path class="gr" d="M0 11H200M0 22H200M0 33H200"/><path class="ln-a" pathLength="100" d="M6 36 30 24 52 32 76 18 98 28 122 10"/></svg><svg class="tag" viewBox="0 0 48 48"><path d="M27 4h14l5 14-22 26L2 26z" fill="#8c0b2c" stroke="#d9a55f" stroke-width="1.200"/><circle cx="35" cy="14" r="4" fill="#ffe9c6"/></svg>'],
         [$own('cat'), 'PurrQuery', 'Cat Guides and Tools', 'https://purrquery.com', '<span class="paws"><svg><use href="'.$sprite.'#paw"/></svg><svg><use href="'.$sprite.'#paw"/></svg></span>'],
-    ];
-    $faqs = [
-        ['Can you work on my existing Laravel codebase?', 'Yes, and often. I first read the code and tell you honestly what shape it is in. Then I fix, extend or speed up what you need, while the rest keeps running.'],
-        ['Can you handle server and email setup too?', 'Yes. I set up Linux servers with SSL, backups and monitoring, and email with Postal SMTP, SPF, DKIM and DMARC, so the app and its emails run on solid ground.'],
-        ['Can you build the frontend as well as the backend?', 'Yes. I build the interface with React, Vue or plain HTML, CSS and JavaScript, and the Laravel backend behind it. One person for the whole system means nothing gets lost in between.'],
     ];
 @endphp
 <body class="home about contact svp skp">

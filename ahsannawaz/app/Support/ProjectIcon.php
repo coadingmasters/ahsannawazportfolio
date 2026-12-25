@@ -1,0 +1,46 @@
+<?php
+
+namespace App\Support;
+
+use Illuminate\Support\Str;
+
+/** Picks a fitting icon of images/projects/icons.svg from a title typed in the admin area. */
+class ProjectIcon
+{
+    // The first match wins, so the more exact words come first.
+    private const WORDS = [
+        'sheet' => ['spreadsheet', 'excel', 'csv file'],
+        'bell' => ['forgot', 'reminder', 'notification', 'alert'],
+        'shieldcheck' => ['verif', 'spf', 'dkim', 'security', 'secure', 'permission', 'role'],
+        'list' => ['lists', 'listing', 'categor', 'catalog'],
+        'upload' => ['import', 'upload', 'lead'],
+        'sliders' => ['clean', 'organi', 'filter', 'setting', 'segment'],
+        'funnel' => ['move the pipeline', 'funnel'],
+        'bars' => ['report', 'dashboard', 'analytic', 'stat'],
+        'board' => ['pipeline', 'board', 'kanban', 'stage'],
+        'mail' => ['inbox', 'send', 'email', 'smtp', 'campaign', 'bounce'],
+        'flow' => ['sequence', 'automation', 'workflow', 'queue'],
+        'chat' => ['track repl', 'reply', 'replies', 'chat', 'message', 'support'],
+        'search' => ['search', 'seo'],
+        'tag' => ['coupon', 'deal', 'price', 'offer'],
+        'cart' => ['store', 'shop', 'product', 'order'],
+        'card' => ['payment', 'billing', 'invoice', 'subscription', 'checkout'],
+        'home' => ['property', 'home', 'house', 'estate'],
+        'db' => ['data', 'storage'],
+        'people' => ['team', 'user', 'customer', 'client'],
+        'code' => ['api', 'code', 'integration'],
+        'doc' => ['content', 'guide', 'generator', 'page'],
+        'gauge' => ['speed', 'fast', 'performance'],
+    ];
+
+    public static function for(string $title, string $else = 'bolt'): string
+    {
+        foreach (self::WORDS as $icon => $words) {
+            if (Str::contains($title, $words, ignoreCase: true)) {
+                return $icon;
+            }
+        }
+
+        return $else;
+    }
+}
