@@ -6,10 +6,13 @@ use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ProjectController;
 use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SkillController;
+use App\Http\Controllers\Admin\SubscriberController;
 use App\Http\Controllers\Admin\TestimonialController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CvController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\ProjectPageController;
 use App\Models\Post;
 use App\Models\Project;
@@ -33,21 +36,13 @@ Route::view('/skills', 'skills')->name('skills');
 Route::get('/projects', [ProjectPageController::class, 'index'])->name('projects');
 Route::get('/projects/{slug}', [ProjectPageController::class, 'show'])->name('project');
 
-Route::get('/blog', function () {
-    return view('blog', [
-        'posts' => Post::published()->latestFirst()->paginate(9),
-    ]);
-})->name('blog');
+Route::get('/blog', [BlogController::class, 'index'])->name('blog');
+Route::get('/blog/{post}', [BlogController::class, 'show'])->name('post');
 
-Route::get('/blog/{post}', function (Post $post) {
-    abort_unless($post->is_published, 404);
-
-    return view('post', [
-        'post' => $post,
-        'related' => Post::published()->latestFirst()
-            ->where('id', '!=', $post->id)->take(3)->get(),
-    ]);
-})->name('post');
+// The emails of the blog: joining, and the personal link to leave again.
+Route::post('/newsletter', [NewsletterController::class, 'join'])->name('newsletter.join');
+Route::get('/newsletter/leave/{subscriber:token}', [NewsletterController::class, 'ask'])->name('newsletter.leave');
+Route::post('/newsletter/leave/{subscriber:token}', [NewsletterController::class, 'leave'])->name('newsletter.left');
 
 Route::view('/faq', 'faq')->name('faq');
 Route::view('/privacy-policy', 'privacy')->name('privacy');
@@ -159,6 +154,11 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Blog posts
         Route::resource('posts', PostController::class)->except('show');
         Route::post('posts/{post}/toggle', [PostController::class, 'toggleActive'])->name('posts.toggle');
+
+        // Newsletter
+        Route::get('subscribers', [SubscriberController::class, 'index'])->name('subscribers.index');
+        Route::get('subscribers/list.csv', [SubscriberController::class, 'export'])->name('subscribers.export');
+        Route::delete('subscribers/{subscriber}', [SubscriberController::class, 'destroy'])->name('subscribers.destroy');
 
         // Testimonials
         Route::resource('testimonials', TestimonialController::class)->except('show');

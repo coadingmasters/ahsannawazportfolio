@@ -48,7 +48,7 @@
 <meta name="description" content="{{ $desc }}">
 @isset($keywords)<meta name="keywords" content="{{ $keywords }}">@endisset
 <meta name="author" content="{{ $brand }}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="robots" content="{{ $robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
 <link rel="canonical" href="{{ $canonical }}">
 <meta name="theme-color" content="{{ $themeColor ?? '#15803d' }}">
 

@@ -15,7 +15,7 @@
     ])
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('fonts/sora-latin.woff2') }}">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('fonts/dm-sans-latin.woff2') }}">
-    @styles('blog')
+    @styles('post')
 
     {{-- Article schema, so a search result can show the date and author. --}}
     @php $ctx = '@'.'context'; @endphp

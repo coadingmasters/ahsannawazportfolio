@@ -88,6 +88,7 @@ class PostController extends Controller
         $data['body'] = PostHtml::clean($data['body']);
         $data['excerpt'] = $data['excerpt'] ?: PostHtml::toText($data['body'], 180);
         $data['is_published'] = $request->boolean('is_published');
+        $data['is_featured'] = $request->boolean('is_featured');
         $data['published_at'] = $data['published_at'] ?? now();
         unset($data['image']);
 

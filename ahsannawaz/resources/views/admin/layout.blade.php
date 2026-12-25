@@ -52,6 +52,11 @@
             <span class="ico">✎</span> Blog
         </a>
 
+        <a href="{{ route('admin.subscribers.index') }}"
+           class="nav-item {{ request()->routeIs('admin.subscribers.*') ? 'active' : '' }}">
+            <span class="ico">✉</span> Newsletter
+        </a>
+
         <a href="{{ route('admin.testimonials.index') }}"
            class="nav-item {{ request()->routeIs('admin.testimonials.*') ? 'active' : '' }}">
             <span class="ico">❝</span> Testimonials

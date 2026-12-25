@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\PostHtml;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Str;
 
@@ -13,6 +14,7 @@ class Post extends Model
     {
         return [
             'is_published' => 'boolean',
+            'is_featured' => 'boolean',
             'published_at' => 'datetime',
         ];
     }
@@ -46,6 +48,47 @@ class Post extends Model
     public function getImageUrlAttribute(): ?string
     {
         return $this->image ? asset('storage/'.$this->image) : null;
+    }
+
+    /**
+     * The topics this article belongs to, the main one first. A clear choice in
+     * the admin area wins; "Laravel" and "PHP" are wide, so there the title may
+     * say it better ("REST API in Laravel" is about APIs).
+     */
+    public function getTopicsAttribute(): array
+    {
+        $title = Str::lower($this->title);
+        $found = collect(config('blog.topics'))
+            ->filter(fn ($topic) => collect($topic['words'])->contains(fn ($word) => preg_match('/(^|[^a-z])'.preg_quote($word, '/').'/', $title)))
+            ->keys();
+        $wide = in_array($this->category, ['laravel', 'php'], true);
+        $main = $wide ? ($found->diff(['laravel', 'php'])->first() ?? $this->category) : $this->category;
+
+        return collect([$main, $this->category])->concat($found)->unique()
+            ->filter(fn ($key) => config("blog.topics.{$key}"))->values()->all() ?: ['laravel'];
+    }
+
+    public function getTopicAttribute(): array
+    {
+        return config('blog.topics.'.$this->topics[0]);
+    }
+
+    public function getSummaryAttribute(): string
+    {
+        return $this->excerpt ?: PostHtml::toText($this->body, 180);
+    }
+
+    /** The title in three parts; the middle one is written by hand on the page. */
+    public function getTitlePartsAttribute(): array
+    {
+        $plain = ['building', 'fixing', 'making', 'using', 'without', 'actually', 'production', 'disabled', 'practical', 'complete', 'explained'];
+        preg_match_all('/(?<![\w\-+(])[A-Za-z]{5,}(?![\w\-+(:])/', $this->title, $found, PREG_OFFSET_CAPTURE);
+        $word = collect($found[0])->reject(fn ($w) => in_array(strtolower($w[0]), $plain, true))
+            ->sortByDesc(fn ($w) => strlen($w[0]))->first();
+
+        return $word
+            ? [substr($this->title, 0, $word[1]), $word[0], substr($this->title, $word[1] + strlen($word[0]))]
+            : [$this->title, '', ''];
     }
 
     public function getDateLabelAttribute(): string

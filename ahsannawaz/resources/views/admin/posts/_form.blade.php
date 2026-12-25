@@ -23,7 +23,7 @@
     <div class="field">
         <label for="category">Category *</label>
         <select id="category" class="input" name="category" required>
-            @foreach (['laravel' => 'Laravel', 'php' => 'PHP', 'javascript' => 'JavaScript', 'wordpress' => 'WordPress', 'database' => 'Database', 'career' => 'Career'] as $v => $label)
+            @foreach (collect(config('blog.topics'))->map(fn ($t) => $t['name']) as $v => $label)
                 <option value="{{ $v }}" @selected(old('category', $post->category) === $v)>{{ $label }}</option>
             @endforeach
         </select>
@@ -73,6 +73,10 @@
             <input type="checkbox" name="is_published" value="1"
                    @checked(old('is_published', $post->exists ? $post->is_published : true))>
             Published — visible on the blog
+        </label>
+        <label class="check-inline" style="margin-top:.6rem">
+            <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $post->is_featured))>
+            Featured — the big article on top of the blog (without one, the newest article is there)
         </label>
     </div>
 </div>

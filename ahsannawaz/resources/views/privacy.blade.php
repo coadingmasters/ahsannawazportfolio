@@ -38,6 +38,7 @@
 
                 <h2>What is collected</h2>
                 <h3>Contact form</h3>
+                <p>If you ask for the emails of the blog, your email address is stored for that purpose only. Every email has a link to leave the list, and you can also ask me to delete your address.</p>
                 <p>When you send a message, the form stores your name, email address, subject, the message itself and an optional budget range. Your IP address is recorded alongside it, which is used only to block automated spam.</p>
                 <p>This information is used to reply to you and, if we work together, to carry out the project. It is never sold, rented or shared with anyone for marketing.</p>
 
