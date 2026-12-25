@@ -32,7 +32,7 @@ const BUNDLES = {
   contact: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact', 'select'],
   services: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact', 'premium-services'],
   blog: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-projects', 'premium-project', 'premium-blog'],
-  post: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'older'],
+  post: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-projects', 'premium-project', 'premium-blog', 'premium-article'],
   faq: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'older'],
   privacy: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'older'],
   terms: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'older'],
