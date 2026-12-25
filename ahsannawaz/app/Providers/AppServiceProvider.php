@@ -2,8 +2,7 @@
 
 namespace App\Providers;
 
-use App\Http\Controllers\Admin\SettingController;
-use App\Models\Setting;
+use App\Support\Cv;
 use App\Support\SiteStats;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\Facades\Schema;
@@ -26,13 +25,13 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         // Every view can ask whether a CV exists, so the Download CV buttons
-        // can hide themselves until one is uploaded.
+        // can hide themselves when there is none.
         View::composer('*', function ($view) {
             $hasCv = false;
 
             // Guard the table check: migrations run before this table exists.
             if (Schema::hasTable('settings')) {
-                $hasCv = (bool) Setting::get(SettingController::CV_PATH);
+                $hasCv = Cv::path() !== null;
             }
 
             $view->with('hasCv', $hasCv);

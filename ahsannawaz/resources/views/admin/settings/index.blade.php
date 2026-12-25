@@ -12,13 +12,16 @@
             @if ($cvPath)
                 <span class="badge" style="color:var(--green)">● Live</span>
             @else
-                <span class="badge badge-muted">Not uploaded</span>
+                <span class="badge badge-muted">{{ $hasCv ? 'Standard CV' : 'Not uploaded' }}</span>
             @endif
         </div>
 
         <p class="hint" style="margin-bottom:1.4rem">
             Upload your CV as a PDF. Every <b>Download CV</b> button on the site links to it automatically.
-            While no CV is uploaded, those buttons stay hidden.
+            While no CV is uploaded here, they give the standard CV of the site.
+            @if (! $cvPath && $hasCv)
+                <a href="{{ route('cv.download') }}">See the standard CV</a>
+            @endif
         </p>
 
         @if ($cvPath)
@@ -39,7 +42,7 @@
                 <div class="cv-actions">
                     <a href="{{ route('cv.download') }}" target="_blank" rel="noopener" class="btn btn-ghost btn-sm">↓ Download</a>
                     <form method="POST" action="{{ route('admin.settings.cv.delete') }}"
-                          data-confirm="Remove the current CV? The Download CV buttons will disappear from the site.">
+                          data-confirm="Remove the current CV? The Download CV buttons will give the standard CV of the site.">
                         @csrf
                         @method('DELETE')
                         <button type="submit" class="btn btn-danger btn-sm">Remove</button>

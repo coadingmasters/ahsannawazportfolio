@@ -65,6 +65,6 @@ class SettingController extends Controller
         }
 
         return redirect()->route('admin.settings.index')
-            ->with('success', 'CV removed. The Download CV buttons are hidden again.');
+            ->with('success', 'CV removed. The Download CV buttons now give the standard CV of the site.');
     }
 }
