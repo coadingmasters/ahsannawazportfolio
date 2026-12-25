@@ -10,6 +10,9 @@ class ContactTest extends TestCase
 {
     use RefreshDatabase;
 
+    // The database is built once for all tests, by whichever class runs first.
+    protected bool $seed = true;
+
     private function details(array $change = []): array
     {
         return array_merge([
