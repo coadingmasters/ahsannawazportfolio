@@ -40,9 +40,26 @@ umask 022
 "$PHP" artisan route:cache
 "$PHP" artisan view:cache
 
+# The log of the run is public, so only the kind and the place of an error, never its text.
+why() {
+    find storage/logs -name '*.log' -mmin -3 -exec tail -n 400 {} + | grep -E '^\[.*\.ERROR' | tail -n 1 \
+        | grep -oE 'SQLSTATE\[[A-Z0-9]+\]( \[[0-9]+\])?|\(([A-Za-z]+\\*)+\(code: [0-9]+\)|(app|resources|routes|storage/framework|vendor)/[A-Za-z0-9_./-]+\.php[:(][0-9]+' | sort -u | head -n 6 || true
+}
+
+# One more try after a moment tells a short hiccup of the server from a real error.
+answer() {
+    code=$(curl -sSk -o /dev/null -m 20 -w '%{http_code}' -H 'Host: ahsannawaz.purrquery.com' "https://127.0.0.1$1")
+    if [ "$code" != 200 ]; then
+        echo "::warning::$1 answered $code, trying again" >&2
+        why >&2
+        sleep 3
+        code=$(curl -sSk -o /dev/null -m 20 -w '%{http_code}' -H 'Host: ahsannawaz.purrquery.com' "https://127.0.0.1$1")
+    fi
+}
+
 # From the server itself, because the protection in front of the site stops robots.
 for page in /up / /about /services /skills /process /projects /blog /contact /faq /sitemap.xml /admin/login; do
-    code=$(curl -sSk -o /dev/null -m 20 -w '%{http_code}' -H 'Host: ahsannawaz.purrquery.com' "https://127.0.0.1$page")
+    answer "$page"
     echo "$page $code"
     [ "$code" = 200 ] || { echo "::error::$page answers $code"; exit 1; }
 done
@@ -51,7 +68,7 @@ done
 curl -sSk -m 20 -H 'Host: ahsannawaz.purrquery.com' https://127.0.0.1/projects \
     | grep -oE 'href="[^"#]*/projects/[a-z0-9-]+"' | grep -oE '/projects/[a-z0-9-]+' | sort -u \
     | while read -r page; do
-        code=$(curl -sSk -o /dev/null -m 20 -w '%{http_code} in %{time_total}s' -H 'Host: ahsannawaz.purrquery.com' "https://127.0.0.1$page")
+        answer "$page"
         echo "$page $code"
-        case $code in 200*) ;; *) echo "::error::$page answers $code"; exit 1 ;; esac
+        case $code in 200) ;; *) echo "::error::$page answers $code"; exit 1 ;; esac
     done

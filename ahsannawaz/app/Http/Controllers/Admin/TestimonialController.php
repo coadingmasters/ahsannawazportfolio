@@ -5,60 +5,83 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Testimonial;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
 
 class TestimonialController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
+        return $this->board($request);
+    }
+
+    public function create(Request $request)
+    {
+        return $this->board($request);
+    }
+
+    public function edit(Request $request, Testimonial $testimonial)
+    {
+        return $this->board($request, $testimonial);
+    }
+
+    /** The list, the numbers and the form are one page. Without a testimonial the form is empty. */
+    private function board(Request $request, ?Testimonial $testimonial = null)
+    {
+        $all = Testimonial::ordered()->get();
+
         return view('admin.testimonials.index', [
-            'testimonials' => Testimonial::ordered()->get(),
+            'testimonial' => $testimonial,
+            'all' => $all,
+            'rows' => $all
+                ->when($request->query('source'), fn ($rows, $key) => $rows->filter(fn ($row) => Str::lower((string) $row->source) === $key))
+                ->when($request->query('state'), fn ($rows, $key) => $rows->where('is_active', $key === 'shown')),
         ]);
     }
 
-    public function create()
+    /** The new order after rows were dragged. Rows that are not on the page keep their place. */
+    public function order(Request $request)
     {
-        return view('admin.testimonials.create', ['testimonial' => new Testimonial(['rating' => 5, 'is_active' => true])]);
+        $ids = $request->validate(['ids' => 'required|array', 'ids.*' => 'integer|distinct|exists:testimonials,id'])['ids'];
+        $order = Testimonial::ordered()->pluck('id');
+        $places = $order->filter(fn ($id) => in_array($id, $ids))->keys();
+        $places->each(fn ($place, $i) => $order[$place] = (int) $ids[$i]);
+
+        DB::transaction(fn () => $order->each(fn ($id, $i) => Testimonial::whereKey($id)->update(['sort_order' => $i + 1])));
+
+        return response()->json(['ok' => true]);
     }
 
     public function store(Request $request)
     {
-        $data = $this->validated($request);
+        $testimonial = Testimonial::create($this->read($request) + ['sort_order' => Testimonial::max('sort_order') + 1]);
 
-        if ($avatar = $this->storeAvatar($request)) {
-            $data['avatar'] = $avatar;
-        }
-
-        Testimonial::create($data);
-
-        return redirect()->route('admin.testimonials.index')->with('success', 'Testimonial added.');
-    }
-
-    public function edit(Testimonial $testimonial)
-    {
-        return view('admin.testimonials.edit', compact('testimonial'));
+        return redirect()->route('admin.testimonials.index')
+            ->with('success', $testimonial->is_active ? 'The review is on your homepage now.' : 'The review is saved. It is hidden until you switch it on.');
     }
 
     public function update(Request $request, Testimonial $testimonial)
     {
-        $data = $this->validated($request);
+        $old = $testimonial->avatar;
+        $testimonial->update($this->read($request, $testimonial));
 
-        if ($avatar = $this->storeAvatar($request)) {
-            $this->deleteAvatar($testimonial->avatar);
-            $data['avatar'] = $avatar;
+        if ($old && $old !== $testimonial->avatar) {
+            Storage::disk('public')->delete($old);
         }
 
-        $testimonial->update($data);
-
-        return redirect()->route('admin.testimonials.index')->with('success', 'Testimonial updated.');
+        return redirect()->route('admin.testimonials.index')->with('success', 'The review is saved.');
     }
 
     public function destroy(Testimonial $testimonial)
     {
-        $this->deleteAvatar($testimonial->avatar);
+        if ($testimonial->avatar) {
+            Storage::disk('public')->delete($testimonial->avatar);
+        }
         $testimonial->delete();
 
-        return back()->with('success', 'Testimonial deleted.');
+        return redirect()->route('admin.testimonials.index')->with('success', 'The review is deleted.');
     }
 
     public function toggleActive(Testimonial $testimonial)
@@ -68,37 +91,28 @@ class TestimonialController extends Controller
         return response()->json(['is_active' => $testimonial->is_active]);
     }
 
-    private function validated(Request $request): array
+    private function read(Request $request, ?Testimonial $testimonial = null): array
     {
         $data = $request->validate([
-            'name' => ['required', 'string', 'max:120'],
-            'role' => ['nullable', 'string', 'max:120'],
-            'company' => ['nullable', 'string', 'max:120'],
-            'quote' => ['required', 'string', 'max:1000'],
-            'rating' => ['required', 'integer', 'min:1', 'max:5'],
-            'source' => ['nullable', 'string', 'max:40'],
-            'sort_order' => ['nullable', 'integer', 'min:0'],
-            'avatar' => ['nullable', 'image', 'max:2048'],
+            'name' => 'required|string|max:120',
+            'role' => 'nullable|string|max:120',
+            'company' => 'nullable|string|max:120',
+            'project' => 'nullable|string|max:80',
+            'quote' => 'required|string|max:1000',
+            'rating' => 'required|integer|min:1|max:5',
+            'source' => ['required', Rule::in(array_keys(config('testimonials.sources')))],
+            'link' => 'nullable|url:https,http|max:500',
+            'avatar' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
         ]);
-
-        $data['is_active'] = $request->boolean('is_active');
-        $data['sort_order'] = $data['sort_order'] ?? 0;
         unset($data['avatar']);
+        $data['is_active'] = $request->boolean('is_active');
+
+        if ($request->hasFile('avatar')) {
+            $data['avatar'] = $request->file('avatar')->store('testimonials', 'public');
+        } elseif ($testimonial && $request->boolean('no_photo')) {
+            $data['avatar'] = null;
+        }
 
         return $data;
-    }
-
-    private function storeAvatar(Request $request): ?string
-    {
-        return $request->hasFile('avatar')
-            ? $request->file('avatar')->store('testimonials', 'public')
-            : null;
-    }
-
-    private function deleteAvatar(?string $path): void
-    {
-        if ($path) {
-            Storage::disk('public')->delete($path);
-        }
     }
 }

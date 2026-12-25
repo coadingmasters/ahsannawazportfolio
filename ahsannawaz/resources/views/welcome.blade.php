@@ -210,6 +210,9 @@
 </section>
 @endif
 
+{{-- ═════════ WHAT CLIENTS SAY ═════════ --}}
+@include('layouts.partials.clients-say')
+
 {{-- ═════════ WHY ME ═════════ --}}
 <section class="why" data-live>
     <div class="scene" aria-hidden="true">

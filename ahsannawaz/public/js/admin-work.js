@@ -193,6 +193,12 @@
         });
     });
     document.addEventListener('work:picture', (e) => $$('img[data-show="image"]').forEach((img) => { img.src = e.detail; img.hidden = false; img.classList.remove('logo'); }));
+    /* a review: its stars, and the first letters of the name */
+    $$('[data-stars]').forEach((box) => $$('.wk-form [name="rating"]').forEach((b) => b.addEventListener('change', () => [...box.children].forEach((el, i) => el.classList.toggle('off', i >= +b.value)))));
+    $$('[data-first]').forEach((el) => {
+        const field = $(`.wk-form [name="${el.dataset.first}"]`);
+        field.addEventListener('input', () => { el.textContent = field.value.trim().split(/\s+/).slice(0, 2).map((w) => [...w][0] ?? '').join('').toUpperCase() || 'CN'; });
+    });
     $$('[data-reel]').forEach((reel) => {
         const cards = $$('.reel > div > span', reel);
         let at = 0;

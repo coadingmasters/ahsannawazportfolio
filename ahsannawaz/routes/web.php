@@ -189,6 +189,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('subscribers/{subscriber}', [SubscriberController::class, 'destroy'])->name('subscribers.destroy');
 
         // Testimonials
+        Route::post('testimonials/order', [TestimonialController::class, 'order'])->name('testimonials.order');
         Route::resource('testimonials', TestimonialController::class)->except('show');
         Route::post('testimonials/{testimonial}/toggle', [TestimonialController::class, 'toggleActive'])->name('testimonials.toggle');
     });
