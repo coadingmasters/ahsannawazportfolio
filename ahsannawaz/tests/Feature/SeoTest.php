@@ -11,6 +11,8 @@ class SeoTest extends TestCase
 {
     use RefreshDatabase;
 
+    protected bool $seed = true;   // the first test class prepares the database for all the others
+
     private function project(array $more = []): Project
     {
         return Project::create($more + ['title' => 'Harboify', 'description' => 'A CRM.', 'category' => 'crm', 'is_active' => true, 'tech_stack' => ['Laravel', 'PHP', 'MySQL']]);
