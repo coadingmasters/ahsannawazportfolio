@@ -34,7 +34,9 @@ class FrontDataTest extends TestCase
         foreach (['/', '/about', '/services', '/skills', '/projects', '/process'] as $page) {
             $this->get($page)->assertOk()->assertSee(['My Newest Work', 'A line of its own', $project->url]);
         }
-        $this->get('/')->assertSee(['Bookings', 'Rust'])->assertDontSee('<b>PurrQuery', false);
+        // The circle on the homepage holds all of them, with the problem and the solution of each one.
+        $home = $this->get('/')->assertSee(['Bookings', 'Rust', '<b>PurrQuery', '6 real projects'], false)->assertSee(Project::firstWhere('title', 'Harboify')->tell('problem_text'))->getContent();
+        $this->assertSame(Project::count(), substr_count($home, 'class="rp-card"'));
 
         $project->update(['is_active' => false]);
         $this->get('/')->assertDontSee('My Newest Work')->assertSee('PurrQuery');

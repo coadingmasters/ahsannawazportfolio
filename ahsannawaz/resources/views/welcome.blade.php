@@ -100,21 +100,7 @@
 </section>
 
 {{-- ═════════ PRODUCTS ═════════ --}}
-@if ($products->isNotEmpty())
-<section class="products" data-live>
-    <span class="dais d1" aria-hidden="true"></span><span class="dais d2" aria-hidden="true"></span>
-    <div class="wrap">
-        <h2 class="ruled" data-r="up"><span>Real products I have built</span></h2>
-        <ul class="plates" style="--many:{{ $products->count() }}">
-            @foreach ($products as $i => $project)
-                <li @class(["plate p{$i}", 'long' => mb_strlen($project->title) > 11, 'far' => mb_strlen($project->line) > 28]) data-r="flip" style="--i:{{ $i }}" data-tilt>
-                    <x-pro-art :project="$project" :known="['harboify' => 'home/harboify', 'pargoads' => 'home/pargoads', 'lootism' => 'home/lootism', 'purrquery' => 'home/purrquery']" class="bob"/><b>{{ $project->title }}</b><span>{{ $project->line }}</span>
-                </li>
-            @endforeach
-        </ul>
-    </div>
-</section>
-@endif
+@include('layouts.partials.products-ring')
 
 {{-- ═════════ SERVICES ═════════ --}}
 <section class="services" id="services" data-live>
@@ -254,5 +240,6 @@
 
 @js('js/vendor/lenis.min.js')
 @js('js/premium.js')
+@js('js/ring.js')
 </body>
 </html>
