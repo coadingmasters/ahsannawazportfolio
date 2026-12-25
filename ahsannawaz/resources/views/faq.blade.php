@@ -8,8 +8,9 @@
     @include('layouts.partials.seo', [
         'faqs' => array_map(fn ($f) => [$f['q'], $f['a']], $faqs),
         'title' => 'FAQ',
-        'titleFull' => "Web Development FAQ | Ahsan Nawaz",
+        'titleFull' => "Laravel, CRM and SaaS Development FAQ | Ahsan Nawaz",
         'description' => "Costs, timelines, technologies and what happens after launch — straight answers to the questions clients ask before hiring a Laravel developer.",
+        'themeColor' => '#fdf4ea',
         'keywords' => 'laravel developer faq, web development cost, hire php developer questions, freelance developer process',
     ])
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('fonts/sora-latin.woff2') }}">

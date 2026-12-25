@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', [
         'title' => 'Sitemap',
-        'titleFull' => "Sitemap | Ahsan Nawaz — Web Developer",
+        'titleFull' => "Sitemap | Ahsan Nawaz, Laravel CRM and SaaS Developer",
+        'themeColor' => '#fdf4ea',
         'description' => "Every page on this site in one place — services, projects, skills, articles and contact details for Laravel developer Ahsan Nawaz.",
     ])
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('fonts/sora-latin.woff2') }}">
@@ -39,6 +40,7 @@
                         <li><a href="{{ route('skills') }}">Skills</a><span>The tools I build with, and what they are good for</span></li>
                         <li><a href="{{ route('process') }}">Process</a><span>The six steps of a project, from first call to launch</span></li>
                         <li><a href="{{ route('projects') }}">Projects</a><span>Selected client work with the stack behind each</span></li>
+                        <li><a href="{{ route('blog') }}">Blog</a><span>Practical notes on Laravel, CRM and SaaS work</span></li>
                         <li><a href="{{ route('contact') }}">Contact</a><span>Start a project or ask a question</span></li>
                     </ul>
                 </div>

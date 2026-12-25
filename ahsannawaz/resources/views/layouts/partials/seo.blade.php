@@ -50,7 +50,7 @@
 <meta name="author" content="{{ $brand }}">
 <meta name="robots" content="{{ $robots ?? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' }}">
 <link rel="canonical" href="{{ $canonical }}">
-<meta name="theme-color" content="{{ $themeColor ?? '#15803d' }}">
+<meta name="theme-color" content="{{ $themeColor ?? '#fdf4ea' }}">
 
 {{-- Icons. The .ico carries 16/32/48 for browsers that still ask for it. --}}
 <link rel="icon" href="{{ asset('favicon.ico') }}" sizes="any">

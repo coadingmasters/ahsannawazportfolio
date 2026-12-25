@@ -18,6 +18,7 @@ return [
 
     // Bumped whenever the wording materially changes.
     'updated' => '15 August 2026',
+    'privacy_updated' => '25 December 2026',
 
     // What the site genuinely runs. Everything below is currently false,
     // which is why the policy can be short and specific.

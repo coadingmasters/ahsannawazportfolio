@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', [
         'title' => 'Terms of Service',
-        'titleFull' => "Terms of Service | Ahsan Nawaz",
+        'titleFull' => "Terms of Service | Ahsan Nawaz, Laravel Developer",
+        'themeColor' => '#fdf4ea',
         'description' => "The terms freelance web development work is carried out under — quotes, payment, revisions, ownership of code, timelines and what happens after delivery.",
     ])
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('fonts/sora-latin.woff2') }}">

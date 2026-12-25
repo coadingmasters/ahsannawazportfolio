@@ -5,7 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', [
         'title' => 'Privacy Policy',
-        'titleFull' => "Privacy Policy | Ahsan Nawaz",
+        'titleFull' => "Privacy Policy | Ahsan Nawaz, Laravel Developer",
+        'themeColor' => '#fdf4ea',
         'description' => "What data this site collects, why it is collected, how long it is kept and how to have it deleted. Short, specific, and true to what the site does.",
     ])
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('fonts/sora-latin.woff2') }}">
@@ -22,7 +23,7 @@
             <div class="sec-inner sec-head" style="margin-bottom:0">
                 <span class="sec-eyebrow">Legal</span>
                 <h1 class="sec-title" style="font-size:clamp(1.8rem,1.4rem+1.8vw,2.6rem)">Privacy Policy</h1>
-                <p class="sec-sub">Last updated {{ $l['updated'] }}</p>
+                <p class="sec-sub">Last updated {{ $l['privacy_updated'] }}</p>
             </div>
         </section>
 
@@ -31,16 +32,18 @@
                 <p class="legal-lead">
                     This site is a personal portfolio run by {{ $l['entity'] }}, a freelance web
                     developer based in {{ $l['country'] }}. It collects as little as possible:
-                    there is no analytics script, no advertising, no tracking cookies and no
-                    newsletter. The only personal data reaching me is what you type into the
-                    contact form.
+                    there is no analytics script, no advertising and no tracking cookies. The
+                    only personal data reaching me is what you type into the contact form, and
+                    your email address if you join the email list of the blog.
                 </p>
 
                 <h2>What is collected</h2>
                 <h3>Contact form</h3>
-                <p>If you ask for the emails of the blog, your email address is stored for that purpose only. Every email has a link to leave the list, and you can also ask me to delete your address.</p>
                 <p>When you send a message, the form stores your name, email address, subject, the message itself and an optional budget range. Your IP address is recorded alongside it, which is used only to block automated spam.</p>
                 <p>This information is used to reply to you and, if we work together, to carry out the project. It is never sold, rented or shared with anyone for marketing.</p>
+
+                <h3>Email list</h3>
+                <p>If you ask for the emails of the blog, your email address is stored for that purpose only. Every email has a link to leave the list, and you can also ask me to delete your address.</p>
 
                 <h3>Session cookie</h3>
                 <p>The site sets one functional cookie. Laravel uses it to keep your form session valid and to protect the form against cross-site request forgery. It carries no identifying information and is not used to track you across other sites.</p>
