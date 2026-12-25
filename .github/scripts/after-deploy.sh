@@ -46,3 +46,12 @@ for page in /up / /projects /blog /contact /admin/login; do
     echo "$page $code"
     [ "$code" = 200 ] || { echo "::error::$page answers $code"; exit 1; }
 done
+
+# Every case study that the Projects page links to must open too.
+curl -sSk -m 20 -H 'Host: ahsannawaz.purrquery.com' https://127.0.0.1/projects \
+    | grep -oE 'href="[^"#]*/projects/[a-z0-9-]+"' | grep -oE '/projects/[a-z0-9-]+' | sort -u \
+    | while read -r page; do
+        code=$(curl -sSk -o /dev/null -m 20 -w '%{http_code} in %{time_total}s' -H 'Host: ahsannawaz.purrquery.com' "https://127.0.0.1$page")
+        echo "$page $code"
+        case $code in 200*) ;; *) echo "::error::$page answers $code"; exit 1 ;; esac
+    done

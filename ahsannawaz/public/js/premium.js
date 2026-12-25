@@ -178,6 +178,19 @@
         };
         idleRun(next);
     });
+    // The next page is fetched while the pointer rests on its link, so it opens at once,
+    // and a pressed button shows that the page is on its way.
+    const rules = document.createElement('script');
+    rules.type = 'speculationrules';
+    rules.textContent = JSON.stringify({ prefetch: [{ source: 'document', eagerness: 'moderate', where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/admin*' } }, { not: { href_matches: '/newsletter*' } }, { not: { href_matches: '/storage/*' } }, { not: { href_matches: '/cv' } }] } }] });
+    document.body.append(rules);
+    addEventListener('click', (e) => {
+        const a = e.target.closest?.('a.btn');
+        if (!a || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey || a.target || a.hasAttribute('download') || a.origin !== location.origin || (a.pathname === location.pathname && a.hash)) return;
+        a.classList.add('going');
+        setTimeout(() => a.classList.remove('going'), 8000);
+    });
+    addEventListener('pageshow', () => $('.going').forEach((a) => a.classList.remove('going')));
     paint();
     if (still) addEventListener('scroll', paint, { passive: true });
     else requestAnimationFrame(frame);
