@@ -1,0 +1,117 @@
+name: deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# One run at a time. A running deploy is never cancelled halfway.
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+defaults:
+  run:
+    working-directory: ahsannawaz
+
+env:
+  # Public host key of the live server (not a secret) and its pinned fingerprint.
+  SERVER_HOST_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHLbVNgNTBTGMowYNfMc5xX+JawNm5OatWWCIZ7Uu2Dt
+  SERVER_FINGERPRINT: SHA256:iMHUPGG3enawWtmuW+ESaKb/PyG9Sa31TmFMAHZ7ulM
+
+jobs:
+  test-and-deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup PHP
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a # v2
+        with:
+          php-version: '8.4'
+          tools: composer:v2
+          coverage: none
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '26'
+          cache: npm
+          cache-dependency-path: ahsannawaz/package-lock.json
+
+      - name: Install packages
+        run: |
+          composer install --no-interaction --prefer-dist --no-progress
+          npm ci --no-audit --no-fund
+
+      - name: Build CSS and JS
+        run: |
+          npm run build
+          node build-assets.mjs
+
+      - name: Tests
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          php artisan test
+
+      # Nothing below runs before the repository variable DEPLOY_ENABLED is "true".
+      - name: Prepare SSH
+        if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+        env:
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          # Never deploy to any other folder. Other live sites are on the same account.
+          if [ "$DEPLOY_PATH" != "/home/$SSH_USER/domains/ahsannawaz.purrquery.com/public_html" ]; then
+            echo "::error::DEPLOY_PATH is not the folder of this site. Stopping."
+            exit 1
+          fi
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          printf '[%s]:%s %s\n' "$SSH_HOST" "$SSH_PORT" "$SERVER_HOST_KEY" > ~/.ssh/known_hosts
+          ssh-keygen -lf ~/.ssh/known_hosts | grep -qF "$SERVER_FINGERPRINT" || { echo "::error::Host key does not match the pinned fingerprint."; exit 1; }
+          cat > ~/.ssh/config <<CONFIG
+          Host live
+            HostName $SSH_HOST
+            Port $SSH_PORT
+            User $SSH_USER
+            IdentityFile ~/.ssh/deploy_key
+            IdentitiesOnly yes
+            StrictHostKeyChecking yes
+            HostKeyAlgorithms ssh-ed25519
+            ConnectTimeout 20
+          CONFIG
+          ssh live "test -f '$DEPLOY_PATH/.env'" || { echo "::error::No .env on the server (or no SSH access). Nothing was changed."; exit 1; }
+
+      - name: Send files
+        if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        # Excluded paths are neither overwritten nor deleted on the server.
+        # public/storage holds the CV and the pictures uploaded in the admin area.
+        run: |
+          rsync -rlptz --delete-delay --chmod=D755,F644 \
+            --exclude='/.env' --exclude='/.env.*' --exclude='/node_modules' --exclude='/vendor' --exclude='/tests' \
+            --exclude='/storage' --exclude='/bootstrap/cache/*' --exclude='/database/*.sqlite' \
+            --exclude='/public/storage' --exclude='/public/hot' --exclude='/public/.well-known' \
+            --exclude='/deploy.sh' --exclude='*.bak-*' --exclude='.user.ini' --exclude='error_log' \
+            ./ "live:$DEPLOY_PATH/"
+
+      - name: Install, migrate and cache on the server
+        if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+        env:
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: ssh live "bash -s -- '$DEPLOY_PATH'" < ../.github/scripts/after-deploy.sh
