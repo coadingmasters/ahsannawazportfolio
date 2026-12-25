@@ -19,3 +19,5 @@
     .ft-low { flex-direction: column; gap: 8px; width: 100%; margin: 0; padding-top: 18px; font-size: 14px; } .ft-low a { padding: 8px 2px; }
 }
 @media (min-width: 861px) { .ft-logo img { width: calc(21.4 * var(--u)); } .ft-nav { gap: calc(1.2 * var(--u)); } .ft-social { gap: calc(.8 * var(--u)); } .ft-social a { width: calc(3.3 * var(--u)); height: calc(3.3 * var(--u)); } } @media (max-width: 860px) { .ft-social { gap: 11px; flex-wrap: wrap; justify-content: center; } }
+.ft-low .ft-cv { display: inline-flex; align-items: center; gap: 7px; padding: 4px 13px 4px 10px; border-radius: 99px; border: 1.200px solid #c98f4c; color: #ffe3b0; transition: background .4s, color .4s; } .ft-low .ft-cv:hover { background: #ecc48a; color: #14100e; } .ft-cv svg { width: 15px; height: 15px; } .ft-low nav { align-items: center; }
+@media (max-width: 860px) { .ft-low nav { flex-wrap: wrap; justify-content: center; gap: 4px 18px; } .ft-low .ft-cv { flex: none; margin: 0 calc(50% - 74px) 4px; padding: 9px 18px 9px 15px; } }

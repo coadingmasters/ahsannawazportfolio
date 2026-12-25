@@ -63,6 +63,7 @@
             <div class="cta in" style="--i:6">
                 <a href="{{ route('contact') }}" class="btn btn-burg big" data-magnet>Start a Project <span class="coin line">{!! $arrow !!}</span></a>
                 <a href="#work" class="btn btn-line" data-magnet>View My Work {!! $arrow !!}</a>
+                @if ($hasCv)<a href="{{ route('cv.download') }}" class="btn btn-line get-cv" data-magnet>Download CV <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500v12m-5-5 5 5 5-5M4.500 20.500h15"/></svg></a>@endif
             </div>
             <ul class="ticks in" style="--i:7">
                 <li><svg viewBox="0 0 24 24"><path d="m7 7-5 5 5 5M17 7l5 5-5 5M14 4l-4 16"/></svg>Clean Code</li>

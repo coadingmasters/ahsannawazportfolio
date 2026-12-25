@@ -62,7 +62,11 @@
             <p class="lead in" style="--i:5">I am Ahsan Nawaz, a Laravel CRM and SaaS developer who builds clean, secure systems for leads, pipelines, campaigns and follow-up.</p>
             <div class="cta in" style="--i:6">
                 <a href="{{ route('contact') }}" class="btn btn-burg big" data-magnet>Start a Project {!! $arrow !!}</a>
-                <a href="{{ url('/#work') }}" class="btn btn-line" data-magnet>View My Work <span class="ringed">{!! $arrow !!}</span></a>
+                @if ($hasCv)
+                    <a href="{{ route('cv.download') }}" class="btn btn-line get-cv" data-magnet>Download CV <span class="ringed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500v12m-5-5 5 5 5-5M4.500 20.500h15"/></svg></span></a>
+                @else
+                    <a href="{{ url('/#work') }}" class="btn btn-line" data-magnet>View My Work <span class="ringed">{!! $arrow !!}</span></a>
+                @endif
             </div>
             <ul class="ticks in" style="--i:7">
                 <li><svg viewBox="0 0 24 24"><path d="M12 2c3 2 6 3 9 3 0 8-2 14-9 17C5 19 3 13 3 5c3 0 6-1 9-3zM8 12l3 3 5-6"/></svg>Clean Code</li>

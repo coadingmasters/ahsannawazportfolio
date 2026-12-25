@@ -58,7 +58,7 @@ answer() {
 }
 
 # From the server itself, because the protection in front of the site stops robots.
-for page in /up / /about /services /skills /process /projects /blog /contact /faq /sitemap.xml /admin/login; do
+for page in /up / /about /services /skills /process /projects /blog /contact /whatsapp /cv /faq /sitemap.xml /admin/login; do
     answer "$page"
     echo "$page $code"
     [ "$code" = 200 ] || { echo "::error::$page answers $code"; exit 1; }

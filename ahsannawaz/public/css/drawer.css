@@ -54,3 +54,5 @@
 @media (min-width: 861px) { .dw { display: none; } }
 @media (prefers-reduced-motion: reduce) { .dw, .dw *, .dw *::before, .dw *::after { animation: none !important; transition-duration: .01s !important; transition-delay: 0s !important; } }
 .dw-social { gap: 9px; } .dw-social .dw-round { width: 42px; height: 42px; }
+
+.dw .dw-cv { color: #ffe3b0; border: 1.4px solid #d9a55f; background: rgba(40, 6, 12, .55); } .dw-cv > span { border: 1.3px solid #d9a55f; color: #f0c07c; }

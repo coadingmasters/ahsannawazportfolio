@@ -37,6 +37,7 @@
             <span class="dw-rule" style="--n:9" aria-hidden="true"></span>
             <a class="dw-btn dw-hire" style="--n:10" href="{{ route('contact') }}">Hire Me<span>{!! $go !!}</span></a>
             <a class="dw-btn dw-start" style="--n:11" href="{{ route('contact') }}">Start a Project<span>{!! $go !!}</span></a>
+            @if ($hasCv)<a class="dw-btn dw-cv" style="--n:12" href="{{ route('cv.download') }}">Download CV<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500v12m-5-5 5 5 5-5M4.500 20.500h15"/></svg></span></a>@endif
             <a class="dw-mail" style="--n:12" href="mailto:{{ $mail }}">
                 <span class="dw-round"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{ $rows[7][3] }}"/></svg></span>
                 <span><b>{{ Str::before($mail, '@') }}<wbr>{{ '@'.Str::after($mail, '@') }}</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.3 2"/></svg>Replies within 24 hours</small></span>
@@ -45,7 +46,7 @@
                 @foreach (App\Support\Social::LINKS as $key => $name)
                     @if ($social[$key])<a class="dw-round" href="{{ $social[$key] }}" target="_blank" rel="noopener" aria-label="{{ $name }}"><x-soc :n="$key"/></a>@endif
                 @endforeach
-                @if ($social['whatsapp'])<a class="dw-round" href="{{ App\Support\Social::chat($social) }}" target="_blank" rel="noopener" aria-label="WhatsApp"><x-soc n="whatsapp"/></a>@endif
+                @if ($social['whatsapp'])<a class="dw-round" href="{{ App\Support\Social::chat($social) }}" data-talk="{{ route('chat') }}" target="_blank" rel="noopener" aria-label="WhatsApp"><x-soc n="whatsapp"/></a>@endif
                 <a class="dw-round" href="mailto:{{ $mail }}" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="{{ $rows[7][3] }}"/></svg></a>
             </div>
             <p class="dw-copy" style="--n:14">&copy; {{ date('Y') }} Ahsan Nawaz</p>

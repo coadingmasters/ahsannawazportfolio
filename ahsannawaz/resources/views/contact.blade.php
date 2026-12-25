@@ -204,10 +204,11 @@
             </div>
 
             {{-- ── WhatsApp and the freelance platforms ── --}}
-            <div class="also">
-                @if ($social['whatsapp'])<a class="also-c wa" href="{{ App\Support\Social::chat($social) }}" target="_blank" rel="noopener" data-r="rise" style="--i:0"><span class="also-s"><x-soc n="whatsapp"/></span><span><b>Chat on WhatsApp</b><small>{{ App\Support\Social::pretty($social['whatsapp']) }}</small></span>{!! $arrow !!}</a>@endif
+            <div @class(['also', 'two' => $hasCv && $social['whatsapp'] && $social['upwork'] && $social['fiverr']])>
+                @if ($social['whatsapp'])<a class="also-c wa" href="{{ App\Support\Social::chat($social) }}" data-talk="{{ route('chat') }}" target="_blank" rel="noopener" data-r="rise" style="--i:0"><span class="also-s"><x-soc n="whatsapp"/></span><span><b>Chat on WhatsApp</b><small>{{ App\Support\Social::pretty($social['whatsapp']) }}</small></span>{!! $arrow !!}</a>@endif
                 @if ($social['upwork'])<a class="also-c" href="{{ $social['upwork'] }}" target="_blank" rel="noopener" data-r="rise" style="--i:1"><span class="also-s"><x-soc n="upwork"/></span><span><b>Hire Me on Upwork</b><small>My freelancer profile</small></span>{!! $arrow !!}</a>@endif
                 @if ($social['fiverr'])<a class="also-c" href="{{ $social['fiverr'] }}" target="_blank" rel="noopener" data-r="rise" style="--i:2"><span class="also-s"><x-soc n="fiverr"/></span><span><b>Order on Fiverr</b><small>{{ '@'.Str::afterLast(rtrim($social['fiverr'], '/'), '/') }}</small></span>{!! $arrow !!}</a>@endif
+                @if ($hasCv)<a class="also-c cv-c" href="{{ route('cv.download') }}" data-r="rise" style="--i:3"><span class="also-s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500v12m-5-5 5 5 5-5M4.500 20.500h15"/></svg></span><span><b>Download My CV</b><small>PDF with my skills and work</small></span>{!! $arrow !!}</a>@endif
             </div>
 
             <div class="silk de-wrap" aria-hidden="true"><img src="{{ $pic('wrap') }}" alt="" width="1000" height="1160" loading="lazy" decoding="async"></div>

@@ -22,7 +22,10 @@ class CvTest extends TestCase
 
     public function test_the_standard_cv_can_be_downloaded(): void
     {
-        $this->get('/about')->assertSee(route('cv.download'));
+        // The first screen, the menu and the footer.
+        foreach (['/' => 3, '/about' => 4, '/contact' => 3, '/projects' => 2, '/faq' => 2] as $page => $times) {
+            $this->assertSame($times, substr_count($this->get($page)->getContent(), 'href="'.route('cv.download').'"'), $page);
+        }
 
         $response = $this->get('/cv')->assertOk()->assertDownload('Ahsan-Nawaz-CV.pdf');
         $this->assertStringStartsWith('%PDF', $response->getFile()->getContent());

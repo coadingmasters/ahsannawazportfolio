@@ -212,3 +212,5 @@
 .also-c b { display: block; font: 500 2rem/2.5rem var(--serif); letter-spacing: -.02em; white-space: nowrap; } .also-c small { display: block; font-size: 1.46rem; color: #4a352c; } .also-c .arr { flex: none; width: 2.2rem; color: #b96f27; transition: transform .6s var(--ease); } .also-c:hover .arr { transform: translateX(.6rem); } .also-c:hover .also-s { transform: rotate(-10deg) scale(1.08); }
 @media (max-width: 860px) { .also { grid-template-columns: minmax(0, 40rem); justify-content: center; margin-top: 0; } }
 
+
+.also.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } @media (max-width: 860px) { .also.two { grid-template-columns: minmax(0, 40rem); } }

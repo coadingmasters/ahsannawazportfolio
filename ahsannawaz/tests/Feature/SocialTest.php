@@ -22,6 +22,22 @@ class SocialTest extends TestCase
         $this->get('/admin/login')->assertDontSee('class="wa-float"', false);
     }
 
+    public function test_a_computer_sees_the_chat_page_of_this_site_first(): void
+    {
+        $this->get('/')->assertSee('data-talk="'.route('chat').'"', false);
+        $this->get('/whatsapp')->assertOk()->assertSee(['data-chat="923140525292"', 'web.whatsapp.com/send?phone=923140525292', 'noindex, follow'], false)->assertDontSee('class="wa-float"', false);
+
+        $project = \App\Models\Project::showcase()->first();
+        $this->get('/projects/'.$project->slug)->assertSee('data-talk="'.route('chat', ['project' => $project->slug]).'"', false);
+        $this->get('/whatsapp?project='.$project->slug)->assertSee('I am looking at "'.$project->title.'"');
+        // Nobody can put own words into the message with a link.
+        $this->get('/whatsapp?project=<b>x</b>&text=evil')->assertOk()->assertDontSee('I am looking at')->assertDontSee('evil');
+        $this->get('/whatsapp?post[]=x')->assertOk();
+
+        \App\Models\Setting::put(Social::KEY, json_encode(['whatsapp' => '']));
+        $this->get('/whatsapp')->assertRedirect('/contact');
+    }
+
     public function test_numbers_are_written_as_whatsapp_wants_them(): void
     {
         foreach (['0314 0525292', '+92 314 052-5292', '00923140525292', '923140525292'] as $number) {

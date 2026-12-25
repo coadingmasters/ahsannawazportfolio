@@ -327,3 +327,8 @@ h1 .swoosh:last-child { width: 28.5rem; margin: .1rem 0 0; }
 .job .tags { right: 5.4rem; flex-wrap: wrap; height: 2.9rem; overflow: hidden; }
 @media (max-width: 860px) { .plates { grid-template-columns: repeat(2, minmax(0, 1fr)); } .plate > span, .plate.far > span { font-size: 1.16rem; padding-inline: .2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .plate.long b { font-size: 1.7rem; } .job.far h3 { font-size: 1.6rem; } }
 .plate, .tablet, .good { min-width: 0; } @media (max-width: 860px) { .svp .good > span, .svp .good.far > span { font-size: 1.2rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline: .3rem; } .about .tablet > span { font-size: 1.3rem; } .good.long b, .tablet.long b { font-size: 1.6rem !important; } }
+
+/* ── Download CV next to View My Work ── */
+.get-cv svg { width: 1.8rem; height: 1.8rem; flex: none; transition: transform .5s var(--ease); } .get-cv:hover svg { transform: translateY(.25rem); }
+.hero:not(.ah) .cta { flex-flow: row wrap; align-items: center; gap: .6rem 1rem; } .hero:not(.ah) .cta .big { margin-right: 14rem; } .hero:not(.ah) .cta .btn-line { gap: 1.2rem; padding: 0 1.5rem 0 1.8rem; }
+@media (max-width: 860px) { .hero:not(.ah) .cta { gap: 1.2rem .8rem; } .hero:not(.ah) .cta .btn-line { gap: .9rem; padding: 0 1.4rem; } }

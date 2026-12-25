@@ -35,18 +35,38 @@ class Social
         return 'https://wa.me/'.$social['whatsapp'].'?text='.rawurlencode($text ?: $social['whatsapp_message']);
     }
 
-    /** The ready message; on a project or an article it names what the visitor is looking at. */
-    public static function message(array $social): string
+    /** The chat page of this site, which computers see before WhatsApp opens. */
+    public static function talk(?array $about = null): string
     {
-        $slug = (string) request()->segment(2);
-        $title = match (true) {
-            $slug === '' => null,
-            request()->routeIs('project') => Project::showcase()->firstWhere('slug', $slug)?->title,
-            request()->routeIs('post') => Post::published()->where('slug', $slug)->value('title'),
-            default => null,
-        };
+        return route('chat', $about ? [$about[0] => $about[1]] : []);
+    }
 
-        return $social['whatsapp_message'].($title ? " I am looking at \"{$title}\" on your website." : '');
+    /**
+     * The project or article the visitor is looking at, on the chat page the one they came from.
+     *
+     * @return array{0: string, 1: string, 2: string}|null what it is, its slug and its title
+     */
+    public static function subject(): ?array
+    {
+        foreach (['project', 'post'] as $kind) {
+            $slug = request()->routeIs($kind) ? request()->segment(2) : (request()->routeIs('chat') ? request()->query($kind) : null);
+            if (! is_string($slug) || $slug === '') {
+                continue;
+            }
+            $title = $kind === 'project'
+                ? Project::showcase()->firstWhere('slug', $slug)?->title
+                : Post::published()->where('slug', $slug)->value('title');
+
+            return $title ? [$kind, $slug, $title] : null;
+        }
+
+        return null;
+    }
+
+    /** The ready message; it names the project or article the visitor is looking at. */
+    public static function message(array $social, ?array $about = null): string
+    {
+        return $social['whatsapp_message'].($about ? " I am looking at \"{$about[2]}\" on your website." : '');
     }
 
     /** 923140525292 as people read it: +92 314 0525292. */

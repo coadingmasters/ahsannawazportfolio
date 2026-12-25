@@ -55,7 +55,7 @@
                 <p>To see which pages are useful, the site counts visits by itself. For each page that is opened it keeps the page, the site the visit came from (for example Google), the country that belongs to the time zone of the browser, how fast the page loaded and the time. To count one person once a day, the server makes a code from the date, the IP address and the browser name with a secret key. Only this code is kept, never the IP address, and the next day it is a different code, so nobody can be followed from one day to the next. Nothing is stored on your device and nothing goes to another company. Entries are deleted after about 13 months. Browsers that send the “Global Privacy Control” signal are not counted.</p>
 
                 <h3>WhatsApp button</h3>
-                <p>The WhatsApp button is a plain link and sends nothing by itself. When you click it, WhatsApp opens with a ready message that you can change or not send. The privacy policy of WhatsApp applies to that chat.</p>
+                <p>The WhatsApp button is a plain link and sends nothing by itself. On a phone it opens WhatsApp with a ready message that you can change or not send. On a computer it first opens a page of this site where you can change the message. What you write there stays in your browser and is not sent to this site. The privacy policy of WhatsApp applies to that chat.</p>
                 <h3>Server logs</h3>
                 <p>The hosting provider keeps standard web server logs — IP address, requested URL, timestamp and browser user agent. These are generated automatically by the server, are used for security and diagnostics, and are subject to the host's own retention policy.</p>
 

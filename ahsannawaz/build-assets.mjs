@@ -34,6 +34,7 @@ const BUNDLES = {
   blog: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-projects', 'premium-project', 'premium-blog'],
   process: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-projects', 'premium-project', 'premium-blog', 'premium-article', 'premium-process'],
   post: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-projects', 'premium-project', 'premium-blog', 'premium-article'],
+  whatsapp: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact', 'premium-talk'],
   faq: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'chat', 'older'],
   privacy: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'chat', 'older'],
   terms: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'chat', 'older'],
