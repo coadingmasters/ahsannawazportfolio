@@ -46,4 +46,27 @@ class ArticleTest extends TestCase
         $this->get(route('post', $this->write('Draft Text', '<p>x</p>', ['is_published' => false])))->assertNotFound();
         $this->get(route('post', $this->write('Later Text', '<p>x</p>', ['published_at' => now()->addDay()])))->assertNotFound();
     }
+
+    public function test_a_pasted_text_gets_its_format_back_and_loses_no_word(): void
+    {
+        $saved = '<p>Hello there.</p><p><br /></p><h2>Frequently Asked Questions</h2><p>How long does it take? Two weeks. Can I pay later? Yes, see <a href="/packages">the packages. All of them</a> first.</p>'
+            .'<h2>How do I test it? Use a sandbox app with buyer and seller accounts, and test every refund before the switch to live credentials.Practical Setup Guide</h2>'
+            .'<p>Step 1: Make the app. Step 2: Add the keys. Step 3: Test it.</p><p>APP_MODE=sandbox</p><p>php artisan migrate</p><p>☐ First thing</p><p>☐ Second thing</p>'
+            .'<p>'.str_repeat('This sentence has exactly seven small words. ', 20).'</p><img src="/images/ahsannawaz.webp" alt="" />';
+        $html = \App\Support\PostHtml::show($saved);
+
+        $this->assertStringContainsString('<h3>How long does it take?</h3><p>Two weeks.</p><h3>Can I pay later?</h3><p>Yes, see <a href="/packages">the packages. All of them</a> first.</p>', $html);
+        $this->assertStringContainsString('<h2>Practical Setup Guide</h2><ol><li>Make the app.</li><li>Add the keys.</li><li>Test it.</li></ol>', $html);
+        $this->assertStringContainsString("<pre><code>APP_MODE=sandbox\nphp artisan migrate</code></pre>", $html);
+        $this->assertStringContainsString('<ul><li>First thing</li><li>Second thing</li></ul>', $html);
+        $this->assertStringContainsString('loading="lazy"', $html);
+        $this->assertMatchesRegularExpression('/<img[^>]* alt="" width="\d+" height="\d+"/', $html);
+        $this->assertDoesNotMatchRegularExpression('~<p>(<br />)?</p>~', $html);
+        $plain = fn (string $text) => preg_replace('/Step \d:|☐|\s+/u', '', strip_tags($text));
+        $this->assertSame($plain($saved), $plain($html));
+
+        // A well written article stays exactly as it is.
+        $good = '<p>Short text.</p><h2>One</h2><p>Is it good? It is.</p><pre><code>$a = 1;</code></pre><ul><li>Point</li></ul>';
+        $this->assertSame($good, \App\Support\PostHtml::show($good));
+    }
 }

@@ -21,7 +21,7 @@
         $toc[] = ['id' => $id, 'text' => $text];
 
         return '<h2 id="'.$id.'"><span>'.$m[1].'</span></h2>';
-    }, $post->body);
+    }, App\Support\PostHtml::show($post->body));
     // The last sentence of a quote is written by hand.
     $body = preg_replace('/(<blockquote>(?:<p>)?[^<]+?[.!?]) ([^<.!?]{4,60}[.!?])(?=(?:<\/p>)?<\/blockquote>)/u', '$1 <em class="jl-pen">$2</em>', $body);
 

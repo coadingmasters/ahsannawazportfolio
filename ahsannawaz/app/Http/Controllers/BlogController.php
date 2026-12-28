@@ -38,9 +38,9 @@ class BlogController extends Controller
             'post' => $post,
             'newer' => $at > 0 ? $others[$at - 1] : null,
             'older' => $others[$at + 1] ?? null,
-            // Articles that share the most topics come first.
+            // Articles that share the most topics come first, then the next older ones: so every article is somebody's neighbour.
             'related' => $others->reject(fn ($other) => $other->is($post))
-                ->sortByDesc(fn ($other) => count(array_intersect($other->topics, $post->topics)))->take(3)->values(),
+                ->sortBy(fn ($other, $i) => [-count(array_intersect($other->topics, $post->topics)), ($i - $at + $others->count()) % $others->count()])->take(3)->values(),
         ]);
     }
 }
