@@ -125,6 +125,12 @@ class Project extends Model
         return $this->tagline ?: $this->type['name'];
     }
 
+    /** What the main picture shows, for people who cannot see it and for the picture search. */
+    public function getPictureTextAttribute(): string
+    {
+        return "{$this->title}: ".rtrim($this->line, '. ').', built by Ahsan Nawaz';
+    }
+
     public function scopeActive($query)
     {
         return $query->where('is_active', true);

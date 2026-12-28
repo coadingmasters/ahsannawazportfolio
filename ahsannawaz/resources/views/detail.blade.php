@@ -183,7 +183,7 @@
     <div class="pk-wrap">
         <header class="po-head" data-r="up"><p class="pk-eye">Proof</p><h2>Seen in <em>Real Work{!! $swoosh !!}</em></h2></header>
         <div @class(['works', 'one' => ! $work])>
-            @if ($work)<a class="study dx-3d" href="{{ $work->url }}" data-r="left3">@if ($workShot)<x-real :n="$workShot" sizes="(max-width: 860px) 92vw, 620px"/>@elseif ($work->image_url)<img src="{{ $work->image_url }}" alt="{{ $work->title }}" width="1200" height="675" loading="lazy" decoding="async">@endif<span class="cap"><small>Case study</small><b>{{ $work->title }}</b><em>{{ $work->line }}</em></span><i><x-hi n="arrow"/></i></a>@endif
+            @if ($work)<a class="study dx-3d" href="{{ $work->url }}" data-r="left3">@if ($workShot)<x-real :n="$workShot" sizes="(max-width: 860px) 92vw, 620px"/>@elseif ($work->image_url)<img src="{{ $work->image_url }}" alt="{{ $work->picture_text }}" width="1200" height="675" loading="lazy" decoding="async">@endif<span class="cap"><small>Case study</small><b>{{ $work->title }}</b><em>{{ $work->line }}</em></span><i><x-hi n="arrow"/></i></a>@endif
             <div class="side">
                 @foreach ($reading as $post)
                     <a class="dx-3d" href="{{ route('post', $post) }}" data-r="right3" style="--i:{{ $loop->iteration * 1.5 }}"><img src="{{ $solid('doc') }}" alt="" width="200" height="200" loading="lazy" decoding="async"><span><small>Article</small><b>{{ $post->title }}</b></span><x-hi n="arrow"/></a>

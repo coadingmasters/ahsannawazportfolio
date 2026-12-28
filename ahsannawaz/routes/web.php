@@ -125,7 +125,8 @@ Route::get('/sitemap.xml', function () {
     }
 
     foreach (Project::showcase() as $project) {
-        $pages[] = ['loc' => route('project', $project->slug), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($project->updated_at)];
+        $pages[] = ['loc' => route('project', $project->slug), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($project->updated_at),
+            'images' => collect([$project->has_real_image ? $project->image_url : null])->concat($project->shots->pluck(0))->filter()->unique()->values()->all()];
     }
 
     if (Post::published()->exists()) {
@@ -137,6 +138,7 @@ Route::get('/sitemap.xml', function () {
                 'priority' => '0.6',
                 'freq' => 'monthly',
                 'lastmod' => $stamp($post->updated_at),
+                'images' => $post->pictures,
             ];
         }
     }

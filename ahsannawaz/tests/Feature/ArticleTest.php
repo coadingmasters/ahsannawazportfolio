@@ -112,4 +112,18 @@ class ArticleTest extends TestCase
             \App\Support\PostHtml::show('<p>Decision table: Expired card — ask for a new one. Lost card — stop trying. Bank says no — try later. Write one clear message.</p>')
         );
     }
+
+    public function test_the_sitemap_names_the_pictures_of_an_article(): void
+    {
+        $this->write('With pictures', '<p>Text</p><img src="/storage/posts/text/a.png" alt="A" /><img src="https://other.example/b.png" alt="B" />');
+
+        $xml = simplexml_load_string($this->get('/sitemap.xml')->assertOk()->getContent());
+        $pictures = [];
+        foreach ($xml->url as $page) {
+            foreach ($page->children('http://www.google.com/schemas/sitemap-image/1.1')->image as $image) {
+                $pictures[] = (string) $image->loc;
+            }
+        }
+        $this->assertSame([url('/storage/posts/text/a.png')], array_values(array_filter($pictures, fn ($src) => str_contains($src, 'posts/text'))));
+    }
 }

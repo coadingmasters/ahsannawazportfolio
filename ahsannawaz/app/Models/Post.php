@@ -79,6 +79,16 @@ class Post extends Model
         return $this->image && Storage::disk('public')->exists($this->image) ? asset('storage/'.$this->image) : null;
     }
 
+    /** The cover and the pictures in the text, as full addresses of this site, for the sitemap. */
+    public function getPicturesAttribute(): array
+    {
+        preg_match_all('~<img\b[^>]*\bsrc="([^"]+)"~i', (string) $this->body, $found);
+
+        return collect([$this->image_url])->filter()
+            ->concat(array_map(fn ($src) => str_starts_with($src, '/') ? url(html_entity_decode($src)) : html_entity_decode($src), $found[1]))
+            ->filter(fn ($src) => str_starts_with($src, url('/').'/'))->unique()->values()->all();
+    }
+
     /**
      * The topics this article belongs to, the main one first. A clear choice in
      * the admin area wins; "Laravel" and "PHP" are wide, so there the title may

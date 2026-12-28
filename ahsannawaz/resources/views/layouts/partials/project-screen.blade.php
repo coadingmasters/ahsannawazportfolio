@@ -18,7 +18,7 @@
 @endphp
 <div @class(['psc', "k-{$kind}", 'has-shot' => $project->has_real_image && empty($draw)])>
 @if ($project->has_real_image && empty($draw))
-    <img class="pshot" src="{{ $project->image_url }}" alt="{{ $project->title }}" {!! App\Support\Pic::size($project->image_url) !!} loading="lazy" decoding="async">
+    <img class="pshot" src="{{ $project->image_url }}" alt="{{ $project->picture_text }}" {!! App\Support\Pic::size($project->image_url) !!} loading="lazy" decoding="async">
 @else
     <div class="ui" aria-hidden="true">
         <aside><strong>@include('layouts.partials.project-logo')<span>{{ $project->title }}</span></strong>@foreach ($menu as $i => $l)<span @class(['on' => $i === 0])><i></i>{{ $l }}</span>@endforeach</aside>

@@ -48,10 +48,11 @@ if ($map['code'] !== 200 || ! $xml) {
     exit;
 }
 $pages = [];
-$dated = 0;
+$dated = $pictures = 0;
 foreach ($xml->url as $url) {
     $pages[] = (string) $url->loc;
     $dated += isset($url->lastmod);
+    $pictures += count($url->children('http://www.google.com/schemas/sitemap-image/1.1')->image);
 }
 foreach (array_diff_key($pages, array_unique($pages)) as $twice) {
     $say($twice, 'is twice in the sitemap');
@@ -98,6 +99,9 @@ foreach ($answers as $url => $answer) {
     $count === 1 || $say($url, "has $count h1 headings");
     $count = (int) $path->evaluate('count(//img[not(@alt)])');
     $count === 0 || $say($url, "has $count pictures without alt text");
+    foreach ($path->query('//img[contains(@src, "/storage/")][normalize-space(@alt)=""][not(ancestor-or-self::*[@aria-hidden="true"])]/@src') as $src) {
+        $say($url, 'shows a picture without a text: '.basename($src->nodeValue));
+    }
     preg_match('~ahsannawaz\.purrquery\.com~', $answer['text']) && $say($url, 'still names the old address');
 
     $kinds = [];
@@ -133,6 +137,6 @@ foreach (open(array_keys($rest), $connect, $site, false) as $url => $answer) {
 }
 ksort($schema);
 sort($times);
-printf("Sitemap: %d pages, %d with a date. Half of the pages answer within %.2f s, the slowest took %.1f s. Other links and files checked: %d.\n", count($pages), $dated, $times[intdiv(count($times), 2)], end($times), count($rest));
+printf("Sitemap: %d pages, %d with a date, %d pictures. Half of the pages answer within %.2f s, the slowest took %.1f s. Other links and files checked: %d.\n", count($pages), $dated, $pictures, $times[intdiv(count($times), 2)], end($times), count($rest));
 echo 'Schema: ', implode(', ', array_map(fn ($kind, $times) => "$kind $times", array_keys($schema), $schema)), "\n";
 echo $found ? "Points to look at: $found\n" : "Everything is in order.\n";
