@@ -73,7 +73,7 @@ class PostHtml
                 return $m[0];
             }
 
-            return self::steps($m[2]) ?? ($faq ? self::answers($m[2]) : null) ?? self::parts($m[2]);
+            return self::steps($m[2]) ?? self::table($m[2]) ?? ($faq ? self::answers($m[2]) : null) ?? self::parts($m[2]);
         }, $html);
 
         // "☐ …" lines in a row are a list, lines of code in a row are one block.
@@ -126,6 +126,35 @@ class PostHtml
         }
 
         return ($before === '' ? '' : "<p>{$before}</p>")."<ol>{$list}</ol>";
+    }
+
+    /** "Decision table: Expired card — ask for a new one. Lost card — …" becomes a list. */
+    private static function table(string $text): ?string
+    {
+        if (! str_starts_with($text, 'Decision table:')) {
+            return null;
+        }
+        $sentences = self::sentences($text);
+        $row = fn (string $sentence) => preg_match('~^([^<:—]{3,90})( — |: (?=.+ versus ))(.+)$~u', $sentence, $m) ? $m : null;
+        $list = [];
+        $intro = '<p>Decision table:</p>';
+        $first = trim(mb_substr(array_shift($sentences), 15));
+        // The first line may only name the columns.
+        if (! ($one = $row($first)) || ($two = $row($sentences[0] ?? '')) && $two[2] !== $one[2]) {
+            $intro = "<p>Decision table: {$first}</p>";
+        } else {
+            $list[] = $one;
+        }
+        while ($sentences && ($next = $row($sentences[0]))) {
+            $list[] = $next;
+            array_shift($sentences);
+        }
+        if (count($list) < 3) {
+            return null;
+        }
+
+        return $intro.'<ul>'.implode('', array_map(fn ($m) => "<li><strong>{$m[1]}</strong>{$m[2]}{$m[3]}</li>", $list)).'</ul>'
+            .($sentences ? self::parts(implode(' ', $sentences)) : '');
     }
 
     /** "How long does it take? Two weeks. Can I …? Yes." becomes headings with their answers. */

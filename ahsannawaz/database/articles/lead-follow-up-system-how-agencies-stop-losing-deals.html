@@ -1,0 +1,66 @@
+<p>Agencies rarely lose deals because the leads are bad. They lose them in the quiet days after the first contact: nobody owns the lead, the proposal waits without an answer, and an interested reply sits in the inbox of a colleague who is on holiday.</p>
+<p>A lead follow-up system closes these gaps. Every lead has one owner, one stage and one next step with a date. Everything else in this article helps you keep that one rule on a busy day.</p>
+<h2>Why follow-up fails in good teams</h2>
+<p>It has little to do with laziness. Follow-up fails because it depends on memory. Client work is loud and has deadlines. A lead that has gone quiet does not remind anybody. And when three people share an inbox, each of them thinks that one of the others has answered.</p>
+<h2>Step 1: collect every lead in one place</h2>
+<p>Forms, outreach, partners and referrals should all create the same kind of record, with the source written down. Check for duplicates by email address or company before anybody sends a message. Two colleagues writing to the same prospect looks careless.</p>
+<h2>Step 2: give it an owner and a date</h2>
+<p>Each lead gets one name, not a team. Set a backup for holidays. Then add the next step and its date. A deal without a date is a hope, and a deal without an owner is already half lost.</p>
+<h2>Step 3: answer fast, and say something useful</h2>
+<p>A good first reply does three things: it shows that you understood the problem, asks one clear question and offers a call. For example:</p>
+<blockquote><p>Hi Anna, you wrote that quotes take your team two days. Is the time lost in collecting the details or in the approval? If you like, we can look at it together for 15 minutes this week.</p></blockquote>
+<p>Answer on the same working day, and within the hour if you can. A template is fine as a start, as long as the first sentence is about this one person.</p>
+<h2>Step 4: follow a rhythm, not your mood</h2>
+<p>Decide once what happens when nobody answers, and let the system set the dates. Each message needs its own reason to exist. "Just checking in" is not one.</p>
+<ol>
+<li><strong>First message:</strong> their problem and one question.</li>
+<li><strong>Second:</strong> something useful, such as a short idea or an example that fits their case.</li>
+<li><strong>Third:</strong> proof, such as a similar project.</li>
+<li><strong>Last:</strong> a friendly close that makes it easy to say "not now".</li>
+</ol>
+<p>How many messages you send and how far apart depends on the value of the deal and where the lead came from. Watch your own replies and adjust. Numbers from other companies will not tell you much about your offer.</p>
+<h2>Step 5: stop when a person answers</h2>
+<p>Nothing damages trust faster than an automatic reminder after somebody has already replied. The sequence must stop at once when there is a reply, a booked call, an unsubscribe or a lost deal. Test this before you start, also with an answer that comes from a different address of the same company.</p>
+<h2>Step 6: treat replies as your most important list</h2>
+<p>Sort every reply into one of four groups: interested, question, not now, or remove me. Interested people get an answer the same day. "Not now" gets a date in the future. "Remove me" is respected at once and forever.</p>
+<img src="/storage/posts/text/E3ELTgywDVG3s6GfnFcpcggo7EtaA9bxvJMBG8wD.png" alt="Replies page in Harboify that sorts answers into interested, said no, automatic and bounced" />
+<p>This is how <a href="/projects/harboify">Harboify</a> does it, shown with example data. The system reads the mailbox every few minutes, sorts the answers and marks the interested ones. A person writes the reply. The software only makes sure that no answer is overlooked. More about this part is in <a href="/blog/reply-tracking-missing-piece-email-outreach">my article about reply tracking</a>.</p>
+<h2>Proposals need their own follow-up</h2>
+<p>Silence after a proposal is not always a no. Often something is unclear, people disagree inside the company, or the person who decides has not seen it. Agree on the date of the next talk before you send the proposal. When you follow up, repeat the goal and the price in two lines and ask: "What would have to change for this to go ahead?"</p>
+<p>If they need more time, agree on a date and move the deal out of the active list. A proposal that has been "almost won" for three months only makes your forecast look better than it is.</p>
+<h2>Ten minutes a day, half an hour a week</h2>
+<ul>
+<li><strong>Every morning:</strong> new leads, replies that wait, and follow-ups due today.</li>
+<li><strong>Every week:</strong> deals without a next step, proposals that are getting old, and why deals were lost.</li>
+<li><strong>Every month:</strong> which source brought clients, and which message earned real answers.</li>
+</ul>
+<p>Improve one thing at a time. Usually it is the speed of the first reply or the follow-up after a proposal.</p>
+<h2>Keep the "not now" people</h2>
+<p>Many good clients are simply not ready yet. Ask if you may write again, set a date, and send something helpful now and then. When the timing changes, you are the one they remember.</p>
+<h2>Start this week, without new software</h2>
+<ol>
+<li>Open your inbox and list everybody who wrote in the last 60 days and got no final answer.</li>
+<li>Give each one an owner, a next step and a date.</li>
+<li>Write to the warmest ones first, then to everybody with an open proposal.</li>
+<li>Meet for ten minutes each morning and look only at today's list.</li>
+</ol>
+<p>Do this for two weeks. You will learn which parts are worth automating, and you may find a deal that was never lost, only forgotten.</p>
+<h2>What it looks like in Laravel</h2>
+<p>When I build this into a CRM, the core is small: a table for leads, a date for the next step, and a job that reminds the owner. The important line is the one that stops it.</p>
+<pre><code>Lead::query()
+    ->whereNull('replied_at')
+    ->whereNull('closed_at')
+    ->where('next_step_at', '&lt;=', now())
+    ->each(fn (Lead $lead) => SendFollowUpReminder::dispatch($lead));</code></pre>
+<p>The job checks <code>replied_at</code> once more before it sends anything, because a reply can arrive while the job is still waiting in the queue.</p>
+<h2>Frequently asked questions</h2>
+<h3>How fast should the first reply be?</h3>
+<p>The same working day at the latest. For somebody who filled in your form, try to answer within the hour. A useful reply after an hour is better than an empty one after a minute.</p>
+<h3>How many follow-ups are enough?</h3>
+<p>As many as you have something useful to say, and not one more. Then close the lead politely or move it to "not now".</p>
+<h3>Can automatic messages still sound human?</h3>
+<p>Yes, if they are short, come from a real person and stop when somebody replies. Let the software manage the dates. Do not let it pretend to be personal.</p>
+<h3>Do we need a custom CRM for this?</h3>
+<p>Not at first. A ready CRM can do a lot. Building makes sense when your sequences, replies and handoffs no longer fit it. <a href="/blog/signs-your-agency-needs-a-custom-crm">These eight signs</a> help you decide.</p>
+<h2>Where do your leads get lost?</h2>
+<p>A clear pipeline makes follow-up much easier, so <a href="/blog/crm-pipeline-stages-every-agency-should-have">the seven pipeline stages</a> are a good next read. If you want this built around your team, see <a href="/services/email-outreach">email outreach systems</a> or <a href="/contact">tell me where leads get lost today</a>.</p>

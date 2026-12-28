@@ -69,4 +69,47 @@ class ArticleTest extends TestCase
         $good = '<p>Short text.</p><h2>One</h2><p>Is it good? It is.</p><pre><code>$a = 1;</code></pre><ul><li>Point</li></ul>';
         $this->assertSame($good, \App\Support\PostHtml::show($good));
     }
+
+    public function test_the_rough_articles_are_written_new_and_the_old_texts_are_kept(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('local');
+        $rough = $this->write('Signs', '<p>Agency needs custom CRM when way you sell no longer fits.</p>', ['slug' => 'signs-your-agency-needs-a-custom-crm']);
+        $own = $this->write('Pipeline', '<p>A text the owner wrote himself.</p>', ['slug' => 'crm-pipeline-stages-every-agency-should-have']);
+        $video = $this->write('Paddle', '<p>Good text.</p><h2>Watch Related Video</h2><p><br /></p><p>On YouTube: https://www.youtube.com/results?search_query=a .</p><h2>Next</h2>');
+        $before = [$rough->body, $video->body];
+
+        $change = require database_path('migrations/2026_12_28_000002_rewrite_unreadable_articles.php');
+        $change->up();
+
+        $this->assertStringContainsString('Eight signs that a rented CRM no longer fits', $rough->fresh()->body);
+        $this->assertSame($own->body, $own->fresh()->body);
+        $this->assertSame('<p>Good text.</p><h2>Next</h2>', $video->fresh()->body);
+
+        $change->down();
+        $this->assertSame($before, [$rough->fresh()->body, $video->fresh()->body]);
+    }
+
+    public function test_the_new_articles_link_only_to_pages_that_exist(): void
+    {
+        foreach (glob(database_path('articles/*.html')) as $file) {
+            preg_match_all('~href="(/[^"]*)"~', file_get_contents($file), $links);
+            $this->assertNotEmpty($links[1], $file);
+            foreach (array_unique($links[1]) as $link) {
+                if (str_starts_with($link, '/blog/')) {
+                    $known = is_file(database_path('articles/'.basename($link).'.html')) || in_array(basename($link), ['reply-tracking-missing-piece-email-outreach', 'designing-clean-crm-database-laravel'], true);
+                    $this->assertTrue($known, "{$file}: {$link}");
+                } elseif (! str_starts_with($link, '/projects/')) {
+                    $this->get($link)->assertOk();
+                }
+            }
+        }
+    }
+
+    public function test_a_decision_table_in_one_line_becomes_a_list(): void
+    {
+        $this->assertSame(
+            '<p>Decision table:</p><ul><li><strong>Expired card</strong> — ask for a new one.</li><li><strong>Lost card</strong> — stop trying.</li><li><strong>Bank says no</strong> — try later.</li></ul><p>Write one clear message.</p>',
+            \App\Support\PostHtml::show('<p>Decision table: Expired card — ask for a new one. Lost card — stop trying. Bank says no — try later. Write one clear message.</p>')
+        );
+    }
 }

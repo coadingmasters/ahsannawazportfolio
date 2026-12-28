@@ -1,0 +1,72 @@
+<p>Seven stages are enough for most agencies: New Lead, Contacted, Qualified, Discovery, Proposal Sent, Negotiation, and Won or Lost. The names are the easy part. A pipeline becomes honest when every stage has a rule for getting in, a rule for moving on, an owner and a time limit.</p>
+<h2>Why most pipelines lie</h2>
+<p>Pipelines fail when a stage describes a hope instead of a fact. "Contacted" can mean a real talk or an email nobody opened. "Proposal sent" becomes a parking place for deals that nobody wants to close as lost. The total at the top looks great, and the owner plans with money that will never come.</p>
+<p>The cure is simple to say: a deal moves only when something has happened that you can point to.</p>
+<h2>The seven stages and their rules</h2>
+<h3>1. New Lead</h3>
+<p>The lead is saved with its source and has an owner. It moves on when the first personal message is out. Time limit: very short, one working day is a good start.</p>
+<h3>2. Contacted</h3>
+<p>You have written or called and are waiting for an answer. It moves on when there is a real conversation. An opened email is not a conversation.</p>
+<h3>3. Qualified</h3>
+<p>You have checked four things: there is a real need, the budget is possible, you know who decides, and the timing fits. If one is missing, the deal stays where it is.</p>
+<h3>4. Discovery</h3>
+<p>The call has taken place, and the problem, the goal and the rough scope are written in the deal. If only one person knows what was said, this stage is not finished.</p>
+<h3>5. Proposal Sent</h3>
+<p>The proposal is out with scope, price and terms, and the date of the next talk is agreed. Without that date, the deal should not enter this stage.</p>
+<h3>6. Negotiation</h3>
+<p>The client wants to go ahead and you are talking about details. Write down the open points and who has to agree. Keep the changed scope in the deal, not in an email.</p>
+<h3>7. Won or Lost</h3>
+<p>Won means that delivery receives the scope, the contacts and everything that was promised. Lost means that you write down the reason and decide whether to ask again later.</p>
+<img src="/storage/posts/text/h5CUlxkuxPWpTNMbsEQDkQbLVuZ7Bt1ftnMeFlIh.png" alt="Harboify pipeline board with reminders for today and deals from interested and demo to negotiating, sold and live" />
+<p>A pipeline does not need exactly these seven names. This is the board in <a href="/projects/harboify">Harboify</a>, with example data. It starts when a lead shows interest and ends when the client's website is live. The earlier steps happen in the outreach queue. What matters is that each column is a fact, and that today's reminders sit right above the board.</p>
+<h2>Five rules that keep it honest</h2>
+<ol>
+<li>A deal is in one stage only.</li>
+<li>Every open deal has an owner and a next step with a date.</li>
+<li>Every stage has a time limit. After that, the deal moves on, goes to "not now" or is closed.</li>
+<li>A deal goes back a stage only with a short note that says why.</li>
+<li>A lost deal always gets a reason: budget, timing, competitor, wrong contact or poor fit.</li>
+</ol>
+<p>How long should the limit be? Look at the deals you won and see how long they stayed in each stage. A deal that takes much longer than that deserves a question.</p>
+<h2>What to automate, and what not</h2>
+<p>Let the software remind the owner before a follow-up is late, show a warning when a deal gets old, stop email sequences when somebody replies, and create the handoff when a deal is won.</p>
+<p>Do not let it move deals because an email was opened or a link was clicked. Curiosity is not a buying decision, and one wrong automatic step is enough for the team to stop trusting the board.</p>
+<h2>The same rule in code</h2>
+<p>A rule in a handbook is forgotten. A rule in the software is kept. In Laravel, the check for a next step is a few lines in the request that changes the stage:</p>
+<pre><code>public function rules(): array
+{
+    return [
+        'stage_id' => ['required', 'exists:stages,id'],
+        'outcome' => ['nullable', 'in:won,lost'],
+        'next_step_at' => ['required_without:outcome', 'nullable', 'date', 'after_or_equal:today'],
+        'lost_reason' => ['required_if:outcome,lost', 'nullable', 'string', 'max:255'],
+    ];
+}</code></pre>
+<p>Now nobody can move a deal without a date, and nobody can lose one without a reason. If you plan the tables yourself, <a href="/blog/designing-clean-crm-database-laravel">my article about a clean CRM database</a> shows the structure behind it.</p>
+<h2>Set it up in one week</h2>
+<ul>
+<li><strong>Monday:</strong> write the stages and rules together with the people who sell.</li>
+<li><strong>Tuesday:</strong> put every open deal in the stage its facts support, even if the pipeline gets smaller.</li>
+<li><strong>Wednesday:</strong> give each deal an owner and a next step. Close what is dead.</li>
+<li><strong>Thursday:</strong> switch on the reminders and the warnings for old deals.</li>
+<li><strong>Friday:</strong> go through the board together and change the rules nobody understood.</li>
+</ul>
+<p>The first honest pipeline is almost always smaller than the old one. That is good news. Now the number means something.</p>
+<h2>The weekly review: three questions for each deal</h2>
+<ol>
+<li>What happened since last week that we can point to?</li>
+<li>What is the next step, and when?</li>
+<li>What would make us close this deal as lost?</li>
+</ol>
+<p>After a month, look at the steps between the stages. If many qualified deals never reach a call, your booking is too slow or too hard. If proposals get old, look at the price, the scope or whether you are talking to the person who decides. That tells you more than the total value of the board.</p>
+<h2>Frequently asked questions</h2>
+<h3>How many pipeline stages should an agency have?</h3>
+<p>Between five and eight. If you need more, two of them probably mean the same thing.</p>
+<h3>Do retainers need their own pipeline?</h3>
+<p>Only if the steps are really different. A renewal has other dates and often another owner, so a second pipeline can make sense. Partner deals often fit into the first one with a filter for the source.</p>
+<h3>When should we mark a deal as lost?</h3>
+<p>When the client says no, chooses somebody else, loses the budget, or stays silent after your last planned follow-up. You can always open it again.</p>
+<h3>HubSpot or a custom CRM for this?</h3>
+<p>HubSpot is quicker to start and can handle these stages. A custom CRM makes sense when your rules, permissions or handoffs do not fit into it.</p>
+<h2>Next: make sure nobody is forgotten</h2>
+<p>Stages show where a deal is. <a href="/blog/lead-follow-up-system-how-agencies-stop-losing-deals">A follow-up system</a> makes sure that it moves. If you want a pipeline built around your own stages, see <a href="/services/custom-crm">custom CRM development</a> or <a href="/book-a-call">book a free call</a>.</p>

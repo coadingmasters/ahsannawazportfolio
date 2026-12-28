@@ -1,0 +1,76 @@
+<p>A spreadsheet stores data. A CRM moves deals. That one difference explains why growing agencies outgrow their sheet. It can hold names, emails and a status column, but it cannot remind anybody, give a lead an owner, or tell you which proposal has gone quiet.</p>
+<p>The moment more than one person works with leads, or follow-up depends on memory, the sheet stops being a system. This article shows how to notice that moment, what to build instead, and how to move without losing your history.</p>
+<h2>When a spreadsheet is still fine</h2>
+<p>Not every agency needs a CRM today. A sheet is a sensible choice when one person handles all sales talks, there are only a few active leads, and somebody checks it every week. Give it these columns: name, company, email, source, stage, value, next step, date of the next step, and owner. A tidy sheet beats a CRM nobody updates.</p>
+<p>The trouble is that agencies rarely stay at that point. You hire a second salesperson. A partner starts to send leads. Outreach replies land in three inboxes, and delivery wants to know what sales has promised.</p>
+<h2>Seven signs that you have outgrown it</h2>
+<ul>
+<li><strong>Follow-up lives in somebody's head.</strong> If a lead goes cold because one person was busy, your system is human memory.</li>
+<li><strong>Nobody trusts the numbers.</strong> Two people edit the same row, and the status does not match the emails.</li>
+<li><strong>You have to ask where a deal stands.</strong> A manager should see stage, owner and next step in seconds.</li>
+<li><strong>Leads wait in inboxes.</strong> A sheet never tells anybody that somebody is waiting.</li>
+<li><strong>The same client is there three times.</strong> Then two people write to them, or nobody does.</li>
+<li><strong>Reports are copy and paste.</strong> In a busy week they are skipped, exactly when you need them.</li>
+<li><strong>The history leaves with the employee.</strong> Their inbox and their notes were the only record.</li>
+</ul>
+<p>If two or more are true, the sheet probably costs you more than it saves. You do not see that cost on an invoice. It is the proposal nobody followed up.</p>
+<h2>What to build instead</h2>
+<p>Do not copy the feature list of a big CRM. Build a small system around the way you already work:</p>
+<ul>
+<li>One record for each lead and company, with everything that ever happened</li>
+<li>A pipeline in your own words</li>
+<li>A next step and a date on every open deal</li>
+<li>Reminders that appear by themselves</li>
+<li>Replies that reach the right person instead of one private inbox</li>
+<li>Roles, so that people see what they need and nothing more</li>
+<li>A simple dashboard: new leads, deals by stage, follow-ups due, proposals waiting</li>
+</ul>
+<p>Quotes, invoices and a client portal come later, in the order in which they hurt.</p>
+<img src="/storage/posts/text/28qkfCczOCJcuOj8Sj1KFKwWDMV9V4VNNiWEw8T1.png" alt="Lead list in Harboify that shows every lead with company, country, status and owner in one place" />
+<p>The lead list in <a href="/projects/harboify">Harboify</a>, a CRM I built, with example data. It still looks like a table, and that helps people who come from a spreadsheet. The difference is above the table: the system knows who is waiting, who replied and who is due for a follow-up.</p>
+<h2>Sheet, rented CRM or custom?</h2>
+<ul>
+<li><strong>Spreadsheet:</strong> one owner, few leads, simple stages.</li>
+<li><strong>Rented CRM:</strong> a small team with a normal sales process that wants to start this month.</li>
+<li><strong>Custom CRM:</strong> outreach replies, special stages, handoff rules or permissions that a rented tool cannot show without workarounds.</li>
+</ul>
+<p>Decide with your last ten deals in front of you, not with a list of features. The full comparison is in <a href="/blog/custom-crm-vs-hubspot-vs-salesforce">custom CRM vs HubSpot vs Salesforce</a>.</p>
+<h2>How to move without losing your history</h2>
+<ol>
+<li><strong>Write your stages on paper.</strong> For each one, note what must be true before a deal may enter it.</li>
+<li><strong>Clean the sheet.</strong> Remove duplicates, archive dead rows, and use the same words for source, owner and status.</li>
+<li><strong>Match columns to fields.</strong> Leave out the columns nobody has filled in for months.</li>
+<li><strong>Import a small part first.</strong> Check twenty records by hand before you import the rest.</li>
+<li><strong>Connect your forms and inboxes,</strong> so that new leads arrive by themselves.</li>
+<li><strong>Make the old sheet read-only.</strong> It stays as a backup, but nobody works in it anymore.</li>
+<li><strong>Look at the pipeline together every week</strong> in the first month, and fix what gets in the way.</li>
+</ol>
+<p>Step six is the one people skip. As long as the sheet can be edited, somebody will edit it, and you will have two truths again.</p>
+<h2>A safe import in Laravel</h2>
+<p>If you build the system yourself, let the import find existing contacts instead of creating them twice. Then you can run it again after every correction.</p>
+<pre><code>foreach ($rows as $row) {
+    Contact::updateOrCreate(
+        ['email' => Str::lower(trim($row['email']))],
+        ['name' => trim($row['name']), 'source' => $row['source'] ?: 'spreadsheet'],
+    );
+}</code></pre>
+<p>Rows without an email address need a separate list and a human decision. Do not let the import guess.</p>
+<h2>Mistakes that make the move fail</h2>
+<ul>
+<li>Building the same spreadsheet again, only with a login</li>
+<li>Asking for forty fields. Eight that are always filled in are worth more.</li>
+<li>Forgetting replies, where outreach agencies lose most of their deals</li>
+<li>Having nobody who is responsible for clean data</li>
+<li>Training the team once and never looking at the pipeline together again</li>
+</ul>
+<h2>Frequently asked questions</h2>
+<h3>Should we buy HubSpot or build our own?</h3>
+<p>Buy if your process is standard. Build if outreach, handoffs or permissions are special, or if seat costs grow faster than the value you get.</p>
+<h3>How long does the first version take?</h3>
+<p>It depends on the scope, the state of your data and the tools that must be connected. Contacts, pipeline, tasks and replies are one phase, not a project for a whole year.</p>
+<h3>What happens to our old data?</h3>
+<p>It is cleaned, imported in steps and compared with the sheet. The sheet stays as a read-only backup.</p>
+<h3>Can we still use spreadsheets afterwards?</h3>
+<p>Of course. Export your data and calculate as much as you like. A sheet is excellent for analysis. It is only the wrong place for ownership and follow-up.</p>
+<h2>Is it time to move?</h2>
+<p>Count the seven signs with your team. If you want to go further, read <a href="/blog/signs-your-agency-needs-a-custom-crm">when an agency needs a custom CRM</a>, look at <a href="/services/custom-crm">how I build one</a>, or <a href="/contact">write to me</a> and describe where deals get stuck today.</p>
