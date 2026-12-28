@@ -71,3 +71,6 @@
     .dx-work .works { grid-template-columns: minmax(0, 1fr); } .dx-work small { font-size: 1.42rem; } .home .dx-work .cap em { font-size: 1.52rem; } .dx-work .side b { font-size: 1.86rem; }
     .dx-bar { left: 10px; right: 10px; bottom: max(10px, env(safe-area-inset-bottom)); justify-content: space-between; gap: 1.2rem; padding: 8px 8px 8px 18px; transform: translateY(160%); } .dx-bar.show { transform: none; } .dx-bar p { min-width: 0; } .dx-bar b { overflow: hidden; text-overflow: ellipsis; font-size: 1.7rem; } .dx-bar small { overflow: hidden; text-overflow: ellipsis; font-size: 1.3rem; } .dx-bar .pk-btn { flex: none; height: 4.6rem; padding: 0 1.6rem; font-size: 1.44rem; } .has-bar .wa-float { bottom: 84px; } .has-bar .wa-float .wa-text { display: none; } .has-bar .wa-float a { padding: 5px; }
 }
+
+/* Phones: price and timeline stay inside their box. */
+@media (max-width: 460px) { .hx .pd-facts { width: 100%; } .pd-facts p { min-width: 0; gap: 8px; padding: 13px 10px; } .pd-facts .hi { flex: none; font-size: 20px; } .pd-facts b { font-size: clamp(14.500px, 4.6vw, 19px); } }

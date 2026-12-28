@@ -142,3 +142,27 @@
     .hx-silk { width: 150vw; left: -30vw; } .hx-silk.two { display: none; } .hx-corner { width: 60vw; height: 22vw; } .hx-pearl { display: none; }
 }
 .hx h1 [data-dot]::after { content: attr(data-dot); }
+
+/* Home and About on phones: the main button over the full width, the other two side by side below it. */
+@media (max-width: 560px) {
+    :is(.hx-home, .hx-abo) .hx-cta { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; width: 100%; }
+    :is(.hx-home, .hx-abo) .hx-cta .btn { width: 100%; min-width: 0; height: 48px; }
+    :is(.hx-home, .hx-abo) .hx-cta .btn-burg { grid-column: 1 / -1; height: 52px; font-size: 16.500px; }
+    :is(.hx-home, .hx-abo) .hx-cta .btn-line { gap: 8px; padding: 0 8px; font-size: clamp(14px, 4.1vw, 16px); }
+    :is(.hx-home, .hx-abo) .hx-cta .btn-line:nth-child(2):last-child { grid-column: 1 / -1; }
+}
+
+/* Phones first: everything a visitor reads in the first screen has at least 11.5px. */
+@media (max-width: 560px) {
+    .hx .hx-plate { left: 50%; right: auto; width: 188px; margin-left: -94px; } .hx-plate span { font-size: 11.500px; } .hx-abo .hx-tags { letter-spacing: .06em; }
+    .hx-abo .hx-mid { height: auto; } .hx-abo .hx-board { position: relative; } .hx .jo { padding: 18px 16px; } .jo-h b { font-size: 19px; } .jo-h small, .jo-way small { font-size: 12px; } .jo-way b { font-size: 15.500px; }
+    .jo-two { grid-template-columns: minmax(0, 1fr); gap: 14px; } .home .hx .jo-t { font-size: 12px; } .jo-two li a { min-height: 50px; gap: 12px; } .jo-two b { font-size: 14.500px; } .jo-two small { font-size: 12px; margin-top: 1px; } .jo-two a > .hi { font-size: 15px; }
+    .jo-l { padding: 14px; margin: 0; border-radius: 12px; } .jo-l ul { flex-direction: row; justify-content: space-between; gap: 8px; margin-top: 10px; } .jo-two .jo-l li { flex: none; gap: 6px; } .jo-l li + li { border: 0; } .jo-l b { font-size: 13.500px; } .jo-l .hi { font-size: 13px; }
+    .hx-cta { width: 100%; } .hx .hx-cta > .btn { flex: 1 1 auto; }
+    .hx-blo .hx-mid { height: 390px; } .bl-tag { font-size: 11.500px; } .bl-meta, .bl-mini .bl-meta b { font-size: 12px; } .bl-x { font-size: 13px; } .bl > .bl-go { font-size: 14px; } .bl > .bl-go i { width: 30px; height: 30px; flex: none; }
+    .bl-mini, .bl-mini.bm0, .bl-mini.bm1 { height: 96px; margin-top: 12px; } .home .bl-mini h3 { font-size: 15px; } .bl-mini .bl-go i { width: 30px; height: 30px; } .bl-mini .bl-go .hi { font-size: 14px; }
+    .hx-path small { font-size: 11.500px; } .co-steps { padding: 0 6px; gap: 6px; } .co-steps li { align-content: start; } .co-steps b { font-size: 13.500px; } .co-steps small { font-size: 11.500px; line-height: 1.3; }
+}
+
+/* The smallest phones. */
+@media (max-width: 345px) { .hx-abo .hx-tags { font-size: 10.500px; letter-spacing: 0; } .hx-blo .hx-pill { font-size: 11.500px; letter-spacing: .02em; } .jo-two b { font-size: 13.500px; } }
