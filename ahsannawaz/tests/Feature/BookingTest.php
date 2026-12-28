@@ -45,15 +45,21 @@ class BookingTest extends TestCase
     {
         $free = Booking::free();
 
-        // Monday to Saturday, 5 PM to 11 PM, the last call starts half an hour before the end.
+        // Every day, 5 PM to 11 PM, the last call starts half an hour before the end.
         $this->assertTrue($free->contains($this->at('2027-02-02 17:00')));
         $this->assertTrue($free->contains($this->at('2027-02-02 22:30')));
         $this->assertFalse($free->contains($this->at('2027-02-02 23:00')));
         $this->assertFalse($free->contains($this->at('2027-02-02 16:30')));
         $this->assertTrue($free->contains($this->at('2027-02-06 17:00')));
-        $this->assertFalse($free->contains($this->at('2027-02-07 17:00')), 'Sunday is closed');
+        $this->assertTrue($free->contains($this->at('2027-02-07 17:00')), 'Sunday is open');
         // Today only from six hours after now.
         $this->assertSame($this->at('2027-02-01 19:00'), $free->first());
+
+        // A weekday the owner switches off is closed.
+        $days = config('booking.defaults.days');
+        unset($days['7']);
+        Setting::put(Booking::KEY, json_encode(['days' => $days]));
+        $this->assertFalse(Booking::free()->contains($this->at('2027-02-07 17:00')), 'Sunday is closed');
         $this->assertLessThan($this->at('2027-03-04 00:00'), $free->last());
     }
 
@@ -96,7 +102,7 @@ class BookingTest extends TestCase
     public function test_wrong_details_and_closed_times_are_refused(): void
     {
         $this->book(['name' => '', 'email' => 'nope', 'topic' => 'x', 'zone' => 'Moon/Base'])->assertStatus(422)->assertJsonValidationErrors(['name', 'email', 'topic', 'zone']);
-        foreach (['2027-02-02 03:00', '2027-02-02 17:10', '2027-02-07 18:00', '2027-01-20 18:00', '2027-05-05 18:00', '2027-02-01 17:00'] as $time) {
+        foreach (['2027-02-02 03:00', '2027-02-02 17:10', '2027-02-07 16:00', '2027-01-20 18:00', '2027-05-05 18:00', '2027-02-01 17:00'] as $time) {
             \Illuminate\Support\Facades\RateLimiter::clear('booking:127.0.0.1');
             $this->book(['start' => $this->at($time)])->assertStatus(409);
         }

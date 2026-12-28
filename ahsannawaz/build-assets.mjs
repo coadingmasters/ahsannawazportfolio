@@ -39,8 +39,8 @@ const BUNDLES = {
   post: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-screen', 'premium-projects', 'premium-project', 'premium-blog', 'premium-article', 'scrollbar'],
   whatsapp: ['header', 'footer', 'drawer', 'premium', 'premium-about', 'premium-contact', 'premium-talk', 'scrollbar'],
   faq: ['header', 'footer', 'drawer', 'chat', 'premium', 'faqs', 'scrollbar'],
-  privacy: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'chat', 'older', 'scrollbar'],
-  terms: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'chat', 'older', 'scrollbar'],
+  privacy: ['header', 'footer', 'drawer', 'chat', 'premium', 'legal', 'scrollbar'],
+  terms: ['header', 'footer', 'drawer', 'chat', 'premium', 'legal', 'scrollbar'],
   sitemap: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'chat', 'older', 'scrollbar'],
   admin: ['theme', 'admin', 'select', 'admin-shell', 'admin-dash', 'admin-work', 'admin-post', 'admin-skill', 'admin-say', 'admin-news', 'admin-meet', 'scrollbar'],
 };

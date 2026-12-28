@@ -71,7 +71,7 @@ answer() {
 ' || echo "::warning::The articles could not be counted."
 
 # From the server itself, because the protection in front of the site stops robots.
-for page in /up / /about /services /packages /skills /process /projects /blog /contact /book-a-call /whatsapp /cv /faq /sitemap.xml /admin/login; do
+for page in /up / /about /services /packages /skills /process /projects /blog /contact /book-a-call /whatsapp /cv /faq /privacy-policy /terms-of-service /sitemap.xml /admin/login; do
     answer "$page"
     echo "$page $code"
     [ "$code" = 200 ] || { echo "::error::$page answers $code"; exit 1; }
@@ -87,3 +87,9 @@ done \
         echo "$page $code"
         case $code in 200) ;; *) echo "::error::$page answers $code"; exit 1 ;; esac
     done
+
+# Only looks: is the new address ready on this account? Names nothing else, because this log is public.
+new="$HOME/domains/ahsansystems.com"
+echo "New address: folder $([ -d "$new" ] && echo yes || echo no), public_html $([ -L "$new/public_html" ] && echo link || { [ -d "$new/public_html" ] && echo folder || echo no; })"
+[ -d "$new/public_html" ] && ls -A "$new/public_html" | head -n 12
+grep -E '^(APP_URL|ASSET_URL|SESSION_DOMAIN|APP_ENV)=' .env || true

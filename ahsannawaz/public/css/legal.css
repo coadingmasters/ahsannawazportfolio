@@ -1,0 +1,100 @@
+/* Privacy policy and terms: white, flat, over the whole width. Every class starts with lg-. */
+body.lg { background: #fff; }
+.lg-in { width: 100%; max-width: 156rem; margin: 0 auto; padding: 0 clamp(2rem, 5.2vw, 9rem); }
+
+/* top */
+.lg-top { padding: 11.5rem 0 0; background: #fffaf4; border-bottom: 1px solid #ecdcc9; }
+.lg-tabs { display: flex; gap: 2.8rem; border-bottom: 1px solid #ecdcc9; }
+.lg-tabs a { padding: 0 0 1.2rem; margin-bottom: -1px; font: 550 1.4rem/1.4 var(--sans); color: #6d5d52; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
+.lg-tabs a:hover { color: var(--burg); }
+.lg-tabs a[aria-current] { color: var(--burg); border-color: var(--burg); }
+.lg-name { display: flex; align-items: flex-end; justify-content: space-between; gap: 2.4rem; padding: 3.2rem 0 3rem; }
+.home .lg-name h1 { font-size: 5.2rem; line-height: 1.05; }
+.lg-name em { color: var(--burg); }
+.lg-print, .lg-btn { display: inline-flex; align-items: center; gap: .9rem; flex: none; min-height: 4.4rem; padding: 0 1.9rem; font: 600 1.35rem/1.2 var(--sans); border-radius: 1rem; cursor: pointer; transition: background-color .2s, border-color .2s, color .2s; }
+.lg-print[hidden] { display: none; }
+.lg-print { color: var(--ink); background: #fff; border: 1px solid #dcc6ad; }
+.lg-print:hover { border-color: var(--burg); color: var(--burg); }
+.lg svg { flex: none; }
+.lg-print svg, .lg-btn svg { width: 1.8rem; height: 1.8rem; }
+.lg-facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid #ecdcc9; }
+.lg-facts > div { padding: 1.8rem 2.4rem 2rem; border-left: 1px solid #ecdcc9; }
+.lg-facts > div:first-child { padding-left: 0; border: 0; }
+.lg-facts dt { font: 500 1.25rem/1.4 var(--sans); color: #7b6a5e; }
+.lg-facts dd { margin-top: .3rem; font: 600 1.5rem/1.4 var(--sans); }
+.home .lg-facts a, .home .lg-doc a { color: var(--burg); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; }
+.home .lg-facts a:hover, .home .lg-doc a:hover { text-decoration-thickness: 2px; }
+
+/* three sentences that matter most */
+.lg-key { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 3.6rem; border: 1px solid #ecdcc9; border-radius: 1.4rem; overflow: hidden; }
+.lg-key li { display: flex; gap: 1.5rem; align-items: flex-start; padding: 2.2rem 2.4rem; }
+.lg-key li + li { border-left: 1px solid #ecdcc9; }
+.lg-key svg { width: 2.6rem; height: 2.6rem; color: #a8692b; }
+.lg-key p { font: 550 1.5rem/1.5 var(--sans); }
+
+/* list on the left, text on the right */
+.lg-main { display: grid; grid-template-columns: 25rem minmax(0, 1fr); gap: 5.6rem; padding: 4.4rem 0 6.4rem; }
+.lg-toc { position: sticky; top: 9.4rem; align-self: start; }
+.lg-toc h2 button { display: block; width: 100%; padding: 0 0 1rem 1.6rem; font: 600 1.4rem/1.4 var(--sans); letter-spacing: 0; text-align: left; color: var(--ink); background: none; border: 0; pointer-events: none; }
+.lg-toc h2 svg { display: none; }
+.lg-toc ol { border-left: 1px solid #ecdcc9; }
+.lg-toc a { display: flex; gap: 1rem; margin-left: -1px; padding: .4rem 0 .4rem 1.6rem; font: 500 1.35rem/1.4 var(--sans); color: #6d5d52; border-left: 2px solid transparent; transition: color .2s, border-color .2s; }
+.lg-toc a span { flex: none; width: 1.8rem; color: #8f7b6b; font-variant-numeric: tabular-nums; }
+.lg-toc a:hover { color: var(--burg); }
+.lg-toc a[aria-current] { color: var(--burg); font-weight: 650; border-color: var(--burg); }
+.lg-toc a[aria-current] span { color: inherit; }
+
+.lg-doc section { display: grid; grid-template-columns: 4.6rem minmax(18rem, 27rem) minmax(0, 1fr); column-gap: 1.6rem; padding: 3.2rem 0; border-top: 1px solid #ecdcc9; scroll-margin-top: 9rem; }
+.lg-doc section:first-child { padding-top: .2rem; border: 0; }
+.lg-n { padding-top: .5rem; font: 550 1.4rem/1.4 var(--sans); color: #a8692b; font-variant-numeric: tabular-nums; }
+.home .lg-doc h2 { padding-right: 2rem; font-size: 2.5rem; line-height: 1.2; }
+.lg-doc p { max-width: 82rem; font: 400 1.6rem/1.75 var(--sans); color: #3b312b; }
+
+/* last line: in the middle, because the rocket and WhatsApp float on the sides */
+.lg-ask { background: #fffaf4; border-top: 1px solid #ecdcc9; }
+.lg-ask .lg-in { display: flex; align-items: center; justify-content: center; gap: 5rem; padding-top: 3.2rem; padding-bottom: 3.2rem; }
+.lg-ask p { font: 400 1.5rem/1.5 var(--sans); color: #5a4c43; }
+.lg-ask b { display: block; font: 550 2.5rem/1.25 var(--serif); color: var(--ink); }
+.home .lg-btn { color: #fff; background: var(--burg); }
+.home .lg-btn:hover { background: var(--burg-2); }
+
+@media (max-width: 1560px) and (min-width: 861px) {
+    .lg-doc section { grid-template-columns: 4rem minmax(0, 1fr); }
+    .lg-doc p { grid-column: 2; max-width: none; margin-top: 1rem; }
+}
+@media (max-width: 860px) {
+    .lg-top { padding-top: 10rem; }
+    .lg-tabs { gap: 2.2rem; }
+    .lg-tabs a { padding-top: .8rem; font-size: 1.5rem; }
+    .lg-name { flex-direction: column; align-items: flex-start; gap: 2rem; padding: 2.6rem 0; }
+    .home .lg-name h1 { font-size: 4rem; }
+    .lg-facts { grid-template-columns: 1fr 1fr; }
+    .lg-facts > div { padding: 1.4rem 1.4rem 1.5rem 0; border: 0; }
+    .lg-facts > div:nth-child(n+3) { border-top: 1px solid #ecdcc9; }
+    .lg-facts dt { font-size: 1.3rem; }
+    .lg-key { grid-template-columns: 1fr; margin-top: 2.4rem; }
+    .lg-key li { padding: 1.8rem; }
+    .lg-key li + li { border: 0; border-top: 1px solid #ecdcc9; }
+    .lg-key p { font-size: 1.6rem; }
+    .lg-main { display: block; padding: 2.4rem 0 4.8rem; }
+    .lg-toc { position: static; border: 1px solid #ecdcc9; border-radius: 1.2rem; margin-bottom: 3.2rem; }
+    .lg-toc h2 button { display: flex; align-items: center; justify-content: space-between; min-height: 5.2rem; padding: 0 1.8rem; font-size: 1.6rem; pointer-events: auto; cursor: pointer; }
+    .lg-toc h2 svg { display: block; width: 1.8rem; height: 1.8rem; transition: transform .25s; }
+    .lg-toc.open h2 svg { transform: rotate(180deg); }
+    .lg-toc ol { display: none; padding-bottom: 1rem; border: 0; border-top: 1px solid #ecdcc9; }
+    .lg-toc.open ol { display: block; }
+    .lg-toc a { margin: 0; padding: 1.1rem 1.8rem; font-size: 1.6rem; border: 0; }
+    .lg-toc a span { width: 2.2rem; }
+    .lg-doc section { grid-template-columns: 3.4rem minmax(0, 1fr); column-gap: .8rem; padding: 2.6rem 0; }
+    .home .lg-doc h2 { padding: 0; font-size: 2.4rem; }
+    .lg-doc p { grid-column: 1 / -1; margin-top: 1.1rem; font-size: 1.65rem; line-height: 1.7; }
+    .lg-ask .lg-in { flex-direction: column; gap: 2rem; padding-bottom: 11rem; text-align: center; }
+    .lg-print, .lg-btn { font-size: 1.5rem; min-height: 4.8rem; }
+}
+
+@media print {
+    body.lg > :not(main), .lg-tabs, .lg-print, .lg-toc, .lg-ask { display: none !important; }
+    .lg-top { padding: 0; background: none; }
+    .lg-main { display: block; }
+    .lg-doc section { break-inside: avoid; padding: 1.6rem 0; }
+}
