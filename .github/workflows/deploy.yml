@@ -121,3 +121,12 @@ jobs:
       - name: The old address sends visitors to the new one
         if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
         run: ssh live 'bash -s' < ../.github/scripts/old-address.sh
+
+      - name: Every page as a search engine reads it
+        if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+        # Only reads, and only names what is wrong. The new version is live already at this point.
+        run: ssh live '/opt/alt/php84/usr/bin/php -- https://127.0.0.1 https://ahsansystems.com' < ../.github/scripts/seo-check.php
+
+      - name: The way of a visitor, from outside
+        if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+        run: bash ../.github/scripts/outside-check.sh
