@@ -42,7 +42,7 @@ class Social
     }
 
     /**
-     * The project, article or package the visitor is looking at, on the chat page the one they came from.
+     * The project, article, package or service the visitor is looking at, on the chat page the one they came from.
      *
      * @return array{0: string, 1: string, 2: string}|null what it is, its slug and its title
      */
@@ -50,6 +50,10 @@ class Social
     {
         if (request()->routeIs('chat') && $name = Packages::name(request()->query('package'))) {
             return ['package', request()->query('package'), $name];
+        }
+
+        if (request()->routeIs('package', 'service') && $name = Packages::name($key = request()->segment(2))) {
+            return ['package', $key, $name];
         }
 
         foreach (['project', 'post'] as $kind) {
@@ -72,7 +76,7 @@ class Social
     {
         return $social['whatsapp_message'].match ($about[0] ?? null) {
             null => '',
-            'package' => " I am interested in \"{$about[2]}\" from your packages.",
+            'package' => " I am interested in \"{$about[2]}\" from your ".(config("details.services.{$about[1]}") ? 'services' : 'packages').'.',
             default => " I am looking at \"{$about[2]}\" on your website.",
         };
     }

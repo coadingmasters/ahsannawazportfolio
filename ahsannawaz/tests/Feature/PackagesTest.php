@@ -21,7 +21,7 @@ class PackagesTest extends TestCase
         $this->get('/')->assertSee('href="'.route('packages').'"', false);
         $page = $this->get('/packages')->assertOk()->assertSee(['"OfferCatalog"', '"FAQPage"', '"BreadcrumbList"'], false);
 
-        foreach (Packages::offers() as $key => $offer) {
+        foreach (config('packages.packages') + config('packages.addons') as $key => $offer) {
             $page->assertSee($offer['name'])->assertSee('id="'.$key.'"', false)->assertSee(e(route('contact', ['package' => $key])).'#contact', false);
         }
         $this->get('/sitemap.xml')->assertSee(route('packages'));

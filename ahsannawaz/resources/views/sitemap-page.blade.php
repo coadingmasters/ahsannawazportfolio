@@ -49,11 +49,18 @@
                 <div class="map-col">
                     <h2>Services</h2>
                     <ul>
-                        <li><a href="{{ route('contact') }}?service=laravel">Laravel Development</a><span>Custom web applications built on Laravel</span></li>
-                        <li><a href="{{ route('contact') }}?service=api">REST API Development</a><span>Documented APIs with authentication</span></li>
-                        <li><a href="{{ route('contact') }}?service=admin">Admin Panels</a><span>Dashboards your team can actually use</span></li>
-                        <li><a href="{{ route('contact') }}?service=wordpress">WordPress &amp; WooCommerce</a><span>Custom themes, plugins and store work</span></li>
-                        <li><a href="{{ route('contact') }}?service=performance">Performance &amp; SEO</a><span>Core Web Vitals, indexing and speed</span></li>
+                        @foreach (config('details.services') as $key => $service)
+                            <li><a href="{{ route('service', $key) }}">{{ $service['name'] }}</a><span>{{ $service['sum'] }}</span></li>
+                        @endforeach
+                    </ul>
+                </div>
+
+                <div class="map-col">
+                    <h2>Packages</h2>
+                    <ul>
+                        @foreach (config('packages.packages') as $key => $pack)
+                            <li><a href="{{ route('package', $key) }}">{{ $pack['name'] }}</a><span>{{ $pack['for'] }}</span></li>
+                        @endforeach
                     </ul>
                 </div>
 

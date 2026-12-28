@@ -168,7 +168,7 @@
             <div class="ar-tags">{!! $ico('tag') !!}<ul>@foreach ($post->topics as $t)<li><a href="{{ route('blog') }}?topic={{ $t }}#articles">{{ config("blog.topics.{$t}.name") }}</a></li>@endforeach</ul></div>
             @if ($service)
             <aside class="ar-do" aria-label="Related service and project">
-                <a href="{{ route('services') }}#{{ $service[0] }}"><img src="{{ asset("images/{$service[1][0]}.webp") }}" alt="{{ implode(' ', $service[1][1]) }} icon" width="320" height="320" loading="lazy" decoding="async"><span><small>Related Service</small><b>{{ implode(' ', $service[1][1]) }}</b><em>{{ $service[1][2] }}</em></span></a>
+                <a href="{{ route('service', $service[0]) }}"><img src="{{ asset("images/{$service[1][0]}.webp") }}" alt="{{ implode(' ', $service[1][1]) }} icon" width="320" height="320" loading="lazy" decoding="async"><span><small>Related Service</small><b>{{ implode(' ', $service[1][1]) }}</b><em>{{ $service[1][2] }}</em></span></a>
                 @if ($proof)<a href="{{ $proof->url }}">@include('layouts.partials.project-logo', ['project' => $proof])<span><small>Related Project</small><b>{{ $proof->title }}</b><em>{{ $proof->line }}</em></span></a>@endif
             </aside>
             @endif

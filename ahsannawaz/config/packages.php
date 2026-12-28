@@ -41,6 +41,12 @@ return [
         'admin-dashboard' => ['name' => 'Admin Dashboard', 'icon' => 'screen', 'project' => 'crm', 'text' => 'Modern, clean admin panel for your system.'],
     ],
 
+    // Two more add-ons, offered on the pages of the packages.
+    'extras' => [
+        'extra-pages' => ['name' => 'Extra Pages', 'icon' => 'doc', 'project' => 'crm', 'text' => 'Additional pages beyond the included scope.'],
+        'api-integration' => ['name' => 'API Integration', 'icon' => 'gear', 'project' => 'api', 'text' => 'Connect a third-party service to your system.'],
+    ],
+
     // The switch above the packages: name, icon, the package or add-on it points to, and why.
     'needs' => [
         ['Website', 'globe', 'launch-website', 'Need a professional website? Start with Launch Website.'],
@@ -49,10 +55,10 @@ return [
         ['Fix and Grow', 'tool', 'fix-my-laravel', 'Already have a system? Fix My Laravel helps without a full rebuild.'],
     ],
 
-    // name, icon, text, and where it leads: a service on the Services page or a package on this page
+    // name, icon, text, and the detail page it leads to (config/details.php)
     'services' => [
-        ['Laravel Website', 'globe', 'Fast, secure, SEO-friendly business website.', '#launch-website'],
-        ['Web App', 'grid', 'Custom portals, booking and business tools.', '#business-system'],
+        ['Laravel Website', 'globe', 'Fast, secure, SEO-friendly business website.', 'launch-website'],
+        ['Web App', 'grid', 'Custom portals, booking and business tools.', 'web-app-development'],
         ['SaaS MVP', 'cloud', 'Multi-tenant product from idea to launch.', 'saas-mvp'],
         ['CRM', 'people', 'Leads, clients, pipeline and follow-ups.', 'custom-crm'],
         ['Admin Dashboard', 'bars', 'Modern, clean panel for your system.', 'admin-dashboards'],

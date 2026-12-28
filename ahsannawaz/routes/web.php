@@ -14,6 +14,7 @@ use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CvController;
+use App\Http\Controllers\DetailController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\NewsletterController;
 use App\Http\Controllers\ProjectPageController;
@@ -36,8 +37,10 @@ Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::view('/about', 'about')->name('about');
 
 Route::view('/services', 'services')->name('services');
+Route::get('/services/{key}', [DetailController::class, 'service'])->name('service');
 
 Route::view('/packages', 'packages')->name('packages');
+Route::get('/packages/{key}', [DetailController::class, 'package'])->name('package');
 
 Route::view('/skills', 'skills')->name('skills');
 
@@ -108,6 +111,13 @@ Route::get('/sitemap.xml', function () {
         ['loc' => route('privacy'), 'priority' => '0.3', 'freq' => 'yearly', 'lastmod' => $stamp($anyContent)],
         ['loc' => route('terms'), 'priority' => '0.3', 'freq' => 'yearly', 'lastmod' => $stamp($anyContent)],
     ];
+
+    foreach (config('details.packages') as $key => $detail) {
+        $pages[] = ['loc' => route('package', $key), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)];
+    }
+    foreach (config('details.services') as $key => $detail) {
+        $pages[] = ['loc' => route('service', $key), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)];
+    }
 
     foreach (Project::showcase() as $project) {
         $pages[] = ['loc' => route('project', $project->slug), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($project->updated_at)];

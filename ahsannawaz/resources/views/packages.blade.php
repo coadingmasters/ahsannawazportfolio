@@ -38,7 +38,7 @@
                 '@type' => 'Service',
                 'name' => $pack['name'],
                 'description' => $pack['for'].' '.implode(', ', $pack['points']).'.',
-                'url' => route('packages').'#'.$key,
+                'url' => route('package', $key),
                 'provider' => ['@id' => url('/').'#person'],
                 'offers' => isset($prices[$key]) ? ['@type' => 'AggregateOffer', 'priceCurrency' => 'USD', 'lowPrice' => $prices[$key]] : null,
             ]))->values()->all(),
@@ -56,7 +56,7 @@
 {{-- ═════════ HERO ═════════ --}}
 <section class="hero hx hx-pac" id="top" data-live>
     @include('layouts.partials.hero-back')
-    <svg class="pk-ribbon" viewBox="0 0 700 260" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="pk-r" x1="0" y1="1" x2="1" y2="0"><stop stop-color="#fbe6cf" stop-opacity="0"/><stop offset=".45" stop-color="#d98a86" stop-opacity=".55"/><stop offset="1" stop-color="#6b0f2b" stop-opacity=".85"/></linearGradient></defs><path d="M0 250C230 250 420 190 700 10V120C520 210 260 262 0 260Z" fill="url(#pk-r)"/>@foreach ([20, 42, 64, 86, 108] as $y)<path d="M60 254C290 {{ 246 - $y / 8 }} 470 {{ 175 + $y / 3 }} 700 {{ $y }}" fill="none" stroke="#ecc48a" stroke-opacity=".7"/>@endforeach</svg>
+    @include('layouts.partials.pack-ribbon')
     <div class="hx-in">
         <div class="hx-copy">
             <p class="pk-eye in" style="--i:0">Packages and Services</p>
@@ -77,46 +77,7 @@
             </ul>
         </div>
 
-        <div class="hx-stage">
-            <svg class="pk-orbit" viewBox="0 0 1100 420" fill="none" aria-hidden="true"><ellipse cx="550" cy="210" rx="540" ry="150" transform="rotate(-9 550 210)" stroke="url(#g-gold)" stroke-width="2"/><ellipse class="run" pathLength="100" cx="550" cy="210" rx="540" ry="150" transform="rotate(-9 550 210)" stroke="#fff4d6" stroke-width="4"/></svg>
-            <div class="hx-me" data-m="-6">@include('layouts.partials.hero-me', ['plate' => false])</div>
-
-            <div class="pk-site" data-m="12" aria-hidden="true"><div class="pk-pane" style="--i:2">
-                <p class="bar"><i></i><i></i><i></i></p>
-                <div class="top"><b>Business Website</b><u></u><u></u><span></span></div>
-                <div class="cols">@foreach ([1, 2, 3] as $n)<p><i></i><u></u><u></u></p>@endforeach</div>
-            </div></div>
-
-            <div class="pk-dash" data-m="8" aria-hidden="true"><div class="pk-pane" style="--i:0">
-                <p class="bar"><i></i><i></i><i></i></p>
-                <aside>@foreach (['house', 'people', 'grid', 'chat', 'card', 'gear'] as $n => $icon)<x-hi :n="$icon" :class="$n ? '' : 'on'"/>@endforeach</aside>
-                <div class="room">
-                    <p class="name"><b>Laravel CRM Dashboard</b><i class="sw"></i></p>
-                    <div class="three">
-                        @foreach ([['Leads', 'M0 16C10 14 14 5 24 9S40 14 60 3'], ['Meetings', 'M0 12C12 3 20 16 32 10S48 3 60 7'], ['Won Deals', 'M0 17C14 16 20 9 32 11S50 5 60 2']] as [$t, $d])
-                            <p><small>{{ $t }}</small><svg viewBox="0 0 60 20" preserveAspectRatio="none"><path pathLength="100" d="{{ $d }}"/></svg></p>
-                        @endforeach
-                    </div>
-                    <div class="wide"><small>Pipeline</small><svg viewBox="0 0 240 80" preserveAspectRatio="none"><path class="a" d="M0 60 24 44 44 54 70 30 92 46 118 24 140 42 166 30 190 40 214 14 240 26V80H0z"/><path class="l" pathLength="100" d="M0 60 24 44 44 54 70 30 92 46 118 24 140 42 166 30 190 40 214 14 240 26"/><path class="l two" pathLength="100" d="M0 68 30 58 60 64 92 50 120 56 150 44 184 54 210 38 240 44"/></svg></div>
-                    <div class="side"><small>Subscriptions</small><svg viewBox="0 0 100 80" preserveAspectRatio="none"><path class="l" pathLength="100" d="M0 62 18 48 34 56 52 34 70 42 100 12"/><path class="l two" pathLength="100" d="M0 70 24 62 48 66 72 50 100 46"/></svg></div>
-                    <div class="wide cols"><small>Reports</small><p>@foreach ([34, 52, 44, 66, 58, 84, 74, 96, 70, 82] as $h)<i style="--h:{{ $h }}%;--n:{{ $loop->index }}"></i>@endforeach</p></div>
-                    <div class="side rows"><small>Follow-Ups</small>@foreach ([80, 62, 74, 48] as $w)<u style="--w:{{ $w }}%"></u>@endforeach</div>
-                </div>
-            </div></div>
-
-            <div class="pk-saas" data-m="18" aria-hidden="true"><div class="pk-pane" style="--i:3">
-                <p class="name"><b>SaaS Platform</b><i></i></p>
-                <div class="two"><p><x-hi n="people"/><small>Workspaces</small></p><p><x-hi n="card"/><small>Plans</small></p></div>
-                <div class="low"><p>@foreach (['Launches', 'Revenue', 'Usage'] as $t)<small><i></i>{{ $t }}</small>@endforeach</p><svg viewBox="0 0 100 60" preserveAspectRatio="none"><path pathLength="100" d="M0 50 16 36 30 44 48 22 64 32 80 14 100 20"/></svg></div>
-            </div></div>
-
-            @foreach ([['k1', 'cube', 'Custom Systems', 'Web, SaaS, CRM', 16], ['k2', 'stripe', 'Stripe Payment', 'Payment successful', 24], ['k3', 'mail', 'Email System', 'Delivered', 14], ['k4', 'bars', 'Automated Systems', 'Built to grow', 20]] as $n => [$at, $icon, $t, $s, $m])
-                <div class="hx-chip pk-{{ $at }}" style="--i:{{ $n * 2 }}" data-m="{{ $m }}" aria-hidden="true"><div>@if ($icon === 'stripe')<em>S</em>@else<x-hi :n="$icon"/>@endif<span><b>{{ $t }}</b><small>{{ $s }}</small></span>@if ($icon === 'stripe')<x-hi n="tick" class="ok"/>@endif</div></div>
-            @endforeach
-            <div class="pk-ball b1" data-m="26" aria-hidden="true"><img class="float f3" src="{{ $art('ball-burg') }}" alt="" width="260" height="260"></div>
-            <div class="pk-ball b2" data-m="18" aria-hidden="true"><img class="float f2" src="{{ $art('ball-gold') }}" alt="" width="260" height="260"></div>
-            <div class="pk-ball b3" data-m="30" aria-hidden="true"><img class="float f3" src="{{ $art('ball-pearl') }}" alt="" width="260" height="260"></div>
-        </div>
+        @include('layouts.partials.pack-stage')
     </div>
     <svg class="pk-edge" viewBox="0 0 1024 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C190 44 420 36 1024 36V40H0Z" fill="#fdf5ec"/><path d="M0 0C190 44 420 36 1024 36" fill="none" stroke="url(#g-gold)" stroke-width="1.500"/></svg>
 </section>
@@ -148,7 +109,7 @@
                     <article @class(['pk-card', 'pick' => $loop->first]) id="{{ $key }}" data-offer="{{ $key }}">
                         @if ($top)<p class="pk-pop">{!! $star !!}Most Popular</p>@endif
                         <span class="pk-disc"><x-hi :n="$pack['icon']"/></span>
-                        <h3>{{ $pack['name'] }}</h3>
+                        <h3><a href="{{ route('package', $key) }}">{{ $pack['name'] }}</a></h3>
                         <p class="pk-for">{{ $pack['for'] }}</p>
                         <p class="pk-price">@isset($prices[$key])<small>From</small><b>${{ number_format($prices[$key]) }}</b><small>starting price / project</small>@else<small>Your price</small><b class="ask">Custom Quote</b><small>fixed before we start</small>@endisset</p>
                         <ul>@foreach ($pack['points'] as $point)<li style="--n:{{ $loop->index }}"><x-hi n="tick"/>{{ $point }}</li>@endforeach</ul>
@@ -159,6 +120,7 @@
                             <a class="pk-btn talk" href="{{ $start($key) }}">Discuss This Package<span class="sr">: {{ $pack['name'] }}</span></a>
                         @endif
                         <a class="pk-btn buy" href="{{ $start($key) }}">Buy / Start<span class="sr">: {{ $pack['name'] }}</span> <x-hi n="arrow"/></a>
+                        <a class="pk-more" href="{{ route('package', $key) }}">View Details<span class="sr">: {{ $pack['name'] }}</span> <x-hi n="arrow"/></a>
                     </article>
                 </div>
             @endforeach
@@ -170,7 +132,7 @@
             <header class="pk-head small"><p class="pk-eye">All Services</p><h2>Everything I Build, As <em>One System.</em></h2><p>From a single website to a full platform, every service is designed to work together.</p></header>
             <div class="pk-eight">
                 @foreach (config('packages.services') as [$name, $icon, $text, $to])
-                    <a class="pk-ser" href="{{ Str::startsWith($to, '#') ? $to : route('services').'#'.$to }}" data-r="flip" style="--i:{{ $loop->index % 4 * 1.2 }}"><span class="pk-ico"><x-hi :n="$icon"/></span><span><b>{{ $name }}</b><small>{{ $text }}</small><em>Explore <x-hi n="arrow"/></em></span></a>
+                    <a class="pk-ser" href="{{ Packages::url($to) }}" data-r="flip" style="--i:{{ $loop->index % 4 * 1.2 }}"><span class="pk-ico"><x-hi :n="$icon"/></span><span><b>{{ $name }}</b><small>{{ $text }}</small><em>Explore<span class="sr"> {{ $name }}</span> <x-hi n="arrow"/></em></span></a>
                 @endforeach
             </div>
         </div>
@@ -224,21 +186,7 @@
             </ol>
         </div>
 
-        <aside class="pk-say" data-r="up" style="--i:2">
-            <svg class="arcs" viewBox="0 0 120 170" fill="none" aria-hidden="true"><path d="M10 170V60a50 50 0 0 1 100 0v110M26 170V64a36 36 0 0 1 72 0v106M42 170V70a22 22 0 0 1 44 0v100" stroke="url(#g-gold)" stroke-width="1.200"/></svg>
-            <span class="quo" aria-hidden="true">“</span>
-            @if ($review)
-                <p class="stars" role="img" aria-label="{{ $review->rating }} out of 5 stars">@foreach (range(1, 5) as $n)<svg @class(['off' => $n > $review->rating]) viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 3 6.500 7 .8-5.200 4.800 1.400 7L12 17.600 5.800 21.100l1.400-7L2 9.300l7-.8z"/></svg>@endforeach</p>
-                <blockquote>{{ Str::limit($review->quote, 190, '…', true) }}</blockquote>
-                <div class="who">@if ($review->avatar_url)<img src="{{ $review->avatar_url }}" alt="{{ $review->name }}" width="96" height="96" loading="lazy" decoding="async">@else<span>{{ $review->initials }}</span>@endif<p><b>{{ $review->name }}</b>@if ($review->by)<small>{{ $review->by }}</small>@endif</p></div>
-                <a href="{{ $review->link }}" target="_blank" rel="noopener nofollow">Read it on {{ $review->from[0] }} <x-hi n="arrow"/></a>
-            @else
-                <blockquote>Your project can be the next one here. Until then, let the finished work speak.</blockquote>
-                <div class="who"><img src="{{ asset('images/brand/ai-mark-96.webp') }}" alt="" width="96" height="96" loading="lazy" decoding="async" class="logo"><p><b>Real Projects</b><small>With the problem and the solution of each one</small></p></div>
-                <a href="{{ route('projects') }}">See the Case Studies <x-hi n="arrow"/></a>
-            @endif
-            <img class="ball float f3" src="{{ $art('ball-burg') }}" alt="" width="260" height="260" loading="lazy" decoding="async">
-        </aside>
+        @include('layouts.partials.pack-say')
     </div>
 
     {{-- ── Not sure? ── --}}

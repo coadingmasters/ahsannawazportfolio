@@ -70,7 +70,7 @@ class SeoTest extends TestCase
         $this->assertCount(12, config('offer.services'));
         $services = $this->get('/services')->assertSee('id="paypal-and-paddle"', false)->assertSee('id="fix-and-rescue-laravel"', false)->getContent();
         $this->assertSame(13, substr_count($services, '"@type":"Service"'));
-        $this->get('/')->assertSee('See All 12 Services')->assertSee(route('services').'#postal-smtp', false);
+        $this->get('/')->assertSee('See All 12 Services')->assertSee(route('service', 'postal-smtp'), false);
 
         foreach (['/', '/services', '/projects', '/process'] as $page) {
             $this->get($page)->assertSeeInOrder(['Understand', 'Plan', 'Design', 'Build', 'Test and Launch', 'Support and Grow']);
@@ -82,7 +82,7 @@ class SeoTest extends TestCase
         $project = $this->project();
         $post = Post::create(['title' => 'Laravel CRM for Agencies', 'excerpt' => 'How a CRM helps.', 'body' => '<p>Text.</p>', 'is_published' => true, 'published_at' => now()->subDay()]);
 
-        $this->get(route('post', $post))->assertOk()->assertSee('Related Service')->assertSee(route('services').'#custom-crm', false)->assertSee('Related Project')->assertSee($project->url, false);
+        $this->get(route('post', $post))->assertOk()->assertSee('Related Service')->assertSee(route('service', 'custom-crm'), false)->assertSee('Related Project')->assertSee($project->url, false);
     }
 
     public function test_the_search_text_of_an_article_never_stops_in_the_middle(): void

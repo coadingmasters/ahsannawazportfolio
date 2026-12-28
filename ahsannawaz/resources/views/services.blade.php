@@ -24,7 +24,7 @@
             '@type' => 'ItemList',
             '@id' => route('services').'#list',
             'name' => 'Services by Ahsan Nawaz',
-            'itemListElement' => collect(config('offer.services') + ['fix-and-rescue-laravel' => config('offer.rescue')])->map(fn ($s, $key) => ['@type' => 'Service', 'name' => implode(' ', $s[1]), 'description' => $s[2], 'url' => route('services').'#'.$key, 'areaServed' => 'Worldwide', 'provider' => ['@id' => url('/').'#person']])->values()->map(fn ($s, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'item' => $s])->all(),
+            'itemListElement' => collect(config('offer.services') + ['fix-and-rescue-laravel' => config('offer.rescue')])->map(fn ($s, $key) => ['@type' => 'Service', 'name' => implode(' ', $s[1]), 'description' => $s[2], 'url' => route('service', $key), 'areaServed' => 'Worldwide', 'provider' => ['@id' => url('/').'#person']])->values()->map(fn ($s, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'item' => $s])->all(),
         ]],
     ])
     @include('layouts.partials.premium-head')
@@ -140,7 +140,7 @@
         <div class="cards">
             @foreach ($services + ['fix-and-rescue-laravel' => config('offer.rescue')] as $id => [$img, $title, $text, $points, $key])
                 @php $i = $loop->index; @endphp
-                <a @class(['sv', 'wide' => $loop->last]) id="{{ $id }}" href="{{ route('contact') }}?service={{ $key }}" data-r="rise" style="--i:{{ $i % 3 }}" data-tilt>
+                <a @class(['sv', 'wide' => $loop->last]) id="{{ $id }}" href="{{ route('service', $id) }}" data-r="rise" style="--i:{{ $i % 3 }}" data-tilt>
                     <svg class="lip" viewBox="0 0 293 60" preserveAspectRatio="none" aria-hidden="true"><path d="M70 0H275Q293 0 293 18V25C268 9 232 10 198 18 160 28 136 38 92 34Z" fill="url(#g-lip)"/><path d="M293 25C268 9 232 10 198 18 160 28 136 38 92 34" fill="none" stroke="#fff6e6" stroke-width="2"/></svg>
                     <span class="gem"><img src="{{ asset("images/{$img}.webp") }}" alt="{{ implode(' ', $title) }} icon" width="320" height="320" loading="lazy" decoding="async"></span>
                     <h3>{{ $title[0] }}<br> {{ $title[1] }}</h3>

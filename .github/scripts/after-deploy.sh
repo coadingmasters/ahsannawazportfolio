@@ -77,9 +77,11 @@ for page in /up / /about /services /packages /skills /process /projects /blog /c
     [ "$code" = 200 ] || { echo "::error::$page answers $code"; exit 1; }
 done
 
-# Every case study that the Projects page links to must open too.
-curl -sSk -m 20 -H 'Host: ahsannawaz.purrquery.com' https://127.0.0.1/projects \
-    | grep -oE 'href="[^"#]*/projects/[a-z0-9-]+"' | grep -oE '/projects/[a-z0-9-]+' | sort -u \
+# Every case study, package and service that a page links to must open too.
+for list in /projects /packages /services; do
+    curl -sSk -m 20 -H 'Host: ahsannawaz.purrquery.com' "https://127.0.0.1$list"
+done \
+    | grep -oE 'href="[^"#?]*/(projects|packages|services)/[a-z0-9-]+"' | grep -oE '/(projects|packages|services)/[a-z0-9-]+' | sort -u \
     | while read -r page; do
         answer "$page"
         echo "$page $code"

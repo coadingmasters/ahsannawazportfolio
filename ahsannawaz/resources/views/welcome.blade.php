@@ -21,10 +21,10 @@
     $products = App\Models\Project::front();
     $stack = App\Models\SkillItem::top();
     $services = [
-        ['crm', 'burg', 'Custom CRM Systems', 'Leads, pipelines and follow-up in one clean system.', 'laravel'],
-        ['layers', 'pale', 'Multi-Tenant SaaS', 'Secure, scalable SaaS for multiple teams & clients.', 'laravel'],
-        ['code', 'gold', 'REST APIs & Integrations', 'Reliable APIs that connect your tools and data.', 'api'],
-        ['dash', 'burg', 'Admin Panels & Dashboards', 'Powerful insights and control at a glance.', 'admin'],
+        ['crm', 'burg', 'Custom CRM Systems', 'Leads, pipelines and follow-up in one clean system.', 'custom-crm'],
+        ['layers', 'pale', 'Multi-Tenant SaaS', 'Secure, scalable SaaS for multiple teams & clients.', 'multi-tenant-saas'],
+        ['code', 'gold', 'REST APIs & Integrations', 'Reliable APIs that connect your tools and data.', 'rest-apis'],
+        ['dash', 'burg', 'Admin Panels & Dashboards', 'Powerful insights and control at a glance.', 'admin-dashboards'],
     ];
     // The four above have a card of their own, the rest of the list stands below them.
     $others = Illuminate\Support\Arr::except(config('offer.services'), ['custom-crm', 'multi-tenant-saas', 'rest-apis', 'admin-dashboards']);
@@ -112,14 +112,14 @@
         <div class="head" data-r="up"><p class="eyebrow"><span>Services</span></p><h2>What I Build For You</h2>{!! $swoosh !!}</div>
         <div class="svc-row">
             @foreach ($services as $i => [$ico, $tone, $title, $text, $key])
-                <a class="svc" href="{{ route('contact') }}?service={{ $key }}" data-r="rise" style="--i:{{ $i }}" data-tilt>
+                <a class="svc" href="{{ route('service', $key) }}" data-r="rise" style="--i:{{ $i }}" data-tilt>
                     <span class="disc {{ $tone }}"><img src="{{ $art($ico) }}" alt="{{ $title }} icon" width="320" height="320" loading="lazy" decoding="async"></span>
                     <h3>{{ $title }}</h3><p>{{ $text }}</p>{!! $arrow !!}
                 </a>
             @endforeach
         </div>
         <div class="svc-all" data-r="up">
-            <ul>@foreach ($others as $key => [, $title])<li><a href="{{ route('services') }}#{{ $key }}">{{ implode(' ', $title) }}</a></li>@endforeach</ul>
+            <ul>@foreach ($others as $key => [, $title])<li><a href="{{ route('service', $key) }}">{{ implode(' ', $title) }}</a></li>@endforeach</ul>
             <a href="{{ route('services') }}" class="btn btn-burg">See All {{ count(config('offer.services')) }} Services {!! $arrow !!}</a>
         </div>
     </div>
