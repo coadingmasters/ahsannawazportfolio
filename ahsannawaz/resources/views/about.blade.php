@@ -237,6 +237,8 @@
 </section>
 
 {{-- ═════════ CALL TO ACTION ═════════ --}}
+@include('layouts.partials.free-call')
+
 <section class="final fin" data-live>
     <div class="fin-bg" aria-hidden="true">
         <div class="silk fn-burg" data-p=".04"><img src="{{ $art('burg') }}" alt="" width="1000" height="640" loading="lazy" decoding="async"></div>

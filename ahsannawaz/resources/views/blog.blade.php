@@ -75,7 +75,7 @@
             @if ($new)
                 @php [$before, $word, $after] = $new->title_parts; @endphp
                 <div class="hx-mid" data-m="8"><article class="hx-board bl">
-                    <div class="bl-pic"><span class="bl-tag">Newest Article</span>@if ($new->image_url)<img src="{{ $new->image_url }}" alt="">@else<div class="hx-pane" aria-hidden="true"><div class="psc"><div class="ui">@include('layouts.partials.example-screen', ['key' => $new->topic['screen']])</div></div></div>@endif</div>
+                    <div class="bl-pic"><span class="bl-tag">Newest Article</span>@if ($new->image_url)<img src="{{ $new->image_url }}" alt="{{ $new->title }}" {!! App\Support\Pic::size($new->image_url) !!}>@else<div class="hx-pane" aria-hidden="true"><div class="psc"><div class="ui">@include('layouts.partials.example-screen', ['key' => $new->topic['screen']])</div></div></div>@endif</div>
                     <p class="bl-meta"><i></i><b>{{ $new->topic['name'] }}</b><s></s>{{ $new->read_minutes }} min read<s></s>{{ $new->date_label }}</p>
                     <h2>{{ $before }}@if ($word)<em>{{ $word }}</em>@endif{{ $after }}</h2>
                     <p class="bl-x">{{ Str::limit($new->summary, 130, '…', true) }}</p>
@@ -109,7 +109,7 @@
             </div>
             <div class="jl-lead-art" aria-hidden="true">
                 @if ($lead->image_url)
-                    <div class="jl-tab"><div class="jl-tab-in"><img class="pshot" src="{{ $lead->image_url }}" alt="" loading="lazy" decoding="async"></div></div>
+                    <div class="jl-tab"><div class="jl-tab-in"><img class="pshot" src="{{ $lead->image_url }}" alt="{{ $lead->title }}" {!! App\Support\Pic::size($lead->image_url) !!} loading="lazy" decoding="async"></div></div>
                 @else
                     <div class="jl-tab"><div class="jl-tab-in"><div class="psc"><div class="ui">@include('layouts.partials.example-screen', ['key' => $lead->topic['screen']])</div></div></div></div>
                 @endif
@@ -188,6 +188,8 @@
 @endif
 
 {{-- ═════════ QUESTIONS ═════════ --}}
+@include('layouts.partials.free-call')
+
 @include('layouts.partials.faqs')
 
 @include('layouts.partials.build-cta')

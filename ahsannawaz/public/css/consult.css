@@ -1,0 +1,39 @@
+/* ============================================================
+   FREE CONSULTATION, on every main page (partials/free-call).
+   Needs premium.css and clock.css. All names start with fc-.
+============================================================ */
+.fc { position: relative; z-index: 6; padding: 3.4rem 0; background: linear-gradient(180deg, #fdf3e8, #fbeadb); }
+.fc-card { position: relative; display: grid; grid-template-columns: 23rem minmax(0, 1fr) 25rem; align-items: center; gap: 2.6rem; width: 91rem; max-width: calc(100% - 3.2rem); margin: 0 auto; padding: 2.8rem 3.2rem 2.8rem 2rem; border-radius: 2.6rem; overflow: hidden; color: #fff2e4; background: radial-gradient(60% 90% at 12% 50%, rgba(178, 38, 78, .6), transparent), linear-gradient(120deg, #4a0519, #7a1034 48%, #2b0510); box-shadow: 0 0 0 .15rem #d9a25c, 0 0 0 .55rem #fff6ea, 0 0 0 .65rem #ecc793, 0 2.6rem 4rem -1.6rem rgba(95, 20, 35, .6); }
+.fc-glow { position: absolute; top: -40%; bottom: -40%; left: -30%; width: 18%; background: linear-gradient(90deg, transparent, rgba(255, 236, 200, .2), transparent); transform: rotate(14deg); }
+.fc-lines { position: absolute; inset: 0; background: repeating-radial-gradient(circle at 104% 120%, transparent 0 2.4rem, rgba(233, 183, 120, .13) 2.4rem 2.5rem); }
+.fc-scene { position: relative; height: 20rem; } .fc-orbit { position: absolute; inset: -1.5rem 0 0; width: 100%; height: 23rem; overflow: visible; } .fc-orbit .run { stroke-dasharray: 9 91; }
+.fc-tilt { position: absolute; left: 50%; top: 50%; translate: -50% -50%; filter: drop-shadow(0 1.4rem 1.6rem rgba(20, 0, 6, .55)); } .bk-clock.fc-clock { --s: 14.5rem; transform: rotateY(-16deg) rotateX(8deg); }
+.home .fc-o { position: absolute; } .home .fc-o.fc-o1 { width: 6.6rem; right: .6rem; bottom: .2rem; } .home .fc-o.fc-o2 { width: 2.4rem; left: 1.2rem; top: 2.4rem; }
+.fc-text { position: relative; min-width: 0; } .fc-eye { display: flex; align-items: center; gap: .9rem; font-size: 1.25rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: #f3cb92; } .fc-eye::before { content: ''; width: 2.4rem; height: .15rem; background: #e0a45c; }
+.home .fc h2 { margin: .8rem 0 0; font: 480 3.3rem/1.12 var(--serif); letter-spacing: -.02em; color: #fff6ec; } .fc h2 em { display: block; color: #f6cf98; }
+.fc-sub { margin-top: 1rem; font-size: 1.5rem; line-height: 1.5; color: #f7dfcd; }
+.fc-text ul { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; margin-top: 1.3rem; } .fc-text li { display: flex; align-items: center; gap: .7rem; font-size: 1.3rem; color: #fdeadb; } .fc-text li svg { flex: none; width: 1.8rem; height: 1.8rem; color: #f0bd7b; }
+.fc-pick { position: relative; } .fc-next { display: flex; align-items: center; gap: .8rem; margin-bottom: 1rem; font-size: 1.35rem; font-weight: 600; } .fc-next[hidden] { display: none; } .fc-next small { font-size: 1.2rem; font-weight: 400; color: #f0d3bb; }
+.fc-next i { width: .9rem; height: .9rem; border-radius: 50%; background: #ffd58f; }
+.fc-times { display: grid; gap: .8rem; } .home .fc-times a { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 4.4rem; padding: 0 1.6rem; border-radius: 1.2rem; color: #4a0a1e; background: linear-gradient(180deg, #fffdf8, #fbe6cb); box-shadow: 0 .4rem 0 #c98d49, 0 1rem 1.4rem -.6rem rgba(20, 0, 6, .7); transition: translate .3s var(--ease), box-shadow .3s; }
+.fc-times small { font-size: 1.3rem; color: #6d3b26; } .fc-times b { font-size: 1.6rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.home .fc-go { position: relative; display: flex; align-items: center; justify-content: center; gap: 1rem; min-height: 4.8rem; margin-top: 1.5rem; border-radius: 9rem; font-size: 1.5rem; font-weight: 600; color: #3f0918; background: linear-gradient(180deg, #ffe9bd, #eab56e 60%, #d3934a); box-shadow: inset 0 .15rem .2rem #fff8e2, 0 1.2rem 1.8rem -.8rem rgba(20, 0, 6, .8); transition: translate .3s var(--ease); } .fc-go svg { width: 1.9rem; height: 1.9rem; transition: translate .3s var(--ease); }
+.fc a:focus-visible { outline: .25rem solid #fff3d6; outline-offset: .3rem; }
+@media (hover: hover) { .fc-times a:hover { translate: 0 -.3rem; box-shadow: 0 .7rem 0 #c98d49, 0 1.4rem 1.6rem -.6rem rgba(20, 0, 6, .7); } .fc-go:hover { translate: 0 -.2rem; } .fc-go:hover svg { translate: .5rem 0; } }
+@media (prefers-reduced-motion: no-preference) {
+    .fc.on .fc-glow { animation: fc-glow 7s ease-in-out infinite; } .fc.on .fc-orbit .run { animation: fc-run 6s linear infinite; } .fc.on .fc-clock { animation: fc-sway 8s ease-in-out infinite; } .fc.on .fc-next i { animation: fc-beat 1.8s ease-out infinite; }
+    .fc.on .fc-o.fc-o1 { animation: fc-float 5s ease-in-out infinite; } .fc.on .fc-o.fc-o2 { animation: fc-float 6.5s -2s ease-in-out infinite; } .fc.on .fc-times a { animation: fc-in .7s calc(.25s + var(--n) * .12s) var(--ease) backwards; }
+}
+@keyframes fc-glow { 0%, 45% { left: -30%; } 85%, 100% { left: 125%; } }
+@keyframes fc-run { to { stroke-dashoffset: -100; } }
+@keyframes fc-sway { 50% { transform: rotateY(18deg) rotateX(4deg); } }
+@keyframes fc-beat { 0% { box-shadow: 0 0 0 0 rgba(255, 213, 143, .7); } 80%, 100% { box-shadow: 0 0 0 1rem rgba(255, 213, 143, 0); } }
+@keyframes fc-float { 50% { translate: 0 -1.1rem; rotate: 7deg; } }
+@keyframes fc-in { from { opacity: 0; translate: 2.4rem 0; } }
+@media (max-width: 900px) {
+    .fc { padding: 4rem 0; } .fc-card { grid-template-columns: 1fr; gap: 2.2rem; padding: 2.4rem 2.2rem 3rem; text-align: center; }
+    .fc-scene { width: 26rem; margin: 0 auto; } .fc-eye { justify-content: center; font-size: 1.3rem; } .fc-eye::after { content: ''; width: 2.4rem; height: .15rem; background: #e0a45c; }
+    .home .fc h2 { font-size: 3.2rem; } .fc-sub { font-size: 1.6rem; } .fc-text ul { justify-content: center; } .fc-text li { font-size: 1.45rem; } .fc-pick { width: 100%; max-width: 42rem; margin: 0 auto; } .fc-next { justify-content: center; font-size: 1.5rem; } .fc-next small { font-size: 1.35rem; } .home .fc-times a { min-height: 5rem; } .fc-times small { font-size: 1.45rem; } .fc-times b { font-size: 1.75rem; } .home .fc-go { min-height: 5.4rem; font-size: 1.65rem; }
+}
+/* The WhatsApp button and the rocket step aside while the times are on the screen. */
+.wa-float a, .up { transition-property: translate, opacity, transform, visibility; } .at-call .wa-float a, .at-call .up { opacity: 0 !important; visibility: hidden; pointer-events: none; animation: none; }

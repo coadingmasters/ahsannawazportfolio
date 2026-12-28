@@ -11,6 +11,8 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->append(\App\Http\Middleware\SecurityHeaders::class);
+
         // The auth middleware defaults to a route named "login"; ours is
         // "admin.login", so without this guests hit a RouteNotFoundException.
         $middleware->redirectGuestsTo(fn () => route('admin.login'));

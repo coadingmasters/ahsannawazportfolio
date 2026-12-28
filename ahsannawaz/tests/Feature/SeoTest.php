@@ -69,8 +69,8 @@ class SeoTest extends TestCase
         $this->project();
         $this->assertCount(12, config('offer.services'));
         $services = $this->get('/services')->assertSee('id="paypal-and-paddle"', false)->assertSee('id="fix-and-rescue-laravel"', false)->getContent();
-        $this->assertSame(13, substr_count($services, '"@type":"Service"'));
-        $this->get('/')->assertSee('See All 12 Services')->assertSee(route('service', 'postal-smtp'), false);
+        $this->assertSame(14, substr_count($services, '"@type":"Service"'));
+        $this->get('/')->assertSee('See All 14 Services')->assertSee(route('service', 'postal-smtp'), false);
 
         foreach (['/', '/services', '/projects', '/process'] as $page) {
             $this->get($page)->assertSeeInOrder(['Understand', 'Plan', 'Design', 'Build', 'Test and Launch', 'Support and Grow']);
@@ -95,9 +95,50 @@ class SeoTest extends TestCase
         $this->assertLessThanOrEqual(156, mb_strlen($one->search_text));
     }
 
+    public function test_a_service_page_is_on_the_list_and_the_list_is_in_the_sitemap(): void
+    {
+        $cards = array_keys(config('offer.services') + config('offer.wide'));
+        $this->assertEqualsCanonicalizing(array_keys(config('details.services')), $cards);
+        $map = $this->get('/sitemap.xml')->assertOk()->getContent();
+        foreach ($cards as $key) {
+            $this->assertStringContainsString('<loc>'.route('service', $key).'</loc>', $map);
+        }
+        $this->assertStringContainsString('<loc>'.url('/').'/</loc>', $map);
+        $this->get('/')->assertSee('<link rel="canonical" href="'.url('/').'/">', false);
+    }
+
+    public function test_an_address_with_a_number_leads_to_the_clean_one_and_nothing_is_changed(): void
+    {
+        $this->project(['slug' => 'harboify', 'is_active' => false]);
+        $shown = $this->project(['slug' => 'harboify-2']);
+
+        $this->get('/projects/harboify-2')->assertStatus(301)->assertRedirect(route('project', 'harboify'));
+        $this->get('/projects/harboify')->assertOk()->assertSee('<link rel="canonical" href="'.route('project', 'harboify').'">', false);
+        $this->get('/projects')->assertSee('href="'.route('project', 'harboify').'"', false)->assertDontSee('harboify-2');
+        $this->get('/sitemap.xml')->assertDontSee('harboify-2');
+        $this->assertSame('harboify-2', $shown->fresh()->slug);
+        $this->get('/projects/not-there-2')->assertNotFound();
+    }
+
+    public function test_a_wrong_address_answers_404_with_ways_on_and_every_page_is_protected(): void
+    {
+        $this->get('/no-such-page')->assertNotFound()->assertSee('This Page Is')->assertSee('noindex', false)->assertSee(route('services'), false)
+            ->assertHeader('X-Content-Type-Options', 'nosniff')->assertHeaderMissing('Strict-Transport-Security');
+        $this->get('https://localhost/about')->assertOk()->assertHeader('Strict-Transport-Security')->assertHeader('X-Frame-Options', 'SAMEORIGIN');
+    }
+
+    public function test_every_main_page_invites_to_the_free_call(): void
+    {
+        $project = $this->project();
+        foreach (['/', '/about', '/services', '/packages', '/skills', '/projects', '/process', '/blog', '/faq', '/services/custom-crm', '/projects/'.$project->slug] as $page) {
+            $html = $this->get($page)->assertOk()->assertSee('Free Consultation')->getContent();
+            $this->assertSame(1, substr_count($html, 'id="free-call"'), $page);
+        }
+    }
+
     public function test_every_service_and_step_has_its_picture(): void
     {
-        $pictures = collect(config('offer.services'))->pluck(0)->push(config('offer.rescue')[0])->concat(collect(config('offer.steps'))->flatMap(fn ($step) => [$step[2], $step[3]]));
+        $pictures = collect(config('offer.services'))->pluck(0)->push(config('offer.wide.fix-and-rescue-laravel')[0])->concat(collect(config('offer.steps'))->flatMap(fn ($step) => [$step[2], $step[3]]));
         $pictures->each(fn ($src) => $this->assertFileExists(public_path("images/{$src}.webp")));
         collect(config('offer.reading'))->each(fn ($to) => $this->assertArrayHasKey($to[0], config('offer.services')));
         $this->assertSame(array_keys(config('blog.topics')), array_values(array_intersect(array_keys(config('blog.topics')), array_keys(config('offer.reading')))));

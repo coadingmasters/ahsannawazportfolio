@@ -39,8 +39,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', array_filter([
         'title' => $post->title,
-        // The headline itself is the search title: with the name behind it the end would be cut off.
-        'titleFull' => $post->seo_title ? Str::limit($post->seo_title, 70, '') : (mb_strlen($post->title) < 47 ? $post->title.' | Ahsan Nawaz' : Str::limit($post->title, 62, '')),
+        // The headline itself is the search title, for every article the same way. Google shows the site name above it.
+        'titleFull' => Str::limit(preg_replace('/\s*[|–—-]\s*Ahsan Nawaz\s*$/u', '', $post->seo_title ?: $post->title), 65, ''),
         'description' => $post->seo_description ?: $post->search_text,
         'keywords' => collect($post->topics)->map(fn ($t) => config("blog.topics.{$t}.name"))->prepend($post->keyword)->concat($post->tags ?? [])->push('Laravel developer')->filter()->unique()->implode(', '),
         'image' => $post->image_url,
@@ -121,7 +121,7 @@
         <figure>
             <div class="ar-cover" data-r="rise">
                 @if ($post->image_url)
-                    <div class="ar-in"><img class="ar-photo" src="{{ $post->image_url }}" alt="{{ $post->title }}" fetchpriority="high"></div>
+                    <div class="ar-in"><img class="ar-photo" src="{{ $post->image_url }}" alt="{{ $post->title }}" {!! App\Support\Pic::size($post->image_url) !!} fetchpriority="high"></div>
                 @else
                     <div class="ar-in" aria-hidden="true">
                         @foreach (['about/swirl' => [700, 700], 'home/silk-burg' => [1000, 600], 'about/gold' => [900, 480], 'home/silk-gold' => [860, 860]] as $src => [$w, $h])<img class="ar-k{{ $loop->iteration }}" src="{{ asset("images/{$src}.webp") }}" alt="" width="{{ $w }}" height="{{ $h }}" decoding="async">@endforeach
@@ -216,6 +216,7 @@
 
 @include('layouts.partials.newsletter')
 @include('layouts.partials.build-cta')
+@include('layouts.partials.free-call')
 </main>
 
 @include('layouts.partials.footer')

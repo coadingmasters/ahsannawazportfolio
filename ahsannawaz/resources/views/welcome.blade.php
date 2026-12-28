@@ -120,7 +120,7 @@
         </div>
         <div class="svc-all" data-r="up">
             <ul>@foreach ($others as $key => [, $title])<li><a href="{{ route('service', $key) }}">{{ implode(' ', $title) }}</a></li>@endforeach</ul>
-            <a href="{{ route('services') }}" class="btn btn-burg">See All {{ count(config('offer.services')) }} Services {!! $arrow !!}</a>
+            <a href="{{ route('services') }}" class="btn btn-burg">See All {{ count(config('offer.services')) + count(config('offer.wide')) }} Services {!! $arrow !!}</a>
         </div>
     </div>
 </section>
@@ -197,6 +197,8 @@
 @endif
 
 {{-- ═════════ WHAT CLIENTS SAY ═════════ --}}
+@include('layouts.partials.free-call')
+
 @include('layouts.partials.clients-say')
 
 {{-- ═════════ WHY ME ═════════ --}}

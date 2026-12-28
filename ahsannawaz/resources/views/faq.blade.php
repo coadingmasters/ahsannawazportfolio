@@ -25,6 +25,7 @@
 
 <main id="main-content">
 @include('layouts.partials.faqs', ['askTag' => 'h1', 'askEye' => 'FAQ', 'askA' => 'Frequently Asked', 'askB' => 'Questions'])
+@include('layouts.partials.free-call')
 </main>
 
 @include('layouts.partials.footer')

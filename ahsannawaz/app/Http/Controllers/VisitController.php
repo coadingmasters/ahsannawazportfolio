@@ -67,7 +67,8 @@ class VisitController extends Controller
 
         if ($slug !== null && $slug !== '') {
             return match (true) {
-                $first === 'projects' && Project::showcase()->contains('slug', $slug) => ['kind' => 'project', 'item' => $slug],
+                // Counted under the saved address, the one the admin area knows.
+                $first === 'projects' && ($project = Project::showcase()->firstWhere('slug', $slug)) => ['kind' => 'project', 'item' => $project->getOriginal('slug') ?? $slug],
                 $first === 'blog' && Post::published()->where('slug', $slug)->exists() => ['kind' => 'post', 'item' => $slug],
                 default => null,
             };

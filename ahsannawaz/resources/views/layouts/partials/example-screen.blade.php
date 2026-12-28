@@ -1,7 +1,7 @@
 {{-- One drawn example screen for the 3D carousel. $key says which one.
      All names and lines are neutral samples, not real clients or numbers. --}}
 @php
-    $side = fn (array $items, int $on = 0) => '<aside><img src="'.asset('images/brand/ai-mark-96.webp').'" alt="" loading="lazy" decoding="async">'.collect($items)->map(fn ($l, $i) => '<span'.($i === $on ? ' class="on"' : '').'><i></i>'.$l.'</span>')->implode('').'</aside>';
+    $side = fn (array $items, int $on = 0) => '<aside><img src="'.asset('images/brand/ai-mark-96.webp').'" alt="" width="96" height="96" loading="lazy" decoding="async">'.collect($items)->map(fn ($l, $i) => '<span'.($i === $on ? ' class="on"' : '').'><i></i>'.$l.'</span>')->implode('').'</aside>';
 @endphp
 @switch($key)
     @case('checkout')

@@ -83,7 +83,23 @@ class Project extends Model
     {
         $projects = self::active()->orderBy('sort_order')->latest()->latest('id')->get();
 
-        return $projects->isEmpty() && ! self::query()->exists() ? self::starters() : $projects->toBase();
+        return $projects->isEmpty() && ! self::query()->exists() ? self::starters() : self::cleanSlugs($projects->toBase());
+    }
+
+    /**
+     * "harboify-2" is shown as "harboify" while no other visible project has that address.
+     * Only for this request, nothing is saved: getOriginal('slug') is still the saved one.
+     */
+    private static function cleanSlugs(Collection $projects): Collection
+    {
+        $taken = $projects->pluck('slug', 'slug');
+
+        return $projects->each(function (self $project) use ($taken) {
+            $base = self::slugOf($project->title);
+            if (! $taken->has($base) && preg_match('/^'.preg_quote($base, '/').'-\d+$/', $project->slug)) {
+                $taken[$base] = $project->slug = $base;
+            }
+        });
     }
 
     /** The ones for the other pages: with the star first, then in the order of the admin area. */

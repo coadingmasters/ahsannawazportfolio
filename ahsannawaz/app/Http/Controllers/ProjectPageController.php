@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Project;
 use Illuminate\Contracts\View\View;
+use Illuminate\Http\RedirectResponse;
 
 class ProjectPageController extends Controller
 {
@@ -26,10 +27,16 @@ class ProjectPageController extends Controller
         return view('process', ['projects' => Project::showcase()->take(4)->values()]);
     }
 
-    public function show(string $slug): View
+    public function show(string $slug): View|RedirectResponse
     {
         $projects = Project::showcase();
-        $project = $projects->firstWhere('slug', $slug) ?? abort(404);
+        $project = $projects->firstWhere('slug', $slug);
+        if (! $project) {
+            // The saved address with a number at the end leads to the clean one.
+            $project = $projects->first(fn ($p) => $p->getOriginal('slug') === $slug) ?? abort(404);
+
+            return redirect()->route('project', $project->slug, 301);
+        }
         $others = $projects->where('slug', '!=', $slug);
 
         return view('project', [

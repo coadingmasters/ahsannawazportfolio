@@ -33,7 +33,9 @@
     // Search engines truncate around 160 characters, so keep the useful part first.
     $desc = trim($description ?? 'Ahsan Nawaz builds custom Laravel CRM and SaaS systems for agencies and founders: clean code, secure data and a clear process from first call to launch.');
 
-    $canonical = url()->current();
+    // The home page always with the slash, every other page without, the same as in the sitemap.
+    $home = url('/').'/';
+    $canonical = request()->path() === '/' ? $home : url()->current();
     // The picture of a shared link: 1200 x 630, the size LinkedIn, Facebook, WhatsApp and X ask for.
     $ogImage   = $image ?? asset('images/og-ahsan-nawaz.jpg');
     $ogType    = $type ?? 'website';
@@ -62,7 +64,7 @@
 
 {{-- Open Graph — how the link renders on LinkedIn, Facebook, WhatsApp --}}
 <meta property="og:type" content="{{ $ogType }}">
-<meta property="og:site_name" content="{{ $siteName }}">
+<meta property="og:site_name" content="{{ $brand }}">
 <meta property="og:title" content="{{ $pageTitle }}">
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ $canonical }}">
@@ -88,13 +90,13 @@
     $me = url('/').'#person';
     $site = url('/').'#website';
     $here = $canonical.'#page';
-    $trail = isset($title) && $title !== '' ? [['Home', url('/')], ...($crumbs ?? []), [$title, $canonical]] : [];
+    $trail = isset($title) && $title !== '' ? [['Home', $home], ...($crumbs ?? []), [$title, $canonical]] : [];
     $graph = array_values(array_filter([
         array_filter([
             '@type' => 'Person',
             '@id' => $me,
             'name' => $brand,
-            'url' => url('/'),
+            'url' => $home,
             'image' => asset('images/ahsannawaz.webp'),
             'knowsLanguage' => ['English', 'Urdu', 'Punjabi'],
             'alumniOf' => ['@type' => 'CollegeOrUniversity', 'name' => 'Arid Agriculture University Rawalpindi'],
@@ -107,7 +109,7 @@
                 $social['github'] ?? null, $social['linkedin'] ?? null, $social['facebook'] ?? null, $social['fiverr'] ?? null, $social['upwork'] ?? null,
             ])),
         ]),
-        ['@type' => 'WebSite', '@id' => $site, 'name' => $siteName, 'alternateName' => $brand, 'url' => url('/'), 'inLanguage' => 'en', 'publisher' => ['@id' => $me]],
+        ['@type' => 'WebSite', '@id' => $site, 'name' => $brand, 'alternateName' => ['Ahsan Systems', 'ahsansystems.com'], 'url' => $home, 'inLanguage' => 'en', 'publisher' => ['@id' => $me]],
         array_filter([
             '@type' => $page ?? ($ogType === 'profile' ? 'ProfilePage' : 'WebPage'),
             '@id' => $here,

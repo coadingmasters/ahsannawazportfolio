@@ -230,6 +230,8 @@
 </section>
 
 {{-- ═════════ WHAT THESE PROJECTS PROVE ═════════ --}}
+@include('layouts.partials.free-call')
+
 <section class="shows" data-live>
     <div class="wrap">
         <div class="head flat" data-r="up"><p class="eyebrow"><span>{!! $star !!}What These Projects Prove{!! $star !!}</span></p><h2>What These Projects Prove.</h2><p class="sub">Built with purpose, engineered to perform.</p></div>

@@ -196,6 +196,8 @@
 </section>
 
 {{-- ═════════ QUESTIONS ═════════ --}}
+@include('layouts.partials.free-call')
+
 @include('layouts.partials.faqs', ['faqs' => $detail['faq'], 'askA' => 'Questions About', 'askB' => $package ? 'the '.$what : $what])
 
 {{-- ═════════ ALL PACKAGES ═════════ --}}

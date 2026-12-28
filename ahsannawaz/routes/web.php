@@ -97,29 +97,31 @@ Route::get('/sitemap.xml', function () {
     $postsChanged = Post::published()->max('updated_at');
     $anyContent = collect([$skillsChanged, $projectsChanged, $postsChanged])->filter()->max();
 
-    $stamp = fn ($value) => Carbon::parse($value ?: now())->toAtomString();
+    // A date only where the real one is known: Google stops trusting dates that move without a change.
+    $stamp = fn ($value) => $value ? Carbon::parse($value)->toAtomString() : null;
+    $written = fn (string $page) => $stamp(config("legal.{$page}.updated"));
 
     $pages = [
         ['loc' => url('/'), 'priority' => '1.0', 'freq' => 'weekly', 'lastmod' => $stamp($anyContent)],
-        ['loc' => route('services'), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
-        ['loc' => route('packages'), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
+        ['loc' => route('services'), 'priority' => '0.9', 'freq' => 'monthly'],
+        ['loc' => route('packages'), 'priority' => '0.9', 'freq' => 'monthly'],
         ['loc' => route('projects'), 'priority' => '0.9', 'freq' => 'weekly', 'lastmod' => $stamp($projectsChanged)],
         ['loc' => route('skills'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($skillsChanged)],
-        ['loc' => route('process'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
-        ['loc' => route('about'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
-        ['loc' => route('book'), 'priority' => '0.9', 'freq' => 'weekly', 'lastmod' => $stamp($anyContent)],
-        ['loc' => route('contact'), 'priority' => '0.7', 'freq' => 'yearly', 'lastmod' => $stamp($anyContent)],
-        ['loc' => route('faq'), 'priority' => '0.7', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
+        ['loc' => route('process'), 'priority' => '0.8', 'freq' => 'monthly'],
+        ['loc' => route('about'), 'priority' => '0.8', 'freq' => 'monthly'],
+        ['loc' => route('book'), 'priority' => '0.9', 'freq' => 'weekly'],
+        ['loc' => route('contact'), 'priority' => '0.7', 'freq' => 'yearly'],
+        ['loc' => route('faq'), 'priority' => '0.7', 'freq' => 'monthly'],
         ['loc' => route('sitemap.page'), 'priority' => '0.4', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
-        ['loc' => route('privacy'), 'priority' => '0.3', 'freq' => 'yearly', 'lastmod' => $stamp($anyContent)],
-        ['loc' => route('terms'), 'priority' => '0.3', 'freq' => 'yearly', 'lastmod' => $stamp($anyContent)],
+        ['loc' => route('privacy'), 'priority' => '0.3', 'freq' => 'yearly', 'lastmod' => $written('privacy')],
+        ['loc' => route('terms'), 'priority' => '0.3', 'freq' => 'yearly', 'lastmod' => $written('terms')],
     ];
 
     foreach (config('details.packages') as $key => $detail) {
-        $pages[] = ['loc' => route('package', $key), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)];
+        $pages[] = ['loc' => route('package', $key), 'priority' => '0.9', 'freq' => 'monthly'];
     }
     foreach (config('details.services') as $key => $detail) {
-        $pages[] = ['loc' => route('service', $key), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)];
+        $pages[] = ['loc' => route('service', $key), 'priority' => '0.9', 'freq' => 'monthly'];
     }
 
     foreach (Project::showcase() as $project) {

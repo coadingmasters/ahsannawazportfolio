@@ -1,0 +1,21 @@
+/* ============================================================
+   PAGE NOT FOUND. Needs premium.css. All names start with no-.
+============================================================ */
+.no { position: relative; padding: 13rem 0 7rem; overflow: hidden; background: radial-gradient(50% 40% at 50% 22%, #fff9ef, transparent), linear-gradient(180deg, #fdf4ea, #fbe9d8); }
+.no-in { width: 88rem; max-width: calc(100% - 4rem); margin: 0 auto; text-align: center; }
+.no-big { display: flex; align-items: center; justify-content: center; gap: 1rem; font: 500 17rem/.86 var(--serif); letter-spacing: -.04em; perspective: 90rem; }
+.no-big span { color: #8b1a3b; text-shadow: 0 .1rem 0 #e8bb80, 0 .2rem 0 #dca765, 0 .35rem 0 #c98d49, 0 .5rem 0 #a9682a, 0 1.6rem 2rem rgba(110, 40, 30, .35); }
+.no-big i { width: 14.5rem; } .no-big img { width: 100%; filter: drop-shadow(0 1.4rem 1.4rem rgba(120, 65, 25, .35)); }
+.home .no h1 { margin-top: 3rem; font: 480 4.6rem/1.1 var(--serif); letter-spacing: -.03em; } .no h1 em { color: var(--burg); }
+.no-sub { margin-top: 1.2rem; font-size: 1.6rem; line-height: 1.5; color: #4a352c; }
+.no-ways { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; margin-top: 3rem; text-align: left; }
+.no-ways a { display: flex; align-items: center; gap: 1.4rem; min-height: 9rem; padding: 1rem 1.8rem 1rem 1.2rem; border-radius: 1.8rem; background: linear-gradient(170deg, #fffefc, #fff5ea); box-shadow: 0 0 0 .1rem #eccba2, 0 .5rem 0 #d9a765, 0 1.6rem 2rem -1rem rgba(120, 65, 25, .4); transition: translate .4s var(--ease), box-shadow .4s; }
+.no-ways img { flex: none; width: 6.2rem; height: 6.2rem; object-fit: contain; } .no-ways span { flex: 1; min-width: 0; } .no-ways b { display: block; font: 500 2.1rem/1.2 var(--serif); } .no-ways small { display: block; margin-top: .3rem; font-size: 1.25rem; line-height: 1.4; color: #5d4438; } .no-ways svg { flex: none; width: 1.8rem; color: var(--burg); transition: translate .4s var(--ease); }
+.no-low { display: flex; align-items: center; justify-content: center; gap: 2.4rem; margin-top: 3.4rem; font-size: 1.5rem; } .no-low a { padding: 1.2rem .4rem; font-weight: 600; color: var(--burg); } .no-low .no-home { padding: 1.4rem 2.8rem; border-radius: 9rem; color: #fff3e4; background: linear-gradient(160deg, #a01a41, #6b0f2b 60%, #520820); box-shadow: 0 0 0 .13rem #e0af6c, 0 1.2rem 1.8rem -.8rem rgba(110, 20, 40, .6); }
+.no a:focus-visible { outline: .25rem solid #b8812f; outline-offset: .4rem; }
+@media (hover: hover) { .no-ways a:hover { translate: 0 -.4rem; box-shadow: 0 0 0 .1rem #dca465, 0 .9rem 0 #d9a765, 0 2rem 2.4rem -1rem rgba(120, 65, 25, .45); } .no-ways a:hover svg { translate: .4rem 0; } }
+@media (prefers-reduced-motion: no-preference) {
+    .no-big img { animation: no-turn 7s ease-in-out infinite; } .no-ways a { animation: no-in .7s calc(.1s + var(--i) * .07s) var(--ease) backwards; }
+    @keyframes no-turn { 50% { transform: translateY(-1rem) rotate(9deg); } } @keyframes no-in { from { opacity: 0; translate: 0 2rem; } }
+}
+@media (max-width: 900px) { .no { padding: 11rem 0 6rem; } .no-big { font-size: 12rem; } .no-big i { width: 10rem; } .home .no h1 { font-size: 3.6rem; } .no-ways { grid-template-columns: 1fr; gap: 1.5rem; } .no-ways small { font-size: 1.4rem; } }

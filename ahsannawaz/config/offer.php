@@ -29,8 +29,11 @@ return [
         'server-deployment' => ['services/cloud', ['Server Setup', 'and Deployment'], 'Reliable hosting, secured and monitored.', ['Linux VPS', 'Cloudflare and SSL', 'Backups and Monitoring'], 'fix'],
     ],
 
-    // Shown as a wide card below the services.
-    'rescue' => ['services/tools', ['Fix and Rescue', 'Laravel'], 'Repair, speed up and extend existing systems.', ['Bug Fixes', 'Performance', 'New Features'], 'fix'],
+    // Shown as wide cards below the services.
+    'wide' => [
+        'web-app-development' => ['contact/screen', ['Web App', 'Development'], 'Portals, booking and internal tools.', ['Client Portals', 'Booking Systems', 'Internal Tools'], 'saas'],
+        'fix-and-rescue-laravel' => ['services/tools', ['Fix and Rescue', 'Laravel'], 'Repair, speed up and extend existing systems.', ['Bug Fixes', 'Performance', 'New Features'], 'fix'],
+    ],
 
     // name, short text, picture on Home, picture on Services, icon on Projects
     'steps' => [

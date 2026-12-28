@@ -4,6 +4,7 @@ namespace App\Models;
 
 use App\Support\PostHtml;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Post extends Model
@@ -54,7 +55,8 @@ class Post extends Model
 
     public function getImageUrlAttribute(): ?string
     {
-        return $this->image ? asset('storage/'.$this->image) : null;
+        // A cover that is gone must not leave an empty card: then the page draws the topic.
+        return $this->image && Storage::disk('public')->exists($this->image) ? asset('storage/'.$this->image) : null;
     }
 
     /**

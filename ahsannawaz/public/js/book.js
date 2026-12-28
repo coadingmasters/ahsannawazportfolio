@@ -363,6 +363,12 @@
         },
     };
     document.dispatchEvent(new Event('desk'));
+    // A free time chosen on another page: /book-a-call#t1798545600
+    const wish = Number((location.hash.match(/^#t(\d{10})$/) || [])[1]);
+    if (wish) {
+        history.replaceState(history.state, '', location.pathname + location.search);
+        if (times.includes(wish)) window.deskBook.take(wish);
+    }
     // Back from the browser history: the desk has flown away, so bring it back.
     addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 })();

@@ -6,7 +6,9 @@
 @foreach ($pages as $page)
     <url>
         <loc>{{ rtrim($page['loc'], '/') === rtrim(url('/'), '/') ? url('/').'/' : $page['loc'] }}</loc>
+@isset($page['lastmod'])
         <lastmod>{{ $page['lastmod'] }}</lastmod>
+@endisset
         <changefreq>{{ $page['freq'] }}</changefreq>
         <priority>{{ $page['priority'] }}</priority>
     </url>

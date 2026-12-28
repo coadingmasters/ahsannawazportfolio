@@ -176,6 +176,8 @@
 </section>
 
 {{-- ═════════ QUESTIONS ═════════ --}}
+@include('layouts.partials.free-call')
+
 @include('layouts.partials.faqs', ['askA' => 'Questions?', 'askB' => 'Answered.'])
 
 {{-- ═════════ NOT SURE? ═════════ --}}

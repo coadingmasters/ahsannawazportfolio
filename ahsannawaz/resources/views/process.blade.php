@@ -229,6 +229,8 @@
 @include('layouts.partials.faqs')
 
 {{-- ═════════ GOOD TO KNOW ═════════ --}}
+@include('layouts.partials.free-call')
+
 <section class="wy-know wy-note" data-live>
     <div class="wrap">
         <ul class="wy-ns" data-r="up">

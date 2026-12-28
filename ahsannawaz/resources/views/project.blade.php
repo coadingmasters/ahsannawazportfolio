@@ -205,7 +205,7 @@
             <button type="button" class="turn t-prev" aria-label="Previous screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4.500 7.500 12l7.500 7.500"/></svg></button>
             <div class="deck" tabindex="0" aria-label="Screens. Use the left and right arrow keys.">
                 @if ($shots->isNotEmpty())
-                    @foreach ($shots as [$src, $name])<div class="scr" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ $slides }}: {{ $name }}"><div class="scr-in"><img class="pshot" src="{{ $src }}" alt="{{ $project->title }} screenshot: {{ $name }}" loading="lazy" decoding="async"></div><p class="cap-p">{{ $name }}</p></div>@endforeach
+                    @foreach ($shots as [$src, $name])<div class="scr" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ $slides }}: {{ $name }}"><div class="scr-in"><img class="pshot" src="{{ $src }}" alt="{{ $project->title }} screenshot: {{ $name }}" {!! App\Support\Pic::size($src) !!} loading="lazy" decoding="async"></div><p class="cap-p">{{ $name }}</p></div>@endforeach
                 @else
                     @foreach ($drawn as $key => $name)<div class="scr" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ $slides }}: {{ $name }}" data-key="{{ $key }}"><div class="scr-in">
                         @if ($key === 'own')@include('layouts.partials.project-screen', ['draw' => true])@else<div class="ui" aria-hidden="true">@include('layouts.partials.example-screen')</div>@endif
@@ -252,6 +252,8 @@
 @endif
 
 {{-- ═════════ FAQ ═════════ --}}
+@include('layouts.partials.free-call')
+
 @include('layouts.partials.faqs')
 
 {{-- ═════════ CALL TO ACTION ═════════ --}}

@@ -1,6 +1,6 @@
 {{-- The picture of an article: its cover, or a small 3D scene that fits its topic. --}}
 @if ($post->image_url)
-    <img class="jl-cover" src="{{ $post->image_url }}" alt="{{ $post->title }}" @if ($eager ?? false) fetchpriority="high" @else loading="lazy" decoding="async" @endif>
+    <img class="jl-cover" src="{{ $post->image_url }}" alt="{{ $post->title }}" {!! App\Support\Pic::size($post->image_url) !!} @if ($eager ?? false) fetchpriority="high" @else loading="lazy" decoding="async" @endif>
 @else
     @php
         [$big, $small] = $post->id % 2 ? $post->topic['art'] : array_reverse($post->topic['art']);

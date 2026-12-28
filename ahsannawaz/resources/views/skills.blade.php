@@ -300,6 +300,8 @@
 </section>
 
 {{-- ═════════ BEFORE YOU ASK ═════════ --}}
+@include('layouts.partials.free-call')
+
 @include('layouts.partials.faqs')
 
 {{-- ═════════ CALL TO ACTION ═════════ --}}

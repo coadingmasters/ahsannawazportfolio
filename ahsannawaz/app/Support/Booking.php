@@ -64,6 +64,13 @@ class Booking
         return $free;
     }
 
+    /** The first free time of each of the next days, for the invitation on the other pages. @return list<int> */
+    public static function next(int $count = 6): array
+    {
+        return Cache::remember('booking.next', 60, fn () => self::free()
+            ->unique(fn ($at) => CarbonImmutable::createFromTimestamp($at, config('booking.zone'))->toDateString())->take($count)->values()->all());
+    }
+
     /** @return Collection<int, array{0: int, 1: int}> start and end of the booked calls */
     private static function busy(?Meeting $except): Collection
     {

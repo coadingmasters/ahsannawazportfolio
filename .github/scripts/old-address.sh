@@ -8,6 +8,19 @@ old="$HOME/domains/ahsannawaz.purrquery.com/public_html"
 new="$HOME/domains/ahsansystems.com/public_html"
 mark="# Moved to ahsansystems.com"
 
+# Both folders must use one and the same database. Only yes or no and numbers, this log is public.
+same=yes
+for key in DB_CONNECTION DB_HOST DB_DATABASE DB_USERNAME; do
+    [ "$(grep -E "^$key=" "$old/.env" | tail -n 1)" = "$(grep -E "^$key=" "$new/.env" | tail -n 1)" ] || same=no
+done
+echo "New address uses the same database as the old one: $same"
+(cd "$new" && /opt/alt/php84/usr/bin/php -r '
+    require "vendor/autoload.php";
+    $app = require "bootstrap/app.php";
+    $app->make(Illuminate\Contracts\Console\Kernel::class)->bootstrap();
+    printf("In the database: %d projects, %d articles, %d skills\n", App\Models\Project::count(), App\Models\Post::count(), App\Models\SkillItem::count());
+') || echo "::warning::The database did not answer."
+
 if grep -qF "$mark" "$old/.htaccess" 2>/dev/null; then echo "The old address already sends visitors to the new one."; exit 0; fi
 
 # Without a valid certificate every visitor would see a warning. No -k here: curl must accept it.

@@ -24,7 +24,7 @@
             '@type' => 'ItemList',
             '@id' => route('services').'#list',
             'name' => 'Services by Ahsan Nawaz',
-            'itemListElement' => collect(config('offer.services') + ['fix-and-rescue-laravel' => config('offer.rescue')])->map(fn ($s, $key) => ['@type' => 'Service', 'name' => implode(' ', $s[1]), 'description' => $s[2], 'url' => route('service', $key), 'areaServed' => 'Worldwide', 'provider' => ['@id' => url('/').'#person']])->values()->map(fn ($s, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'item' => $s])->all(),
+            'itemListElement' => collect(config('offer.services') + config('offer.wide'))->map(fn ($s, $key) => ['@type' => 'Service', 'name' => implode(' ', $s[1]), 'description' => $s[2], 'url' => route('service', $key), 'areaServed' => 'Worldwide', 'provider' => ['@id' => url('/').'#person']])->values()->map(fn ($s, $i) => ['@type' => 'ListItem', 'position' => $i + 1, 'item' => $s])->all(),
         ]],
     ])
     @include('layouts.partials.premium-head')
@@ -46,6 +46,8 @@
     };
 
     $services = config('offer.services');
+    $wide = config('offer.wide');
+    $count = count($services) + count($wide);
 
     // The seven example screens. The notes open with the three round + buttons.
     $screens = [
@@ -97,7 +99,7 @@
                 <span class="ln"><span style="--i:2">Help You</span></span>
                 <span class="ln"><span style="--i:3"><em>Close</em> <em class="au">Deals.</em></span></span>{!! str_replace('class="swoosh"', 'class="swoosh" style="--x:2.250em;--y:2.780em;--w:2.500em"', $swoosh) !!}
             </h1>
-            <p class="hx-lead in" style="--i:5">{{ count($services) }} services, from custom CRM and SaaS to payments and email servers, plus rescue work for existing Laravel systems.</p>
+            <p class="hx-lead in" style="--i:5">{{ $count }} services, from custom CRM, SaaS and web apps to payments, email servers and rescue work for existing Laravel systems.</p>
             <div class="hx-cta in" style="--i:6">
                 <a href="{{ route('contact') }}" class="btn btn-burg" data-magnet>Start a Project <x-hi n="arrow"/></a>
                 <a href="{{ route('projects') }}" class="btn btn-line" data-magnet>View Projects <x-hi n="arrow"/></a>
@@ -115,7 +117,7 @@
                 <button type="button" class="hx-turn prev" aria-label="Previous screen"><x-hi n="left"/></button><button type="button" class="hx-turn next" aria-label="Next screen"><x-hi n="right"/></button>
             </div>
             <div class="hx-me" data-m="-6">@include('layouts.partials.hero-me')</div>
-            <div class="hx-chip hk1" style="--i:0" data-m="16" aria-hidden="true"><div><x-hi n="layers"/><span><b>{{ count($services) }} Services</b><small>CRM to Rescue Work</small></span></div></div>
+            <div class="hx-chip hk1" style="--i:0" data-m="16" aria-hidden="true"><div><x-hi n="layers"/><span><b>{{ $count }} Services</b><small>CRM to Rescue Work</small></span></div></div>
             <div class="hx-chip hk2" style="--i:1" data-m="22" aria-hidden="true"><div><x-hi n="pic"/><span><b>Example Screens</b><small>What I can build for you</small></span></div></div>
         </div>
         <ul class="hx-strip">@foreach ($offer as [$line, $t, $s])<li class="in" style="--i:{{ $loop->index + 8 }}"><span class="disc-i"><x-hi :n="$line"/></span><span><b>{{ $t }}</b><small>{{ $s }}</small></span></li>@endforeach</ul>
@@ -138,9 +140,9 @@
         <div class="o of-b1" data-p=".12" aria-hidden="true"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
         <div class="o of-b2" data-p=".18" aria-hidden="true"><img class="float f2" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
         <div class="cards">
-            @foreach ($services + ['fix-and-rescue-laravel' => config('offer.rescue')] as $id => [$img, $title, $text, $points, $key])
+            @foreach ($services + $wide as $id => [$img, $title, $text, $points, $key])
                 @php $i = $loop->index; @endphp
-                <a @class(['sv', 'wide' => $loop->last]) id="{{ $id }}" href="{{ route('service', $id) }}" data-r="rise" style="--i:{{ $i % 3 }}" data-tilt>
+                <a @class(['sv', 'wide' => isset($wide[$id])]) id="{{ $id }}" href="{{ route('service', $id) }}" data-r="rise" style="--i:{{ $i % 3 }}" data-tilt>
                     <svg class="lip" viewBox="0 0 293 60" preserveAspectRatio="none" aria-hidden="true"><path d="M70 0H275Q293 0 293 18V25C268 9 232 10 198 18 160 28 136 38 92 34Z" fill="url(#g-lip)"/><path d="M293 25C268 9 232 10 198 18 160 28 136 38 92 34" fill="none" stroke="#fff6e6" stroke-width="2"/></svg>
                     <span class="gem"><img src="{{ asset("images/{$img}.webp") }}" alt="{{ implode(' ', $title) }} icon" width="320" height="320" loading="lazy" decoding="async"></span>
                     <h3>{{ $title[0] }}<br> {{ $title[1] }}</h3>
@@ -179,7 +181,7 @@
                 @foreach ($screens as $key => [$name, $notes])
                     <div class="scr" role="group" aria-roledescription="slide" aria-label="{{ $loop->iteration }} of {{ count($screens) }}: {{ $name }}. {{ implode(' ', $notes) }}" data-key="{{ $key }}" data-notes="{{ json_encode($notes) }}">
                         <div class="scr-in" aria-hidden="true">
-                            <div class="scr-bar"><span><img src="{{ asset('images/brand/ai-mark-96.webp') }}" alt="" loading="lazy" decoding="async">{{ $name }}</span><i></i><i></i><i></i></div>
+                            <div class="scr-bar"><span><img src="{{ asset('images/brand/ai-mark-96.webp') }}" alt="" width="96" height="96" loading="lazy" decoding="async">{{ $name }}</span><i></i><i></i><i></i></div>
                             <div class="ui">
                             @include('layouts.partials.example-screen')
                             </div>
@@ -255,6 +257,8 @@
 </section>
 
 {{-- ═════════ BEFORE YOU ASK ═════════ --}}
+@include('layouts.partials.free-call')
+
 @include('layouts.partials.faqs')
 
 {{-- ═════════ CALL TO ACTION ═════════ --}}
