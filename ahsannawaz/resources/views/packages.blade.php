@@ -9,6 +9,8 @@
     $start = fn (string $key) => route('contact', ['package' => $key]).'#contact';
     // Only a review that can be opened at its source is shown here.
     $review = App\Models\Testimonial::front()->first(fn ($say) => filled($say->link));
+    // Projects with a real screen come first.
+    $proof = App\Models\Project::showcase()->map(fn ($p) => [$p, collect(config('screens'))->search(fn ($s) => $s[2] === $p->key_name) ?: null])->sortByDesc(fn ($p) => (bool) $p[1])->take(3);
     $faqs = [
         ['What do I need to get started?', 'A short discussion about your idea, features and goals. I will suggest the right package and confirm the final scope before any payment.'],
         ['Can you customize a package?', 'Yes. A package is only a starting point. We add, remove or swap parts until the scope fits your business, and then you get one clear quote.'],
@@ -77,7 +79,7 @@
             </ul>
         </div>
 
-        @include('layouts.partials.pack-stage')
+        @include('layouts.partials.pack-stage', ['screens' => ['h-dash', 'g-home', 'p-dash'], 'chips' => [['cube', 'Custom Systems', 'Web, SaaS, CRM'], ['card', 'Payments', 'Stripe, PayPal'], ['mail', 'Email System', 'SMTP and campaigns'], ['bars', 'Real Work', 'Screens I have built']]])
     </div>
     <svg class="pk-edge" viewBox="0 0 1024 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C190 44 420 36 1024 36V40H0Z" fill="#fdf5ec"/><path d="M0 0C190 44 420 36 1024 36" fill="none" stroke="url(#g-gold)" stroke-width="1.500"/></svg>
 </section>
@@ -100,23 +102,7 @@
 
         <div class="po-cards">
             @foreach ($packages as $key => $pack)
-                @php $top = $pack['popular'] ?? false; @endphp
-                <div @class(['po-card-w', 'top' => $top]) data-r="rise" style="--i:{{ $loop->index * 2.5 }}" data-tilt>
-                    <article @class(['po-card', 'pick' => $loop->first]) id="{{ $key }}" data-offer="{{ $key }}">
-                        @if ($top)<p class="pk-pop">{!! $star !!}Most Popular</p>@endif
-                        <div class="view"><x-shot :n="$pack['shot']"/><span class="beam" aria-hidden="true"></span></div>
-                        <h3>{{ $pack['name'] }}</h3>
-                        <p class="for">{{ $pack['short'] }}</p>
-                        <dl><div><dt>@isset($prices[$key])From @else Price @endisset</dt><dd>@isset($prices[$key])${{ number_format($prices[$key]) }}@else Custom Quote @endisset</dd></div><div><dt>Timeline</dt><dd>{{ $pack['time'] }}</dd></div></dl>
-                        <ul>@foreach ($pack['best'] as $point)<li style="--n:{{ $loop->index }}"><x-hi n="tick"/>{{ $point }}</li>@endforeach</ul>
-                        <a class="pk-btn {{ $top ? 'gold' : 'burg' }}" href="{{ route('package', $key) }}">View Package<span class="sr">: {{ $pack['name'] }}</span> <x-hi n="arrow"/></a>
-                        @if ($social['whatsapp'])
-                            <a class="ask" href="{{ App\Support\Social::chat($social, App\Support\Social::message($social, ['package', $key, $pack['name']])) }}" data-talk="{{ route('chat', ['package' => $key]) }}" target="_blank" rel="noopener">Discuss This Package<span class="sr">: {{ $pack['name'] }}</span></a>
-                        @else
-                            <a class="ask" href="{{ $start($key) }}">Discuss This Package<span class="sr">: {{ $pack['name'] }}</span></a>
-                        @endif
-                    </article>
-                </div>
+                @include('layouts.partials.pack-card', ['pick' => $loop->first])
             @endforeach
         </div>
     </div>
@@ -168,7 +154,7 @@
         <header class="po-head" data-r="up"><p class="pk-eye">Add-Ons</p><h2>Add Only What <em>You Need{!! $swoosh !!}</em></h2></header>
         <div class="po-four">
             @foreach ($addons as $key => $addon)
-                <a href="{{ $start($key) }}" id="{{ $key }}" data-offer="{{ $key }}" data-r="rise" style="--i:{{ $loop->index * 1.6 }}"><span class="dsc"><x-hi :n="$addon['icon']"/></span><b>{{ $addon['name'] }}</b><small>{{ $addon['text'] }}</small><em>@isset($prices[$key])From ${{ number_format($prices[$key]) }}@else On quote @endisset<i><x-hi n="arrow"/></i></em></a>
+                <a href="{{ $start($key) }}" id="{{ $key }}" data-offer="{{ $key }}" data-r="rise" style="--i:{{ $loop->index * 1.6 }}"><img class="solid3" src="{{ $solid($addon['icon']) }}" alt="" width="200" height="200" loading="lazy" decoding="async"><b>{{ $addon['name'] }}</b><small>{{ $addon['text'] }}</small><em>@isset($prices[$key])From ${{ number_format($prices[$key]) }}@else On quote @endisset<i><x-hi n="arrow"/></i></em></a>
             @endforeach
         </div>
     </div>
@@ -179,8 +165,8 @@
     <div class="pk-wrap">
         <header class="po-head" data-r="up"><p class="pk-eye">Proof</p><h2>Real Projects, <em>Real Systems{!! $swoosh !!}</em></h2></header>
         <div class="po-three">
-            @foreach (App\Models\Project::front(3) as $project)
-                <a href="{{ $project->url }}" data-r="rise" style="--i:{{ $loop->index * 2 }}"><span class="pic">@if ($project->image_url)<img src="{{ $project->image_url }}" alt="{{ $project->title }}, {{ $project->line }}" width="800" height="500" loading="lazy" decoding="async">@else<x-shot :n="['crm', 'sending', 'dash'][$loop->index]"/>@endif</span><span class="cap"><b>{{ $project->title }}</b><small>{{ $project->type['name'] }}</small></span><i><x-hi n="arrow"/></i></a>
+            @foreach ($proof as [$project, $shot])
+                <a href="{{ $project->url }}" data-r="rise" style="--i:{{ $loop->index * 2 }}"><span class="pic">@if ($shot)<x-real :n="$shot" sizes="(max-width: 860px) 92vw, 400px"/>@elseif ($project->image_url)<img src="{{ $project->image_url }}" alt="{{ $project->title }}, {{ $project->line }}" width="800" height="500" loading="lazy" decoding="async">@endif</span><span class="cap"><b>{{ $project->title }}</b><small>{{ $project->type['name'] }}</small></span><i><x-hi n="arrow"/></i></a>
             @endforeach
         </div>
         @if ($review)<div class="po-say">@include('layouts.partials.pack-say')</div>@endif

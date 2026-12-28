@@ -12,8 +12,10 @@
     $talk = $social['whatsapp'] ? Social::chat($social, Social::message($social, ['package', $key, $name])) : null;
     // The letters of the heading get smaller when a line is long.
     $size = round(min(12, 164 / max(mb_strlen($one), mb_strlen(trim("{$em} {$rest}")))), 2);
-    $shot = collect($detail['screens'])->first(fn ($s) => $s !== 'site');
+    $screens = $detail['screens'];
     $review = App\Models\Testimonial::front()->first(fn ($say) => filled($say->link));
+    $workShot = $work ? collect(config('screens'))->search(fn ($s) => $s[2] === $work->key_name) : false;
+    $go = $package ? 'Start This Package' : 'Start This Service';
     $steps = [
         ['Discuss', 'chat', 'Share your idea and goals on a short call.'],
         ['Scope', 'doc', $detail['scope']],
@@ -77,114 +79,119 @@
                 <p><x-hi n="clock"/><span><small>Timeline</small><b>{{ $detail['time'] ?? 'Milestones' }}</b><small>{{ $package ? 'milestone-based delivery' : 'dates agreed in the quote' }}</small></span></p>
             </div>
             <div class="hx-cta in" style="--i:6">
-                @if ($talk)<a href="{{ $talk }}" data-talk="{{ route('chat', ['package' => $key]) }}" target="_blank" rel="noopener" class="btn btn-burg" data-magnet>Discuss This {{ $package ? 'Package' : 'Service' }} <x-hi n="arrow"/></a>
-                @else<a href="{{ $start($key) }}" class="btn btn-burg" data-magnet>Discuss This {{ $package ? 'Package' : 'Service' }} <x-hi n="arrow"/></a>@endif
-                <a href="{{ $start($key) }}" class="btn btn-line" data-magnet>{{ $package ? 'Buy / Start' : 'Get a Quote' }} <x-hi n="arrow"/></a>
+                <a href="{{ $start($key) }}" class="btn btn-burg" data-magnet>{{ $go }} <x-hi n="arrow"/></a>
+                @if ($talk)<a href="{{ $talk }}" data-talk="{{ route('chat', ['package' => $key]) }}" target="_blank" rel="noopener" class="btn btn-line" data-magnet><x-soc n="whatsapp"/>Ask on WhatsApp</a>
+                @else<a href="#included" class="btn btn-line" data-magnet>See What You Get <x-hi n="arrow"/></a>@endif
             </div>
-            <ul class="pd-trust in" style="--i:7">
-                @foreach ([['shield', 'Secure Payment', 'Safe and clear process'], ['doc', 'Clear Scope', 'No hidden work'], ['cal', 'Weekly Updates', 'Progress you can see'], ['chat', 'Direct Support', 'Talk to the developer']] as [$icon, $t, $s])
-                    <li><span><x-hi :n="$icon"/></span><p><b>{{ $t }}</b><small>{{ $s }}</small></p></li>
-                @endforeach
-            </ul>
+            <ol class="dx-path in" style="--i:7" aria-label="How to start">
+                @foreach (['Send your idea', 'Get a fixed quote', 'I build it, you follow along'] as $line)<li><i>{{ $loop->iteration }}</i>{{ $line }}</li>@endforeach
+            </ol>
         </div>
-        @include('layouts.partials.pack-stage', ['shot' => $shot === 'dash' ? null : $shot, 'chips' => [...$detail['chips'], ['bars', 'One System', $detail['sum']]]])
+        @include('layouts.partials.pack-stage', ['screens' => $screens, 'chips' => [...$detail['chips'], ['bars', 'One System', $detail['sum']]]])
     </div>
     <svg class="pk-edge" viewBox="0 0 1024 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0C190 44 420 36 1024 36V40H0Z" fill="#fdf5ec"/><path d="M0 0C190 44 420 36 1024 36" fill="none" stroke="url(#g-gold)" stroke-width="1.500"/></svg>
 </section>
 
-{{-- ═════════ INCLUDED, FIT, DELIVERABLES ═════════ --}}
-<section class="pd-sec" id="included" data-live>
+{{-- ═════════ WHAT IS INCLUDED ═════════ --}}
+<section class="po dx-inc" id="included" data-live>
     <div class="scene" aria-hidden="true">
         <div class="silk pk-s1" data-p=".05"><img src="{{ $art('swirl') }}" alt="" width="700" height="700" loading="lazy" decoding="async"></div>
-        <div class="silk pk-s2" data-p="-.05"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
     </div>
     <div class="pk-wrap">
-        <header class="pk-head" data-r="up">
-            <p class="pk-eye">What’s Included</p>
-            <h2>Everything In This <em>{{ $package ? 'Package' : 'Service' }}{!! $swoosh !!}</em></h2>
-            <p>{{ $package ? 'A complete foundation for your business, designed, built and connected as one system.' : $name.' from one developer, planned, built and tested as one piece of work.' }}</p>
-        </header>
-        <div class="pd-in">
+        <header class="po-head" data-r="up"><p class="pk-eye">What You Get</p><h2>Everything In This <em>{{ $package ? 'Package' : 'Service' }}{!! $swoosh !!}</em></h2></header>
+        <div class="dx-in">
             @foreach ($detail['in'] as [$icon, $t, $text])
-                <article data-r="flip" style="--i:{{ $loop->index % 4 * 1.2 }}"><span class="pk-ico"><x-hi :n="$icon"/></span><div><h3>{{ $t }}</h3><p>{{ $text }}</p></div><x-hi n="tick" class="yes"/></article>
+                <div data-r="rise" data-tilt style="--i:{{ $loop->index % 4 * 1.6 }}"><article class="dx-3d"><span class="solid" style="--n:{{ $loop->index }}"><img src="{{ $solid($icon) }}" alt="" width="200" height="200" loading="lazy" decoding="async"></span><h3>{{ $t }}</h3><p>{{ $text }}</p></article></div>
             @endforeach
         </div>
+    </div>
+</section>
 
-        <div class="pd-fit">
-            <div data-r="up"><p class="pk-eye">Is It Right for You?</p><h2>When <em>{{ $package ? 'the '.$what : $what }}</em> Makes Sense</h2><p>{{ $detail['fit'][0] }}</p></div>
-            <ol>@foreach ($detail['fit'][1] as [$t, $text])<li data-r="up" style="--i:{{ $loop->index * 1.5 }}"><i>{{ $loop->iteration }}</i><div><h3>{{ $t }}</h3><p>{{ $text }}</p></div></li>@endforeach</ol>
-        </div>
-
-        <div class="pd-get" data-r="up">
-            <div class="text"><p class="pk-eye">What You Get</p><h2>Deliverables <em>You Can Use From Day One</em></h2>
-                <ul>@foreach ($detail['get'] as $line)<li style="--n:{{ $loop->index }}"><x-hi n="tick"/>{{ $line }}</li>@endforeach</ul></div>
-            <div class="show" aria-hidden="true">
-                <svg class="ribs" viewBox="0 0 560 230" preserveAspectRatio="none" fill="none"><path d="M0 170C120 60 300 10 560 60" stroke="url(#g-gold)" stroke-width="1.500"/><path d="M40 230C180 120 380 90 560 20" stroke="#ecc48a" stroke-opacity=".6"/><path d="M330 230C430 200 510 150 560 80V230Z" fill="url(#pk-r)" opacity=".6"/><path class="run" pathLength="100" d="M0 170C120 60 300 10 560 60" stroke="#fff4d6" stroke-width="3"/></svg>
-                <div class="pd-lap" data-p=".03"><div class="lid"><x-shot :n="$shot"/></div><div class="base"></div></div>
-                <div class="pd-tel" data-p="-.05"><x-shot :n="collect($detail['screens'])->last(fn ($s) => in_array(config('details.screens.'.$s)[1], ['rows', 'form', 'table', 'cards'])) ?? 'leads'"/></div>
-                <p class="pd-tag t1"><x-hi n="doc"/><span><b>Handover</b><small>Docs + Training</small></span></p>
-                <p class="pd-tag t2"><x-hi n="code"/><span><b>Clean Code</b><small>Laravel + Modern Stack</small></span></p>
-                <img class="pd-b1 float f3" src="{{ $art('ball-burg') }}" alt="" width="260" height="260" loading="lazy" decoding="async"><img class="pd-b2 float f2" src="{{ $art('ball-burg') }}" alt="" width="260" height="260" loading="lazy" decoding="async">
-            </div>
+{{-- ═════════ REAL SCREENS ═════════ --}}
+<section class="po po-dark dx-show" id="screens" data-live>
+    <svg class="po-lines" viewBox="0 0 1400 700" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M-20 520C260 240 520 640 800 380S1240 60 1420 200"/><path d="M-20 580C280 300 540 700 820 440S1260 120 1420 260"/><path class="run" pathLength="100" d="M-20 520C260 240 520 640 800 380S1240 60 1420 200"/><path class="run two" pathLength="100" d="M-20 580C280 300 540 700 820 440S1260 120 1420 260"/></svg>
+    <div class="pk-wrap">
+        <header class="po-head" data-r="up"><p class="pk-eye">Real Screens</p><h2>See What I Have <em>Already Built{!! $swoosh !!}</em></h2><p>Real screens from projects I have built.</p></header>
+        <div class="dx-flow" data-flow data-r="up" style="--i:2" role="group" aria-roledescription="carousel" aria-label="Real screens">
+            <ol>@foreach ($screens as $s)<li @class(['on' => $loop->first]) style="--d:{{ $loop->index }};--a:{{ $loop->index }}"><x-real :n="$s" bar sizes="(max-width: 860px) 80vw, 720px"/></li>@endforeach</ol>
+            <div class="floor" aria-hidden="true"></div>
+            <div class="nav"><button type="button" class="prev" aria-label="Previous screen"><x-hi n="left"/></button>
+                <p class="dots">@foreach ($screens as $s)<button type="button" aria-label="Screen {{ $loop->iteration }}: {{ config("screens.{$s}")[0] }}, {{ config("screens.{$s}")[1] }}" aria-current="{{ $loop->first ? 'true' : 'false' }}"></button>@endforeach</p>
+                <button type="button" class="next" aria-label="Next screen"><x-hi n="right"/></button></div>
         </div>
     </div>
 </section>
 
-{{-- ═════════ SCREENS AND STEPS ═════════ --}}
-<section class="pd-sec two" data-live>
+{{-- ═════════ IS IT RIGHT FOR YOU ═════════ --}}
+<section class="po dx-fit" id="right-for-you" data-live>
     <div class="pk-wrap">
-        <header class="pk-head small" data-r="up"><p class="pk-eye">Screens and Previews</p><h2>Inside Your <em>System</em></h2><p>Example screens that show how the finished work can look and feel.</p></header>
-        <div class="pd-reel" data-reel data-r="up">
-            <button type="button" class="go prev" aria-label="Previous screen"><x-hi n="left"/></button>
-            <ol>@foreach ($detail['screens'] as $s)<li @class(['on' => $loop->first])><x-shot :n="$s"/><b>{{ config("details.screens.{$s}")[0] }}</b></li>@endforeach</ol>
-            <button type="button" class="go next" aria-label="Next screen"><x-hi n="right"/></button>
-            <p class="dots">@foreach ($detail['screens'] as $s)<button type="button" aria-label="Screen {{ $loop->iteration }}: {{ config("details.screens.{$s}")[0] }}" aria-current="{{ $loop->first ? 'true' : 'false' }}"></button>@endforeach</p>
-        </div>
+        <div class="say" data-r="up"><p class="pk-eye">Is It Right for You?</p><h2>When <em>{{ $package ? 'the '.$what : $what }}</em> Makes Sense</h2><p>{{ $detail['fit'][0] }}</p></div>
+        <ol>@foreach ($detail['fit'][1] as [$t, $text])<li class="dx-3d" data-r="flip" style="--i:{{ $loop->index * 2 }}"><i>{{ $loop->iteration }}</i><div><h3>{{ $t }}</h3><p>{{ $text }}</p></div></li>@endforeach</ol>
+    </div>
+</section>
 
-        <div class="pd-how" id="how-it-works" data-track>
-            <header class="pk-head small" data-r="up"><p class="pk-eye">How It Works</p><h2>From Idea To Live <em>System.</em></h2><p>A clear, milestone-based process, so you always know what happens next.</p></header>
-            <ol><span class="rail" data-bar aria-hidden="true"></span>
-                @foreach ($steps as [$t, $icon, $text])
-                    <li data-at="{{ $loop->index * .19 }}"><i class="no">{{ $loop->iteration }}</i><span class="dsc"><x-hi :n="$icon"/></span><div><h3>{{ $t }}</h3><p>{{ $text }}</p></div></li>
+{{-- ═════════ IN YOUR HANDS AT THE END ═════════ --}}
+<section class="po dx-get" id="deliverables" data-live>
+    <div class="pk-wrap">
+        <div class="lap" data-r="up" data-p=".03" aria-hidden="true">
+            <svg class="ring" viewBox="0 0 600 260" fill="none"><ellipse cx="300" cy="130" rx="290" ry="96" stroke="url(#g-gold)" stroke-width="2"/><ellipse class="run" pathLength="100" cx="300" cy="130" rx="290" ry="96" stroke="#fff4d6" stroke-width="4"/></svg>
+            <div class="turn"><div class="lid"><x-real :n="$screens[1]" sizes="(max-width: 860px) 80vw, 560px"/></div><div class="base"></div></div>
+            <p class="pd-tag t1"><x-hi n="doc"/><span><b>Handover</b><small>Docs + Training</small></span></p>
+            <p class="pd-tag t2"><x-hi n="code"/><span><b>Clean Code</b><small>Laravel + Modern Stack</small></span></p>
+            <img class="b1 float f3" src="{{ $art('ball-burg') }}" alt="" width="260" height="260" loading="lazy" decoding="async"><img class="b2 float f2" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async">
+        </div>
+        <div class="text" data-r="up" style="--i:2"><p class="pk-eye">Deliverables</p><h2>Yours at the <em>End</em></h2>
+            <ul>@foreach ($detail['get'] as $line)<li style="--n:{{ $loop->index }}"><x-hi n="tick"/>{{ $line }}</li>@endforeach</ul></div>
+    </div>
+</section>
+
+{{-- ═════════ HOW TO BUY ═════════ --}}
+<section class="po dx-how" id="how-it-works" data-live>
+    <div class="pk-wrap" data-track>
+        <header class="po-head" data-r="up"><p class="pk-eye">How to Buy</p><h2>Six Steps From Idea <em>to Launch{!! $swoosh !!}</em></h2></header>
+        <ol><span class="rail" data-bar aria-hidden="true"></span>
+            @foreach ($steps as [$t, $icon, $text])
+                <li data-at="{{ $loop->index * .19 }}"><span class="orb"><x-hi :n="$icon"/><i>{{ $loop->iteration }}</i></span><div class="dx-3d"><h3>{{ $t }}</h3><p>{{ $text }}</p></div></li>
+            @endforeach
+        </ol>
+        <div class="now" data-r="up"><p>Nothing is charged on this website. You send your idea, I send a fixed quote, then you decide.</p><a class="pk-btn burg" href="{{ $start($key) }}">{{ $go }} <x-hi n="arrow"/></a></div>
+    </div>
+</section>
+
+{{-- ═════════ ADD-ONS ═════════ --}}
+<section class="po dx-add" id="{{ $package ? 'add-ons' : 'goes-with' }}" data-live>
+    <div class="pk-wrap">
+        <header class="po-head" data-r="up"><p class="pk-eye">{{ $package ? 'Add-Ons' : 'Goes Well With' }}</p><h2>{{ $package ? 'Add Only What' : 'Complete Your' }} <em>{{ $package ? 'You Need' : 'System' }}{!! $swoosh !!}</em></h2></header>
+        <div class="dx-in">
+            @if ($package)
+                @foreach (Illuminate\Support\Arr::only(Packages::offers(), ['postal-smtp-setup', 'stripe-billing', 'extra-pages', 'api-integration']) as $id => $addon)
+                    @php $page = ['postal-smtp-setup' => 'postal-smtp', 'stripe-billing' => 'stripe-billing', 'api-integration' => 'rest-apis'][$id] ?? null; @endphp
+                    <div data-r="rise" data-tilt style="--i:{{ $loop->index * 1.6 }}"><article class="dx-3d"><span class="solid" style="--n:{{ $loop->index }}"><img src="{{ $solid($addon['icon']) }}" alt="" width="200" height="200" loading="lazy" decoding="async"></span><h3>@if ($page)<a href="{{ route('service', $page) }}">{{ $addon['name'] }}</a>@else{{ $addon['name'] }}@endif</h3><p>{{ $addon['text'] }}</p><p class="low"><small>@isset($prices[$id])From ${{ number_format($prices[$id]) }}@else On quote @endisset</small><a class="add" href="{{ $start($id) }}">Add<span class="sr"> {{ $addon['name'] }}</span> <x-hi n="arrow"/></a></p></article></div>
                 @endforeach
-            </ol>
+            @else
+                @foreach ($detail['more'] as $id)
+                    @php $other = config("details.services.{$id}"); @endphp
+                    <div data-r="rise" data-tilt style="--i:{{ $loop->index * 1.6 }}"><article class="dx-3d"><span class="solid" style="--n:{{ $loop->index }}"><img src="{{ $solid($other['icon']) }}" alt="" width="200" height="200" loading="lazy" decoding="async"></span><h3><a href="{{ route('service', $id) }}">{{ $other['name'] }}</a></h3><p>{{ $other['sum'] }}</p><p class="low"><a class="add" href="{{ route('service', $id) }}">Explore<span class="sr"> {{ $other['name'] }}</span> <x-hi n="arrow"/></a></p></article></div>
+                @endforeach
+            @endif
         </div>
     </div>
 </section>
 
-{{-- ═════════ EXTRAS, QUESTIONS, PACKAGES ═════════ --}}
-<section class="pd-sec three" data-live>
+{{-- ═════════ REAL WORK ═════════ --}}
+<section class="po dx-work" id="work" data-live>
     <div class="pk-wrap">
-        <div class="pd-more">
-            <div>
-                <header class="pk-head small" data-r="up"><p class="pk-eye">{{ $package ? 'Add-Ons' : 'Goes Well With' }}</p><h2>{{ $package ? 'Enhance Your' : 'Complete Your' }} <em>System</em></h2><p>{{ $package ? 'Optional extras you can add, without rebuilding anything.' : 'Services that fit together and are built to work as one.' }}</p></header>
-                <div class="pd-four">
-                    @if ($package)
-                        @foreach (Illuminate\Support\Arr::only(Packages::offers(), ['postal-smtp-setup', 'stripe-billing', 'extra-pages', 'api-integration']) as $id => $addon)
-                            @php $page = ['postal-smtp-setup' => 'postal-smtp', 'stripe-billing' => 'stripe-billing', 'api-integration' => 'rest-apis'][$id] ?? null; @endphp
-                            <article data-r="flip" style="--i:{{ $loop->index }}"><x-hi :n="$addon['icon']"/><h3>@if ($page)<a href="{{ route('service', $page) }}">{{ $addon['name'] }}</a>@else{{ $addon['name'] }}@endif</h3><p>{{ $addon['text'] }}</p><p class="low"><small>@isset($prices[$id])From ${{ number_format($prices[$id]) }}@else On quote @endisset</small><a class="add" href="{{ $start($id) }}">Add<span class="sr"> {{ $addon['name'] }}</span> <x-hi n="arrow"/></a></p></article>
-                        @endforeach
-                    @else
-                        @foreach ($detail['more'] as $id)
-                            @php $other = config("details.services.{$id}"); @endphp
-                            <article data-r="flip" style="--i:{{ $loop->index }}"><x-hi :n="$other['icon']"/><h3><a href="{{ route('service', $id) }}">{{ $other['name'] }}</a></h3><p>{{ $other['sum'] }}</p><p class="low"><a class="add" href="{{ route('service', $id) }}">Explore<span class="sr"> {{ $other['name'] }}</span> <x-hi n="arrow"/></a></p></article>
-                        @endforeach
-                    @endif
-                </div>
-            </div>
-            @include('layouts.partials.pack-say')
-        </div>
-
-        <aside class="pd-read" data-r="up">
-            <h2>Seen in <em>Real Work</em></h2>
-            <div class="row">
-                @if ($work)<a href="{{ $work->url }}"><span class="pk-ico"><x-hi n="case"/></span><span><small>Case study</small><b>{{ $work->title }}</b><em>{{ $work->line }}</em></span><x-hi n="arrow"/></a>@endif
+        <header class="po-head" data-r="up"><p class="pk-eye">Proof</p><h2>Seen in <em>Real Work{!! $swoosh !!}</em></h2></header>
+        <div @class(['works', 'one' => ! $work])>
+            @if ($work)<a class="study dx-3d" href="{{ $work->url }}" data-r="left3">@if ($workShot)<x-real :n="$workShot" sizes="(max-width: 860px) 92vw, 620px"/>@elseif ($work->image_url)<img src="{{ $work->image_url }}" alt="{{ $work->title }}" width="1200" height="675" loading="lazy" decoding="async">@endif<span class="cap"><small>Case study</small><b>{{ $work->title }}</b><em>{{ $work->line }}</em></span><i><x-hi n="arrow"/></i></a>@endif
+            <div class="side">
                 @foreach ($reading as $post)
-                    <a href="{{ route('post', $post) }}"><span class="pk-ico"><x-hi n="doc"/></span><span><small>Article</small><b>{{ $post->title }}</b></span><x-hi n="arrow"/></a>
+                    <a class="dx-3d" href="{{ route('post', $post) }}" data-r="right3" style="--i:{{ $loop->iteration * 1.5 }}"><img src="{{ $solid('doc') }}" alt="" width="200" height="200" loading="lazy" decoding="async"><span><small>Article</small><b>{{ $post->title }}</b></span><x-hi n="arrow"/></a>
                 @endforeach
-                <a href="{{ route('process') }}"><span class="pk-ico"><x-hi n="plan"/></span><span><small>How I work</small><b>The six steps of a project</b></span><x-hi n="arrow"/></a>
+                <a class="dx-3d" href="{{ route('process') }}" data-r="right3" style="--i:{{ $reading->count() * 1.5 + 1.5 }}"><img src="{{ $solid('plan') }}" alt="" width="200" height="200" loading="lazy" decoding="async"><span><small>How I work</small><b>The six steps of a project</b></span><x-hi n="arrow"/></a>
             </div>
-        </aside>
+        </div>
+        @if ($review)<div class="po-say">@include('layouts.partials.pack-say')</div>@endif
     </div>
 </section>
 
@@ -192,24 +199,24 @@
 @include('layouts.partials.faqs', ['faqs' => $detail['faq'], 'askA' => 'Questions About', 'askB' => $package ? 'the '.$what : $what])
 
 {{-- ═════════ ALL PACKAGES ═════════ --}}
-<section class="pd-sec four" data-live>
+<section class="po po-packs dx-all" id="packages" data-live>
     <div class="pk-wrap">
-        <div class="pd-packs">
+        <header class="po-head" data-r="up"><p class="pk-eye">Packages</p><h2>{{ $package ? 'Compare All' : 'Or Start With' }} <em>{{ $package ? 'Packages' : 'a Package' }}{!! $swoosh !!}</em></h2></header>
+        <div class="po-cards">
             @foreach (config('packages.packages') as $id => $pack)
-                <article @class(['top' => $pack['popular'] ?? false]) data-r="up" style="--i:{{ $loop->index * 1.5 }}">
-                    @if ($pack['popular'] ?? false)<p class="pk-pop">Most Popular</p>@endif
-                    <x-hi :n="$pack['icon']"/><div><h3>{{ $pack['name'] }}</h3><p>{{ $pack['for'] }}</p><p class="low"><span><b>@isset($prices[$id])From ${{ number_format($prices[$id]) }} / project @else Custom quote @endisset</b><small>{{ $pack['time'] }}</small></span>@if ($package && $id === $key)<span class="here"><x-hi n="tick"/>You are here</span>@else<a class="add" href="{{ route('package', $id) }}">View Package<span class="sr">: {{ $pack['name'] }}</span> <x-hi n="arrow"/></a>@endif</p></div>
-                </article>
+                @include('layouts.partials.pack-card', ['key' => $id, 'here' => $package && $id === $key])
             @endforeach
         </div>
-
         <div class="pk-end" data-r="up">
             <svg class="rays" viewBox="0 0 950 82" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 30C90 66 150 78 260 82M0 0C150 60 240 80 420 82M620 82C760 76 860 40 950 0M560 82C740 80 860 60 950 24"/><path class="run two" pathLength="100" d="M600 82C750 78 860 50 950 12"/></svg>
             <div><h2>Ready to Start? <em>{{ $name }}</em></h2><p>Tell me about your project and I’ll recommend the right scope and price. No pressure, just clarity.</p></div>
-            <p class="go"><a class="pk-btn gold" href="{{ $start($key) }}">{{ $package ? 'Discuss This Package' : 'Get a Quote' }} <x-hi n="arrow"/></a>@if ($talk)<a class="pk-btn line" href="{{ $talk }}" data-talk="{{ route('chat', ['package' => $key]) }}" target="_blank" rel="noopener"><x-soc n="whatsapp"/>Message on WhatsApp</a>@endif</p>
+            <p class="go"><a class="pk-btn gold" href="{{ $start($key) }}">{{ $go }} <x-hi n="arrow"/></a>@if ($talk)<a class="pk-btn line" href="{{ $talk }}" data-talk="{{ route('chat', ['package' => $key]) }}" target="_blank" rel="noopener"><x-soc n="whatsapp"/>Message on WhatsApp</a>@endif</p>
         </div>
     </div>
 </section>
+
+{{-- The next step stays in sight while reading. --}}
+<div class="dx-bar" data-buy hidden><p><b>{{ $name }}</b><small>@if ($price)From ${{ number_format($price) }}@else Custom quote @endif{{ isset($detail['time']) ? ' · '.$detail['time'] : '' }}</small></p><a class="pk-btn gold" href="{{ $start($key) }}">{{ $go }} <x-hi n="arrow"/></a></div>
 </main>
 
 @include('layouts.partials.footer')

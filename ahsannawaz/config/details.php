@@ -13,7 +13,7 @@
 | in: what is included, eight times icon, name, text
 | fit: one text and three signs that this is the right choice
 | get: six things the client has at the end
-| screens: four keys of the list at the end of this file, the first one is the large one
+| screens: five real pictures of config/screens.php, the first one is the large one
 | topic, work: the articles and the project that are linked
 */
 
@@ -45,7 +45,7 @@ return [
                 ['You want room to grow', 'You need a simple site today and maybe a system behind it next year.'],
             ]],
             'get' => ['A responsive Laravel website with up to 5 pages', 'An admin panel for texts, pictures and posts', 'A blog that is ready for your first article', 'Contact form and WhatsApp button, tested', 'Sitemap, page titles and schema for Google', 'Source code, database and access handover'],
-            'screens' => ['site', 'blog', 'leads', 'editor'],
+            'screens' => ['g-home', 'l-store', 'h-dash', 'h-stats', 'p-templates'],
             'scope' => 'Pages, texts and a clear proposal.', 'build' => 'Built page by page on a private link.', 'support' => '1 month of support included.',
             'faq' => [
                 ['How long does the Launch Website package take?', 'Two to three weeks once the texts, logo and pictures are ready. You see the site on a private link while it is being built, so there are no surprises at the end.'],
@@ -81,7 +81,7 @@ return [
                 ['No clear picture', 'You cannot see sales, tasks and payments in one place.'],
             ]],
             'get' => ['Fully responsive Laravel website (desktop, tablet and mobile)', 'Custom CRM dashboard with roles and permissions', 'Payment integration with Stripe or PayPal', 'Email system, configured and tested', 'Admin training walkthrough (video or call)', 'Source code, database and deployment handover'],
-            'screens' => ['site', 'dash', 'crm', 'invoices'],
+            'screens' => ['h-dash', 'h-pipeline', 'h-replies', 'g-home', 'p-campaigns'],
             'scope' => 'Scope, structure and clear proposal.', 'build' => 'Built in milestones with regular updates.', 'support' => '3 months priority support included.',
             'faq' => [
                 ['What is included in the Business System package?', 'A Laravel website, a CRM or custom web app, login with roles, an admin dashboard with reports, Stripe or PayPal payments, email setup and 3 months of priority support. The exact screens are agreed with you before the work starts.'],
@@ -117,7 +117,7 @@ return [
                 ['Beyond the prototype', 'The first version proved the idea and now it must be solid.'],
             ]],
             'get' => ['A multi-tenant Laravel platform on your own server', 'Subscription plans connected to Stripe Billing', 'A super admin panel to run the product', 'Sign-up, onboarding and team invitations', 'Technical notes and a walkthrough on video or call', 'Source code, database and deployment handover'],
-            'screens' => ['tenants', 'plans', 'crm', 'dash'],
+            'screens' => ['p-dash', 'h-dash', 'p-audience', 'h-pipeline', 'p-campaigns'],
             'scope' => 'Tenants, plans and first release agreed.', 'build' => 'Core first, then feature by feature.', 'support' => '6 weeks of dedicated support included.',
             'faq' => [
                 ['How long does it take to build a SaaS platform?', 'Six to ten weeks for the scope of this package. The tenant core, login and billing come first, then the features. Larger products are split into releases, so you can launch before everything is built.'],
@@ -157,7 +157,7 @@ return [
                 ['Your process is special', 'Ready-made tools force you to work around them.'],
             ]],
             'get' => ['A CRM on your own domain and server', 'Your pipeline stages, fields and user roles', 'Your old leads imported and cleaned', 'Email and follow-up reminders set up', 'Reports your team can read at a glance', 'Source code, notes and a training call'],
-            'screens' => ['crm', 'leads', 'inbox', 'reports'],
+            'screens' => ['h-pipeline', 'h-dash', 'h-replies', 'h-stats', 'p-lists'],
             'scope' => 'Your sales steps turned into screens.', 'build' => 'Leads and pipeline first, then the rest.', 'support' => 'Support after launch is part of the quote.',
             'faq' => [
                 ['How much does custom CRM development cost?', 'It depends on the number of screens, roles and integrations. After a short call you get one fixed quote with a clear list of what is included, so you know the full price before we start.'],
@@ -195,7 +195,7 @@ return [
                 ['No app fits', 'You tried ready-made tools, and each one misses the main point.'],
             ]],
             'get' => ['A custom web app on your own domain', 'Login for your team and your customers', 'Automatic emails and notifications', 'An admin area to manage everything', 'Automated tests for the important parts', 'Source code, database and server handover'],
-            'screens' => ['booking', 'portal', 'dash', 'code'],
+            'screens' => ['g-home', 'h-dash', 'l-store', 'p-dash', 'h-campaigns'],
             'scope' => 'One process, mapped step by step.', 'build' => 'The most useful part goes first.', 'support' => 'Support after launch is part of the quote.',
             'faq' => [
                 ['What is the difference between a website and a web app?', 'A website mostly shows information. A web app lets people do something: log in, book, upload, approve or pay. Many projects are both, a public website in front and an app behind the login.'],
@@ -233,7 +233,7 @@ return [
                 ['A single-user app grows up', 'Your product needs teams, roles and company accounts.'],
             ]],
             'get' => ['A tenant structure that fits your product', 'Workspaces, invitations and roles', 'Plan limits that the app really follows', 'A super admin panel for your own team', 'Automated tests for data separation', 'Architecture notes, code and handover'],
-            'screens' => ['tenants', 'roles', 'plans', 'dash'],
+            'screens' => ['h-dash', 'p-dash', 'p-audience', 'h-pipeline', 'p-lists'],
             'scope' => 'Tenant model and roles decided early.', 'build' => 'Foundation first, features on top.', 'support' => 'Support after launch is part of the quote.',
             'faq' => [
                 ['What does multi-tenant mean?', 'Many customers use the same application, and each one only sees their own data. You update the product once and everyone has the new version, which keeps the running costs low.'],
@@ -271,7 +271,7 @@ return [
                 ['A no-code version hit its limit', 'It proved the idea but it cannot carry real customers.'],
             ]],
             'get' => ['A written scope with a clear first release', 'Screens you approved before the build', 'A live product on your own domain', 'Login, core feature and admin area', 'A list of next steps, sorted by value', 'Full source code that belongs to you'],
-            'screens' => ['signup', 'dash', 'plans', 'roadmap'],
+            'screens' => ['h-dash', 'p-dash', 'h-campaigns', 'h-stats', 'g-home'],
             'scope' => 'The smallest version that proves the idea.', 'build' => 'The core feature is usable early.', 'support' => 'Support after launch is part of the quote.',
             'faq' => [
                 ['How long does it take to build a SaaS MVP?', 'Many first versions fit into six to ten weeks. It is faster when the scope is one clear feature and the texts and decisions come quickly. You get a date for each milestone in the proposal.'],
@@ -309,7 +309,7 @@ return [
                 ['The old panel is slow', 'Large tables take ages and nobody finds anything.'],
             ]],
             'get' => ['A custom admin panel for your Laravel system', 'Dashboards with the figures you chose', 'Roles, permissions and an activity log', 'Search, filters and exports on every list', 'Fast pages, also with large tables', 'Source code, notes and a walkthrough'],
-            'screens' => ['dash', 'users', 'reports', 'log'],
+            'screens' => ['p-dash', 'h-dash', 'p-audience', 'h-stats', 'p-statistics'],
             'scope' => 'Which people, which tasks, which figures.', 'build' => 'The most used screens come first.', 'support' => 'Support after launch is part of the quote.',
             'faq' => [
                 ['Do you use Filament, Nova or a custom admin panel?', 'All three have their place. Filament and Nova are quick for standard lists and forms. A custom panel is better when the work has its own flow or the design matters. I suggest the cheapest way that still does the job.'],
@@ -347,7 +347,7 @@ return [
                 ['An integration keeps breaking', 'Events get lost and nobody notices until it is late.'],
             ]],
             'get' => ['A documented REST API on your server', 'Login by token with limited rights', 'Signed webhooks with automatic retries', 'A ready collection for testing requests', 'Automated tests for all endpoints', 'Source code, notes and handover'],
-            'screens' => ['api', 'code', 'tokens', 'hooks'],
+            'screens' => ['l-store', 'p-dash', 'h-dash', 'p-lists', 'h-campaigns'],
             'scope' => 'Endpoints and data agreed in writing.', 'build' => 'Docs and tests grow with the code.', 'support' => 'Support after launch is part of the quote.',
             'faq' => [
                 ['Can you build the API for our mobile app?', 'Yes. I build the Laravel backend with login, data, files and push events, and your iOS, Android, React Native or Flutter developer gets clear documentation and a test server.'],
@@ -385,7 +385,7 @@ return [
                 ['You send for clients', 'Every domain needs its own keys, limits and reports.'],
             ]],
             'get' => ['A working Postal server in your own account', 'SPF, DKIM, DMARC and reverse DNS in place', 'Bounce and complaint handling', 'A warm-up plan for your IP and domain', 'Your Laravel app connected and tested', 'Written notes for daily use and updates'],
-            'screens' => ['dns', 'sending', 'warmup', 'log'],
+            'screens' => ['p-campaigns', 'p-statistics', 'p-dash', 'p-templates', 'p-lists'],
             'scope' => 'Volume, domains and server checked.', 'build' => 'Server, records, tests, then real mail.', 'support' => 'Support after setup is part of the quote.',
             'faq' => [
                 ['What is Postal?', 'Postal is an open-source mail server for sending emails from websites and apps. It is an alternative to services such as SendGrid or Mailgun that you host on your own server.'],
@@ -423,7 +423,7 @@ return [
                 ['You change your prices', 'New plans must work without breaking old customers.'],
             ]],
             'get' => ['Stripe plans, prices and checkout set up', 'A customer portal for cards and invoices', 'Access rights that follow the subscription', 'Emails for trials, receipts and failed cards', 'Tests for upgrades, refunds and retries', 'Source code, notes and a live test payment'],
-            'screens' => ['plans', 'checkout', 'invoices', 'hooks'],
+            'screens' => ['h-dash', 'p-dash', 'h-pipeline', 'p-audience', 'h-stats'],
             'scope' => 'Plans, trials and rules on one page.', 'build' => 'All in test mode until it is right.', 'support' => 'Support after launch is part of the quote.',
             'faq' => [
                 ['Can you add Stripe subscriptions to an existing Laravel app?', 'Yes. I look at your users and plans, add billing with Laravel Cashier or the Stripe API, and connect the access rules. Existing customers can be moved over step by step.'],
@@ -461,7 +461,7 @@ return [
                 ['Payments in many places', 'Nobody can say which orders are really paid.'],
             ]],
             'get' => ['PayPal or Paddle checkout, live and tested', 'Subscriptions or one-time payments', 'Webhooks that update orders and access', 'One list of payments in your admin area', 'Clear steps for refunds and disputes', 'Source code, notes and handover'],
-            'screens' => ['checkout', 'invoices', 'hooks', 'plans'],
+            'screens' => ['p-dash', 'h-dash', 'p-audience', 'h-pipeline', 'l-store'],
             'scope' => 'Which provider for which customer.', 'build' => 'Sandbox first, then a real payment.', 'support' => 'Support after launch is part of the quote.',
             'faq' => [
                 ['Should I use Stripe, PayPal or Paddle?', 'Stripe gives the most control. PayPal adds trust for many buyers. Paddle is the easiest for selling software in many countries, because it handles the taxes, for a higher fee. Many businesses combine Stripe and PayPal.'],
@@ -499,7 +499,7 @@ return [
                 ['Tool prices grow', 'Every new mailbox adds to the monthly bill.'],
             ]],
             'get' => ['A sequence builder with stop-on-reply', 'Mailbox connections with sending limits', 'A shared inbox for all replies', 'Address checks and an opt-out list', 'Reports per campaign and per mailbox', 'Source code, notes and a training call'],
-            'screens' => ['sequence', 'inbox', 'crm', 'sending'],
+            'screens' => ['h-campaigns', 'h-results', 'h-replies', 'p-campaigns', 'p-statistics'],
             'scope' => 'Mailboxes, limits and steps defined.', 'build' => 'Sending first, then replies and reports.', 'support' => 'Support after launch is part of the quote.',
             'faq' => [
                 ['Is cold email legal in the United States?', 'The CAN-SPAM Act allows commercial email when the sender and subject are honest, a postal address is included and people can opt out. The system supports these rules. Other countries are stricter, so please ask a lawyer about your case.'],
@@ -537,7 +537,7 @@ return [
                 ['Old code, unknown risk', 'Nobody has checked the application for years.'],
             ]],
             'get' => ['Two-step login for staff or all users', 'Roles and permissions that fit your team', 'A list of sessions and an audit log', 'A plain report about the weak spots found', 'Tests that prove closed doors stay closed', 'Notes for your team and handover'],
-            'screens' => ['login', 'roles', 'sessions', 'log'],
+            'screens' => ['h-dash', 'p-dash', 'p-lists', 'h-replies', 'l-store'],
             'scope' => 'Who may do what, in one table.', 'build' => 'The most serious risks are closed first.', 'support' => 'Support after launch is part of the quote.',
             'faq' => [
                 ['Can you add two-factor authentication to an existing Laravel app?', 'Yes. It is usually added next to your current login, so users keep their passwords. You decide if it is required for everyone, only for admins, or offered as an option.'],
@@ -575,7 +575,7 @@ return [
                 ['The server bill grows', 'You pay for more power and it does not help for long.'],
             ]],
             'get' => ['A list of the slowest pages and queries', 'Fixed queries, indexes and caching', 'Heavy work moved into queues', 'Before and after figures for each change', 'Monitoring for slow queries', 'Notes, so new code stays fast'],
-            'screens' => ['slow', 'queue', 'code', 'server'],
+            'screens' => ['l-store', 'p-statistics', 'h-stats', 'p-audience', 'h-dash'],
             'scope' => 'Measure first, then choose the worst.', 'build' => 'One change at a time, always measured.', 'support' => 'Support after the work is part of the quote.',
             'faq' => [
                 ['Why is my Laravel application slow?', 'The usual reasons are too many queries on one page, missing indexes, work that should run in a queue, and no caching. A short measurement shows which of them it is in your case.'],
@@ -613,7 +613,7 @@ return [
                 ['You move to a new host', 'The app must change servers without losing data.'],
             ]],
             'get' => ['A secured server in your own account', 'Releases from GitHub with one push', 'SSL, Cloudflare and DNS set up', 'Backups with a tested restore', 'Alerts for downtime and errors', 'A document with all access and steps'],
-            'screens' => ['server', 'release', 'backups', 'queue'],
+            'screens' => ['g-home', 'h-dash', 'p-dash', 'l-store', 'p-campaigns'],
             'scope' => 'Provider, size and risks checked.', 'build' => 'New server ready before the switch.', 'support' => 'Support after launch is part of the quote.',
             'faq' => [
                 ['Which hosting is best for a Laravel application?', 'For most business apps a small VPS from a known provider is a good and cheap start. Shared hosting can work for simple sites. I suggest a size after looking at your traffic, queues and data.'],
@@ -651,7 +651,7 @@ return [
                 ['An old Laravel version', 'No more security updates, and new packages do not fit.'],
             ]],
             'get' => ['A written review in plain words', 'Urgent problems fixed and explained', 'A supported Laravel and PHP version', 'Tests for login, orders and other key parts', 'A plan for the next steps with prices', 'All changes in your own repository'],
-            'screens' => ['review', 'code', 'release', 'log'],
+            'screens' => ['h-dash', 'l-store', 'g-home', 'p-dash', 'h-pipeline'],
             'scope' => 'I read the code and list the risks.', 'build' => 'Urgent repairs first, in small steps.', 'support' => 'Support after the repair is part of the quote.',
             'faq' => [
                 ['Can you take over a Laravel project from another developer?', 'Yes. I need the code, a copy of the database and access to the server. If something is missing, I help you to get it back. The first result is a review, so you know where you stand.'],
@@ -663,49 +663,6 @@ return [
             'more' => ['database-and-speed', 'login-security', 'server-deployment', 'web-app-development'],
             'topic' => 'laravel', 'work' => 'harboify',
         ],
-    ],
-
-    /*
-    | The drawn screens: title, kind and words. All of it is sample text.
-    | dash: small charts. kan: columns. rows: icon, line, state. code: lines.
-    | site: a website. form: fields and a button. cal: a calendar. table: columns and rows.
-    */
-    'screens' => [
-        'site' => ['Business Website', 'site', ['Your Business, Online', 'Get a Quote']],
-        'blog' => ['Blog', 'cards', ['How We Work', 'A New Guide', 'Your Questions']],
-        'editor' => ['Admin Panel', 'form', ['Page title', 'Text', 'Picture'], 'Publish'],
-        'dash' => ['Laravel Dashboard', 'dash', ['Leads', 'Tasks', 'Sales']],
-        'reports' => ['Reports', 'dash', ['Sources', 'Stages', 'Won']],
-        'crm' => ['CRM Pipeline', 'kan', ['New', 'Contacted', 'Proposal', 'Won']],
-        'roadmap' => ['Roadmap', 'kan', ['Ideas', 'Next', 'Building', 'Live']],
-        'invoices' => ['Payments and Invoices', 'table', ['Invoice', 'Date', 'State'], ['Website', 'Monthly plan', 'Extra seat', 'Support'], 'Paid'],
-        'leads' => ['Leads', 'rows', [['user', 'Contact form', 'New'], ['chat', 'WhatsApp', 'Open'], ['mail', 'Newsletter', 'Added'], ['globe', 'Landing page', 'New']]],
-        'users' => ['Users', 'rows', [['user', 'Owner', 'Active'], ['user', 'Manager', 'Active'], ['user', 'Support', 'Invited'], ['user', 'Former staff', 'Blocked']]],
-        'roles' => ['Roles and Permissions', 'table', ['Role', 'Read', 'Edit'], ['Owner', 'Manager', 'Staff', 'Client'], 'Yes'],
-        'inbox' => ['Shared Inbox', 'rows', [['chat', 'Sounds good', 'Interested'], ['chat', 'Can we talk?', 'Open'], ['chat', 'Next month', 'Later'], ['chat', 'Not for us', 'Closed']]],
-        'booking' => ['Booking Calendar', 'cal', ['Mon', 'Tue', 'Wed', 'Thu', 'Fri']],
-        'portal' => ['Client Portal', 'rows', [['doc', 'Contract', 'Signed'], ['pic', 'Design files', 'New'], ['bill', 'Invoice', 'Paid'], ['chat', 'Messages', 'Open']]],
-        'tenants' => ['Workspaces', 'rows', [['layers', 'Workspace A', 'Pro'], ['layers', 'Workspace B', 'Team'], ['layers', 'Workspace C', 'Trial'], ['layers', 'Workspace D', 'Pro']]],
-        'plans' => ['Plans', 'cards', ['Starter', 'Team', 'Business']],
-        'signup' => ['Create Your Account', 'form', ['Name', 'Work email', 'Password'], 'Start Free Trial'],
-        'checkout' => ['Checkout', 'form', ['Email', 'Card number', 'Name on card'], 'Pay Now'],
-        'login' => ['Two-Step Login', 'form', ['Email', 'Password', 'Six-digit code'], 'Sign In'],
-        'sessions' => ['Active Sessions', 'rows', [['screen', 'This computer', 'Now'], ['screen', 'Phone', 'Active'], ['screen', 'Old laptop', 'Signed out'], ['screen', 'Unknown device', 'Blocked']]],
-        'log' => ['Activity Log', 'rows', [['user', 'Signed in', 'OK'], ['doc', 'Record changed', 'Saved'], ['bell', 'Alert sent', 'Seen'], ['lock', 'Wrong password', 'Blocked']]],
-        'api' => ['GET /api/v1/leads', 'code', ['{', '  "data": [{', '    "name": "Sample lead",', '    "stage": "contacted"', '  }],', '  "next_page": null', '}']],
-        'code' => ['Clean Laravel Code', 'code', ['public function store(LeadRequest $request)', '{', '    $lead = Lead::create($request->validated());', '    FollowUp::dispatch($lead);', '', '    return LeadResource::make($lead);', '}']],
-        'tokens' => ['Access Tokens', 'rows', [['lock', 'Mobile app', 'Read'], ['lock', 'Partner', 'Read'], ['lock', 'Back office', 'Write'], ['lock', 'Old token', 'Revoked']]],
-        'hooks' => ['Webhooks', 'rows', [['bolt', 'payment.succeeded', 'Done'], ['bolt', 'plan.updated', 'Done'], ['bolt', 'payment.failed', 'Retry'], ['bolt', 'refund.created', 'Done']]],
-        'dns' => ['Domain Check', 'rows', [['shield', 'SPF', 'Passed'], ['shield', 'DKIM', 'Passed'], ['shield', 'DMARC', 'Passed'], ['globe', 'Reverse DNS', 'Passed']]],
-        'sending' => ['Sending Overview', 'dash', ['Sent', 'Delivered', 'Bounced']],
-        'warmup' => ['IP Warm-Up', 'dash', ['Today', 'Limit', 'Replies']],
-        'sequence' => ['Email Sequence', 'rows', [['mail', 'First message', 'Sent'], ['clock', 'Wait three days', 'Next'], ['mail', 'Follow-up', 'Planned'], ['chat', 'Stop on reply', 'On']]],
-        'slow' => ['Slow Queries', 'table', ['Query', 'Index', 'State'], ['orders list', 'monthly report', 'user search', 'export'], 'Fixed'],
-        'queue' => ['Queue', 'rows', [['mail', 'Send emails', 'Done'], ['doc', 'Import file', 'Running'], ['bars', 'Build report', 'Waiting'], ['bill', 'Create invoice', 'Done']]],
-        'server' => ['Server Health', 'dash', ['CPU', 'Memory', 'Disk']],
-        'release' => ['Release', 'rows', [['code', 'Code pushed', 'Done'], ['test', 'Tests', 'Passed'], ['copy', 'Database saved', 'Done'], ['rocket', 'New version', 'Live']]],
-        'backups' => ['Backups', 'table', ['Copy', 'Place', 'State'], ['Monday', 'Tuesday', 'Wednesday', 'Restore test'], 'OK'],
-        'review' => ['Code Review', 'rows', [['shield', 'Old packages', 'Urgent'], ['bolt', 'Slow order list', 'Soon'], ['test', 'Missing tests', 'Soon'], ['code', 'Structure', 'Good']]],
     ],
 
 ];

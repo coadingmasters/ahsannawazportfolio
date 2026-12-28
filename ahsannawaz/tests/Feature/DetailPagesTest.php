@@ -46,6 +46,7 @@ class DetailPagesTest extends TestCase
             $this->assertLessThanOrEqual(158, mb_strlen($detail['desc']), $url);
             $this->assertCount(8, $detail['in'], $url);
             $this->assertCount(5, $detail['faq'], $url);
+            $this->assertCount(5, $detail['screens'], $url);
             $this->assertSame(5, substr_count($html, 'aria-expanded="false" aria-controls="fq-'), $url);
             $titles[] = $detail['title'];
             $texts[] = $detail['desc'];
@@ -90,5 +91,22 @@ class DetailPagesTest extends TestCase
         $this->get('/contact?package=custom-crm')->assertOk()->assertSee('I am interested in: Custom CRM Development.');
         $this->get('/whatsapp?package=custom-crm')->assertOk()->assertSee('I am interested in "Custom CRM Development" from your services.');
         $this->get('/whatsapp?package=business-system')->assertOk()->assertSee('from your packages.');
+    }
+
+    public function test_every_real_screen_has_its_two_pictures(): void
+    {
+        foreach (config('screens') as $key => $screen) {
+            $this->assertCount(3, $screen);
+            $this->assertFileExists(public_path("images/screens/{$key}-600.webp"));
+            $this->assertFileExists(public_path("images/screens/{$key}-1200.webp"));
+        }
+        $used = collect([...config('details.packages'), ...config('details.services')])->pluck('screens')->flatten()->merge(collect(config('packages.packages'))->pluck('shot'));
+        $this->assertSame([], $used->diff(array_keys(config('screens')))->all());
+    }
+
+    public function test_the_next_step_is_clear(): void
+    {
+        $this->get('/packages/business-system')->assertSee(['Start This Package', 'Get a fixed quote', 'Nothing is charged on this website.'])->assertSee('images/screens/h-dash-1200.webp', false);
+        $this->get('/services/custom-crm')->assertSee('Start This Service');
     }
 }
