@@ -1,21 +1,7 @@
-/* Contact page: the questions, the three steps above the form and sending.
+/* Contact page: the three steps above the form and sending.
    Reveals and parallax come from premium.js. */
 (() => {
     const $ = (s, el = document) => [...el.querySelectorAll(s)];
-
-    /* ── Questions: one open at a time ── */
-    const rows = $('.qa');
-    rows.forEach((row) => {
-        const btn = row.querySelector('button');
-        btn.addEventListener('click', () => {
-            const open = !row.classList.contains('open');
-            rows.forEach((r) => {
-                const on = r === row && open;
-                r.classList.toggle('open', on);
-                r.querySelector('button').setAttribute('aria-expanded', on);
-            });
-        });
-    });
 
     const form = document.getElementById('ask');
     if (!form) return;

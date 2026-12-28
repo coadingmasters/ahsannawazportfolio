@@ -46,7 +46,7 @@ class DetailPagesTest extends TestCase
             $this->assertLessThanOrEqual(158, mb_strlen($detail['desc']), $url);
             $this->assertCount(8, $detail['in'], $url);
             $this->assertCount(5, $detail['faq'], $url);
-            $this->assertSame(5, substr_count($html, 'aria-expanded="false" aria-controls="pq-'), $url);
+            $this->assertSame(5, substr_count($html, 'aria-expanded="false" aria-controls="fq-'), $url);
             $titles[] = $detail['title'];
             $texts[] = $detail['desc'];
             array_push($questions, ...array_column($detail['faq'], 0));

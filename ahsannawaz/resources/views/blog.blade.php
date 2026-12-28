@@ -188,17 +188,7 @@
 @endif
 
 {{-- ═════════ QUESTIONS ═════════ --}}
-<section class="know sk jl-know" id="faq" data-live>
-    <div class="scene" aria-hidden="true"><div class="silk kn-l" data-p=".08"><img src="{{ $art('swirl') }}" alt="" width="700" height="700" loading="lazy" decoding="async"></div><div class="silk kn-r" data-p="-.08"><img src="{{ $art('swirl') }}" alt="" width="700" height="700" loading="lazy" decoding="async"></div></div>
-    <div class="wrap">
-        <div class="head flat" data-r="up"><p class="eyebrow"><span>{!! $star !!}Good to Know{!! $star !!}</span></p><h2>Before <span class="hand jl-w-ask"><span class="sr">You Ask</span>{!! $script('youask', 'is-burg') !!}</span></h2></div>
-        <div class="qas">
-            @foreach ($faqs as $i => [$q, $a])
-                <div class="qa" data-r="flip" style="--i:{{ $i * 1.5 }}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{{ $i }}"><span class="q-ico" aria-hidden="true">?</span>{{ $q }}<span class="plus" aria-hidden="true"></span></button></h3><div class="ans" id="qa-{{ $i }}"><div><p>{{ $a }}</p></div></div></div>
-            @endforeach
-        </div>
-    </div>
-</section>
+@include('layouts.partials.faqs')
 
 @include('layouts.partials.build-cta')
 </main>

@@ -175,25 +175,25 @@
             @include('layouts.partials.pack-say')
         </div>
 
-        <div class="pd-ask">
-            <div class="pk-faq" id="faq" data-r="up">
-                <h2>Questions About <em>{{ $package ? 'the '.$what : $what }}</em></h2>
-                <div class="list">
-                    @foreach ($detail['faq'] as $n => [$q, $a])
-                        <div class="pk-qa"><h3><button type="button" aria-expanded="false" aria-controls="pq-{{ $n }}">{{ $q }}<i aria-hidden="true"></i></button></h3><div class="ans" id="pq-{{ $n }}"><div><p>{{ $a }}</p></div></div></div>
-                    @endforeach
-                </div>
-            </div>
-            <aside class="pd-read" data-r="up" style="--i:2">
-                <h2>Seen in <em>Real Work</em></h2>
+        <aside class="pd-read" data-r="up">
+            <h2>Seen in <em>Real Work</em></h2>
+            <div class="row">
                 @if ($work)<a href="{{ $work->url }}"><span class="pk-ico"><x-hi n="case"/></span><span><small>Case study</small><b>{{ $work->title }}</b><em>{{ $work->line }}</em></span><x-hi n="arrow"/></a>@endif
                 @foreach ($reading as $post)
                     <a href="{{ route('post', $post) }}"><span class="pk-ico"><x-hi n="doc"/></span><span><small>Article</small><b>{{ $post->title }}</b></span><x-hi n="arrow"/></a>
                 @endforeach
                 <a href="{{ route('process') }}"><span class="pk-ico"><x-hi n="plan"/></span><span><small>How I work</small><b>The six steps of a project</b></span><x-hi n="arrow"/></a>
-            </aside>
-        </div>
+            </div>
+        </aside>
+    </div>
+</section>
 
+{{-- ═════════ QUESTIONS ═════════ --}}
+@include('layouts.partials.faqs', ['faqs' => $detail['faq'], 'askA' => 'Questions About', 'askB' => $package ? 'the '.$what : $what])
+
+{{-- ═════════ ALL PACKAGES ═════════ --}}
+<section class="pd-sec four" data-live>
+    <div class="pk-wrap">
         <div class="pd-packs">
             @foreach (config('packages.packages') as $id => $pack)
                 <article @class(['top' => $pack['popular'] ?? false]) data-r="up" style="--i:{{ $loop->index * 1.5 }}">

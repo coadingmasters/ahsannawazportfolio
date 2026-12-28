@@ -226,23 +226,14 @@
 @endif
 
 {{-- ═════════ QUESTIONS ═════════ --}}
-<section class="wy-know" id="faq" data-live>
-    <div class="scene" aria-hidden="true">
-        <div class="silk wy-q1" data-p=".05"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
-        <div class="silk wy-q2" data-p=".05"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
-    </div>
+@include('layouts.partials.faqs')
+
+{{-- ═════════ GOOD TO KNOW ═════════ --}}
+<section class="wy-know wy-note" data-live>
     <div class="wrap">
-        <div class="head flat" data-r="up"><p class="eyebrow"><span>{!! $star !!}FAQ{!! $star !!}</span></p><h2>Before You Ask.</h2><p class="sub">Quick answers to common questions about working together.</p></div>
-        <div class="wy-two">
-            <div class="wy-qs">
-                @foreach ($faqs as $i => [$q, $a])
-                    <div class="qa" data-r="left" style="--i:{{ $i * 1.5 }}"><h3><button type="button" aria-expanded="false" aria-controls="qa-{{ $i }}"><b class="wy-qn" aria-hidden="true">0{{ $i + 1 }}</b>{{ $q }}<span class="plus" aria-hidden="true"></span></button></h3><div class="ans" id="qa-{{ $i }}"><div><p>{{ $a }}</p></div></div></div>
-                @endforeach
-            </div>
-            <ul class="wy-ns" data-r="right3">
-                @foreach ($notes as [$icon, $title, $text])<li><i>{!! $ico($icon) !!}</i><div><h3>{{ $title }}</h3><p>{{ $text }}</p></div></li>@endforeach
-            </ul>
-        </div>
+        <ul class="wy-ns" data-r="up">
+            @foreach ($notes as [$icon, $title, $text])<li><i>{!! $ico($icon) !!}</i><div><h3>{{ $title }}</h3><p>{{ $text }}</p></div></li>@endforeach
+        </ul>
     </div>
 </section>
 

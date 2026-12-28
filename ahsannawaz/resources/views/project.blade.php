@@ -252,19 +252,7 @@
 @endif
 
 {{-- ═════════ FAQ ═════════ --}}
-<section class="know sk dq" id="faq" data-live>
-    <div class="wrap">
-        <div class="dq-h" data-r="up"><span class="qq" aria-hidden="true"><b>?</b><b>?</b><b>?</b><b>?</b></span><div><p>FAQ</p><h2>Before You Ask</h2>{!! $flower !!}</div></div>
-        <div class="qas">
-            @foreach ($faqs as $i => [$q, $a])
-                <div class="qa" data-r="flip" style="--i:{{ $i * 1.5 }}">
-                    <h3><button type="button" aria-expanded="false" aria-controls="qa-{{ $i }}"><span class="q-ico" aria-hidden="true">?</span>{{ $q }}<span class="plus" aria-hidden="true"></span></button></h3>
-                    <div class="ans" id="qa-{{ $i }}"><div><p>{{ $a }}</p></div></div>
-                </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+@include('layouts.partials.faqs')
 
 {{-- ═════════ CALL TO ACTION ═════════ --}}
 <section class="last sl qe pe de" data-live>

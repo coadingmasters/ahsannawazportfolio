@@ -189,16 +189,7 @@
 </section>
 
 {{-- ═════════ QUESTIONS ═════════ --}}
-<section class="po po-faq" id="faq" data-live>
-    <div class="pk-wrap">
-        <header data-r="up"><p class="pk-eye">FAQ</p><h2>Questions? <em>Answered.</em></h2><p>Something else on your mind?</p><a class="pk-btn burg" href="{{ route('contact') }}#contact">Ask Me <x-hi n="arrow"/></a><img class="ball float f3" src="{{ $art('ball-burg') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></header>
-        <div class="list">
-            @foreach ($faqs as $n => [$q, $a])
-                <div class="pk-qa" data-r="up" style="--i:{{ $loop->index * 1.2 }}"><h3><button type="button" aria-expanded="false" aria-controls="pq-{{ $n }}">{{ $q }}<i aria-hidden="true"></i></button></h3><div class="ans" id="pq-{{ $n }}"><div><p>{{ $a }}</p></div></div></div>
-            @endforeach
-        </div>
-    </div>
-</section>
+@include('layouts.partials.faqs', ['askA' => 'Questions?', 'askB' => 'Answered.'])
 
 {{-- ═════════ NOT SURE? ═════════ --}}
 <section class="po po-end" data-live>

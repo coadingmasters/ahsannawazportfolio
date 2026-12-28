@@ -244,26 +244,7 @@
 </section>
 
 {{-- ═════════ BEFORE YOU ASK ═════════ --}}
-<section class="know" id="faq" data-live>
-    <div class="scene" aria-hidden="true">
-        <div class="silk kn-l" data-p=".08"><img src="{{ $art('swirl') }}" alt="" width="700" height="700" loading="lazy" decoding="async"></div>
-        <div class="silk kn-l2" data-p=".05"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
-        <div class="silk kn-r" data-p="-.08"><img src="{{ $art('swirl') }}" alt="" width="700" height="700" loading="lazy" decoding="async"></div>
-    </div>
-    <div class="wrap">
-        <div class="o kn-ball" data-p=".12" aria-hidden="true"><img class="float f3" src="{{ $art('ball-gold') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></div>
-        <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}Good to Know{!! $star !!}</span></p><h2>Before You <span class="hand"><span class="sr">Ask</span>{!! $script('ask', 'is-burg') !!}</span></h2>
-            <p class="sub">Quick answers to common questions before we start.</p></div>
-        <div class="qas">
-            @foreach ($faqs as $i => [$q, $a, $d])
-                <div class="qa" data-r="flip" style="--i:{{ $i * 1.5 }}">
-                    <h3><button type="button" aria-expanded="false" aria-controls="qa-{{ $i }}"><span class="q-ico i{{ $i }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{{ $i ? 1.5 : 3 }}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{!! $d !!}</svg></span>{{ $q }}<span class="plus" aria-hidden="true"></span></button></h3>
-                    <div class="ans" id="qa-{{ $i }}"><div><p>{{ $a }}</p></div></div>
-                </div>
-            @endforeach
-        </div>
-    </div>
-</section>
+@include('layouts.partials.faqs')
 
 {{-- ═════════ CALL TO ACTION ═════════ --}}
 <section class="last" data-live>

@@ -1,4 +1,4 @@
-/* Packages: the switch that points to the fitting offer, and the questions. */
+/* Packages: the switch that points to the fitting offer. */
 (() => {
     const $ = (s, el = document) => [...el.querySelectorAll(s)];
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -27,16 +27,6 @@
         place();
         box.classList.add('ready');
     }
-
-    const rows = $('.pk-qa');
-    rows.forEach((row) => row.querySelector('button').addEventListener('click', () => {
-        const open = !row.classList.contains('open');
-        rows.forEach((r) => {
-            const on = r === row && open;
-            r.classList.toggle('open', on);
-            r.querySelector('button').setAttribute('aria-expanded', String(on));
-        });
-    }));
 })();
 
 /* Detail pages: the row of example screens. */

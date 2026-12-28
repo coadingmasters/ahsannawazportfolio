@@ -3,7 +3,7 @@
    One subject per section. 1rem is 10px of a 1024px-wide drawing.
 ============================================================ */
 .po { position: relative; overflow: hidden; padding: 6.4rem 0 6.8rem; }
-.po-head { text-align: center; } .po-head .pk-eye { font-size: 1.24rem; } .home .po-head h2, .home .po-faq h2 { margin-top: .7rem; font-size: 4.4rem; line-height: 1.12; font-weight: 440; letter-spacing: -.032em; }
+.po-head { text-align: center; } .po-head .pk-eye { font-size: 1.24rem; }.home .po-head h2 { margin-top: .7rem; font-size: 4.4rem; line-height: 1.12; font-weight: 440; letter-spacing: -.032em; }
 .po .dsc { position: relative; display: grid; place-items: center; border-radius: 50%; color: #8d1c3e; background: radial-gradient(circle at 36% 26%, #fffefb, #fdeddb); box-shadow: 0 0 0 .1rem #ecc994, 0 1.4rem 2.2rem -1rem rgba(150, 95, 45, .65); }
 .po small { display: block; }
 
@@ -44,19 +44,16 @@
 .po-say { max-width: 62rem; margin: 3rem auto 0; } .po-say .pk-say { padding: 2.4rem 3.4rem 2.2rem 7rem; } .po-say .quo { left: 2.2rem; top: 2.2rem; } .po-say blockquote { font-size: 1.6rem; }
 
 /* ── Questions ── */
-.po-faq { background: linear-gradient(180deg, #fdf5ec, #fbeddd); } .po-faq .pk-wrap { display: grid; grid-template-columns: 30rem minmax(0, 1fr); gap: 5rem; align-items: start; } .po-faq header { position: relative; } .po-faq header .pk-eye { font-size: 1.24rem; } .po-faq header > p:not(.pk-eye) { margin-top: 1.4rem; font-size: 1.4rem; color: #5b463c; } .po-faq header .pk-btn { width: fit-content; margin-top: 1.2rem; padding: 0 2.6rem; } .po-faq .ball { position: absolute; right: 1rem; bottom: -.6rem; width: 5rem; height: auto; }
-.po-faq .list { display: grid; gap: 1.1rem; } .po-faq .pk-qa { border: 0; border-radius: 1.6rem; background: linear-gradient(160deg, #fffefc, #fff8ef); box-shadow: inset 0 0 0 .1rem #ecd0a8, 0 1.4rem 2.4rem -1.9rem rgba(150, 95, 50, .7); } .po-faq .pk-qa.open { box-shadow: inset 0 0 0 .16rem #d9a55f, 0 2rem 3rem -1.9rem rgba(150, 70, 50, .8); } .po-faq .pk-qa button { min-height: 6rem; padding: 1.2rem 2.2rem; font-size: 1.5rem; } .po-faq .pk-qa i { width: 1.4rem; height: 1.4rem; } .po-faq .pk-qa p { padding: 0 6rem 2rem 2.2rem; font-size: 1.36rem; line-height: 1.6; }
 
 .po-end { padding: 1rem 0 4.4rem; background: #fbeddd; } .po-end .pk-end { margin-top: 0; padding-top: 3.4rem; padding-bottom: 3.6rem; border-radius: 2.2rem; } .home .po-end .pk-end h2 { font-size: 2.6rem; } .po-end .pk-end .pk-btn { height: 4rem; }
 
 /* ── Phones and tablets ── */
 @media (max-width: 860px) {
-    .po { padding: 5.6rem 0; } .po-packs { padding-top: 4rem; } .home .po-head h2, .home .po-faq h2 { font-size: min(11vw, 5rem); } .po-head h2 em { display: inline-block; } .po-head .pk-eye, .po-faq header .pk-eye { font-size: 1.3rem; } .po .pk-btn { height: 5.2rem; font-size: 1.64rem; }
+    .po { padding: 5.6rem 0; } .po-packs { padding-top: 4rem; }.home .po-head h2 { font-size: min(11vw, 5rem); } .po-head h2 em { display: inline-block; }.po-head .pk-eye { font-size: 1.3rem; } .po .pk-btn { height: 5.2rem; font-size: 1.64rem; }
     .po-cards, .po-three { grid-template-columns: minmax(0, 46rem); justify-content: center; gap: 3rem; margin-top: 3rem; } .po-card .view, .po-cards .top .view { height: min(48vw, 24rem); } .home .po-card h3, .home .po-cards .top h3 { font-size: 2.9rem; margin-top: 2.2rem; } .po-card .for { font-size: 1.6rem; } .po-card dt { font-size: 1.36rem; } .po-card dd { font-size: 2rem; } .po-card li { font-size: 1.62rem; padding: .6rem 0; } .po-card li .hi { width: 2.1rem; height: 2.1rem; padding: .48rem; } .home .po-card .ask { font-size: 1.56rem; padding: .8rem 0; margin-top: .6rem; }
     .po-table thead td { width: 26%; } .po-table th, .po-table td { height: 5.4rem; padding: 0 .3rem; font-size: 1.36rem; } .po-table thead th { font-size: 1.42rem; } .po-table thead .hi { font-size: 2.6rem; } .po-table tbody th { line-height: 1.25; }
     .po-eight, .po-four { grid-template-columns: 1fr 1fr; gap: 1.2rem; } .home .po-eight a { padding: 2rem 1.5rem 1.6rem; } .po-eight b, .po-four b { font-size: 1.9rem; } .po-eight small, .po-four small { font-size: 1.44rem; } .pk .po-eight em, .pk .po-four em { font-size: 1.5rem; } .po-four a { padding: 2rem 1.3rem 1.4rem; } .po-four em i { width: 3.8rem; height: 3.8rem; }
     .po-how ol { grid-template-columns: 1fr; gap: 2.8rem; max-width: 38rem; margin: 3.6rem auto 0; } .po-how .rail { left: 3.9rem; right: auto; top: 3rem; bottom: 5rem; width: .3rem; height: auto; } .po-how .rail::before { background: linear-gradient(180deg, #8d1238, #d9a55f 60%, #f0cd96); transform: scaleY(var(--go)); transform-origin: 50% 0; } .po-how .rail i { display: none; } .po-how li { display: grid; grid-template-columns: 8rem 1fr; column-gap: 2rem; text-align: left; } .po-how .dsc { grid-row: 1 / 3; width: 8rem; height: 8rem; } .po-how .dsc .hi { font-size: 3.4rem; } .home .po-how h3 { margin: 0; align-self: end; font-size: 2.3rem; } .po-how li p { max-width: none; margin: .3rem 0 0; font-size: 1.58rem; }
-    .po-three .pic { height: min(52vw, 26rem); } .po-three .cap b { font-size: 2.3rem; } .po-three .cap small { font-size: 1.5rem; } .po-three a > i { width: 4.4rem; height: 4.4rem; } .po-say .pk-say { padding: 2.4rem 2rem 2.4rem 5.6rem; } .po-say .quo { left: 1.4rem; }
-    .po-faq .pk-wrap { grid-template-columns: minmax(0, 1fr); gap: 3rem; } .po-faq header > p:not(.pk-eye) { font-size: 1.62rem; } .po-faq .pk-qa button { min-height: 6.4rem; padding: 1.4rem 1.8rem; font-size: 1.68rem; } .po-faq .pk-qa p { padding: 0 1.8rem 2rem; font-size: 1.6rem; } .po-end { padding: 0 0 4rem; } .home .po-end .pk-end h2 { font-size: 3rem; }
+    .po-three .pic { height: min(52vw, 26rem); } .po-three .cap b { font-size: 2.3rem; } .po-three .cap small { font-size: 1.5rem; } .po-three a > i { width: 4.4rem; height: 4.4rem; } .po-say .pk-say { padding: 2.4rem 2rem 2.4rem 5.6rem; } .po-say .quo { left: 1.4rem; } .po-end { padding: 0 0 4rem; } .home .po-end .pk-end h2 { font-size: 3rem; }
 }
 @media (prefers-reduced-motion: reduce) { .po .rail { --go: 1; } }
