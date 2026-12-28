@@ -261,7 +261,7 @@
         <div class="last-t" data-r="up">
             <h2>Your Idea. <span class="hand"><span class="sr">One Message Away.</span>{!! $script('away', 'is-gold') !!}<svg class="curl" viewBox="0 0 60 24" aria-hidden="true"><path d="M2 20C20 24 52 22 56 12 58 5 50 2 47 5" fill="none" stroke="url(#g-pen)" stroke-width="1.600" stroke-linecap="round"/></svg></span></h2>
             <p>Have a CRM, SaaS or API idea?<br>Let’s turn it into a system that works<br>for your business.</p>
-            <a href="#contact" class="btn btn-burg big" data-magnet>Start a Project <span class="coin">{!! $arrow !!}</span></a>
+            <a href="{{ route('book') }}" class="btn btn-burg big" data-magnet>Book a Free Call <span class="coin">{!! $arrow !!}</span></a>
         </div>
         <div class="trail tr-4" data-r="trail" aria-hidden="true"><svg viewBox="0 0 100 50"><path pathLength="1" d="M96 6C80 28 58 38 40 34 20 30 26 6 14 6 0 6-2 30 14 36 30 40 40 24 32 14"/></svg></div>
         <div class="o la-plane" data-p="-.06" aria-hidden="true"><div data-r="glide"><img class="float f5" src="{{ $pic('plane') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></div></div>

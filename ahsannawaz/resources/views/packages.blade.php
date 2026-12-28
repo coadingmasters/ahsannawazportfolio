@@ -183,7 +183,7 @@
     <div class="pk-wrap"><div class="pk-end" data-r="up">
         <svg class="rays" viewBox="0 0 950 82" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 30C90 66 150 78 260 82M0 0C150 60 240 80 420 82M620 82C760 76 860 40 950 0M560 82C740 80 860 60 950 24"/><path class="run two" pathLength="100" d="M600 82C750 78 860 50 950 12"/></svg>
         <div><h2>Not sure which one fits? <em>Let’s Discuss.</em></h2><p>Tell me your idea. I will tell you the right package.</p></div>
-        <p class="go"><a class="pk-btn gold" href="{{ route('contact') }}#contact">Discuss Your Package <x-hi n="arrow"/></a>@if ($social['whatsapp'])<a class="pk-btn line" href="{{ App\Support\Social::chat($social) }}" data-talk="{{ route('chat') }}" target="_blank" rel="noopener"><x-soc n="whatsapp"/>Message on WhatsApp</a>@endif</p>
+        <p class="go"><a class="pk-btn gold" href="{{ route('book') }}">Book a Free Call <x-hi n="arrow"/></a>@if ($social['whatsapp'])<a class="pk-btn line" href="{{ App\Support\Social::chat($social) }}" data-talk="{{ route('chat') }}" target="_blank" rel="noopener"><x-soc n="whatsapp"/>Message on WhatsApp</a>@endif</p>
     </div></div>
 </section>
 </main>

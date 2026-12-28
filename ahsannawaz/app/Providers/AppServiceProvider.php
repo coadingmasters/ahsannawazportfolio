@@ -4,6 +4,7 @@ namespace App\Providers;
 
 use App\Database\PatientMySqlConnector;
 use App\Models\ContactMessage;
+use App\Models\Meeting;
 use App\Support\Cv;
 use App\Support\Social;
 use Illuminate\Support\Facades\Blade;
@@ -31,6 +32,7 @@ class AppServiceProvider extends ServiceProvider
             'inbox' => ContactMessage::unread()->latest()->latest('id')->take(4)->get(),
             'unread' => ContactMessage::unread()->count(),
         ]));
+        View::composer('admin.layout', fn ($view) => $view->with('newCalls', Meeting::where('is_seen', false)->where('starts_at', '>', now())->count()));
 
         // Every view can ask whether a CV exists, so the Download CV buttons
         // can hide themselves when there is none.

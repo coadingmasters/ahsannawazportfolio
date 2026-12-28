@@ -201,3 +201,4 @@
 @media (max-width: 860px) { .also { grid-template-columns: minmax(0, 40rem); justify-content: center; margin-top: 0; } }
 
 .also.two { grid-template-columns: repeat(2, minmax(0, 1fr)); } @media (max-width: 860px) { .also.two { grid-template-columns: minmax(0, 40rem); } }
+.home .last .btn.big[href*=book] { width: auto; } .last .btn.big[href*=book] .coin { flex: none; margin-left: 1.4rem; }

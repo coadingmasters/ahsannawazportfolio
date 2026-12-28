@@ -255,6 +255,33 @@ class Newsletter
         });
     }
 
+    /** One email outside of the newsletter: a booked call, a new message. $reply is [address, name], $ics a calendar entry. */
+    public static function letter(string $to, string $subject, string $html, ?array $reply = null, ?string $ics = null): bool
+    {
+        if (! self::ready()) {
+            return false;
+        }
+
+        try {
+            self::mailer()->html($html, function ($mail) use ($to, $subject, $html, $reply, $ics) {
+                $mail->from(...self::from())->to($to)->subject($subject);
+                if ($reply) {
+                    $mail->replyTo(...$reply);
+                }
+                if ($ics) {
+                    $mail->attachData($ics, 'call.ics', ['mime' => 'text/calendar; charset=utf-8; method=PUBLISH']);
+                }
+                $mail->getSymfonyMessage()->text(self::plain($html));
+            });
+
+            return true;
+        } catch (Throwable $e) {
+            report($e);
+
+            return false;
+        }
+    }
+
     /* ── The text ── */
 
     public static function html(Campaign $campaign, Subscriber $person, ?CampaignSend $send = null): string

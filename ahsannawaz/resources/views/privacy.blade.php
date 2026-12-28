@@ -33,14 +33,17 @@
                     This site is a personal portfolio run by {{ $l['entity'] }}, a freelance web
                     developer based in {{ $l['country'] }}. It collects as little as possible:
                     there is no Google Analytics, no advertising and no tracking cookies. The site counts its own visits, without a cookie and without keeping your IP address. The
-                    only personal data reaching me is what you type into the contact form, and
-                    your email address if you join the email list of the blog.
+                    only personal data reaching me is what you type into the contact form or
+                    when you book a call, and your email address if you join the email list of the blog.
                 </p>
 
                 <h2>What is collected</h2>
                 <h3>Contact form</h3>
                 <p>When you send a message, the form stores your name, email address, subject, the message itself and an optional budget range. Your IP address is recorded alongside it, which is used only to block automated spam.</p>
                 <p>This information is used to reply to you and, if we work together, to carry out the project. It is never sold, rented or shared with anyone for marketing.</p>
+
+                <h3>Booked calls</h3>
+                <p>When you book a call, the site stores your name, email address, the topic, your note if you write one, the time of the call and your time zone. I use this only to hold the call and to send you the details, a reminder and any change. You get a private link to move or cancel the call. The call itself takes place on Google Meet, where the privacy policy of Google applies.</p>
 
                 <h3>Email list</h3>
                 <p>If you ask for the emails of the blog, your email address is stored for that purpose only, together with the page where you signed up and your name if you gave it in a message before. The emails count if they were opened and if a link was clicked, so I can see what is useful. Every email has a link to leave the list, and you can also ask me to delete your address.</p>
@@ -74,7 +77,7 @@
                 <p>No one, other than the service providers needed to run the site:</p>
                 <ul>
                     <li><strong>The hosting provider</strong>, which stores the database and serves the pages.</li>
-                    <li><strong>Email delivery</strong>, used to notify me that a message arrived.</li>
+                    <li><strong>Email delivery</strong>, used to notify me that a message or a booking arrived, and to send you the details of your call.</li>
                 </ul>
                 <p>These providers process data on my behalf and cannot use it for their own purposes. Nothing is passed to advertisers or data brokers.</p>
 

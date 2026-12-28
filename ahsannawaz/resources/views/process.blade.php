@@ -251,7 +251,7 @@
             <p class="eyebrow"><span>{!! $star !!}Have a Project in Mind?{!! $star !!}</span></p>
             <h2>Ready to Start <span class="hand wy-w4"><span class="sr">Step One?</span>{!! $script('stepone', 'is-gold') !!}</span></h2>
             <p class="say-it">Let’s turn your idea into a clear plan — <br class="wide-only">and your plan into a real, working product.</p>
-            <div class="wy-go"><a href="{{ route('contact') }}" class="btn btn-gold big-g" data-magnet>Book a Call {!! $arrow !!}</a><a href="{{ route('contact') }}" class="btn ar-ghost" data-magnet>Start a Project {!! $arrow !!}</a></div>
+            <div class="wy-go"><a href="{{ route('book') }}" class="btn btn-gold big-g" data-magnet>Book a Free Call {!! $arrow !!}</a><a href="{{ route('contact') }}" class="btn ar-ghost" data-magnet>Start a Project {!! $arrow !!}</a></div>
             <ul class="wy-oks">@foreach (['Clean Code', 'Secure Build', 'Built to Scale', 'Built for Growth'] as $l)<li>{!! $ico('tick') !!}{{ $l }}</li>@endforeach</ul>
         </div>
     </div>

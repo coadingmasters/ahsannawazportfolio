@@ -42,6 +42,7 @@
                         <li><a href="{{ route('process') }}">Process</a><span>The six steps of a project, from first call to launch</span></li>
                         <li><a href="{{ route('projects') }}">Projects</a><span>Selected client work with the stack behind each</span></li>
                         <li><a href="{{ route('blog') }}">Blog</a><span>Practical notes on Laravel, CRM and SaaS work</span></li>
+                        <li><a href="{{ route('book') }}">Book a Free Call</a><span>Pick a day and time for a free video call</span></li>
                         <li><a href="{{ route('contact') }}">Contact</a><span>Start a project or ask a question</span></li>
                     </ul>
                 </div>

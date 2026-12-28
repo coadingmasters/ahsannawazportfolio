@@ -3,8 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContactMessage;
+use App\Support\Booking;
+use App\Support\Newsletter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class ContactController extends Controller
@@ -71,13 +74,20 @@ class ContactController extends Controller
 
         // The inbox has no column for the timeline, so it goes on top of the message.
         $timeline = $data['timeline'] ?? null;
-        ContactMessage::create([
+        $saved = ContactMessage::create([
             'name' => $data['name'],
             'email' => $data['email'],
             'subject' => self::PROJECTS[$data['project']] . ' project',
             'message' => ($timeline ? "Timeline: {$timeline}\n\n" : '') . $data['message'],
             'ip_address' => $request->ip(),
         ]);
+
+        // The owner gets it by email too, after the page has answered. A click on reply writes to the sender.
+        defer(fn () => Newsletter::letter(Booking::owner(), 'New message: '.Str::squish($saved->name).', '.$saved->subject, view('emails.note', [
+            'title' => 'New message', 'text' => "{$saved->name} wrote in your contact form.", 'quote' => $saved->message,
+            'rows' => ['Name' => $saved->name, 'Email' => $saved->email, 'About' => $saved->subject],
+            'button' => ['Open the Message', route('admin.messages.show', $saved)],
+        ])->render(), [$saved->email, $saved->name]));
 
         return back()
             ->with('contact_success', "Thanks {$data['name']}! Your message has been sent — I'll get back to you soon.")

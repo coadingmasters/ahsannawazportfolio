@@ -32,6 +32,7 @@ const BUNDLES = {
   contact: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'select', 'premium-hero', 'faqs', 'scrollbar'],
   services: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-hero', 'faqs', 'scrollbar'],
   packages: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-hero', 'premium-packs', 'premium-real', 'premium-offer', 'faqs', 'scrollbar'],
+  book: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-hero', 'premium-packs', 'premium-offer', 'select', 'premium-book', 'faqs', 'scrollbar'],
   detail: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-hero', 'premium-packs', 'premium-real', 'premium-offer', 'premium-detail', 'faqs', 'scrollbar'],
   blog: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-screen', 'premium-projects', 'premium-project', 'premium-blog', 'premium-hero', 'faqs', 'scrollbar'],
   process: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-screen', 'premium-projects', 'premium-project', 'premium-blog', 'premium-article', 'premium-process', 'premium-hero', 'faqs', 'scrollbar'],
@@ -41,7 +42,7 @@ const BUNDLES = {
   privacy: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'chat', 'older', 'scrollbar'],
   terms: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'chat', 'older', 'scrollbar'],
   sitemap: ['fonts', 'theme', 'welcome', 'home', 'header', 'footer', 'drawer', 'chat', 'older', 'scrollbar'],
-  admin: ['theme', 'admin', 'select', 'admin-shell', 'admin-dash', 'admin-work', 'admin-post', 'admin-skill', 'admin-say', 'admin-news', 'scrollbar'],
+  admin: ['theme', 'admin', 'select', 'admin-shell', 'admin-dash', 'admin-work', 'admin-post', 'admin-skill', 'admin-say', 'admin-news', 'admin-meet', 'scrollbar'],
 };
 
 mkdirSync(OUT, { recursive: true });

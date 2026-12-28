@@ -17,6 +17,7 @@
         ['Dashboard', 'grid', 'admin.dashboard', 'admin.dashboard'],
         ['Projects', 'folder', 'admin.projects.index', 'admin.projects.*'],
         ['Blog Articles', 'doc', 'admin.posts.index', 'admin.posts.*'],
+        ['Meetings', 'date', 'admin.meetings.index', 'admin.meetings.*'],
         ['Messages', 'mail', 'admin.messages.index', 'admin.messages.*'],
         ['Testimonials', 'quote', 'admin.testimonials.index', 'admin.testimonials.*'],
         ['Skills', 'bars', 'admin.skills.index', 'admin.skills.*'],
@@ -67,6 +68,8 @@
                     <x-ai :n="$icon" gold/> <span>{{ $name }}</span>
                     @if ($route === 'admin.messages.index')
                         <span class="ash-count" data-part="count">@if ($unread)<b>{{ $unread }}</b>@endif</span>
+                    @elseif ($route === 'admin.meetings.index' && $newCalls)
+                        <span class="ash-count"><b>{{ $newCalls }}</b></span>
                     @endif
                 </a>
             @endforeach
@@ -326,7 +329,7 @@ document.addEventListener('submit', (e) => {
     Modal.confirm(form.dataset.confirm, () => {
         form.dataset.confirmed = 'yes';
         form.submit();
-    });
+    }, form.dataset.yes);
 });
 
 /* ═══════════════════════════════════════

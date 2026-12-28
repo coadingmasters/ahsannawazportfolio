@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\CampaignController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\MeetingController;
 use App\Http\Controllers\Admin\MessageController;
 use App\Http\Controllers\Admin\PostController;
 use App\Http\Controllers\Admin\ProjectController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\Admin\SkillController;
 use App\Http\Controllers\Admin\SubscriberController;
 use App\Http\Controllers\Admin\TestimonialController;
 use App\Http\Controllers\BlogController;
+use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\CvController;
 use App\Http\Controllers\DetailController;
@@ -105,6 +107,7 @@ Route::get('/sitemap.xml', function () {
         ['loc' => route('skills'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($skillsChanged)],
         ['loc' => route('process'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
         ['loc' => route('about'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
+        ['loc' => route('book'), 'priority' => '0.9', 'freq' => 'weekly', 'lastmod' => $stamp($anyContent)],
         ['loc' => route('contact'), 'priority' => '0.7', 'freq' => 'yearly', 'lastmod' => $stamp($anyContent)],
         ['loc' => route('faq'), 'priority' => '0.7', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
         ['loc' => route('sitemap.page'), 'priority' => '0.4', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
@@ -141,6 +144,18 @@ Route::get('/sitemap.xml', function () {
         ->header('Content-Type', 'application/xml');
 })->name('sitemap');
 
+// The free calls. The token in the address is the key to one booked call.
+Route::get('/book-a-call', [BookingController::class, 'show'])->name('book');
+Route::get('/book-a-call/times', [BookingController::class, 'times'])->middleware('throttle:40,1')->name('book.times');
+Route::post('/book-a-call', [BookingController::class, 'store'])->middleware('throttle:20,1')->name('book.store');
+Route::prefix('book-a-call/{meeting:token}')->controller(BookingController::class)->middleware('throttle:40,1')->group(function () {
+    Route::get('/', 'ticket')->name('call');
+    Route::get('/calendar.ics', 'calendar')->name('call.ics');
+    Route::get('/change', 'change')->name('call.change');
+    Route::post('/change', 'move')->name('call.move');
+    Route::post('/cancel', 'cancel')->name('call.cancel');
+});
+
 Route::get('/contact', [ContactController::class, 'show'])->name('contact');
 Route::post('/contact', [ContactController::class, 'store'])->name('contact.store');
 
@@ -166,6 +181,14 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/search', [DashboardController::class, 'search'])->name('search');
 
         // Messages from the contact form
+        // The booked calls and the hours for them
+        Route::get('meetings', [MeetingController::class, 'index'])->name('meetings.index');
+        Route::post('meetings/hours', [MeetingController::class, 'settings'])->name('meetings.hours');
+        Route::post('meetings/{meeting}/note', [MeetingController::class, 'note'])->name('meetings.note');
+        Route::post('meetings/{meeting}/move', [MeetingController::class, 'move'])->name('meetings.move');
+        Route::post('meetings/{meeting}/cancel', [MeetingController::class, 'cancel'])->name('meetings.cancel');
+        Route::delete('meetings/{meeting}', [MeetingController::class, 'destroy'])->name('meetings.destroy');
+
         Route::resource('messages', MessageController::class)->only(['index', 'show', 'destroy']);
         Route::post('messages/{message}/unread', [MessageController::class, 'unread'])->name('messages.unread');
 

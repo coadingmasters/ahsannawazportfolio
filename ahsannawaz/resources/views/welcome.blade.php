@@ -233,7 +233,7 @@
     <div class="wrap" data-r="up">
         <h2>Let’s Build Your <em>Next System</em></h2>{!! $swoosh !!}
         <p>Tell me about your CRM, SaaS or API project.</p>
-        <a href="{{ route('contact') }}" class="btn btn-burg big" data-magnet>Start a Project <span class="coin line">{!! $arrow !!}</span></a>
+        <div class="duo"><a href="{{ route('contact') }}" class="btn btn-burg big" data-magnet>Start a Project <span class="coin line">{!! $arrow !!}</span></a><a href="{{ route('book') }}" class="btn big fi-book" data-magnet>Book a Free Call <span class="coin line">{!! $arrow !!}</span></a></div>
     </div>
 </section>
 </main>

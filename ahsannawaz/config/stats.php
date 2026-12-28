@@ -27,6 +27,6 @@ return [
     'pages' => [
         '' => ['home', 'Home'], 'about' => ['about', 'About'], 'services' => ['services', 'Services'], 'skills' => ['skills', 'Skills'],
         'process' => ['process', 'Process'], 'projects' => ['projects', 'Projects'], 'blog' => ['blog', 'Blog'], 'contact' => ['contact', 'Contact'],
-        'faq' => ['faq', 'FAQ'],
+        'faq' => ['faq', 'FAQ'], 'packages' => ['packages', 'Packages'], 'book-a-call' => ['book', 'Book a Call'],
     ],
 ];
