@@ -78,7 +78,7 @@
                         <blockquote class="q{{ $t->size }}"><p>{!! nl2br(e($t->quote)) !!}</p></blockquote>
                         <span class="ts-line" aria-hidden="true"></span>
                         <div class="ts-who">
-                            <span class="ts-ring">@if ($t->avatar_url)<img src="{{ $t->avatar_url }}" alt="" {!! App\Support\Pic::size($t->avatar_url) !!} loading="lazy" decoding="async">@else<b aria-hidden="true">{{ mb_substr($t->initials, 0, 1) }}<s>{{ mb_substr($t->initials, 1) }}</s></b>@endif</span>
+                            <span class="ts-ring">@if ($t->avatar_url)<img src="{{ $t->avatar_url }}" alt="{{ $t->name }}" {!! App\Support\Pic::size($t->avatar_url) !!} loading="lazy" decoding="async">@else<b aria-hidden="true">{{ mb_substr($t->initials, 0, 1) }}<s>{{ mb_substr($t->initials, 1) }}</s></b>@endif</span>
                             <p class="ts-name"><b>{{ $t->name }}</b>@if ($t->by)<span>{{ $t->by }}</span>@endif</p>
                             <p @class(['ts-ok', 'f-'.$t->from[1]])><x-soc :n="$t->from[1]"/><span><b>{{ $t->link ? 'Verified' : 'Shared' }}</b>{{ $t->link ? $t->from[0].' Review' : $t->from[2] }}@if ($t->link)<svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 13 5.500 6L21 5"/></svg>@endif</span></p>
                         </div>

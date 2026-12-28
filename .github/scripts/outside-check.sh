@@ -19,5 +19,11 @@ for page in https://ahsansystems.com/ https://ahsansystems.com/sitemap.xml https
     echo "$page -> $(one "$page")"
     sleep 1
 done
+# How long the server takes for its first answer once the connection is there: Google asks for less than 200 ms.
+for page in / /services /projects /blog /blog/crm-pipeline-stages-every-agency-should-have /packages; do
+    curl -s -m 20 --compressed -A "Mozilla/5.0 (Linux; Android 14; Mobile)" -o /dev/null -w "%{http_code} %{time_appconnect} %{time_starttransfer} %{size_download}\n" "https://ahsansystems.com$page" |
+        awk -v page="$page" '{ printf "First answer %s: %d ms, %d KB (%s)\n", page, ($3 - $2) * 1000, $4 / 1024, $1 }'
+    sleep 1
+done
 echo "Certificate: $(echo | timeout 15 openssl s_client -connect ahsansystems.com:443 -servername ahsansystems.com 2>/dev/null | openssl x509 -noout -enddate -checkhost ahsansystems.com 2>&1 | tr '\n' ' ')"
 exit 0
