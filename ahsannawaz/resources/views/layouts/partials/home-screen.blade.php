@@ -5,7 +5,7 @@
     $barsWide = [[30, 18], [82, 34], [48, 36], [66, 36], [54, 32], [84, 36], [80, 50], [68, 40], [100, 58]];
 @endphp
 @if ($project->image_url)
-    <img class="cover" src="{{ $project->image_url }}" alt="" width="1200" height="620" loading="lazy" decoding="async">
+    <img class="cover" src="{{ $project->image_url }}" alt="{{ $project->picture_text }}" width="1200" height="620" loading="lazy" decoding="async">
 @elseif ($project->key_name === 'harboify')
     <span class="ui ui-harb">
                     <aside><strong><img src="{{ $art('harboify') }}" alt="" loading="lazy" decoding="async" width="320" height="320">Harboify</strong>@foreach (['Home', 'Leads', 'Sequences', 'Pipeline', 'Mailboxes', 'Inbox', 'Campaigns', 'Verification', 'Settings'] as $i => $l)<span @class(['on' => $i === 1])><i></i>{{ $l }}</span>@endforeach</aside>

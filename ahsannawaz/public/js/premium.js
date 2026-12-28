@@ -23,26 +23,28 @@
 
 
     /* ── Reveals ── */
-    const seen = (el) => {
-        el.classList.add('seen');
-        const wait = 1400 + 95 * (parseFloat(getComputedStyle(el).getPropertyValue('--i')) || 0);
-        setTimeout(() => el.classList.add('done'), wait);
+    // All reading comes before the first change: a phone would work out the whole page again for every element.
+    const show = (els) => {
+        const waits = els.map((el) => 1400 + 95 * (parseFloat(getComputedStyle(el).getPropertyValue('--i')) || 0));
+        els.forEach((el, i) => { el.classList.add('seen'); setTimeout(() => el.classList.add('done'), waits[i]); });
     };
+    let check = () => {};
     if (still) $('[data-r]').forEach((el) => el.classList.add('seen'));
     else {
         // The hidden state is rotated and shifted, so watch the resting box instead.
         const pending = new Set($('[data-r]'));
-        const check = () => {
-            const line = innerHeight * 0.9;
+        check = () => {
+            if (!pending.size) return;
+            const line = scrollY + innerHeight * 0.9, now = [];
             pending.forEach((el) => {
                 let y = 0, n = el;
                 while (n) { y += n.offsetTop; n = n.offsetParent; }
-                if (y - scrollY < line) { pending.delete(el); seen(el); }
+                if (y < line) { pending.delete(el); now.push(el); }
             });
+            if (now.length) show(now);
         };
         addEventListener('scroll', check, { passive: true });
         addEventListener('resize', check);
-        check();
     }
 
     /* ── Scroll + pointer depth ── */
@@ -69,17 +71,18 @@
         const y = scrollY, vh = innerHeight;
         if (still) return;
         const small = innerWidth <= 860;
+        for (const t of tracks) {
+            const b = t.el.getBoundingClientRect();
+            t.to = Math.max(t.to, Math.min(1, Math.max(0, (vh * 0.86 - b.top) / Math.max(vh * 0.5, b.height * 0.75))));
+        }
+        const near = board && y < stage.offsetHeight + 200;
         for (const l of layers) {
             if (l.y + l.h < y - 400 || l.y > y + vh + 400) continue;
             const from = l.top ? y : y + vh / 2 - (l.y + l.h / 2);
             const ty = from * l.p * (small ? 0.4 : 1) + cy * l.m;
             l.el.style.transform = `translate3d(${(cx * l.m).toFixed(2)}px,${ty.toFixed(2)}px,0)`;
         }
-        for (const t of tracks) {
-            const b = t.el.getBoundingClientRect();
-            t.to = Math.max(t.to, Math.min(1, Math.max(0, (vh * 0.86 - b.top) / Math.max(vh * 0.5, b.height * 0.75))));
-        }
-        if (board && y < stage.offsetHeight + 200) {
+        if (near) {
             const s = Math.min(1, y / 600);
             board.style.setProperty('--b1', (-cy * 7 + s * 9).toFixed(2));
             board.style.setProperty('--b2', (cx * 9 + s * 9).toFixed(2));
@@ -164,6 +167,7 @@
 
     size();
     measure();
+    check();
     addEventListener('resize', () => { size(); refresh(); });
     addEventListener('load', () => {
         refresh();

@@ -65,6 +65,8 @@ class ArticleTest extends TestCase
         $plain = fn (string $text) => preg_replace('/Step \d:|☐|\s+/u', '', strip_tags($text));
         $this->assertSame($plain($saved), $plain($html));
 
+        $this->assertStringContainsString(' alt="Harboify replies page', \App\Support\PostHtml::show('<img src="https://ahsansystems.com/storage/posts/text/E3ELTgywDVG3s6GfnFcpcggo7EtaA9bxvJMBG8wD.png" alt="" />'));
+
         // A well written article stays exactly as it is.
         $good = '<p>Short text.</p><h2>One</h2><p>Is it good? It is.</p><pre><code>$a = 1;</code></pre><ul><li>Point</li></ul>';
         $this->assertSame($good, \App\Support\PostHtml::show($good));

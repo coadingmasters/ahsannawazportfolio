@@ -1,20 +1,119 @@
 <?php
 
-// What the product screens inside the articles show, for people who cannot see them and for search engines.
-// The key is the md5 of the file: the same screen is used in more than one article.
-return [
-    'ab819cf3d78a8a0a730e7d8a161002c9' => 'PargoAds campaign statistics with opened, clicked and bounced emails',
-    '5b98fc57afbf33e89f5773c0120f0e6a' => 'Harboify lead queue with search, filters and the status of each lead',
-    '359031fb32a91a2facfa8cc6f5fe2282' => 'PargoAds list of sending servers: Amazon SES, SendGrid and Mailgun',
-    '6b7ccc4d74246b253fc63898ecbceea8' => 'PargoAds audience overview with contacts and their growth',
-    '46b760c173147bbfe05f1d95125db301' => 'PargoAds list of email campaigns with open, click and bounce rates',
-    '4dc06f85012545944f33c12eebd0e839' => 'Harboify campaigns page with the sending status and its limits',
-    'b764757e85432e1600f1c75373437f48' => 'PargoAds contact lists with open and click rates',
-    '2d7274e3e534831e6b5e9caf166a6775' => 'PargoAds step to choose a regular or a plain text campaign',
-    '0735e749359a14c8fb1379fec73aad6b' => 'PargoAds security page with live events and alerts',
-    'f034089f4ad5f853bb1ddad0c1599389' => 'PargoAds campaign schedule with delivery date and time',
-    'e032d2c3435a059c71531f9fd44380fe' => 'Harboify replies page that sorts answers from leads',
-    '2ac5436f42fbd44ee9b2deaf9b1e335c' => 'Harboify lead profile with its history and contact details',
-    'e055ce228bc25d7590470c1f67c4990f' => 'PargoAds dashboard with open, click, unsubscribe and bounce rate',
-    '6069421ab7d85eea8307f0c981ea4f10' => 'Harboify sales pipeline board with deals in every stage',
+// What the product screens inside the articles show, for people who cannot see them and for the picture search.
+// Each text is followed by the names of the files in storage/posts/text that show this screen. A text that was
+// written in the admin area always wins.
+$screens = [
+    'PargoAds campaign statistics with opened, clicked and bounced emails' => [
+        '0RQh2rU0mq4xopAgr7rV5P6AdEvh7exyoGWt6l0j.jpg',
+        '26t7gD0X4PtDzeQefggTyAGPTyEGebOqxbhVS6pL.jpg',
+        'ErmewyHZ7W2Nk8t4QSVRupDhOSAgm9OpsD4mm9tm.jpg',
+        'EsunswWJQN8Lc73EZWK1meBmMjWjyyO81m9UU33o.jpg',
+        'Gto2a7FrdPhgS5j5TXBwOjKvBSBzLM5t5bUPhxl5.jpg',
+        'HEpOo1vt9yygVt4RqI8EY5RcUAJjFKtDsV08vNbL.jpg',
+        'HQMeHkxePblW2tFktZRa5dyYDNXpLkra4kweEN5W.jpg',
+        'KNEhNT581kYOK1uMHLZ1RVHwocSyXp7tJKlRveIi.jpg',
+        'LpaNbQKV3r6dRJKYWxV36YmfMNantGtyYXFwD1SS.jpg',
+        'TdLKSaqpW8Jukn5aKnhA6clX6ZB8VwuGd7LdNnxx.jpg',
+        'WRNZNOAXKYGMSp3wDEqr7eC428hA9iMDhtlZeP3i.jpg',
+        'bK24DehQKcjW7IkRDil6edrdDcl8f69PRET9jRXg.jpg',
+        'ojDNlcLQB4nDql6vCX8qvB6p8xCeeYh9nw08EVaE.jpg',
+        'rWMkFvDnkNVEpYvWTJFLX7Rcg8yyj6i9jW6dE4EH.jpg',
+        'uSoDUpdW602wXGOqj3kJQk4LyCq7CLE1AyTWaipF.jpg',
+    ],
+    'Harboify lead queue with search, filters and the status of each lead' => [
+        '28qkfCczOCJcuOj8Sj1KFKwWDMV9V4VNNiWEw8T1.png',
+        '8l1uj2c0E0scWNPGbqfGbz5RqKvevfJdDGaAWaO0.png',
+    ],
+    'PargoAds list of sending servers: Amazon SES, SendGrid and Mailgun' => [
+        '2NFegj5purbxuEUZkKDmW84bt06evUD2ASr8lXj4.jpg',
+        'IZiFfkYdrrgdeCvFr44itUF5S2dHJk7yWXwlsNSi.jpg',
+        'wiS5scTADvcnAGWm01TRjzi4qTMdzLyCka4qhY9F.jpg',
+    ],
+    'PargoAds audience overview with contacts and their growth' => [
+        '2ZVcxFk464FONQhcqu6OESpdQ9wzNPjeyCFqbwhe.jpg',
+        '3395hq10XA6NAZlcZFxV78ssYno2ZlqyYmqTOFOD.jpg',
+        'Boaz1vYMRiAij0eDoeORsin8degrpxbYpCIAj3WU.jpg',
+        'E6r8Mqc8aNf40WLgTPCxN9Sh9pn4Zwy1LQzEdS0L.jpg',
+        'H01uhWORhiZ62AzMpdAFT6VSwHCmDiEuTnOzonfa.jpg',
+        'HPsaApa3orgGPcCQ5U9cO6c5okC3VRFfyHFEzDPW.jpg',
+        'NGw8y5J7BVh5oio5LIV2ZDZII7NjRnRmyQPTuGTs.jpg',
+        'SgUVKGCWO3OOyBhp59vegLZrRhOAnQRbLf1RrZtm.jpg',
+        'YN1bjPgQANiHRNyOVUjF8W6IMbQy0eFHqSR04rjc.jpg',
+        'kPEIbD7pcmo4R1UpWQ01ZGQJqZHgk2cSsxPF1A3G.jpg',
+        'lg2Dy8J5oz25QcUjPtlXcBXObDL68UK2vDbdCdHl.jpg',
+        'lyu4RZcT7gtSI32vZcKo4dy4VnZzwfS8ePI9cknh.jpg',
+        'ovj7dPofPsLvdwU9aamm787Lj1SesBHe7EHencBb.jpg',
+        'sMVkOm8SGs5IcNCKVy3cIJGH93aQtgQi4fngVZOA.jpg',
+    ],
+    'PargoAds list of email campaigns with open, click and bounce rates' => [
+        '3jwSDJbBt9FMJFcdFAk7nlwGnsNHC9GbMcq4QYy2.jpg',
+        'WevRuuG38KvZJcj8Ks6qCFdvc2WcmF3WKS5EOxXx.jpg',
+        'XSHPVEfgMWpHwjmOJ2Ogy0WIZTvmXjNLlmQFvc7X.jpg',
+        'tr92lfFizxcG1iJda6nWmfLyqwIuDKV62y2p64Jf.jpg',
+    ],
+    'Harboify campaigns page with the sending status and its limits' => [
+        '7mrFYEkui5rJgqh5WCoLzIh57vd1pJfejiGmfvUw.png',
+        'SPo0RyR0RT5X2BEhBo0qFqhnOK2BTgEPl92iNGOF.png',
+    ],
+    'PargoAds contact lists with open and click rates' => [
+        '9Sf5MMA7QatucvSaFdNCtt7VGBbturPIUhpABtWI.jpg',
+        'Cs1CCsOrK2YASEnbo8bi9KPsPRJ0q1nrSxb7oW3S.jpg',
+        'rvEj5B8ylBguqeIzhWvWnynMczZ7baTLF9USWdxm.jpg',
+    ],
+    'PargoAds step to choose a regular or a plain text campaign' => [
+        '9WM4cHpFdK2cOSlr85ciRDgHeEtFe1Aga59LE3QL.jpg',
+        'ecKegcurzpc5NELSkR4gWQZ8rW2kAJJaYG4CYwAA.jpg',
+        'fZSweHyy2vzuUVOpIdeYImLMFbJRAN3uuCiEAxqL.jpg',
+        'p0H3SQNB9UELEimVKZGr6LecvK4t6CWPvIdweSPC.jpg',
+    ],
+    'PargoAds security page with live events and alerts' => [
+        '9mvrArRb6LWgjCC75G9GXLrsgJtzpqbzklf9oiED.jpg',
+        'jNODPmNTGO4X9jTFDe6T4dBsKO8lWqo3ynpmRKaJ.jpg',
+        'jU21Z5I8m6VVYwdl0gXrKRmQX9dKKnaRBlIduOKl.jpg',
+    ],
+    'PargoAds campaign schedule with delivery date and time' => [
+        'CFZWnsjZemLkEiCz0QFRV4zcFA6zAXQMh6T3z2qV.jpg',
+        'NYTSSlQrXyo7q8ZzWKkEtnTs17Ji9wbSFuTW0vZ5.jpg',
+        'z6UIrBFZcIsdneE56ZvRQIT0LDZFyzHItEOKCa4Y.jpg',
+    ],
+    'Harboify replies page that sorts answers from leads' => [
+        'E3ELTgywDVG3s6GfnFcpcggo7EtaA9bxvJMBG8wD.png',
+        'ZaBp3HSbSnDo4F8ify831FrFyf8B1sQBBsbxDxmC.png',
+    ],
+    'Harboify lead profile with its history and contact details' => [
+        'ENmjR9eD6U85hcOoGetTSYMdv129NYAYZL56nEH5.png',
+        'G0RC63cPDKotuOdN2g9AQ3RdGrfulOKu8JV4k177.png',
+    ],
+    'PargoAds dashboard with open, click, unsubscribe and bounce rate' => [
+        'FnV0La8m5vFa2n4BJPlsdUAWfiIWVje8ZnDaSqBp.jpg',
+        'Mz16nxtdOqsmC3wT9xaDNMxwQNXC2A8VnWzRCWvT.jpg',
+        'VnSl3neAJLi1fB6HZKf4rluyVq6lGC976EJPfmSg.jpg',
+        'Yvx2rFMiBCPX3C8JJ5aAtn2ifH7Ird9k0GBMNT7O.jpg',
+        'ay57TcCfYFHXX4NXe36ULTNxYdYCOlrSVZ3tD1kH.jpg',
+        'bcy20vp4eXbVCsRZwtD8knvFIXEyjWu5zz4A4Pzh.jpg',
+        'tqC6hN2ylS5pTmCS8qRQLIHrV0mhsSQmBTfKNlnb.jpg',
+        'PfxrYL1j3Ufxch3zyIls4cSQzMafxAJmqgSHkdqh.jpg',
+    ],
+    'Harboify sales pipeline board with deals in every stage' => [
+        'eQzpA1v3z4QCu9akxFabZCZHmOTZm7ihS6acdYeE.png',
+        'h5CUlxkuxPWpTNMbsEQDkQbLVuZ7Bt1ftnMeFlIh.png',
+    ],
+    'Harboify statistics page with emailed leads, viewed previews and the reply rate' => [
+        'uaJ0YDtOiUJWXbm0ijSZfj7kYO0TQBny9dcdGiVL.png',
+        'zg5g1gkVLLErHxT1DfDGcprEgSevpSiNXcrqOEqm.png',
+    ],
+    'Design of an admin dashboard with example numbers for visitors, messages, projects and system health' => [
+        'l7UYAHkMN2H7pI9x0ZsL3h7kBgl3LrCEVzb7Ipep.webp',
+    ],
+    'Harboify dashboard with emails sent today, replies, opened previews and waiting leads' => [
+        'wZxjyHyKF5N5G2HQeEa7Tvi6sLhxvlBJ6am6W78J.png',
+    ],
 ];
+
+$texts = [];
+foreach ($screens as $text => $files) {
+    $texts += array_fill_keys($files, $text);
+}
+
+return $texts;

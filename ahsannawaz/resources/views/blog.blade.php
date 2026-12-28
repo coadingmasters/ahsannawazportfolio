@@ -82,7 +82,7 @@
                     <a class="cover-a bl-go" href="{{ route('post', $new) }}">Read Article<span class="sr">: {{ $new->title }}</span><i><x-hi n="arrow"/></i></a>
                 </article></div>
                 @foreach ($fresh->take(2) as $i => $post)
-                    <div class="bl-mini bm{{ $i }}" data-m="{{ 16 + $i * 6 }}"><article class="hx-fly" style="--i:{{ $i + 3 }}"><span class="bl-art"><img @class(['own' => ! $post->image_url]) src="{{ $post->image_url ?: asset("images/{$post->topic['art'][0]}.webp") }}" alt="" width="320" height="320"></span><div><p class="bl-meta"><b>{{ $post->topic['name'] }}</b><s></s>{{ $post->read_minutes }} min read</p><h3>{{ $post->title }}</h3></div><a class="cover-a bl-go" href="{{ route('post', $post) }}"><span class="sr">Read {{ $post->title }}</span><i><x-hi n="arrow"/></i></a></article></div>
+                    <div class="bl-mini bm{{ $i }}" data-m="{{ 16 + $i * 6 }}"><article class="hx-fly" style="--i:{{ $i + 3 }}"><span class="bl-art"><img @class(['own' => ! $post->image_url]) src="{{ $post->image_url ?: asset("images/{$post->topic['art'][0]}.webp") }}" alt="{{ $post->image_url ? $post->title : '' }}" width="320" height="320"></span><div><p class="bl-meta"><b>{{ $post->topic['name'] }}</b><s></s>{{ $post->read_minutes }} min read</p><h3>{{ $post->title }}</h3></div><a class="cover-a bl-go" href="{{ route('post', $post) }}"><span class="sr">Read {{ $post->title }}</span><i><x-hi n="arrow"/></i></a></article></div>
                 @endforeach
             @endif
             <div class="hx-chip upr hk1" style="--i:0" data-m="16" aria-hidden="true"><div><x-hi n="cal"/><span><b>New Articles</b><small>When there is a lesson</small></span></div></div>

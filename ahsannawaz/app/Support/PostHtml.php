@@ -100,8 +100,7 @@ class PostHtml
             $more = '';
             if (! preg_match('~\balt="[^"]+"~i', $m[1])) {
                 $m[1] = preg_replace('~\s*\balt="[^"]*"~i', '', $m[1]);
-                $file = public_path(ltrim(rawurldecode((string) parse_url($src, PHP_URL_PATH)), '/'));
-                $more .= ' alt="'.e(! str_contains($src, '..') && is_file($file) ? config('article-pics')[md5_file($file)] ?? '' : '').'"';
+                $more .= ' alt="'.e(config('article-pics')[basename((string) parse_url($src, PHP_URL_PATH))] ?? '').'"';
             }
             if (! preg_match('~\bwidth=~i', $m[1])) {
                 $more .= rtrim(' '.Pic::size($src));
