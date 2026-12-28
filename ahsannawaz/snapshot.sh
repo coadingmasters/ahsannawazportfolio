@@ -10,11 +10,11 @@ PORT=8321
 rm -rf "$SNAP"; mkdir -p "$SNAP"
 cp -r "$DIR/public/dist" "$DIR/public/fonts" "$DIR/public/images" "$DIR/public/js" "$DIR/public/css" "$SNAP/" 2>/dev/null || true
 
-fetch() { ssh ahsan-host "curl -sSk -H 'Host: ahsannawaz.purrquery.com' https://127.0.0.1$1 2>/dev/null"; }
+fetch() { ssh ahsan-host "curl -sSk -H 'Host: ahsansystems.com' https://127.0.0.1$1 2>/dev/null"; }
 
 save() { # $1 = url path, $2 = output file
   mkdir -p "$(dirname "$SNAP/$2")"
-  fetch "$1" | sed 's|https://ahsannawaz\.purrquery\.com||g' > "$SNAP/$2"
+  fetch "$1" | sed 's|https://ahsansystems\.com||g' > "$SNAP/$2"
   local n; n=$(wc -c < "$SNAP/$2")
   echo "  $1 -> $2 (${n} bytes)"
   [ "$n" -gt 5000 ] || { echo "  ! $1 looks too small — aborting" >&2; exit 1; }

@@ -21,6 +21,8 @@ env:
   # Public host key of the live server (not a secret) and its pinned fingerprint.
   SERVER_HOST_KEY: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHLbVNgNTBTGMowYNfMc5xX+JawNm5OatWWCIZ7Uu2Dt
   SERVER_FINGERPRINT: SHA256:iMHUPGG3enawWtmuW+ESaKb/PyG9Sa31TmFMAHZ7ulM
+  # Never deploy to any other folder. Other live sites are on the same account.
+  DEPLOY_PATH: /home/${{ secrets.SSH_USER }}/domains/ahsansystems.com/public_html
 
 jobs:
   test-and-deploy:
@@ -71,13 +73,7 @@ jobs:
           SSH_HOST: ${{ secrets.SSH_HOST }}
           SSH_PORT: ${{ secrets.SSH_PORT }}
           SSH_USER: ${{ secrets.SSH_USER }}
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
         run: |
-          # Never deploy to any other folder. Other live sites are on the same account.
-          if [ "$DEPLOY_PATH" != "/home/$SSH_USER/domains/ahsannawaz.purrquery.com/public_html" ]; then
-            echo "::error::DEPLOY_PATH is not the folder of this site. Stopping."
-            exit 1
-          fi
           install -m 700 -d ~/.ssh
           printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
@@ -96,28 +92,28 @@ jobs:
           CONFIG
           # The server is sometimes slow to answer, so try a few times before giving up.
           for try in 1 2 3 4; do
-            ssh live "test -f '$DEPLOY_PATH/.env'" && exit 0
+            ssh live "test -d '$DEPLOY_PATH'" && exit 0
             [ "$try" = 4 ] || sleep 25
           done
-          echo "::error::No .env on the server (or no SSH access). Nothing was changed."
+          echo "::error::The folder of this site is missing on the server (or no SSH access). Nothing was changed."
           exit 1
+
+      - name: Bring the settings and uploads to the new address (first time only)
+        if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+        run: ssh live 'bash -s' < ../.github/scripts/first-move.sh
 
       - name: Send files
         if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
-        env:
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
         # Excluded paths are neither overwritten nor deleted on the server.
         # public/storage holds the CV and the pictures uploaded in the admin area.
         run: |
           rsync -rlptz --delete-delay --chmod=D755,F644 \
             --exclude='/.env' --exclude='/.env.*' --exclude='/node_modules' --exclude='/vendor' --exclude='/tests' \
             --exclude='/storage' --exclude='/bootstrap/cache/*' --exclude='/database/*.sqlite' \
-            --exclude='/public/storage' --exclude='/public/hot' --exclude='/public/.well-known' \
-            --exclude='/deploy.sh' --exclude='*.bak-*' --exclude='.user.ini' --exclude='error_log' \
+            --exclude='/public/storage' --exclude='/public/hot' --exclude='/public/.well-known' --exclude='/.well-known' \
+            --exclude='/deploy.sh' --exclude='/default.php' --exclude='*.bak-*' --exclude='.user.ini' --exclude='error_log' \
             ./ "live:$DEPLOY_PATH/"
 
       - name: Install, migrate and cache on the server
         if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
-        env:
-          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
         run: ssh live "bash -s -- '$DEPLOY_PATH'" < ../.github/scripts/after-deploy.sh

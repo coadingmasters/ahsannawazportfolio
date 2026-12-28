@@ -13,7 +13,7 @@
 set -euo pipefail
 
 HOST="ahsan-host"
-REMOTE="/home/u783099422/domains/ahsannawaz.purrquery.com/public_html"
+REMOTE="/home/u783099422/domains/ahsansystems.com/public_html"
 LOCAL="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 
 BUILD=1
@@ -129,4 +129,4 @@ if [ "${SKIP_CRITICAL:-0}" != "1" ]; then
     || echo "WARNING: critical CSS step failed - pages still work, just without inlining"
 fi
 
-say "Deployed -> https://ahsannawaz.purrquery.com"
+say "Deployed -> https://ahsansystems.com"

@@ -3,7 +3,7 @@
 set -euo pipefail
 
 cd "$1"
-[ "$PWD" = "$HOME/domains/ahsannawaz.purrquery.com/public_html" ] || { echo "Wrong folder: $PWD"; exit 1; }
+[ "$PWD" = "$HOME/domains/ahsansystems.com/public_html" ] || { echo "Wrong folder: $PWD"; exit 1; }
 
 PHP=/opt/alt/php84/usr/bin/php
 
@@ -48,12 +48,12 @@ why() {
 
 # One more try after a moment tells a short hiccup of the server from a real error.
 answer() {
-    code=$(curl -sSk -o /dev/null -m 20 -w '%{http_code}' -H 'Host: ahsannawaz.purrquery.com' "https://127.0.0.1$1")
+    code=$(curl -sSk -o /dev/null -m 20 -w '%{http_code}' -H 'Host: ahsansystems.com' "https://127.0.0.1$1")
     if [ "$code" != 200 ]; then
         echo "::warning::$1 answered $code, trying again" >&2
         why >&2
         sleep 3
-        code=$(curl -sSk -o /dev/null -m 20 -w '%{http_code}' -H 'Host: ahsannawaz.purrquery.com' "https://127.0.0.1$1")
+        code=$(curl -sSk -o /dev/null -m 20 -w '%{http_code}' -H 'Host: ahsansystems.com' "https://127.0.0.1$1")
     fi
 }
 
@@ -79,7 +79,7 @@ done
 
 # Every case study, package and service that a page links to must open too.
 for list in /projects /packages /services; do
-    curl -sSk -m 20 -H 'Host: ahsannawaz.purrquery.com' "https://127.0.0.1$list"
+    curl -sSk -m 20 -H 'Host: ahsansystems.com' "https://127.0.0.1$list"
 done \
     | grep -oE 'href="[^"#?]*/(projects|packages|services)/[a-z0-9-]+"' | grep -oE '/(projects|packages|services)/[a-z0-9-]+' | sort -u \
     | while read -r page; do
@@ -88,8 +88,6 @@ done \
         case $code in 200) ;; *) echo "::error::$page answers $code"; exit 1 ;; esac
     done
 
-# Only looks: is the new address ready on this account? Names nothing else, because this log is public.
-new="$HOME/domains/ahsansystems.com"
-echo "New address: folder $([ -d "$new" ] && echo yes || echo no), public_html $([ -L "$new/public_html" ] && echo link || { [ -d "$new/public_html" ] && echo folder || echo no; })"
-[ -d "$new/public_html" ] && ls -A "$new/public_html" | head -n 12
-grep -E '^(APP_URL|ASSET_URL|SESSION_DOMAIN|APP_ENV)=' .env || true
+# The pages must name the new address in their canonical link, and the sitemap too.
+curl -sSk -m 20 -H 'Host: ahsansystems.com' https://127.0.0.1/ | grep -oE '<link rel="canonical" href="[^"]*"' || true
+echo "Sitemap: $(curl -sSk -m 20 -H 'Host: ahsansystems.com' https://127.0.0.1/sitemap.xml | grep -c '<loc>https://ahsansystems.com') addresses"

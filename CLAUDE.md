@@ -2,7 +2,7 @@
 
 Explain things to the owner in short, simple words.
 
-The Laravel app is in the folder `ahsannawaz/`. Live site: https://ahsannawaz.purrquery.com
+The Laravel app is in the folder `ahsannawaz/`. Live site: https://ahsansystems.com
 
 ## Start it on this PC
 

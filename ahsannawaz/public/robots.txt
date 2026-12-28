@@ -5,4 +5,4 @@ Allow: /
 Disallow: /admin
 Disallow: /admin/
 
-Sitemap: https://ahsannawaz.purrquery.com/sitemap.xml
+Sitemap: https://ahsansystems.com/sitemap.xml
