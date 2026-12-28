@@ -35,11 +35,11 @@ return [
         'saas-and-crm-platform' => [
             'name' => 'SaaS and CRM Platform', 'icon' => 'cloud', 'project' => 'saas',
             'for' => 'For multi-tenant products and complete business systems.',
-            'points' => ['Everything in Business System', 'Multi-Tenant Architecture', 'Subscription and Billing Plans', 'Stripe Billing Integration', 'Super Admin Panel', 'Tenant Onboarding', 'Deployment and Handover', '6 Weeks Dedicated Support'],
+            'points' => ['Everything in Business System', 'Multi-Tenant Architecture', 'Subscription and Billing Plans', 'Stripe Billing Integration', 'Super Admin Panel', 'Tenant Onboarding', 'Deployment and Handover', '3 Months Dedicated Support'],
             'time' => '6–10 Weeks',
             // On the card of the Packages page: a drawn screen and only the main points.
             'shot' => 'p-dash', 'short' => 'A full product for many customers.',
-            'best' => ['Multi-tenant workspaces', 'Plans and Stripe Billing', 'Super admin panel', '6 weeks support'],
+            'best' => ['Multi-tenant workspaces', 'Plans and Stripe Billing', 'Super admin panel', '3 months support'],
         ],
     ],
 
@@ -84,7 +84,7 @@ return [
         'Payments' => ['Add-on', true, true],
         'Multi-Tenant' => [false, false, true],
         'Reports and Automation' => [false, true, true],
-        'Support' => ['1 Month', '3 Months', '6 Weeks'],
+        'Support' => ['1 Month', '3 Months', '3 Months'],
     ],
 
     'steps' => [

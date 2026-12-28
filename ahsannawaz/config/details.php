@@ -109,7 +109,7 @@ return [
                 ['user', 'Tenant Onboarding', 'Sign up, create a workspace, invite the team.'],
                 ['case', 'CRM Modules', 'Leads, pipeline, clients and reports in every workspace.'],
                 ['cloud', 'Deployment and Handover', 'Server, queues, backups and SSL set up and explained.'],
-                ['shield', '6 Weeks Dedicated Support', 'Close help while your first customers come in.'],
+                ['shield', '3 Months Dedicated Support', 'Close help while your first customers come in.'],
             ],
             'fit' => ['Building a SaaS product is more than adding a login to an app. Data of different customers must never mix, billing has to handle upgrades and failed cards, and you need a panel to run the business behind the product. This package covers these foundations first, then the features that make your product special. You start with a platform that real companies can sign up for, and you own the code.', [
                 ['You sell to many teams', 'Each customer needs an own space, users and settings.'],
@@ -118,7 +118,7 @@ return [
             ]],
             'get' => ['A multi-tenant Laravel platform on your own server', 'Subscription plans connected to Stripe Billing', 'A super admin panel to run the product', 'Sign-up, onboarding and team invitations', 'Technical notes and a walkthrough on video or call', 'Source code, database and deployment handover'],
             'screens' => ['p-dash', 'h-dash', 'p-audience', 'h-pipeline', 'p-campaigns'],
-            'scope' => 'Tenants, plans and first release agreed.', 'build' => 'Core first, then feature by feature.', 'support' => '6 weeks of dedicated support included.',
+            'scope' => 'Tenants, plans and first release agreed.', 'build' => 'Core first, then feature by feature.', 'support' => '3 months of dedicated support included.',
             'faq' => [
                 ['How long does it take to build a SaaS platform?', 'Six to ten weeks for the scope of this package. The tenant core, login and billing come first, then the features. Larger products are split into releases, so you can launch before everything is built.'],
                 ['One database or one database per customer?', 'Both work. One shared database with strict tenant scoping is simpler and cheaper to run. A database per tenant gives stronger separation and easier single-customer backups. I recommend one after we talk about your customers and their rules.'],
