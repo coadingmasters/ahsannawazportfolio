@@ -64,10 +64,11 @@
             </h1>
             <p class="bk-lead in" style="--i:4">@if ($move)Now it is on <b>{{ $meeting->at()->format('l, F j, g:i A') }}</b> ({{ App\Models\Meeting::place($meeting->zone) }}). Your old time stays yours until you choose a new one.@else{{ $minutes }} minutes about your website, CRM or SaaS. You talk with me, the developer who builds it.@endif</p>
             <div class="bk-scene" aria-hidden="true">
-                <svg class="bk-orbit" viewBox="0 0 420 240" fill="none"><ellipse cx="210" cy="120" rx="200" ry="74" transform="rotate(-10 210 120)" stroke="#dca465" stroke-width="1.500"/><ellipse class="run" pathLength="100" cx="210" cy="120" rx="200" ry="74" transform="rotate(-10 210 120)" stroke="#fff3cf" stroke-width="3"/></svg>
+                <svg class="bk-orbit" viewBox="0 0 420 240" fill="none"><g transform="rotate(-10 210 120)"><path d="M10 120a200 74 0 0 1 400 0" stroke="#dca465" stroke-width="1.500"/><ellipse class="run" pathLength="100" cx="210" cy="120" rx="200" ry="74" stroke="#fff3cf" stroke-width="3"/></g></svg>
+                <svg class="bk-orbit front" viewBox="0 0 420 240" fill="none"><path transform="rotate(-10 210 120)" d="M10 120a200 74 0 0 0 400 0" stroke="#e8b878" stroke-width="2"/></svg>
                 <div class="bk-tilt" data-p=".04" data-m="14">@include('layouts.partials.clock', ['class' => 'big'])</div>
                 <img class="bk-o o1" src="{{ $pic('cal') }}" alt="" width="200" height="200" decoding="async"><img class="bk-o o2" src="{{ $solid('chat') }}" alt="" width="200" height="200" decoding="async"><img class="bk-o o3" src="{{ $art('ball-gold') }}" alt="" width="120" height="120" decoding="async"><img class="bk-o o4" src="{{ $pic('ball') }}" alt="" width="120" height="120" decoding="async">
-                <p class="bk-now"><small data-now-t>Your time now</small><b data-now>&nbsp;</b></p>
+                <p class="bk-now"><small data-now-t>Your time now</small><b class="fl" data-now></b></p>
             </div>
             <ul class="bk-trust in" style="--i:6">
                 @foreach ([['clock', "{$minutes} Minutes", 'Always free'], ['screen', 'Google Meet', 'Video or voice'], ['cal', 'Easy to Change', 'Move or cancel']] as [$icon, $t, $s])<li><span><x-hi :n="$icon"/></span><p><b>{{ $t }}</b><small>{{ $s }}</small></p></li>@endforeach
@@ -137,6 +138,23 @@
 </section>
 
 @unless ($move)
+{{-- ═════════ THE GLOBE: real day and night, both clocks, the next free call ═════════ --}}
+<section class="po gl" id="your-time" data-live>
+    <div class="pk-wrap gl-in">
+        <div class="gl-ball" data-r="up" aria-hidden="true"><i class="gl-ring"></i><i class="globe"></i><canvas class="skin"></canvas><canvas></canvas><i class="shine"></i><span class="gl-pin you"><b>You</b></span><span class="gl-pin me"><img src="{{ asset('images/home/ahsan-face.webp') }}" alt="" width="80" height="80" loading="lazy" decoding="async"><b>Ahsan</b></span></div>
+        <div class="gl-say">
+            <header class="po-head" data-r="up"><p class="pk-eye">Your Time, My Time</p><h2>Wherever You Are, <br><em>We Meet{!! $swoosh !!}</em></h2></header>
+            <p class="gl-lead" data-r="up">The globe shows day and night on earth right now. You see every free time on your own clock, so nobody has to calculate.</p>
+            <div class="gl-two" data-r="up">
+                @foreach (['you' => 'Your time', 'me' => 'Ahsan, Pakistan'] as $k => $t)<div class="gl-at {{ $k }}"><i class="sky" aria-hidden="true"></i><p>{{ $t }}</p><span class="fl" role="img"></span><small>&nbsp;</small></div>@endforeach
+            </div>
+            <p class="gl-gap" data-r="up">&nbsp;</p>
+            <div class="gl-chips" data-r="up" role="group" aria-label="Look at another city">@foreach (['America/New_York' => 'New York', 'Europe/London' => 'London', 'Asia/Dubai' => 'Dubai', 'America/Toronto' => 'Toronto', 'Australia/Sydney' => 'Sydney'] as $z => $city)<button type="button" data-z="{{ $z }}">{{ $city }}</button>@endforeach</div>
+            <div class="gl-next" data-r="up" hidden><img src="{{ $pic('cal') }}" alt="" width="200" height="200" loading="lazy" decoding="async"><p>Next free call<b></b><small></small></p><button type="button" class="pk-btn burg">Take It <x-hi n="arrow"/></button></div>
+        </div>
+    </div>
+</section>
+
 {{-- ═════════ WHAT YOU GET ═════════ --}}
 <section class="po bk-get" id="what-you-get" data-live>
     <div class="pk-wrap">
@@ -149,15 +167,50 @@
     </div>
 </section>
 
-{{-- ═════════ HOW THE CALL GOES ═════════ --}}
-<section class="po po-how bk-how" id="how-it-goes" data-live>
-    <div class="pk-wrap" data-track>
+{{-- ═════════ HOW THE CALL GOES: the laptop plays it, js/book-world.js turns the steps ═════════ --}}
+@php $line = fn (string $d) => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'.$d.'</svg>'; @endphp
+<section class="po lc" id="how-it-goes" data-live>
+    <div class="pk-wrap">
         <header class="po-head" data-r="up"><p class="pk-eye">The Call</p><h2>Simple From <em>Hello to Plan{!! $swoosh !!}</em></h2></header>
-        <ol><span class="rail" data-bar aria-hidden="true"><i></i></span>
-            @foreach ([['Pick a Time', 'cal', 'Choose a day and time that suits you.'], ['You Talk', 'chat', 'Tell me about your business and what costs you time.'], ['I Ask', 'search', 'A few simple questions, no technical words needed.'], ['You Know More', 'plan', 'We end with the next steps. You decide in peace.']] as [$name, $icon, $text])
-                <li data-at="{{ $loop->index * .23 }}"><span class="dsc"><x-hi :n="$icon"/><i>{{ $loop->iteration }}</i></span><h3>{{ $name }}</h3><p>{{ $text }}</p></li>
-            @endforeach
-        </ol>
+        <div class="lc-in">
+            <ol class="lc-steps" data-r="up">
+                @foreach ([['Pick a Time', 'cal', 'Choose a day and time that suits you.'], ['You Talk', 'chat', 'Tell me about your business and what costs you time.'], ['I Ask', 'search', 'A few simple questions, no technical words needed.'], ['You Know More', 'plan', 'We end with the next steps. You decide in peace.']] as [$name, $icon, $text])
+                    <li><button type="button" aria-pressed="false"><i><x-hi :n="$icon"/></i><span><b>{{ $loop->iteration }}. {{ $name }}</b><small>{{ $text }}</small></span></button></li>
+                @endforeach
+            </ol>
+            <div class="lc-room" aria-hidden="true">
+                <div class="lc-mac" data-at="-1">
+                    <div class="lc-lid">
+                        <span class="lc-back"><b>AN</b></span>
+                        <div class="lc-scr">
+                            <div class="lc-s lc-pick">
+                                <div class="lc-mini"><b>{{ now()->format('F') }}</b><span>@for ($i = 1; $i <= 28; $i++)<i @class(['hit' => $i === 17])>{{ $i }}</i>@endfor</span></div>
+                                <div class="lc-chips"><b>Choose a time</b>@foreach (['5:00 PM', '6:00 PM', '7:30 PM', '9:00 PM'] as $t)<i @class(['hit' => $loop->index === 2])>{{ $t }}</i>@endforeach</div>
+                                <div class="lc-done"><em>{!! $line('<path d="m5 12.500 4.500 4.500L19 7.500"/>') !!}</em>Your call is booked</div>
+                                <svg class="lc-hand" viewBox="0 0 24 24"><path d="M5 2.500 19.500 13l-6.300 1.100 3.500 6.600-2.900 1.500-3.500-6.700L5 20z" fill="#fff" stroke="#3a0211" stroke-width="1.300" stroke-linejoin="round"/></svg>
+                            </div>
+                            <div class="lc-s lc-call">
+                                <div class="lc-bar"><span><i></i>Free Call</span><b class="lc-time">00:00</b></div>
+                                <div class="lc-tiles">
+                                    <div class="lc-tile me"><img src="{{ asset('images/about/me-480.webp') }}" alt="" width="480" height="869" loading="lazy" decoding="async"><span>Ahsan Nawaz</span><u><i></i><i></i><i></i><i></i></u></div>
+                                    <div class="lc-tile you"><em><x-hi n="user"/></em><span>You</span><u><i></i><i></i><i></i><i></i></u></div>
+                                </div>
+                                <div class="lc-cap"><b>You</b><p data-you="Our orders are in three Excel files, and nobody knows which one is right." data-me="Which of these steps costs your team the most time every day?"></p></div>
+                                <div class="lc-keys"><i>{!! $line('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.500 11.500a6.500 6.500 0 0 0 13 0M12 18v3"/>') !!}</i><i>{!! $line('<rect x="3" y="6.500" width="12" height="11" rx="2.500"/><path d="m15 11 6-3.500v9L15 13"/>') !!}</i><i class="end">{!! $line('<path d="M3 14.500c0-6 18-6 18 0v1.500l-4.500.5-.8-3a12 12 0 0 0-7.400 0l-.8 3L3 16z"/>') !!}</i></div>
+                            </div>
+                            <div class="lc-s lc-plan">
+                                <div class="lc-paper"><h4>Your Plan</h4>@foreach (['One place for all orders', 'A login for your team', 'A report every morning', 'Next: a clear quote from me'] as $t)<p style="--n:{{ $loop->index }}"><em>{!! $line('<path pathLength="100" d="m5 12.500 4.500 4.500L19 7.500"/>') !!}</em><span>{{ $t }}</span></p>@endforeach</div>
+                                <div class="lc-tile me"><img src="{{ asset('images/about/me-480.webp') }}" alt="" width="480" height="869" loading="lazy" decoding="async"><span>Ahsan Nawaz</span></div>
+                            </div>
+                            <i class="lc-glass"></i>
+                        </div>
+                    </div>
+                    <div class="lc-base"><span class="keysb"></span><span class="pad"></span><i class="edge"></i></div>
+                    <i class="lc-shade"></i>
+                </div>
+                <p class="lc-note">An example of how a call can go</p>
+            </div>
+        </div>
     </div>
 </section>
 
@@ -178,6 +231,9 @@
 @js('js/vendor/lenis.min.js')
 @js('js/premium.js')
 @js('js/book.js')
+@unless ($move)
+@js('js/book-world.js')
+@endunless
 @js('js/select.js')
 </body>
 </html>

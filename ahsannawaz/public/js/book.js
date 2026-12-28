@@ -19,9 +19,70 @@
         if (step) { c.el.classList.remove('tick'); void c.el.offsetWidth; c.el.classList.add('tick'); }
     });
 
+    /* ── The airport board: every letter is a small flap that falls to the next one ── */
+    const DIGITS = '0123456789';
+    const fall = async (cell, to) => {
+        const [top, low] = cell.children;
+        const drop = (cls, c, a, b) => { const u = document.createElement('u'); u.className = cls; u.dataset.c = c; cell.append(u); return u.animate([{ transform: `perspective(12rem) rotateX(${a}deg)` }, { transform: `perspective(12rem) rotateX(${b}deg)` }], { duration: 95, fill: 'both', easing: a ? 'ease-out' : 'ease-in' }).finished.then(() => u); };
+        cell.want = to;
+        if (cell.busy) return;
+        cell.busy = true;
+        while (top.dataset.c !== cell.want) {
+            const now = top.dataset.c, i = DIGITS.indexOf(now), step = i >= 0 && DIGITS.includes(cell.want) ? DIGITS[(i + 1) % 10] : cell.want;
+            top.dataset.c = step;
+            const a = await drop('t', now, 0, -90); a.remove();
+            const b = await drop('b', step, 90, 0); low.dataset.c = step; b.remove();
+        }
+        cell.busy = false;
+    };
+    const flap = window.flap = (el, text) => {
+        const t = text.replace(/\s/g, ' ');
+        el.setAttribute('aria-label', t);
+        while (el.children.length > t.length) el.lastChild.remove();
+        while (el.children.length < t.length) { const c = document.createElement('i'); c.innerHTML = '<u class="t" data-c=" "></u><u class="b" data-c=" "></u>'; el.append(c); }
+        [...t].forEach((ch, i) => { const c = el.children[i]; c.className = ch === ' ' ? 'gap' : /[A-Z]/.test(ch) ? 'wide-l' : ''; if (still || document.hidden) { [...c.children].forEach((u) => { u.dataset.c = ch; }); } else setTimeout(() => fall(c, ch), i * 45); });
+    };
+
+    /* ── Gold sparks where something was chosen ── */
+    const sparks = (el) => {
+        if (still) return;
+        const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+        for (let i = 0; i < 22; i++) {
+            const s = document.createElement('i'), a = i / 22 * 6.283 + Math.random() * 0.3, d = 50 + Math.random() * 90;
+            s.className = 'bk-spark'; s.style.cssText = `left:${x + Math.cos(a) * r.width * 0.4}px;top:${y + Math.sin(a) * r.height * 0.4}px;--z:${4 + Math.random() * 7}px;--c:${['#ffdf9f', '#e0a052', '#a5123a', '#fff3d6'][i % 4]}`;
+            document.body.append(s);
+            s.animate([{ transform: 'scale(1)', opacity: 1 }, { transform: `translate(${Math.cos(a) * d}px,${Math.sin(a) * d - 20}px) rotate(${Math.random() * 300}deg)`, opacity: 1, offset: 0.55 }, { transform: `translate(${Math.cos(a) * d * 1.15}px,${Math.sin(a) * d + 50}px) scale(0) rotate(400deg)`, opacity: 0 }], { duration: 750 + Math.random() * 450, easing: 'cubic-bezier(.2,.7,.4,1)' }).finished.then(() => s.remove());
+        }
+    };
+
+    /* ── The things around the big clock travel on the gold ring, in front of it and behind it ── */
+    const scene = $('.bk-scene'), moons = scene ? $$('.bk-o', scene) : [];
+    if (scene && !still && innerWidth > 860) {
+        scene.classList.add('round');
+        const sec = scene.closest('section'), ph = [2.75, 5.35, 0.55, 4.15];
+        let w = 0, a = 0, last = performance.now();
+        const size = () => { w = scene.offsetWidth / 38.5; };
+        size(); addEventListener('resize', size);
+        const orbit = (t) => {
+            requestAnimationFrame(orbit);
+            const dt = Math.min(60, t - last); last = t;
+            if (sec.classList.contains('nap') || document.hidden) return;
+            a += dt / 5200;
+            moons.forEach((m, i) => {
+                const k = a + ph[i], x = Math.cos(k) * 18.4, y = Math.sin(k) * 7.05, d = Math.sin(k), s = 0.86 + 0.22 * d;
+                const X = 19 + x * 0.985 + y * 0.174, Y = 11.4 - x * 0.174 + y * 0.985;
+                m.style.transform = `translate(${(X * w - m.offsetWidth / 2).toFixed(1)}px,${(Y * w - m.offsetHeight / 2).toFixed(1)}px) scale(${s.toFixed(3)}) rotate(${(Math.sin(k * 2) * 7).toFixed(1)}deg)`;
+                if (m.front !== d > 0) { m.front = d > 0; m.style.zIndex = m.front ? 4 : 0; }
+            });
+        };
+        new IntersectionObserver(([e]) => sec.classList.toggle('nap', e.intersectionRatio < 0.15), { threshold: [0, 0.15, 0.2] }).observe(sec);
+        requestAnimationFrame(orbit);
+    }
+
     // The WhatsApp button and the rocket would lie on the desk or the ticket.
     const main = $('#book, [data-ticket]');
-    if (main) new IntersectionObserver(([e]) => document.body.classList.toggle('at-desk', e.isIntersecting), { rootMargin: '-25% 0px -20%' }).observe(main);
+    const near = new Set(), aside = (el, rootMargin) => el && new IntersectionObserver(([e]) => { near[e.isIntersecting ? 'add' : 'delete'](el); document.body.classList.toggle('at-desk', near.size > 0); }, { rootMargin }).observe(el);
+    aside(main, '-25% 0px -20%'); aside($('.gl-next'), '0px');
 
     /* ════════ The ticket ════════ */
     const ticket = $('[data-ticket]');
@@ -82,7 +143,7 @@
     const tell = () => {
         if (!now) return;
         $('[data-now-t]').textContent = start ? 'Your call starts at' : 'Your time now';
-        now.textContent = fmt.time.format(start ? start * 1000 : Date.now());
+        flap(now, fmt.time.format(start ? start * 1000 : Date.now()));
     };
     tell(); setTimeout(() => { if (!start) hands(Date.now() / 1000); }, 500);
     setInterval(() => { if (!start) { tell(); hands(Date.now() / 1000); } }, 20000);
@@ -180,12 +241,22 @@
         if (!b) return;
         start = +b.dataset.t;
         $$('[data-t]', list).forEach((x) => x.setAttribute('aria-pressed', x === b));
-        hands(start); tell(); say('');
+        hands(start); tell(); say(''); sparks(b);
         if (move) { const s = $('[data-send]', form); s.disabled = false; if (innerWidth <= 860) glide(s); return; }
+        picks(); send(b);
+        setTimeout(() => go(2), still ? 0 : 620);
+    });
+    const picks = () => {
         $('[data-pick-day]', form).textContent = fmt.long.format(start * 1000);
         $('[data-pick-time]', form).textContent = `${fmt.time.format(start * 1000)} to ${fmt.time.format((start + mins * 60) * 1000)}, ${place(zone)} time`;
-        setTimeout(() => go(2), still ? 0 : 520);
-    });
+    };
+    // The chosen time flies up to the last step.
+    const send = (b) => {
+        if (still) return;
+        const f = b.getBoundingClientRect(), t = $('i', steps[2]).getBoundingClientRect(), c = b.cloneNode(true), dx = t.left + t.width / 2 - f.left - f.width / 2, dy = t.top + t.height / 2 - f.top - f.height / 2;
+        const wrap = document.createElement('div'); wrap.className = 'bk-list bk-fly'; wrap.style.cssText = `left:${f.left}px;top:${f.top}px;width:${f.width}px`; wrap.append(c); wrap.setAttribute('aria-hidden', 'true'); wrap.inert = true; document.body.append(wrap);
+        wrap.animate([{ transform: 'none' }, { transform: `translate(${dx * 0.4}px,${dy * 0.5 - 60}px) scale(1.15) rotate(-6deg)`, offset: 0.45 }, { transform: `translate(${dx}px,${dy}px) scale(.12) rotate(8deg)`, opacity: 0.6 }], { duration: 640, easing: 'cubic-bezier(.5,0,.3,1)' }).finished.then(() => { wrap.remove(); steps[2].classList.add('got'); setTimeout(() => steps[2].classList.remove('got'), 700); });
+    };
 
     /* ── The cube: one side for each step ── */
     const glide = (el) => { const y = el.getBoundingClientRect().top + scrollY - 110; window.pageLenis ? window.pageLenis.scrollTo(y, { duration: 0.9 }) : scrollTo({ top: y, behavior: still ? 'instant' : 'smooth' }); };
@@ -213,12 +284,12 @@
     $$('[data-go]', form).forEach((b) => b.addEventListener('click', () => go(+b.dataset.go)));
     // A click on the chosen card goes on too, arrow keys only choose.
     $$('.bk-topics .card', form).forEach((c) => {
-        c.addEventListener('click', () => setTimeout(() => go(1), still ? 0 : 480));
+        c.addEventListener('click', () => { sparks($('img', c)); setTimeout(() => go(start ? 2 : 1), still ? 0 : 480); });
         if (!mouse || still) return;
         c.addEventListener('pointermove', (e) => { const r = c.getBoundingClientRect(); c.style.setProperty('--ry', `${((e.clientX - r.left) / r.width - 0.5) * 18}deg`); c.style.setProperty('--rx', `${(0.5 - (e.clientY - r.top) / r.height) * 18}deg`); });
         c.addEventListener('pointerleave', () => { c.style.removeProperty('--rx'); c.style.removeProperty('--ry'); });
     });
-    $('.bk-topics', form)?.addEventListener('keydown', (e) => { if (e.key === 'Enter' && picked()) { e.preventDefault(); go(1); } });
+    $('.bk-topics', form)?.addEventListener('keydown', (e) => { if (e.key === 'Enter' && picked()) { e.preventDefault(); go(start ? 2 : 1); } });
 
     /* ── Send ── */
     const say = (text) => { warn.textContent = text; warn.classList.toggle('on', !!text); };
@@ -235,9 +306,9 @@
             const r = await fetch(form.dataset.times, { headers: { Accept: 'application/json' } });
             if (!r.ok) return;
             times = await r.json(); sort();
-            if (start && !times.includes(start)) start = null;
+            if (start && !times.includes(start)) { start = null; const h = $('.bk-h', form); if (h) h.textContent = 'What is the call about?'; }
             if (!byDay[day]) pickFirst();
-            page(); hours(); tell();
+            page(); hours(); tell(); document.dispatchEvent(new Event('desk'));
         } catch { /* offline: the server checks the time again anyway */ }
     };
     // The tab was in the background for a while: somebody else may have booked.
@@ -276,6 +347,22 @@
     /* ── Start ── */
     $('.bk-week', form).innerHTML = (sunday ? ['Sun'] : []).concat(['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], sunday ? [] : ['Sun']).map((d) => `<span>${d}</span>`).join('');
     sort(); pickFirst(); page(); hours();
+
+    /* ── For the globe below: the next free call, and taking it with one click ── */
+    window.deskBook = {
+        next: () => times.find((t) => t > Date.now() / 1000 + 300),
+        name: (t) => { const k = keyOf(t), d = Date.now() / 1000; return `${k === keyOf(d) ? 'Today' : k === keyOf(d + 86400) ? 'Tomorrow' : fmt.long.format(t * 1000)}, ${fmt.time.format(t * 1000)}`; },
+        take: (t) => {
+            if (!t || busy) return;
+            start = t; day = keyOf(t); month = day.slice(0, 7);
+            page(); hours(); picks(); hands(t); tell(); say('');
+            glide(desk);
+            if (picked()) return go(2);
+            $('.bk-h', form).textContent = `${window.deskBook.name(t)}. What is it about?`;
+            go(0);
+        },
+    };
+    document.dispatchEvent(new Event('desk'));
     // Back from the browser history: the desk has flown away, so bring it back.
     addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
 })();

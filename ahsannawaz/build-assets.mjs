@@ -32,7 +32,7 @@ const BUNDLES = {
   contact: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'select', 'premium-hero', 'faqs', 'scrollbar'],
   services: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-hero', 'faqs', 'scrollbar'],
   packages: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-hero', 'premium-packs', 'premium-real', 'premium-offer', 'faqs', 'scrollbar'],
-  book: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-hero', 'premium-packs', 'premium-offer', 'select', 'premium-book', 'faqs', 'scrollbar'],
+  book: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-hero', 'premium-packs', 'premium-offer', 'select', 'premium-book', 'premium-call', 'faqs', 'scrollbar'],
   detail: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-hero', 'premium-packs', 'premium-real', 'premium-offer', 'premium-detail', 'faqs', 'scrollbar'],
   blog: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-screen', 'premium-projects', 'premium-project', 'premium-blog', 'premium-hero', 'faqs', 'scrollbar'],
   process: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-screen', 'premium-projects', 'premium-project', 'premium-blog', 'premium-article', 'premium-process', 'premium-hero', 'faqs', 'scrollbar'],

@@ -117,3 +117,7 @@ jobs:
       - name: Install, migrate and cache on the server
         if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
         run: ssh live "bash -s -- '$DEPLOY_PATH'" < ../.github/scripts/after-deploy.sh
+
+      - name: The old address sends visitors to the new one
+        if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+        run: ssh live 'bash -s' < ../.github/scripts/old-address.sh
