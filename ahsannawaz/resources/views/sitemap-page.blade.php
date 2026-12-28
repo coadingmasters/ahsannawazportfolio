@@ -37,6 +37,7 @@
                         <li><a href="{{ url('/') }}">Home</a><span>Laravel developer portfolio and services</span></li>
                         <li><a href="{{ route('about') }}">About</a><span>Background, how I work, and what I focus on</span></li>
                         <li><a href="{{ route('services') }}">Services</a><span>Everything I build, with example screens</span></li>
+                        <li><a href="{{ route('packages') }}">Packages</a><span>Website, business system or SaaS platform, with add-ons</span></li>
                         <li><a href="{{ route('skills') }}">Skills</a><span>The tools I build with, and what they are good for</span></li>
                         <li><a href="{{ route('process') }}">Process</a><span>The six steps of a project, from first call to launch</span></li>
                         <li><a href="{{ route('projects') }}">Projects</a><span>Selected client work with the stack behind each</span></li>

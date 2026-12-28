@@ -2,7 +2,7 @@
 
 @section('title', 'Settings')
 @section('heading', 'Settings')
-@section('crumb', 'WhatsApp button, profile links, newsletter mailbox and your CV. Changes are live as soon as you save.')
+@section('crumb', 'WhatsApp button, profile links, newsletter mailbox, package prices and your CV. Changes are live as soon as you save.')
 @section('actions')
     <a href="{{ url('/') }}" class="btn btn-ghost" target="_blank" rel="noopener"><x-ai n="eyes"/> Preview Website</a>
 @endsection
@@ -55,6 +55,21 @@
                 <button class="btn btn-primary"><x-ai n="tick"/> Check and Save</button>
             </form>
             @if ($box)<form method="POST" action="{{ route('admin.settings.mail.forget') }}" data-confirm="Remove the mailbox? The newsletter cannot send emails then." style="margin-top:10px">@csrf @method('DELETE')<button class="btn btn-danger btn-sm">Remove the mailbox</button></form>@endif
+        </section>
+
+        <section class="ash-card" id="prices" aria-labelledby="pr-t">
+            <h2 id="pr-t">Package Prices</h2>
+            <p>The "From" prices on the <a class="se-a" href="{{ route('packages') }}" target="_blank" rel="noopener">Packages page</a>, in US dollars. An empty one says that the price comes with the quote.</p>
+            @php $prices = App\Support\Packages::prices(); @endphp
+            <form class="wk-form se-mail" style="padding:0;margin-top:14px" method="POST" action="{{ route('admin.settings.prices') }}">
+                @csrf
+                <div class="wk-fields">
+                    @foreach (App\Support\Packages::offers() as $key => $offer)
+                        <div class="wf"><label for="price-{{ $key }}">{{ $offer['name'] }}</label><input class="input" id="price-{{ $key }}" name="price[{{ $key }}]" type="number" min="1" max="1000000" step="1" value="{{ old("price.{$key}", $prices[$key] ?? '') }}" placeholder="No price">@if ($errors->getBag('prices')->has("price.{$key}"))<small class="field-error">{{ $errors->getBag('prices')->first("price.{$key}") }}</small>@endif</div>
+                    @endforeach
+                </div>
+                <button class="btn btn-primary"><x-ai n="tick"/> Save Prices</button>
+            </form>
         </section>
 
         <section class="ash-card" aria-labelledby="cv-t">

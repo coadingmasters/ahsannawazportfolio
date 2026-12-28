@@ -1,0 +1,83 @@
+<?php
+
+/*
+|--------------------------------------------------------------------------
+| Packages
+|--------------------------------------------------------------------------
+| Everything the Packages page offers. Prices are not written here: the owner
+| fills them in under Admin, Settings, Package Prices. Without a price the
+| page says that the price comes with the quote.
+|
+| project: the choice the contact form starts with.
+*/
+
+return [
+
+    'packages' => [
+        'launch-website' => [
+            'name' => 'Launch Website', 'icon' => 'pages', 'project' => 'crm',
+            'for' => 'For businesses that need a professional online presence.',
+            'points' => ['Laravel Website (Up to 5 Pages)', 'Responsive and SEO-Friendly Design', 'Contact Form and WhatsApp Integration', 'Basic Admin Panel', 'Blog and CMS Setup', 'Speed and Security Setup', '1 Month Support'],
+            'time' => '2–3 Weeks',
+        ],
+        'business-system' => [
+            'name' => 'Business System', 'icon' => 'bars', 'project' => 'crm', 'popular' => true,
+            'for' => 'For growing businesses that need more than a website.',
+            'points' => ['Everything in Launch Website', 'Custom Web App or CRM', 'User Roles and Login System', 'Admin Dashboard and Reports', 'Payments (Stripe and PayPal)', 'Email System Setup', 'API Ready Architecture', '3 Months Priority Support'],
+            'time' => '3–6 Weeks',
+        ],
+        'saas-and-crm-platform' => [
+            'name' => 'SaaS and CRM Platform', 'icon' => 'cloud', 'project' => 'saas',
+            'for' => 'For multi-tenant products and complete business systems.',
+            'points' => ['Everything in Business System', 'Multi-Tenant Architecture', 'Subscription and Billing Plans', 'Stripe Billing Integration', 'Super Admin Panel', 'Tenant Onboarding', 'Deployment and Handover', '6 Weeks Dedicated Support'],
+            'time' => '6–10 Weeks',
+        ],
+    ],
+
+    'addons' => [
+        'postal-smtp-setup' => ['name' => 'Postal SMTP Setup', 'icon' => 'mail', 'project' => 'fix', 'text' => 'Reliable email delivery for your Laravel app.'],
+        'stripe-billing' => ['name' => 'Stripe Billing', 'icon' => 'bill', 'project' => 'saas', 'text' => 'Subscriptions, invoices and customer portal.'],
+        'fix-my-laravel' => ['name' => 'Fix My Laravel', 'icon' => 'tool', 'project' => 'fix', 'text' => 'Bug fixing, performance and code cleanup.'],
+        'admin-dashboard' => ['name' => 'Admin Dashboard', 'icon' => 'screen', 'project' => 'crm', 'text' => 'Modern, clean admin panel for your system.'],
+    ],
+
+    // The switch above the packages: name, icon, the package or add-on it points to, and why.
+    'needs' => [
+        ['Website', 'globe', 'launch-website', 'Need a professional website? Start with Launch Website.'],
+        ['SaaS', 'cloud', 'saas-and-crm-platform', 'Building a product for many teams? Take the SaaS and CRM Platform.'],
+        ['CRM', 'people', 'business-system', 'Need a CRM for your own team? Business System is the right start.'],
+        ['Fix and Grow', 'tool', 'fix-my-laravel', 'Already have a system? Fix My Laravel helps without a full rebuild.'],
+    ],
+
+    // name, icon, text, and where it leads: a service on the Services page or a package on this page
+    'services' => [
+        ['Laravel Website', 'globe', 'Fast, secure, SEO-friendly business website.', '#launch-website'],
+        ['Web App', 'grid', 'Custom portals, booking and business tools.', '#business-system'],
+        ['SaaS MVP', 'cloud', 'Multi-tenant product from idea to launch.', 'saas-mvp'],
+        ['CRM', 'people', 'Leads, clients, pipeline and follow-ups.', 'custom-crm'],
+        ['Admin Dashboard', 'bars', 'Modern, clean panel for your system.', 'admin-dashboards'],
+        ['REST API', 'code', 'Secure APIs for web and mobile apps.', 'rest-apis'],
+        ['Email System', 'mail', 'Reliable transactional and SMTP setup.', 'postal-smtp'],
+        ['Stripe and PayPal', 'bill', 'Payments, invoices and subscriptions.', 'stripe-billing'],
+    ],
+
+    // true is a tick, false a dash
+    'compare' => [
+        'Core Pages and Modules' => ['Up to 5', 'Custom', 'Custom'],
+        'User Roles' => [false, true, true],
+        'CRM and Pipeline' => [false, true, true],
+        'Payments' => ['Add-on', true, true],
+        'Multi-Tenant' => [false, false, true],
+        'Reports and Automation' => [false, true, true],
+        'Support' => ['1 Month', '3 Months', '6 Weeks'],
+    ],
+
+    'steps' => [
+        ['Discuss', 'chat', 'Share your idea and goals on a short call.'],
+        ['Design', 'brush', 'Scope, structure and clear proposal.'],
+        ['Build', 'code', 'Built in milestones with regular updates.'],
+        ['Launch', 'rocket', 'Test, deploy and handover with support.'],
+        ['Grow', 'grow', 'Optimize, scale and add new features.'],
+    ],
+
+];

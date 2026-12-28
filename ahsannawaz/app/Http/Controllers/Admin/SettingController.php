@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use App\Support\Newsletter;
+use App\Support\Packages;
 use App\Support\Social;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Crypt;
@@ -42,6 +43,19 @@ class SettingController extends Controller
         Setting::put(Social::KEY, json_encode(['whatsapp_on' => $request->boolean('whatsapp_on')] + array_map(fn ($value) => (string) $value, $data)));
 
         return redirect()->route('admin.settings.index')->with('success', 'Saved. Your website shows it now.');
+    }
+
+    /** The starting prices on the Packages page. An empty field means the price comes with the quote. */
+    public function prices(Request $request)
+    {
+        $data = $request->validateWithBag('prices', [
+            'price' => ['required', 'array:'.implode(',', array_keys(Packages::offers()))],
+            'price.*' => 'nullable|integer|min:1|max:1000000',
+        ], ['price.*' => 'Only a whole number, for example 1200.']);
+
+        Setting::put(Packages::KEY, json_encode(array_filter($data['price'])));
+
+        return redirect()->to(route('admin.settings.index').'#prices')->with('success', 'Saved. The Packages page shows it now.');
     }
 
     /** The mailbox the newsletter is sent from. The password is locked with the key of this site and never shown again. */

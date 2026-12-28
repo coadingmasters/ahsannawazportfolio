@@ -47,7 +47,9 @@
     ];
     // Links such as /contact?service=api arrive with the matching choice ticked.
     $from = ['crm' => 'crm', 'saas' => 'saas', 'fix' => 'fix', 'laravel' => 'crm', 'admin' => 'crm', 'api' => 'api', 'performance' => 'fix', 'wordpress' => 'fix'];
-    $chosen = old('project', $from[request()->string('service')->toString()] ?? 'crm');
+    // /contact?package=business-system also writes the first lines of the message.
+    $package = App\Support\Packages::chosen(request()->query('package'));
+    $chosen = old('project', $package['project'] ?? $from[request()->string('service')->toString()] ?? 'crm');
     $github = Str::afterLast(rtrim($social['github'], '/'), '/');
     $ways = [
         ['env', 'Email Me', 'ahsannawaz.ahsanai@gmail.com', 'For project inquiries<br>&amp; collaborations', 'mailto:ahsannawaz.ahsanai@gmail.com'],
@@ -174,7 +176,7 @@
                         @error('timeline')<p class="oops">{{ $message }}</p>@enderror</div>
 
                     <div class="fld lined-t" data-r="up" style="--i:2"><label for="ct-message">Tell Me About Your Project</label>
-                        <span class="box tall"><textarea id="ct-message" name="message" minlength="10" maxlength="5000" placeholder="Tell me about your goals, features, timeline — anything that helps me understand your project..." required @error('message') aria-invalid="true" aria-describedby="e-message" @enderror>{{ old('message') }}</textarea></span>
+                        <span class="box tall"><textarea id="ct-message" name="message" minlength="10" maxlength="5000" placeholder="Tell me about your goals, features, timeline — anything that helps me understand your project..." required @error('message') aria-invalid="true" aria-describedby="e-message" @enderror>{{ old('message', $package['message'] ?? '') }}</textarea></span>
                         @error('message')<p class="oops" id="e-message">{{ $message }}</p>@enderror</div>
 
                     <button type="submit" class="btn btn-burg send" data-r="up"><span class="send-t">Send Message</span><img src="{{ $pic('plane') }}" alt="" width="320" height="320" loading="lazy" decoding="async"></button>

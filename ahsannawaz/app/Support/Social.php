@@ -42,12 +42,16 @@ class Social
     }
 
     /**
-     * The project or article the visitor is looking at, on the chat page the one they came from.
+     * The project, article or package the visitor is looking at, on the chat page the one they came from.
      *
      * @return array{0: string, 1: string, 2: string}|null what it is, its slug and its title
      */
     public static function subject(): ?array
     {
+        if (request()->routeIs('chat') && $name = Packages::name(request()->query('package'))) {
+            return ['package', request()->query('package'), $name];
+        }
+
         foreach (['project', 'post'] as $kind) {
             $slug = request()->routeIs($kind) ? request()->segment(2) : (request()->routeIs('chat') ? request()->query($kind) : null);
             if (! is_string($slug) || $slug === '') {
@@ -66,7 +70,11 @@ class Social
     /** The ready message; it names the project or article the visitor is looking at. */
     public static function message(array $social, ?array $about = null): string
     {
-        return $social['whatsapp_message'].($about ? " I am looking at \"{$about[2]}\" on your website." : '');
+        return $social['whatsapp_message'].match ($about[0] ?? null) {
+            null => '',
+            'package' => " I am interested in \"{$about[2]}\" from your packages.",
+            default => " I am looking at \"{$about[2]}\" on your website.",
+        };
     }
 
     /** 923140525292 as people read it: +92 314 0525292. */

@@ -5,6 +5,7 @@
         ['Home', url('/'), request()->is('/')],
         ['Projects', route('projects'), request()->is('projects*')],
         ['Services', route('services'), request()->is('services')],
+        ['Packages', route('packages'), request()->is('packages')],
         ['Skills', route('skills'), request()->is('skills')],
         ['Process', route('process'), request()->is('process')],
         ['Blog', route('blog'), request()->is('blog*')],

@@ -30,6 +30,7 @@ class SeoTest extends TestCase
             '/' => ['Laravel CRM and SaaS Developer for Agencies | Ahsan Nawaz', 'I Build CRM and SaaS Systems That Close Deals.'],
             '/about' => ['About Ahsan Nawaz | Laravel CRM and SaaS Developer', 'The Developer Behind the Systems'],
             '/services' => ['Custom CRM, SaaS and Email System Development Services | Ahsan Nawaz', 'Systems That Help You Close Deals.'],
+            '/packages' => ['Laravel Website, SaaS and CRM Packages | Ahsan Nawaz', 'One Developer. Every System Your Business Needs.'],
             '/skills' => ['Laravel, CRM, SaaS, Stripe, PayPal and Postal SMTP Skills | Ahsan Nawaz', 'The Stack Behind the Systems'],
             '/projects' => ['Laravel CRM, SaaS and Email Platform Projects | Ahsan Nawaz', 'Real Products. Real Systems.'],
             '/process' => ['Laravel CRM and SaaS Development Process | Ahsan Nawaz', 'From First Call to Launch, Without the Chaos.'],
@@ -49,7 +50,7 @@ class SeoTest extends TestCase
             }
         }
 
-        $this->assertCount(8, array_unique($texts));
+        $this->assertCount(9, array_unique($texts));
     }
 
     public function test_a_project_page_says_what_it_is_and_reads_its_name_once(): void

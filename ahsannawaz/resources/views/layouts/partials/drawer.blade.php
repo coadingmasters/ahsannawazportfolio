@@ -6,6 +6,7 @@
         ['Home', url('/'), $home, 'M12 3.2 2.8 11h2.4v9h5v-5.5h3.6V20h5v-9h2.4z'],
         ['Projects', route('projects'), request()->is('projects*'), 'M3 5.5A1.5 1.5 0 0 1 4.5 4H9l2 2.2h8.5A1.5 1.5 0 0 1 21 7.7V9H3zM3 10.5h18v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z'],
         ['Services', route('services'), request()->is('services'), 'M12 3 2.5 7.7 12 12.4l9.5-4.7zM4.6 10.9l-2.1 1 9.5 4.7 9.5-4.7-2.1-1L12 14.6zM4.6 15.1l-2.1 1L12 20.8l9.5-4.7-2.1-1L12 18.8z'],
+        ['Packages', route('packages'), request()->is('packages'), 'M12 2.500 3 7v10l9 4.500L21 17V7zm0 2.200L17.800 7.600 15.500 8.800 9.700 5.900zM8 6.700l5.800 2.900L12 10.500 6.200 7.600zM4.800 9 11.200 12.200v6.700L4.800 15.900zm14.400 0v6.900l-6.400 3v-6.700z'],
         ['Skills', route('skills'), request()->is('skills'), 'M8.2 6.3 6.7 4.9 0 12l6.7 7.1 1.5-1.4L2.8 12zM15.8 6.3l1.5-1.4L24 12l-6.7 7.1-1.5-1.4 5.4-5.7zM13.2 3.4l2 .5-4.4 16.7-2-.5z'],
         ['Process', route('process'), request()->is('process'), 'M4 1.500a3.500 3.500 0 0 1 3.350 2.500H17a5 5 0 0 1 0 10H7a3 3 0 0 0 0 6h9.650a3.500 3.500 0 1 1 0 2H7A5 5 0 0 1 7 12h10a3 3 0 0 0 0-6H7.350A3.500 3.500 0 1 1 4 1.500z'],
         ['Blog', route('blog'), request()->is('blog*'), 'M4.5 3h10L20 8.500V20a1 1 0 0 1-1 1H4.500a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM7 10.500h9.500V12H7zM7 13.500h9.500V15H7zM7 16.500h6V18H7z'],
@@ -14,6 +15,7 @@
     ];
     $go = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-5.5-5.5L19 12l-5.5 5.5"/></svg>';
     $mail = config('legal.email');
+    $envelope = $rows[array_key_last($rows)][3];
 @endphp
 <div class="dw" id="drawer" role="dialog" aria-modal="true" aria-label="Menu" hidden>
     <div class="dw-veil" data-drawer-close></div>
@@ -34,22 +36,22 @@
                     <a href="{{ $href }}" style="--n:{{ $i + 2 }}" @class(['on' => $on]) @if ($on) aria-current="page" @endif><span class="dw-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $icon }}"/></svg></span>{{ $label }}<svg class="dw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5.5 6.5 6.5L9 18.5"/></svg></a>
                 @endforeach
             </nav>
-            <span class="dw-rule" style="--n:9" aria-hidden="true"></span>
-            <a class="dw-btn dw-hire" style="--n:10" href="{{ route('contact') }}">Hire Me<span>{!! $go !!}</span></a>
-            <a class="dw-btn dw-start" style="--n:11" href="{{ route('contact') }}">Start a Project<span>{!! $go !!}</span></a>
-            @if ($hasCv)<a class="dw-btn dw-cv" style="--n:12" href="{{ route('cv.download') }}">Download CV<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500v12m-5-5 5 5 5-5M4.500 20.500h15"/></svg></span></a>@endif
-            <a class="dw-mail" style="--n:12" href="mailto:{{ $mail }}">
-                <span class="dw-round"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{ $rows[7][3] }}"/></svg></span>
+            <span class="dw-rule" style="--n:10" aria-hidden="true"></span>
+            <a class="dw-btn dw-hire" style="--n:11" href="{{ route('contact') }}">Hire Me<span>{!! $go !!}</span></a>
+            <a class="dw-btn dw-start" style="--n:12" href="{{ route('contact') }}">Start a Project<span>{!! $go !!}</span></a>
+            @if ($hasCv)<a class="dw-btn dw-cv" style="--n:13" href="{{ route('cv.download') }}">Download CV<span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500v12m-5-5 5 5 5-5M4.500 20.500h15"/></svg></span></a>@endif
+            <a class="dw-mail" style="--n:13" href="mailto:{{ $mail }}">
+                <span class="dw-round"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{{ $envelope }}"/></svg></span>
                 <span><b>{{ Str::before($mail, '@') }}<wbr>{{ '@'.Str::after($mail, '@') }}</b><small><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5.3l3.3 2"/></svg>Replies within 24 hours</small></span>
             </a>
-            <div class="dw-social" style="--n:13">
+            <div class="dw-social" style="--n:14">
                 @foreach (App\Support\Social::LINKS as $key => $name)
                     @if ($social[$key])<a class="dw-round" href="{{ $social[$key] }}" target="_blank" rel="noopener" aria-label="{{ $name }}"><x-soc :n="$key"/></a>@endif
                 @endforeach
                 @if ($social['whatsapp'])<a class="dw-round" href="{{ App\Support\Social::chat($social) }}" data-talk="{{ route('chat') }}" target="_blank" rel="noopener" aria-label="WhatsApp"><x-soc n="whatsapp"/></a>@endif
-                <a class="dw-round" href="mailto:{{ $mail }}" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="{{ $rows[7][3] }}"/></svg></a>
+                <a class="dw-round" href="mailto:{{ $mail }}" aria-label="Email"><svg viewBox="0 0 24 24" fill="currentColor"><path d="{{ $envelope }}"/></svg></a>
             </div>
-            <p class="dw-copy" style="--n:14">&copy; {{ date('Y') }} Ahsan Nawaz</p>
+            <p class="dw-copy" style="--n:15">&copy; {{ date('Y') }} Ahsan Nawaz</p>
         </div>
     </div>
 </div>

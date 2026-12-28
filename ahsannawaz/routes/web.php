@@ -37,6 +37,8 @@ Route::view('/about', 'about')->name('about');
 
 Route::view('/services', 'services')->name('services');
 
+Route::view('/packages', 'packages')->name('packages');
+
 Route::view('/skills', 'skills')->name('skills');
 
 // The projects are asked for when the page opens, not when the routes are cached.
@@ -95,6 +97,7 @@ Route::get('/sitemap.xml', function () {
     $pages = [
         ['loc' => url('/'), 'priority' => '1.0', 'freq' => 'weekly', 'lastmod' => $stamp($anyContent)],
         ['loc' => route('services'), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
+        ['loc' => route('packages'), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
         ['loc' => route('projects'), 'priority' => '0.9', 'freq' => 'weekly', 'lastmod' => $stamp($projectsChanged)],
         ['loc' => route('skills'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($skillsChanged)],
         ['loc' => route('process'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($anyContent)],
@@ -162,6 +165,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         // Site settings (CV upload)
         Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
         Route::post('settings/social', [SettingController::class, 'social'])->name('settings.social');
+        Route::post('settings/prices', [SettingController::class, 'prices'])->name('settings.prices');
         Route::post('settings/mail', [SettingController::class, 'mail'])->name('settings.mail');
         Route::delete('settings/mail', [SettingController::class, 'forgetMail'])->name('settings.mail.forget');
         Route::post('settings/cv', [SettingController::class, 'uploadCv'])->name('settings.cv.upload');
