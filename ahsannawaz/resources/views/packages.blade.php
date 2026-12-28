@@ -83,17 +83,13 @@
 </section>
 
 {{-- ═════════ THREE PACKAGES ═════════ --}}
-<section class="pk-main" id="packages" data-live data-packs>
+<section class="po po-packs" id="packages" data-live>
     <div class="scene" aria-hidden="true">
         <div class="silk pk-s1" data-p=".05"><img src="{{ $art('swirl') }}" alt="" width="700" height="700" loading="lazy" decoding="async"></div>
         <div class="silk pk-s2" data-p="-.05"><img src="{{ $art('drape') }}" alt="" width="620" height="820" loading="lazy" decoding="async"></div>
     </div>
     <div class="pk-wrap">
-        <header class="pk-head" data-r="up">
-            <p class="pk-eye">Choose Your Starting Point</p>
-            <h2>Three Packages, One Goal: <em>Your System Live.{!! $swoosh !!}</em></h2>
-            <p>Every package is tailored after a short discussion. Final scope and quote are confirmed before we start.</p>
-        </header>
+        <header class="po-head" data-r="up"><p class="pk-eye">Packages</p><h2>Choose Your <em>Starting Point{!! $swoosh !!}</em></h2></header>
 
         <div class="pk-needs" data-r="up" style="--i:2">
             <div class="pk-tabs" role="group" aria-label="What do you need?"><i class="slide" aria-hidden="true"></i>
@@ -102,97 +98,113 @@
             <p class="pk-why" role="status"><span>{{ $needs[0][3] }}</span></p>
         </div>
 
-        <div class="pk-cards">
+        <div class="po-cards">
             @foreach ($packages as $key => $pack)
                 @php $top = $pack['popular'] ?? false; @endphp
-                <div @class(['pk-card-w', 'top' => $top]) data-r="rise" style="--i:{{ $loop->index * 2 }}">
-                    <article @class(['pk-card', 'pick' => $loop->first]) id="{{ $key }}" data-offer="{{ $key }}">
+                <div @class(['po-card-w', 'top' => $top]) data-r="rise" style="--i:{{ $loop->index * 2.5 }}" data-tilt>
+                    <article @class(['po-card', 'pick' => $loop->first]) id="{{ $key }}" data-offer="{{ $key }}">
                         @if ($top)<p class="pk-pop">{!! $star !!}Most Popular</p>@endif
-                        <span class="pk-disc"><x-hi :n="$pack['icon']"/></span>
-                        <h3><a href="{{ route('package', $key) }}">{{ $pack['name'] }}</a></h3>
-                        <p class="pk-for">{{ $pack['for'] }}</p>
-                        <p class="pk-price">@isset($prices[$key])<small>From</small><b>${{ number_format($prices[$key]) }}</b><small>starting price / project</small>@else<small>Your price</small><b class="ask">Custom Quote</b><small>fixed before we start</small>@endisset</p>
-                        <ul>@foreach ($pack['points'] as $point)<li style="--n:{{ $loop->index }}"><x-hi n="tick"/>{{ $point }}</li>@endforeach</ul>
-                        <p class="pk-time"><span><x-hi n="clock"/>Timeline: {{ $pack['time'] }}</span></p>
+                        <div class="view"><x-shot :n="$pack['shot']"/><span class="beam" aria-hidden="true"></span></div>
+                        <h3>{{ $pack['name'] }}</h3>
+                        <p class="for">{{ $pack['short'] }}</p>
+                        <dl><div><dt>@isset($prices[$key])From @else Price @endisset</dt><dd>@isset($prices[$key])${{ number_format($prices[$key]) }}@else Custom Quote @endisset</dd></div><div><dt>Timeline</dt><dd>{{ $pack['time'] }}</dd></div></dl>
+                        <ul>@foreach ($pack['best'] as $point)<li style="--n:{{ $loop->index }}"><x-hi n="tick"/>{{ $point }}</li>@endforeach</ul>
+                        <a class="pk-btn {{ $top ? 'gold' : 'burg' }}" href="{{ route('package', $key) }}">View Package<span class="sr">: {{ $pack['name'] }}</span> <x-hi n="arrow"/></a>
                         @if ($social['whatsapp'])
-                            <a class="pk-btn talk" href="{{ App\Support\Social::chat($social, App\Support\Social::message($social, ['package', $key, $pack['name']])) }}" data-talk="{{ route('chat', ['package' => $key]) }}" target="_blank" rel="noopener">Discuss This Package<span class="sr">: {{ $pack['name'] }}</span></a>
+                            <a class="ask" href="{{ App\Support\Social::chat($social, App\Support\Social::message($social, ['package', $key, $pack['name']])) }}" data-talk="{{ route('chat', ['package' => $key]) }}" target="_blank" rel="noopener">Discuss This Package<span class="sr">: {{ $pack['name'] }}</span></a>
                         @else
-                            <a class="pk-btn talk" href="{{ $start($key) }}">Discuss This Package<span class="sr">: {{ $pack['name'] }}</span></a>
+                            <a class="ask" href="{{ $start($key) }}">Discuss This Package<span class="sr">: {{ $pack['name'] }}</span></a>
                         @endif
-                        <a class="pk-btn buy" href="{{ $start($key) }}">Buy / Start<span class="sr">: {{ $pack['name'] }}</span> <x-hi n="arrow"/></a>
-                        <a class="pk-more" href="{{ route('package', $key) }}">View Details<span class="sr">: {{ $pack['name'] }}</span> <x-hi n="arrow"/></a>
                     </article>
                 </div>
             @endforeach
         </div>
+    </div>
+</section>
 
-        {{-- ── All services ── --}}
-        <div class="pk-all" id="all-services" data-r="up">
-            <span class="glint g1" aria-hidden="true"></span><span class="glint g2" aria-hidden="true"></span>
-            <header class="pk-head small"><p class="pk-eye">All Services</p><h2>Everything I Build, As <em>One System.</em></h2><p>From a single website to a full platform, every service is designed to work together.</p></header>
-            <div class="pk-eight">
-                @foreach (config('packages.services') as [$name, $icon, $text, $to])
-                    <a class="pk-ser" href="{{ Packages::url($to) }}" data-r="flip" style="--i:{{ $loop->index % 4 * 1.2 }}"><span class="pk-ico"><x-hi :n="$icon"/></span><span><b>{{ $name }}</b><small>{{ $text }}</small><em>Explore<span class="sr"> {{ $name }}</span> <x-hi n="arrow"/></em></span></a>
+{{-- ═════════ COMPARE ═════════ --}}
+<section class="po po-cmp" id="compare" data-live>
+    <div class="pk-wrap">
+        <header class="po-head" data-r="up"><p class="pk-eye">Compare</p><h2 id="cmp-t">Find the <em>Right Fit{!! $swoosh !!}</em></h2></header>
+        <div class="po-table" data-r="up" style="--i:2"><table aria-labelledby="cmp-t">
+            <thead><tr><td></td>@foreach ($packages as $key => $pack)<th scope="col" @class(['mid' => $pack['popular'] ?? false])><x-hi :n="$pack['icon']"/>{{ $pack['name'] }}</th>@endforeach</tr></thead>
+            <tbody>
+                @foreach (config('packages.compare') as $row => $cells)
+                    <tr style="--n:{{ $loop->index }}"><th scope="row">{{ $row }}</th>@foreach ($cells as $cell)<td @class(['mid' => $loop->index === 1])>@if ($cell === true)<span class="yes"><x-hi n="tick"/></span><span class="sr">Yes</span>@elseif ($cell === false)<span class="no" aria-hidden="true"></span><span class="sr">No</span>@else{{ $cell }}@endif</td>@endforeach</tr>
                 @endforeach
-            </div>
-        </div>
+            </tbody>
+        </table></div>
+    </div>
+</section>
 
-        <div class="pk-two">
-            {{-- ── Add-ons ── --}}
-            <div class="pk-add" id="add-ons">
-                <header data-r="up"><h2>Add-Ons <em>As Needed.</em></h2><p class="pk-eye">Add-On Services</p><p>Enhance your system or get focused help, without a full rebuild.</p></header>
-                <div class="pk-four">
-                    @foreach ($addons as $key => $addon)
-                        <a class="pk-ser" href="{{ $start($key) }}" id="{{ $key }}" data-offer="{{ $key }}" data-r="flip" style="--i:{{ $loop->index }}"><span class="pk-ico bare"><x-hi :n="$addon['icon']"/></span><span><b>{{ $addon['name'] }}</b><small>{{ $addon['text'] }}</small><em>@isset($prices[$key])From ${{ number_format($prices[$key]) }}@else On quote @endisset<i>Add <x-hi n="arrow"/></i></em></span></a>
-                    @endforeach
-                </div>
-            </div>
-
-            {{-- ── Compare ── --}}
-            <div class="pk-cmp" data-r="up" style="--i:2">
-                <h2 id="cmp-t">Compare Packages at a Glance</h2>
-                <p>A quick way to choose the right fit.</p>
-                <div class="scroll" tabindex="0" role="region" aria-labelledby="cmp-t"><table>
-                    <thead><tr><td></td><th scope="col">Launch Website</th><th scope="col" class="mid"><span>Business System</span></th><th scope="col">SaaS and CRM</th></tr></thead>
-                    <tbody>
-                        @foreach (config('packages.compare') as $row => $cells)
-                            <tr><th scope="row"><x-hi n="test"/>{{ $row }}</th>@foreach ($cells as $cell)<td @class(['mid' => $loop->index === 1])>@if ($cell === true)<x-hi n="tick"/><span class="sr">Yes</span>@elseif ($cell === false)<span aria-hidden="true">–</span><span class="sr">No</span>@else{{ $cell }}@endif</td>@endforeach</tr>
-                        @endforeach
-                    </tbody>
-                </table></div>
-            </div>
+{{-- ═════════ ALL SERVICES ═════════ --}}
+<section class="po po-dark" id="all-services" data-live>
+    <svg class="po-lines" viewBox="0 0 1400 700" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M-20 520C260 240 520 640 800 380S1240 60 1420 200"/><path d="M-20 580C280 300 540 700 820 440S1260 120 1420 260"/><path class="run" pathLength="100" d="M-20 520C260 240 520 640 800 380S1240 60 1420 200"/><path class="run two" pathLength="100" d="M-20 580C280 300 540 700 820 440S1260 120 1420 260"/></svg>
+    <div class="pk-wrap">
+        <header class="po-head" data-r="up"><p class="pk-eye">Services</p><h2>Everything I Build, <em>One System{!! $swoosh !!}</em></h2></header>
+        <div class="po-eight">
+            @foreach (config('packages.services') as [$name, $icon, $text, $to])
+                <a href="{{ Packages::url($to) }}" data-r="flip" style="--i:{{ $loop->index % 4 * 1.4 }}"><span class="ring"><x-hi :n="$icon"/></span><b>{{ $name }}</b><small>{{ $text }}</small><em>Explore<span class="sr"> {{ $name }}</span> <x-hi n="arrow"/></em></a>
+            @endforeach
         </div>
     </div>
 </section>
 
-{{-- ═════════ QUESTIONS, STEPS, REVIEW ═════════ --}}
-<section class="pk-low" data-live>
-    <div class="pk-wrap pk-trio">
-        <div class="pk-faq" id="faq" data-r="up">
-            <h2>Questions? <em>Answered.</em></h2>
-            <div class="list">
-                @foreach ($faqs as $n => [$q, $a])
-                    <div class="pk-qa"><h3><button type="button" aria-expanded="false" aria-controls="pq-{{ $n }}">{{ $q }}<i aria-hidden="true"></i></button></h3><div class="ans" id="pq-{{ $n }}"><div><p>{{ $a }}</p></div></div></div>
-                @endforeach
-            </div>
-        </div>
-
-        <div class="pk-how" data-track>
-            <header data-r="up"><p class="pk-eye">How It Works</p><h2>From Idea to <em>Live System.</em></h2></header>
-            <ol><span class="rail" data-bar aria-hidden="true"></span>
-                @foreach (config('packages.steps') as [$name, $icon, $text])
-                    <li data-at="{{ $loop->index * .24 }}" ><i class="no">{{ $loop->iteration }}</i><span class="dsc"><x-hi :n="$icon"/></span><b>{{ $name }}</b><small>{{ $text }}</small></li>
-                @endforeach
-            </ol>
-        </div>
-
-        @include('layouts.partials.pack-say')
+{{-- ═════════ HOW IT WORKS ═════════ --}}
+<section class="po po-how" id="how-it-works" data-live>
+    <div class="pk-wrap" data-track>
+        <header class="po-head" data-r="up"><p class="pk-eye">How It Works</p><h2>From Idea to <em>Live System{!! $swoosh !!}</em></h2></header>
+        <ol><span class="rail" data-bar aria-hidden="true"><i></i></span>
+            @foreach (config('packages.steps') as [$name, $icon, $text])
+                <li data-at="{{ $loop->index * .23 }}"><span class="dsc"><x-hi :n="$icon"/><i>{{ $loop->iteration }}</i></span><h3>{{ $name }}</h3><p>{{ $text }}</p></li>
+            @endforeach
+        </ol>
     </div>
+</section>
 
-    {{-- ── Not sure? ── --}}
+{{-- ═════════ ADD-ONS ═════════ --}}
+<section class="po po-add" id="add-ons" data-live>
+    <div class="pk-wrap">
+        <header class="po-head" data-r="up"><p class="pk-eye">Add-Ons</p><h2>Add Only What <em>You Need{!! $swoosh !!}</em></h2></header>
+        <div class="po-four">
+            @foreach ($addons as $key => $addon)
+                <a href="{{ $start($key) }}" id="{{ $key }}" data-offer="{{ $key }}" data-r="rise" style="--i:{{ $loop->index * 1.6 }}"><span class="dsc"><x-hi :n="$addon['icon']"/></span><b>{{ $addon['name'] }}</b><small>{{ $addon['text'] }}</small><em>@isset($prices[$key])From ${{ number_format($prices[$key]) }}@else On quote @endisset<i><x-hi n="arrow"/></i></em></a>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+{{-- ═════════ REAL PROJECTS AND A REVIEW ═════════ --}}
+<section class="po po-work" id="work" data-live>
+    <div class="pk-wrap">
+        <header class="po-head" data-r="up"><p class="pk-eye">Proof</p><h2>Real Projects, <em>Real Systems{!! $swoosh !!}</em></h2></header>
+        <div class="po-three">
+            @foreach (App\Models\Project::front(3) as $project)
+                <a href="{{ $project->url }}" data-r="rise" style="--i:{{ $loop->index * 2 }}"><span class="pic">@if ($project->image_url)<img src="{{ $project->image_url }}" alt="{{ $project->title }}, {{ $project->line }}" width="800" height="500" loading="lazy" decoding="async">@else<x-shot :n="['crm', 'sending', 'dash'][$loop->index]"/>@endif</span><span class="cap"><b>{{ $project->title }}</b><small>{{ $project->type['name'] }}</small></span><i><x-hi n="arrow"/></i></a>
+            @endforeach
+        </div>
+        @if ($review)<div class="po-say">@include('layouts.partials.pack-say')</div>@endif
+        <p class="po-all" data-r="up"><a class="pk-btn line" href="{{ route('projects') }}">See the Case Studies <x-hi n="arrow"/></a></p>
+    </div>
+</section>
+
+{{-- ═════════ QUESTIONS ═════════ --}}
+<section class="po po-faq" id="faq" data-live>
+    <div class="pk-wrap">
+        <header data-r="up"><p class="pk-eye">FAQ</p><h2>Questions? <em>Answered.</em></h2><p>Something else on your mind?</p><a class="pk-btn burg" href="{{ route('contact') }}#contact">Ask Me <x-hi n="arrow"/></a><img class="ball float f3" src="{{ $art('ball-burg') }}" alt="" width="260" height="260" loading="lazy" decoding="async"></header>
+        <div class="list">
+            @foreach ($faqs as $n => [$q, $a])
+                <div class="pk-qa" data-r="up" style="--i:{{ $loop->index * 1.2 }}"><h3><button type="button" aria-expanded="false" aria-controls="pq-{{ $n }}">{{ $q }}<i aria-hidden="true"></i></button></h3><div class="ans" id="pq-{{ $n }}"><div><p>{{ $a }}</p></div></div></div>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+{{-- ═════════ NOT SURE? ═════════ --}}
+<section class="po po-end" data-live>
     <div class="pk-wrap"><div class="pk-end" data-r="up">
         <svg class="rays" viewBox="0 0 950 82" preserveAspectRatio="none" fill="none" aria-hidden="true"><path d="M0 30C90 66 150 78 260 82M0 0C150 60 240 80 420 82M620 82C760 76 860 40 950 0M560 82C740 80 860 60 950 24"/><path class="run two" pathLength="100" d="M600 82C750 78 860 50 950 12"/></svg>
-        <div><h2>Not sure which package fits? <em>Let’s Discuss.</em></h2><p>Tell me about your project and I’ll recommend the right scope and price. No pressure, just clarity.</p></div>
+        <div><h2>Not sure which one fits? <em>Let’s Discuss.</em></h2><p>Tell me your idea. I will tell you the right package.</p></div>
         <p class="go"><a class="pk-btn gold" href="{{ route('contact') }}#contact">Discuss Your Package <x-hi n="arrow"/></a>@if ($social['whatsapp'])<a class="pk-btn line" href="{{ App\Support\Social::chat($social) }}" data-talk="{{ route('chat') }}" target="_blank" rel="noopener"><x-soc n="whatsapp"/>Message on WhatsApp</a>@endif</p>
     </div></div>
 </section>

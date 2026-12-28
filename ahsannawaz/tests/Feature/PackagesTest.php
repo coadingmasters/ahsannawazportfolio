@@ -22,15 +22,18 @@ class PackagesTest extends TestCase
         $page = $this->get('/packages')->assertOk()->assertSee(['"OfferCatalog"', '"FAQPage"', '"BreadcrumbList"'], false);
 
         foreach (config('packages.packages') + config('packages.addons') as $key => $offer) {
-            $page->assertSee($offer['name'])->assertSee('id="'.$key.'"', false)->assertSee(e(route('contact', ['package' => $key])).'#contact', false);
+            $page->assertSee($offer['name'])->assertSee('id="'.$key.'"', false);
+            $page->assertSee(isset($offer['points']) ? route('package', $key) : e(route('contact', ['package' => $key])).'#contact', false);
         }
+        // Every subject has a section of its own.
+        $page->assertSeeInOrder(['id="packages"', 'id="compare"', 'id="all-services"', 'id="how-it-works"', 'id="add-ons"', 'id="work"', 'id="faq"'], false);
         $this->get('/sitemap.xml')->assertSee(route('packages'));
         $this->get('/sitemap')->assertSee(route('packages'));
     }
 
     public function test_prices_are_shown_only_when_the_owner_wrote_them(): void
     {
-        $this->get('/packages')->assertSee('Custom Quote')->assertDontSee('starting price')->assertDontSee('"lowPrice"', false);
+        $this->get('/packages')->assertSee('Custom Quote')->assertDontSee('"lowPrice"', false);
         $this->post('/admin/settings/prices', ['price' => ['business-system' => 2500]])->assertRedirect('/admin/login');
 
         $this->actingAs(User::firstOrFail());

@@ -19,18 +19,27 @@ return [
             'for' => 'For businesses that need a professional online presence.',
             'points' => ['Laravel Website (Up to 5 Pages)', 'Responsive and SEO-Friendly Design', 'Contact Form and WhatsApp Integration', 'Basic Admin Panel', 'Blog and CMS Setup', 'Speed and Security Setup', '1 Month Support'],
             'time' => '2–3 Weeks',
+            // On the card of the Packages page: a drawn screen and only the main points.
+            'shot' => 'site', 'short' => 'A fast, professional business website.',
+            'best' => ['Up to 5 pages', 'SEO-friendly design', 'Admin panel and blog', '1 month support'],
         ],
         'business-system' => [
             'name' => 'Business System', 'icon' => 'bars', 'project' => 'crm', 'popular' => true,
             'for' => 'For growing businesses that need more than a website.',
             'points' => ['Everything in Launch Website', 'Custom Web App or CRM', 'User Roles and Login System', 'Admin Dashboard and Reports', 'Payments (Stripe and PayPal)', 'Email System Setup', 'API Ready Architecture', '3 Months Priority Support'],
             'time' => '3–6 Weeks',
+            // On the card of the Packages page: a drawn screen and only the main points.
+            'shot' => 'dash', 'short' => 'Website, CRM and payments in one system.',
+            'best' => ['Custom CRM or web app', 'Dashboard and reports', 'Stripe and PayPal', '3 months support'],
         ],
         'saas-and-crm-platform' => [
             'name' => 'SaaS and CRM Platform', 'icon' => 'cloud', 'project' => 'saas',
             'for' => 'For multi-tenant products and complete business systems.',
             'points' => ['Everything in Business System', 'Multi-Tenant Architecture', 'Subscription and Billing Plans', 'Stripe Billing Integration', 'Super Admin Panel', 'Tenant Onboarding', 'Deployment and Handover', '6 Weeks Dedicated Support'],
             'time' => '6–10 Weeks',
+            // On the card of the Packages page: a drawn screen and only the main points.
+            'shot' => 'tenants', 'short' => 'A full product for many customers.',
+            'best' => ['Multi-tenant workspaces', 'Plans and Stripe Billing', 'Super admin panel', '6 weeks support'],
         ],
     ],
 
@@ -79,11 +88,11 @@ return [
     ],
 
     'steps' => [
-        ['Discuss', 'chat', 'Share your idea and goals on a short call.'],
-        ['Design', 'brush', 'Scope, structure and clear proposal.'],
-        ['Build', 'code', 'Built in milestones with regular updates.'],
-        ['Launch', 'rocket', 'Test, deploy and handover with support.'],
-        ['Grow', 'grow', 'Optimize, scale and add new features.'],
+        ['Discuss', 'chat', 'Tell me your idea on a short call.'],
+        ['Design', 'brush', 'You get the plan and the price.'],
+        ['Build', 'code', 'You see progress every week.'],
+        ['Launch', 'rocket', 'Tested, live and handed over.'],
+        ['Grow', 'grow', 'Support and new features.'],
     ],
 
 ];
