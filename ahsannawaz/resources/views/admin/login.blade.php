@@ -14,6 +14,7 @@
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('fonts/newsreader-latin.woff2') }}">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('fonts/figtree-latin.woff2') }}">
     @css('css/admin-login.css')
+    @css('css/scrollbar.css')
 </head>
 <body>
 <div class="back" aria-hidden="true"><img src="{{ $img('about/swirl') }}" alt="" width="700" height="700"></div>

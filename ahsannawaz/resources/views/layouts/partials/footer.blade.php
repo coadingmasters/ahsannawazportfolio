@@ -7,6 +7,7 @@
     $small = ['FAQ' => route('faq'), 'Privacy' => route('privacy'), 'Terms' => route('terms'), 'Sitemap' => route('sitemap.page')];
 @endphp
 @include('layouts.partials.chat')
+@include('layouts.partials.scroll')
 <footer class="ft">
     <div class="ft-in">
         <a href="{{ url('/') }}" class="ft-logo" aria-label="Ahsan Nawaz, home"><img src="{{ asset('images/brand/ai-footer-580.webp') }}" width="580" height="102" loading="lazy" decoding="async" alt="Ahsan Nawaz"></a>

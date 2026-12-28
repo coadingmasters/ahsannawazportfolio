@@ -14,6 +14,7 @@
     /* ── Smooth scrolling ── */
     if (!still && window.Lenis) {
         lenis = new Lenis({ lerp: 0.095, wheelMultiplier: 1, anchors: true });
+        window.pageLenis = lenis;
     }
 
     /* ── Sections: which are on screen ── */

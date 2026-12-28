@@ -133,3 +133,13 @@
 <script type="application/ld+json">
 {!! json_encode([$ctx => 'https://schema.org', '@graph' => $graph], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!}
 </script>
+
+{{-- A computer gets the page's own scrollbar (partials/scroll). The normal one goes before the
+     first paint, so nothing jumps, and comes back if the script never arrives. --}}
+<style>html.sc-on{scrollbar-width:none}html.sc-on::-webkit-scrollbar{display:none}</style>
+<script>
+    if (matchMedia('(hover: hover) and (pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('sc-on');
+        setTimeout(function () { if (!window.barReady) document.documentElement.classList.remove('sc-on'); }, 5000);
+    }
+</script>

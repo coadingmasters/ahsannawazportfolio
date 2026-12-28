@@ -6,6 +6,12 @@
     const form = document.getElementById('ask');
     if (!form) return;
 
+    // The message box grows with the text, and the ribbon and the balls below it move along.
+    const note = form.querySelector('textarea'), desk = document.getElementById('contact');
+    if (note && desk && 'ResizeObserver' in window) {
+        new ResizeObserver(() => desk.style.setProperty('--more', `${Math.max(0, note.offsetHeight - parseFloat(getComputedStyle(note).minHeight))}px`)).observe(note);
+    }
+
     /* ── Steps: a ring runs out from a step when its part is filled in ── */
     const steps = $('.st', form);
     const text = ['name', 'email', 'message'].map((n) => form.elements[n]);
