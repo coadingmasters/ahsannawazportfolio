@@ -12,6 +12,7 @@ class SecurityHeaders
     public function handle(Request $request, Closure $next): Response
     {
         $response = $next($request);
+        headers_sent() || header_remove('X-Powered-By');
         $policy = "base-uri 'self'; object-src 'none'; frame-ancestors 'self'";
 
         if ($request->isSecure()) {

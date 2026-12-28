@@ -31,6 +31,26 @@ class Post extends Model
         }
     }
 
+    /**
+     * Links to pages of this site always lead straight there. Articles written before the move name the
+     * old address, and some name a project with the number it was saved with. The saved text stays as it is.
+     */
+    public function getBodyAttribute(?string $body): ?string
+    {
+        if (! $body || ! str_contains($body, 'ahsannawaz.purrquery.com') && ! str_contains($body, '/projects/')) {
+            return $body;
+        }
+        $body = preg_replace('~https?://ahsannawaz\.purrquery\.com(?=[/"\'<\s?#]|$)~i', rtrim(url('/'), '/'), $body);
+
+        foreach (Project::showcase() as $project) {
+            if (($old = $project->getOriginal('slug')) && $old !== $project->slug) {
+                $body = preg_replace('~/projects/'.preg_quote($old, '~').'(?=[/"\'<\s?#]|$)~', "/projects/{$project->slug}", $body);
+            }
+        }
+
+        return $body;
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

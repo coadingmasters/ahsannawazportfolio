@@ -57,11 +57,17 @@ foreach (array_diff_key($pages, array_unique($pages)) as $twice) {
     $say($twice, 'is twice in the sitemap');
 }
 $answers = open($pages, $connect, $site);
+// One more try after a moment tells a short hiccup of the server from a real error.
+if ($again = array_keys(array_filter($answers, fn ($answer) => $answer['code'] === 0 || $answer['code'] >= 500))) {
+    sleep(5);
+    echo 'Tried again: ', implode(' ', array_map(fn ($url) => str_replace($site, '', $url), $again)), "\n";
+    $answers = array_merge($answers, open($again, $connect, $site));
+}
 
 $same = $links = $schema = [];
-$time = 0;
+$times = [];
 foreach ($answers as $url => $answer) {
-    $time = max($time, $answer['time']);
+    $times[] = $answer['time'];
     if ($answer['code'] !== 200) {
         $say($url, "answers {$answer['code']} {$answer['to']}");
 
@@ -126,6 +132,7 @@ foreach (open(array_keys($rest), $connect, $site, false) as $url => $answer) {
     }
 }
 ksort($schema);
-printf("Sitemap: %d pages, %d with a date. Slowest page %.1f s. Other links and files checked: %d.\n", count($pages), $dated, $time, count($rest));
+sort($times);
+printf("Sitemap: %d pages, %d with a date. Half of the pages answer within %.2f s, the slowest took %.1f s. Other links and files checked: %d.\n", count($pages), $dated, $times[intdiv(count($times), 2)], end($times), count($rest));
 echo 'Schema: ', implode(', ', array_map(fn ($kind, $times) => "$kind $times", array_keys($schema), $schema)), "\n";
 echo $found ? "Points to look at: $found\n" : "Everything is in order.\n";

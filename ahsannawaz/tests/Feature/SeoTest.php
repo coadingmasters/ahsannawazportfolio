@@ -120,6 +120,17 @@ class SeoTest extends TestCase
         $this->get('/projects/not-there-2')->assertNotFound();
     }
 
+    public function test_an_old_article_links_to_the_new_address_and_keeps_its_saved_text(): void
+    {
+        $this->project(['slug' => 'harboify-2']);
+        $text = '<p>See <a href="https://ahsannawaz.purrquery.com/projects/harboify-2">Harboify</a>, <a href="https://ahsannawaz.purrquery.com">home</a> and <a href="https://purrquery.com/cats">PurrQuery</a>.</p>';
+        $post = Post::create(['title' => 'Old Links', 'excerpt' => 'Text.', 'body' => $text, 'is_published' => true, 'published_at' => now()->subDay()]);
+
+        $this->get(route('post', $post))->assertOk()->assertDontSee('ahsannawaz.purrquery.com')->assertDontSee('harboify-2')
+            ->assertSee('href="'.route('project', 'harboify').'"', false)->assertSee('https://purrquery.com/cats', false);
+        $this->assertSame($text, $post->fresh()->getRawOriginal('body'));
+    }
+
     public function test_a_wrong_address_answers_404_with_ways_on_and_every_page_is_protected(): void
     {
         $this->get('/no-such-page')->assertNotFound()->assertSee('This Page Is')->assertSee('noindex', false)->assertSee(route('services'), false)
