@@ -68,4 +68,15 @@ class PackagesTest extends TestCase
         $say->update(['link' => 'https://example.com/review']);
         $this->get('/packages')->assertSee('Some Client')->assertSee('https://example.com/review');
     }
+
+    public function test_every_tab_has_its_own_card(): void
+    {
+        $html = $this->get('/packages')->assertOk()->getContent();
+        foreach (config('packages.needs') as [$name, , $to]) {
+            $this->assertStringContainsString('data-to="'.$to.'"', $html);
+            $this->assertStringContainsString('data-spot="'.$to.'"', $html);
+            $this->assertStringContainsString('For '.$name, $html);
+        }
+        $this->assertStringContainsString(route('service', config('packages.fix.link')), $html);
+    }
 }

@@ -94,15 +94,16 @@
         <header class="po-head" data-r="up"><p class="pk-eye">Packages</p><h2>Choose Your <em>Starting Point{!! $swoosh !!}</em></h2></header>
 
         <div class="pk-needs" data-r="up" style="--i:2">
-            <div class="pk-tabs" role="group" aria-label="What do you need?"><i class="slide" aria-hidden="true"></i>
-                @foreach ($needs as $n => [$name, $icon, $to, $why])<button type="button" data-to="{{ $to }}" data-why="{{ $why }}" aria-pressed="{{ $n ? 'false' : 'true' }}"><x-hi :n="$icon"/>{{ $name }}</button>@endforeach
+            <p class="pk-ask" id="need-t">What do you need? Click one, the right package comes to the front.</p>
+            <div class="pk-tabs" role="group" aria-labelledby="need-t"><i class="slide" aria-hidden="true"></i>
+                @foreach ($needs as $n => [$name, $icon, $to, $why])<button type="button" data-to="{{ $to }}" data-why="{{ $why }}" aria-pressed="{{ $n === 1 ? 'true' : 'false' }}"><x-hi :n="$icon"/>{{ $name }}</button>@endforeach
             </div>
-            <p class="pk-why" role="status"><span>{{ $needs[0][3] }}</span></p>
+            <p class="pk-why" role="status"><span>{{ $needs[1][3] }}</span></p>
         </div>
 
-        <div class="po-cards">
-            @foreach ($packages as $key => $pack)
-                @include('layouts.partials.pack-card', ['pick' => $loop->first])
+        <div class="po-cards" data-deck>
+            @foreach ([...$packages, 'fix-my-laravel' => config('packages.fix')] as $key => $pack)
+                <div class="po-spot" data-spot="{{ $key }}">@include('layouts.partials.pack-card', ['need' => $needs[$loop->index][0]])</div>
             @endforeach
         </div>
     </div>

@@ -1,32 +1,55 @@
-/* Packages: the switch that points to the fitting offer. */
+/* Packages: the tabs turn the fitting card to the front. Without this script all cards stand next to each other. */
 (() => {
-    const $ = (s, el = document) => [...el.querySelectorAll(s)];
+    const box = document.querySelector('.pk-tabs'), deck = document.querySelector('[data-deck]');
+    if (!box || !deck) return;
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-    const box = document.querySelector('.pk-tabs');
-    if (box) {
-        const tabs = $('button', box), slide = box.querySelector('.slide');
-        const why = document.querySelector('.pk-why span'), offers = $('[data-offer]');
-        const place = () => {
-            const on = tabs.find((b) => b.getAttribute('aria-pressed') === 'true');
-            slide.style.cssText = `width:${on.offsetWidth}px;height:${on.offsetHeight}px;transform:translate(${on.offsetLeft}px,${on.offsetTop}px)`;
-        };
-        const pick = (tab) => {
-            tabs.forEach((b) => b.setAttribute('aria-pressed', String(b === tab)));
-            place();
-            offers.forEach((o) => o.classList.toggle('pick', o.dataset.offer === tab.dataset.to));
-            why.textContent = tab.dataset.why;
-            if (!still) why.animate([{ opacity: 0, transform: 'translateY(.6em)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: 'cubic-bezier(.16, 1, .3, 1)' });
-            // On a phone the offers stand below each other, so go to the chosen one.
-            const to = offers.find((o) => o.dataset.offer === tab.dataset.to), r = to.getBoundingClientRect();
-            if (r.top > innerHeight * .8 || r.bottom < 0) to.scrollIntoView({ behavior: still ? 'auto' : 'smooth', block: 'center' });
-        };
-        tabs.forEach((b) => b.addEventListener('click', () => pick(b)));
-        addEventListener('resize', place);
-        document.fonts?.ready.then(place);
+    const tabs = [...box.querySelectorAll('button')], slide = box.querySelector('.slide'), why = document.querySelector('.pk-why span');
+    const spots = [...deck.querySelectorAll('.po-spot')], count = spots.length, ease = 'cubic-bezier(.16, 1, .3, 1)';
+    let at = -1;
+    const place = () => {
+        const on = tabs[at];
+        slide.style.cssText = `width:${on.offsetWidth}px;height:${on.offsetHeight}px;transform:translate(${on.offsetLeft}px,${on.offsetTop}px)`;
+    };
+    const pick = (i, show = true) => {
+        i = (i + count) % count;
+        if (i === at) return;
+        at = i;
+        tabs.forEach((b, n) => b.setAttribute('aria-pressed', String(n === at)));
         place();
-        box.classList.add('ready');
-    }
+        why.textContent = tabs[at].dataset.why;
+        spots.forEach((s, n) => {
+            let d = (n - at + count) % count;
+            if (d > count / 2) d -= count;
+            s.style.setProperty('--d', d);
+            s.style.setProperty('--a', Math.abs(d));
+            s.classList.toggle('on', !d);
+            s.classList.toggle('back', Math.abs(d) > 1);
+            s.querySelector('.po-card').classList.toggle('pick', !d);
+        });
+        if (!show || still) return;
+        const card = spots[at];
+        why.animate([{ opacity: 0, transform: 'translateY(.6em)' }, { opacity: 1, transform: 'none' }], { duration: 600, easing: ease });
+        card.querySelector('.view img').animate([{ transform: 'scale(1.3)' }, { transform: 'none' }], { duration: 1600, easing: ease });
+        card.querySelectorAll('li').forEach((li, n) => li.animate([{ opacity: 0, transform: 'translateX(-1.6rem)' }, { opacity: 1, transform: 'none' }], { duration: 700, delay: 350 + n * 90, easing: ease, fill: 'backwards' }));
+    };
+    tabs.forEach((b, n) => b.addEventListener('click', () => pick(n)));
+    // A click on a card at the side brings it to the front; its links still work.
+    spots.forEach((s, n) => s.addEventListener('click', (e) => { if (!e.target.closest('a')) pick(n); }));
+    spots.forEach((s, n) => s.addEventListener('focusin', () => { if (s.matches(':has(:focus-visible)')) pick(n); }));
+    let from = null;
+    deck.addEventListener('touchstart', (e) => { from = [e.touches[0].clientX, e.touches[0].clientY]; }, { passive: true });
+    deck.addEventListener('touchend', (e) => {
+        if (!from) return;
+        const x = e.changedTouches[0].clientX - from[0], y = e.changedTouches[0].clientY - from[1];
+        from = null;
+        if (Math.abs(x) > 50 && Math.abs(x) > Math.abs(y) * 1.5) pick(at + (x < 0 ? 1 : -1));
+    }, { passive: true });
+    const asked = spots.findIndex((s) => s.querySelector('.po-card').id === location.hash.slice(1));
+    deck.classList.add('deck');
+    pick(asked < 0 ? 1 : asked, false);
+    addEventListener('resize', place);
+    document.fonts?.ready.then(place);
+    requestAnimationFrame(() => { box.classList.add('ready'); deck.classList.add('ready'); });
 })();
 
 /* Detail pages: the real screens turn in 3D. --d is the place next to the front one, --a the same without a sign. */

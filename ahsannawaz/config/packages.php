@@ -19,7 +19,7 @@ return [
             'for' => 'For businesses that need a professional online presence.',
             'points' => ['Laravel Website (Up to 5 Pages)', 'Responsive and SEO-Friendly Design', 'Contact Form and WhatsApp Integration', 'Basic Admin Panel', 'Blog and CMS Setup', 'Speed and Security Setup', '1 Month Support'],
             'time' => '2–3 Weeks',
-            // On the card of the Packages page: a drawn screen and only the main points.
+            // On the card of the Packages page: a real screen (config/screens.php) and only the main points.
             'shot' => 'g-home', 'short' => 'A fast, professional business website.',
             'best' => ['Up to 5 pages', 'SEO-friendly design', 'Admin panel and blog', '1 month support'],
         ],
@@ -28,7 +28,7 @@ return [
             'for' => 'For growing businesses that need more than a website.',
             'points' => ['Everything in Launch Website', 'Custom Web App or CRM', 'User Roles and Login System', 'Admin Dashboard and Reports', 'Payments (Stripe and PayPal)', 'Email System Setup', 'API Ready Architecture', '3 Months Priority Support'],
             'time' => '3–6 Weeks',
-            // On the card of the Packages page: a drawn screen and only the main points.
+            // On the card of the Packages page: a real screen (config/screens.php) and only the main points.
             'shot' => 'h-dash', 'short' => 'Website, CRM and payments in one system.',
             'best' => ['Custom CRM or web app', 'Dashboard and reports', 'Stripe and PayPal', '3 months support'],
         ],
@@ -37,7 +37,7 @@ return [
             'for' => 'For multi-tenant products and complete business systems.',
             'points' => ['Everything in Business System', 'Multi-Tenant Architecture', 'Subscription and Billing Plans', 'Stripe Billing Integration', 'Super Admin Panel', 'Tenant Onboarding', 'Deployment and Handover', '3 Months Dedicated Support'],
             'time' => '6–10 Weeks',
-            // On the card of the Packages page: a drawn screen and only the main points.
+            // On the card of the Packages page: a real screen (config/screens.php) and only the main points.
             'shot' => 'p-dash', 'short' => 'A full product for many customers.',
             'best' => ['Multi-tenant workspaces', 'Plans and Stripe Billing', 'Super admin panel', '3 months support'],
         ],
@@ -58,10 +58,17 @@ return [
 
     // The switch above the packages: name, icon, the package or add-on it points to, and why.
     'needs' => [
-        ['Website', 'globe', 'launch-website', 'Need a professional website? Start with Launch Website.'],
-        ['SaaS', 'cloud', 'saas-and-crm-platform', 'Building a product for many teams? Take the SaaS and CRM Platform.'],
-        ['CRM', 'people', 'business-system', 'Need a CRM for your own team? Business System is the right start.'],
-        ['Fix and Grow', 'tool', 'fix-my-laravel', 'Already have a system? Fix My Laravel helps without a full rebuild.'],
+        ['Website', 'globe', 'launch-website', 'You need a professional website that brings in leads.'],
+        ['CRM', 'people', 'business-system', 'You want leads, clients and payments in one system.'],
+        ['SaaS', 'cloud', 'saas-and-crm-platform', 'You are building a product that many customers log in to.'],
+        ['Fix and Grow', 'tool', 'fix-my-laravel', 'You already have a system that needs repair or more speed.'],
+    ],
+
+    // The fourth card next to the packages: not a package but a service with its own page.
+    'fix' => [
+        'name' => 'Fix My Laravel', 'link' => 'fix-and-rescue-laravel', 'time' => 'Set After a Check',
+        'shot' => 'l-store', 'short' => 'Repair and speed up the system you have.',
+        'best' => ['Code check in plain words', 'Bugs and errors fixed', 'Faster pages', 'Laravel upgrade'],
     ],
 
     // name, icon, text, and the detail page it leads to (config/details.php)
