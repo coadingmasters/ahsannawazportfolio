@@ -54,6 +54,9 @@ Route::view('/laravel-developer-usa', 'usa')->name('usa');
 // The cost tool: parts, a price at once, and the plan goes along into a call or a message.
 Route::view('/software-cost-calculator', 'cost')->name('cost');
 
+// HubSpot or an own CRM: what both cost over the years. Prices: config/hubspot.php.
+Route::view('/hubspot-vs-custom-crm', 'hubspot')->name('hubspot');
+
 // The projects are asked for when the page opens, not when the routes are cached.
 Route::get('/process', [ProjectPageController::class, 'process'])->name('process');
 
@@ -115,6 +118,7 @@ Route::get('/sitemap.xml', function () {
         ['loc' => route('packages'), 'priority' => '0.9', 'freq' => 'monthly'],
         ['loc' => route('usa'), 'priority' => '1.0', 'freq' => 'weekly', 'lastmod' => $stamp('2026-12-29')],
         ['loc' => route('cost'), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp('2026-12-29')],
+        ['loc' => route('hubspot'), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp(config('hubspot.checked'))],
         ['loc' => route('projects'), 'priority' => '0.9', 'freq' => 'weekly', 'lastmod' => $stamp($projectsChanged)],
         ['loc' => route('skills'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($skillsChanged)],
         ['loc' => route('process'), 'priority' => '0.8', 'freq' => 'monthly'],

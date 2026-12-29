@@ -129,7 +129,7 @@
 {{-- ═════════ RENT A TOOL OR OWN A SYSTEM ═════════ --}}
 <section class="po cc-own" id="compare" data-live data-own>
     <div class="pk-wrap">
-        <header class="po-head" data-r="up"><p class="pk-eye">Compare</p><h2>Rent a Tool or <em>Own a System?{!! $swoosh !!}</em></h2><p>Tools such as HubSpot or Salesforce cost money every month, for every person. Take the numbers from your last invoice.</p></header>
+        <header class="po-head" data-r="up"><p class="pk-eye">Compare</p><h2>Rent a Tool or <em>Own a System?{!! $swoosh !!}</em></h2><p>Tools such as HubSpot or Salesforce cost money every month, for every person. Take the numbers from your last invoice, or see the <a href="{{ route('hubspot') }}">cost of HubSpot next to a custom CRM</a>.</p></header>
         <div class="cc-vs" data-r="up" style="--i:2">
             <div class="cc-ask">
                 <div><label for="cc-people">People who use it</label><input id="cc-people" type="number" inputmode="numeric" min="1" max="500" value="5"></div>

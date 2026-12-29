@@ -39,6 +39,7 @@
                         <li><a href="{{ route('services') }}">Services</a><span>Everything I build, with example screens</span></li>
                         <li><a href="{{ route('packages') }}">Packages</a><span>Website, business system or SaaS platform, with add-ons</span></li>
                         <li><a href="{{ route('cost') }}">Cost Calculator</a><span>Tick what you need and see a rough price for a website, CRM or SaaS</span></li>
+                        <li><a href="{{ route('hubspot') }}">HubSpot vs Custom CRM</a><span>What both cost over 1, 3 or 5 years for your team size</span></li>
                         <li><a href="{{ route('usa') }}">For US Clients</a><span>Call hours in your time zone, payment, contract and example projects</span></li>
                         <li><a href="{{ route('skills') }}">Skills</a><span>The tools I build with, and what they are good for</span></li>
                         <li><a href="{{ route('process') }}">Process</a><span>The six steps of a project, from first call to launch</span></li>

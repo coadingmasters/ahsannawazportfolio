@@ -35,6 +35,7 @@ const BUNDLES = {
   book: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-hero', 'premium-packs', 'premium-offer', 'select', 'clock', 'premium-book', 'premium-call', 'faqs', 'scrollbar'],
   detail: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-hero', 'premium-packs', 'premium-real', 'premium-offer', 'premium-detail', 'faqs', 'clock', 'consult', 'scrollbar'],
   cost: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-hero', 'premium-packs', 'premium-offer', 'premium-cost', 'faqs', 'clock', 'consult', 'scrollbar'],
+  hubspot: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-hero', 'premium-packs', 'premium-offer', 'premium-cost', 'premium-hubspot', 'faqs', 'clock', 'consult', 'scrollbar'],
   usa: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-hero', 'premium-packs', 'premium-real', 'premium-offer', 'premium-usa', 'faqs', 'clock', 'consult', 'scrollbar'],
   blog: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-screen', 'premium-projects', 'premium-project', 'premium-blog', 'premium-hero', 'faqs', 'clock', 'consult', 'scrollbar'],
   process: ['header', 'footer', 'drawer', 'chat', 'premium', 'premium-about', 'premium-contact', 'premium-services', 'premium-skills', 'premium-screen', 'premium-projects', 'premium-project', 'premium-blog', 'premium-article', 'premium-process', 'premium-hero', 'faqs', 'clock', 'consult', 'scrollbar'],

@@ -4,7 +4,7 @@
         'Home' => url('/'), 'Projects' => route('projects'), 'Services' => route('services'), 'Packages' => route('packages'), 'Skills' => route('skills'), 'Process' => route('process'),
         'Blog' => route('blog'), 'About' => route('about'), 'Contact' => route('contact'),
     ];
-    $small = ['Cost Calculator' => route('cost'), 'For US Clients' => route('usa'), 'Book a Call' => route('book'), 'FAQ' => route('faq'), 'Privacy' => route('privacy'), 'Terms' => route('terms'), 'Sitemap' => route('sitemap.page')];
+    $small = ['Cost Calculator' => route('cost'), 'HubSpot vs CRM' => route('hubspot'), 'For US Clients' => route('usa'), 'Book a Call' => route('book'), 'FAQ' => route('faq'), 'Privacy' => route('privacy'), 'Terms' => route('terms'), 'Sitemap' => route('sitemap.page')];
 @endphp
 @include('layouts.partials.chat')
 @include('layouts.partials.scroll')

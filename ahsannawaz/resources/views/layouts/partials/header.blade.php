@@ -6,7 +6,7 @@
         ['Projects', route('projects'), request()->is('projects*')],
         ['Services', route('services'), request()->is('services*')],
         ['Packages', route('packages'), request()->is('packages*')],
-        ['Tools', route('cost'), request()->is('software-cost-calculator', 'laravel-developer-usa', 'book-a-call*')],
+        ['Tools', route('cost'), request()->is('software-cost-calculator', 'hubspot-vs-custom-crm', 'laravel-developer-usa', 'book-a-call*')],
         ['Blog', route('blog'), request()->is('blog*')],
         ['About', route('about'), request()->is('about')],
         ['Contact', route('contact'), request()->is('contact')],
@@ -14,6 +14,7 @@
     // Opens under "Tools". Skills and Process are in the footer.
     $sub = [
         ['Cost Calculator', 'Your rough price in one minute', route('cost'), 'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01'],
+        ['HubSpot vs Custom CRM', 'What is cheaper for your team', route('hubspot'), 'M4 20h16M7 16.500V11M12 16.500V5M17 16.500V8.500'],
         ['Book a Free Call', 'Pick a day and a time', route('book'), 'M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8.500 3v4M15.500 3v4'],
         ['For US Clients', 'Prices in dollars, calls in your time', route('usa'), 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18'],
     ];
