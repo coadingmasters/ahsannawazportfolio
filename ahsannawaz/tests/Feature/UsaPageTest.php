@@ -48,10 +48,18 @@ class UsaPageTest extends TestCase
     public function test_it_says_openly_where_the_work_is_done_and_shows_a_price_only_when_there_is_one(): void
     {
         // The first prices come with a migration, and one that the owner saved wins.
-        $this->get('/laravel-developer-usa')->assertSee('From $4,500')->assertSee('My packages start at $1,800 for a website')->assertSee('"lowPrice":300', false);
+        $this->get('/laravel-developer-usa')->assertSee('From $4,500')->assertSee('My packages start at $900 for a website')->assertSee('"lowPrice":300', false);
         Setting::put(Packages::KEY, json_encode(['business-system' => 7000]));
         (require database_path('migrations/2026_12_29_000002_open_all_hours_and_first_prices.php'))->up();
         $this->assertSame([7000, 1800], [Packages::prices()['business-system'], Packages::prices()['launch-website']]);
+
+        // Only the first website price is lowered, never one the owner chose.
+        $lower = require database_path('migrations/2026_12_29_000003_lower_the_website_price.php');
+        $lower->up();
+        $this->assertSame([7000, 900], [Packages::prices()['business-system'], Packages::prices()['launch-website']]);
+        Setting::put(Packages::KEY, json_encode(['launch-website' => 1200]));
+        $lower->up();
+        $this->assertSame(['launch-website' => 1200], Packages::prices());
 
         Setting::forget(Packages::KEY);
         $this->get('/laravel-developer-usa')->assertSee('remotely from Pakistan')->assertSee('No. I live in Pakistan')->assertSee('In writing after a free call')->assertDontSee('From $');
