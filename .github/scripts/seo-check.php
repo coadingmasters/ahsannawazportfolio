@@ -107,6 +107,14 @@ foreach ($answers as $url => $answer) {
     $kinds = [];
     foreach ($path->query('//script[@type="application/ld+json"]') as $block) {
         $data = json_decode($block->textContent, true);
+        // Google drops a page's markup when a type is anything but one word, or a list of words.
+        $walk = function ($part) use (&$walk, $say, $url) {
+            if (isset($part['@type']) && array_filter((array) $part['@type'], fn ($type) => ! is_string($type) || ! preg_match('~^[A-Z][A-Za-z]+$~', $type))) {
+                $say($url, 'has a wrong @type in its schema markup');
+            }
+            array_map($walk, array_filter($part, 'is_array'));
+        };
+        is_array($data) && $walk($data);
         $data === null ? $say($url, 'has broken schema markup') : array_walk_recursive($data, function ($value, $key) use (&$kinds) {
             $key === '@type' && $kinds[$value] = true;
         });

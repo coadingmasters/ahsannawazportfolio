@@ -57,4 +57,23 @@ class SitePagesTest extends TestCase
             $this->get($page)->assertSee('id="pageBar"', false)->assertSee('window.barReady = true', false);
         }
     }
+
+    /** Search Console found the whole text of the legal pages in "@type" (December 2026). */
+    public function test_every_page_names_real_types_in_its_schema(): void
+    {
+        $pages = ['/', '/about', '/services', '/packages', '/laravel-developer-usa', '/software-cost-calculator', '/skills', '/projects', '/process', '/blog', '/faq', '/contact', '/book-a-call', '/privacy-policy', '/terms-of-service'];
+        preg_match_all('~<loc>([^<]+)</loc>~', $this->get('/sitemap.xml')->getContent(), $all);
+        foreach (array_unique([...array_map(fn ($page) => url($page), $pages), ...$all[1]]) as $url) {
+            preg_match_all('~<script type="application/ld\+json">(.*?)</script>~s', $this->get($url)->assertOk()->getContent(), $blocks);
+            $this->assertNotEmpty($blocks[1], $url);
+            $walk = function (array $part) use (&$walk, $url) {
+                foreach ((array) ($part['@type'] ?? []) as $type) {
+                    $this->assertIsString($type, $url);
+                    $this->assertMatchesRegularExpression('/^[A-Z][A-Za-z]+$/', $type, $url);
+                }
+                array_map($walk, array_filter($part, 'is_array'));
+            };
+            array_map(fn ($block) => $walk(json_decode($block, true, 512, JSON_THROW_ON_ERROR)), $blocks[1]);
+        }
+    }
 }

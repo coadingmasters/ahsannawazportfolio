@@ -136,6 +136,18 @@ $screens = [
     'Spreadsheet problems and their fixes: duplicate rows, missed follow-ups and no clear owner' => [
         'xIpJ4tig3NqMeBwCk05mIPTTXjdL6zdyHbh9nMmJ.webp',
     ],
+    'How permissions flow in Laravel: a user gets a role, the role holds permissions, and the permission allows an action' => [
+        'sS5HfNBMOjtBGskeMwefOKDFiRSJN6AbSGK14tOn.webp',
+    ],
+    'Table of roles and permissions: the admin can do everything, the editor cannot delete, the viewer can only view' => [
+        'f6AtgnYG1WN0PCfBMFbLRLGwkF1ko42odICvOjQQ.webp',
+    ],
+    'PargoAds security page with live events, alerts, filters and a flagged failed login' => [
+        'bfNtTvymneoKTQC9g9ununaKMys5tBLU4Ss9zyts.webp',
+    ],
+    'Permission mistakes: scattered access shown as a pile of keys and locks, next to clean roles with three keys on one ring' => [
+        'GN2Fc0KgLcE7ZPtbPHRzNk68sKFzHNPjmh2SKSxU.webp',
+    ],
 ];
 
 $texts = [];
