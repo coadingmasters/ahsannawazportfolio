@@ -436,6 +436,36 @@ $screens = [
     'Failed payment recovery timeline' => [
         'jERi1hSpbycWXsfS4RcnmyIjY4ImVm7gmxxGxbXQ.webp',
     ],
+    'CRM pipeline stages from new lead and qualified to proposal and won' => [
+        'IdJ7hZHnkwrcNWCGfjPK7CmpA1k7q88mB0jvombH.webp',
+    ],
+    'Email verification before sending: verify, clean, send' => [
+        'SUIdsMJzyYtCxyTqYutGb6JeeNXYhtE4fEeZY8cX.webp',
+    ],
+    'A clean email list sorted into valid, invalid and risky addresses' => [
+        'gLGSpHhEcnBpZDfcwdaJ74L2nLd1NYVgbP9SHbJ3.webp',
+    ],
+    'Invalid email addresses hurt a sending domain, a verified and clean list protects it' => [
+        'ZwHHshkFyBj6MrS7qJHfZjMnXv1r9uUeiNAG6U8A.webp',
+    ],
+    'Failed Stripe payment recovery: retry, email, card update, recovered' => [
+        '31X6bTHPSUn3LxTEe2U5sbr1sX8Rpx4MLsshkJ62.webp',
+    ],
+    'Mautic for marketing automation next to Acelle for email campaigns' => [
+        'XQzkgQkr9VDX5X6aHycOoeDzrwt5ygxg02PI6BBu.webp',
+    ],
+    'Choosing between Mautic and Acelle as an email platform' => [
+        'hntQ9ksx9ASkWuk2BFTqoNjmB6CeQQWi08Kseuqp.webp',
+    ],
+    'Reply tracking from the inbox to the CRM pipeline: tracked, replied, updated' => [
+        'wJUv5yaXW5NYEmzwyUbW37I3drvO588UYopdaosV.webp',
+    ],
+    'Failed payment recovery for a subscription: retry, email, card update, recovered' => [
+        '7QP2UIGuqADqgToqvZu1Q0M4DXyKHdE3qOQvpY6H.webp',
+    ],
+    'Checklist to keep cold emails out of the spam folder and in the inbox' => [
+        'mPCWjZ7DGtgngLgtran6DUa438QKR6vWttaxnFug.webp',
+    ],
 ];
 
 $texts = [];
