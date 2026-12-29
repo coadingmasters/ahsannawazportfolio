@@ -34,6 +34,9 @@
             <nav class="dw-nav" aria-label="Mobile">
                 @foreach ($rows as $i => [$label, $href, $on, $icon])
                     <a href="{{ $href }}" style="--n:{{ $i + 2 }}" @class(['on' => $on]) @if ($on) aria-current="page" @endif><span class="dw-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $icon }}"/></svg></span>{{ $label }}<svg class="dw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5.5 6.5 6.5L9 18.5"/></svg></a>
+                    @if ($label === 'Packages')
+                        <div class="dw-sub" style="--n:{{ $i + 2 }}">@foreach (['Cost Calculator' => route('cost'), 'For US Clients' => route('usa'), 'Book a Free Call' => route('book')] as $name => $to)<a href="{{ $to }}" @if ($to === url()->current()) aria-current="page" @endif>{{ $name }}</a>@endforeach</div>
+                    @endif
                 @endforeach
             </nav>
             <span class="dw-rule" style="--n:10" aria-hidden="true"></span>

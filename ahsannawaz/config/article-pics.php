@@ -148,6 +148,39 @@ $screens = [
     'Permission mistakes: scattered access shown as a pile of keys and locks, next to clean roles with three keys on one ring' => [
         'GN2Fc0KgLcE7ZPtbPHRzNk68sKFzHNPjmh2SKSxU.webp',
     ],
+    'Merchant of record: Paddle takes care of checkout, tax, invoices and compliance' => [
+        '8xdFyXvzeFwVHU1rJDkeBhATTtY9u044ADyBi5uU.webp',
+    ],
+    'Paddle as merchant of record compared with a direct payment gateway: tax handled for you or full control of the checkout' => [
+        'iqwSbhzcLKzD83mORxG8Q5cbsJF5xpJU7GsdhTRi.webp',
+    ],
+    'When Paddle fits a SaaS: global sales, tax handling, subscription billing and checkout' => [
+        '1tfGEr8hz8GKIDwoFMNIj035qzNGdXPm8L5DAwfS.webp',
+    ],
+    'PayPal checkout flow for subscriptions: choose a plan, approve, capture the payment, activate' => [
+        'daIVd0WJ6slYOeUHST2JMOGdSdPY4cw6TQAYyqzs.webp',
+    ],
+    'Parts of a Laravel checkout: orders, subscriptions, receipts, webhooks and refunds' => [
+        '6tvOOwUDlqTaOXr83Q9d1EF7w2IJoGgJdEwRNzra.webp',
+    ],
+    'Checkout mistakes to avoid: duplicate orders and missed webhooks, solved with test mode and a verified capture' => [
+        '8RBQiDufaxbfRuj8ENHhfM9xilihE8BwHAYJS4eu.webp',
+    ],
+    'Webhook recovery flow: the payment fails, the webhook arrives, the payment is tried again, access is restored' => [
+        'JUnIMmkPxUfT4RF1Vg77BRb7jNlj0CeGm2b0L6tc.webp',
+    ],
+    'Failed payment checklist: card, webhook secret, logs, retry and customer email' => [
+        'xHq7DBSXAc2BrhbmsduvzKcisEnclN7df5rWSWhl.webp',
+    ],
+    'Choosing a payment flow: one checkout that can use Stripe, PayPal or Paddle' => [
+        'SpUg2ScIU1bedTHzWXrGt8CsOXzfb7UWekElMRan.webp',
+    ],
+    'Stripe, PayPal and Paddle side by side: checkout, global payments, subscriptions, developer tools and payouts' => [
+        'rwJhTsv0Cmdrh3lCNcrsvXIh7vKsW6t8dl4Z2WWx.webp',
+    ],
+    'Match the payment provider to the business model: SaaS, marketplace or global sales' => [
+        'Uz49f4inOwaA4HjNpsivGiMTB5GtjNSrqGw5UQRC.webp',
+    ],
 ];
 
 $texts = [];

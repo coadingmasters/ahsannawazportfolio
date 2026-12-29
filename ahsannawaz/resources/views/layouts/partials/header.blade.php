@@ -5,12 +5,19 @@
         ['Home', url('/'), request()->is('/')],
         ['Projects', route('projects'), request()->is('projects*')],
         ['Services', route('services'), request()->is('services*')],
-        ['Packages', route('packages'), request()->is('packages*')],
+        ['Packages', route('packages'), request()->is('packages*', 'software-cost-calculator', 'laravel-developer-usa')],
         ['Skills', route('skills'), request()->is('skills')],
         ['Process', route('process'), request()->is('process')],
         ['Blog', route('blog'), request()->is('blog*')],
         ['About', route('about'), request()->is('about')],
         ['Contact', route('contact'), request()->is('contact')],
+    ];
+    // Opens under "Packages": the row itself has no room for more words.
+    $sub = [
+        ['All Packages', 'Website, business system or SaaS', route('packages'), 'M12 3 4 7v10l8 4 8-4V7zM4 7l8 4 8-4M12 11v10'],
+        ['Cost Calculator', 'Your rough price in one minute', route('cost'), 'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01'],
+        ['For US Clients', 'Prices in dollars, calls in your time', route('usa'), 'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3 12h18M12 3c5 5.500 5 12.500 0 18M12 3c-5 5.500-5 12.500 0 18'],
+        ['Book a Free Call', 'Pick a day and a time', route('book'), 'M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8.500 3v4M15.500 3v4'],
     ];
 @endphp
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -26,7 +33,16 @@
             <img src="{{ asset('images/brand/ai-header-580.webp') }}" srcset="{{ asset('images/brand/ai-header-290.webp') }} 290w, {{ asset('images/brand/ai-header-580.webp') }} 580w, {{ asset('images/brand/ai-header-870.webp') }} 870w" sizes="290px" width="290" height="51" alt="Ahsan Nawaz" fetchpriority="high">
         </a>
         <nav class="hd-nav" aria-label="Primary">
-            @foreach ($nav as [$label, $href, $on])<a href="{{ $href }}" @if ($on) class="on" @if ($href === url()->current()) aria-current="page" @endif @endif>{{ $label }}</a>@endforeach
+            @foreach ($nav as [$label, $href, $on])
+                @if ($label === 'Packages')
+                    <div class="hd-has" id="hdMore"><a href="{{ $href }}" @if ($on) class="on" @if ($href === url()->current()) aria-current="page" @endif @endif>{{ $label }}<i class="hd-more" style="display:inline-block;width:.44em;height:.44em;margin-left:.42em" aria-hidden="true"></i></a>
+                        {{-- Hidden until it is needed, so it never shows before the styles are there. --}}
+                        <div class="hd-sub" hidden>@foreach ($sub as [$name, $line, $to, $icon])<a href="{{ $to }}" @if ($to === url()->current()) aria-current="page" @endif><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="{{ $icon }}"/></svg><span><b>{{ $name }}</b><small>{{ $line }}</small></span></a>@endforeach</div>
+                    </div>
+                @else
+                    <a href="{{ $href }}" @if ($on) class="on" @if ($href === url()->current()) aria-current="page" @endif @endif>{{ $label }}</a>
+                @endif
+            @endforeach
         </nav>
         <a href="{{ route('contact') }}" class="hd-hire">Hire Me <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 12h17m-6-6 6 6-6 6"/></svg></a>
         <button type="button" class="hd-burger" data-drawer-open aria-label="Menu" aria-expanded="false" aria-controls="drawer"><i></i><i></i></button>

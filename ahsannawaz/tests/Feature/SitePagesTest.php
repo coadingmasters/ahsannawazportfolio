@@ -76,4 +76,18 @@ class SitePagesTest extends TestCase
             array_map(fn ($block) => $walk(json_decode($block, true, 512, JSON_THROW_ON_ERROR)), $blocks[1]);
         }
     }
+
+    public function test_header_phone_menu_and_footer_lead_to_the_cost_tool_the_us_page_and_the_call(): void
+    {
+        foreach (['/', '/skills', '/blog', '/privacy-policy'] as $page) {
+            $html = $this->get($page)->assertOk()->getContent();
+            foreach (['hd-sub' => '</header>', 'dw-sub' => '</nav>', 'ft-low' => '</footer>'] as $from => $to) {
+                $part = strstr(strstr($html, 'class="'.$from), $to, true);
+                foreach (['cost', 'usa', 'book'] as $name) {
+                    $this->assertStringContainsString('href="'.route($name).'"', $part, "$page $from $name");
+                }
+            }
+        }
+        $this->assertMatchesRegularExpression('~class="on"\s*>Packages<~', $this->get('/software-cost-calculator')->getContent());
+    }
 }
