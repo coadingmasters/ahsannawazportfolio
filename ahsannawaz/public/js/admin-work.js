@@ -88,9 +88,9 @@
     });
 
     /* picture fields: drop, check the size, show */
-    const tooBig = (input, files) => {
-        const max = +input.dataset.max, big = files.find((f) => f.size > max * 1048576);
-        if (big) Modal.error(`"${big.name}" is ${(big.size / 1048576).toFixed(1)} MB. Please use a picture up to ${max} MB.`);
+    const tooBig = (input, files, max = +input.dataset.max) => {
+        const big = files.find((f) => f.size > max * 1048576);
+        if (big) Modal.error(`"${big.name}" is ${(big.size / 1048576).toFixed(1)} MB. Please use a file up to ${max} MB.`);
         return !!big;
     };
     $$('[data-drop]').forEach((box) => {
@@ -105,6 +105,39 @@
             box.classList.add('has');
             document.dispatchEvent(new CustomEvent('work:picture', { detail: img.src }));
         });
+    });
+    /* one file: drop or pick it, see what it is, take it out again */
+    $$('[data-up]').forEach((box) => {
+        const input = $('input[type=file]', box), ask = $('.fup-ask', box), got = $('.fup-got', box), img = $('img', got);
+        const send = $('[data-up-send]', input.form), kinds = input.accept.split(',');
+        const show = () => {
+            const file = input.files[0];
+            URL.revokeObjectURL(img.src);
+            ask.hidden = !!file; got.hidden = !file; box.classList.toggle('has', !!file);
+            if (send) send.disabled = !file;
+            if (!file) return;
+            $('[data-up-name]', got).textContent = file.name;
+            $('[data-up-size]', got).textContent = file.size < 1048576 ? `${Math.max(1, Math.round(file.size / 1024))} KB` : `${(file.size / 1048576).toFixed(1)} MB`;
+            img.hidden = !file.type.startsWith('image/');
+            if (!img.hidden) img.src = URL.createObjectURL(file);
+        };
+        ['dragenter', 'dragover'].forEach((n) => box.addEventListener(n, () => box.classList.add('over')));
+        ['dragleave', 'drop'].forEach((n) => box.addEventListener(n, () => box.classList.remove('over')));
+        input.addEventListener('change', () => {
+            const file = input.files[0];
+            // A dropped file can be of any kind, the browser only filters picked ones.
+            const known = !file || kinds.some((k) => k === file.type || (k[0] === '.' && file.name.toLowerCase().endsWith(k)));
+            if (!known) Modal.error(`"${file.name}" is not the right kind of file.`);
+            if (!known || (file && tooBig(input, [file], +box.dataset.max))) input.value = '';
+            show();
+        });
+        $('[data-up-out]', box).addEventListener('click', () => { input.value = ''; show(); input.focus(); });
+        if (send) {
+            const word = $('span', send), was = word.textContent;
+            input.form.addEventListener('submit', () => { send.classList.add('fup-busy'); word.textContent = send.dataset.upSend; });
+            addEventListener('pageshow', () => { send.classList.remove('fup-busy'); word.textContent = was; });
+        }
+        show();
     });
     $$('[data-shots]').forEach((input) => input.addEventListener('change', () => {
         const files = [...input.files], add = input.closest('.add');

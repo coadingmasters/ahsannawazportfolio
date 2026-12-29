@@ -80,7 +80,7 @@
             <p>Every <b>Download CV</b> button on the website gives this file.@if (! $cvPath && $hasCv) Now it is the <a class="se-a" href="{{ route('cv.download') }}">standard CV</a>.@endif</p>
             @if ($cvPath)
                 <div class="se-cv">
-                    <x-ai n="doc"/>
+                    <span class="fup-tile"><i>PDF</i></span>
                     <p><b>{{ $cvName }}</b><small>{{ $cvSize ? number_format($cvSize / 1024, 0).' KB' : '' }}@if ($cvUploadedAt), uploaded {{ \Carbon\Carbon::parse($cvUploadedAt)->diffForHumans() }}@endif</small></p>
                     <a class="btn btn-ghost btn-sm" href="{{ route('cv.download') }}" target="_blank" rel="noopener">Open</a>
                     <form method="POST" action="{{ route('admin.settings.cv.delete') }}" data-confirm="Remove the current CV? The Download CV buttons will give the standard CV of the site.">
@@ -91,10 +91,10 @@
             @endif
             <form class="se-up" method="POST" action="{{ route('admin.settings.cv.upload') }}" enctype="multipart/form-data">
                 @csrf
-                <label for="cv">{{ $cvPath ? 'Replace it' : 'Upload your own' }} <small>PDF up to 5 MB</small></label>
-                <input id="cv" class="input" type="file" name="cv" accept="application/pdf" required>
+                <label for="cv">{{ $cvPath ? 'Replace it' : 'Upload your own' }}</label>
+                <x-upload name="cv" say="Drop your CV here" badge="PDF" :max="5" accept="application/pdf,.pdf" required/>
                 @error('cv')<small class="field-error">{{ $message }}</small>@enderror
-                <button class="btn btn-primary"><x-ai n="upload"/> {{ $cvPath ? 'Replace CV' : 'Upload CV' }}</button>
+                <button class="btn btn-primary" data-up-send="Uploading your CV"><x-ai n="upload"/> <span>{{ $cvPath ? 'Replace CV' : 'Upload CV' }}</span></button>
             </form>
         </section>
     </div>

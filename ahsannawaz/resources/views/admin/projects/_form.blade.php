@@ -106,8 +106,8 @@
             <x-field name="focus" label="Focus" :value="$project?->focus" max="60" placeholder="CRM and Email Outreach"/>
             <div class="wf wide">
                 <label for="f-logo">Logo</label>
-                <input id="f-logo" class="input" type="file" name="logo" accept="image/jpeg,image/png,image/webp">
-                <small class="hint">Square, up to 1 MB. Without one the page shows the first letter.</small>
+                <x-upload id="f-logo" name="logo" say="Drop the logo here" badge="Image" :max="1" accept="image/jpeg,image/png,image/webp" note="Ready, now save the project"/>
+                <small class="hint">Square looks best. Without one the page shows the first letter.</small>
                 @error('logo')<small class="field-error">{{ $message }}</small>@enderror
             </div>
             @foreach ($parts as [$heading, $fields])
