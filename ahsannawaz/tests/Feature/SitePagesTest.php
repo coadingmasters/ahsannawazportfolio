@@ -50,4 +50,11 @@ class SitePagesTest extends TestCase
             ->assertRedirect(route('admin.dashboard'));
         $this->assertAuthenticatedAs($user);
     }
+
+    public function test_every_page_brings_its_own_scrollbar_without_waiting_for_a_file(): void
+    {
+        foreach (['/', '/about', '/services', '/skills', '/projects', '/packages', '/process', '/blog', '/contact', '/faq', '/book-a-call', '/privacy-policy', '/terms-of-service', '/sitemap', '/whatsapp', '/no-such-page'] as $page) {
+            $this->get($page)->assertSee('id="pageBar"', false)->assertSee('window.barReady = true', false);
+        }
+    }
 }

@@ -1,21 +1,23 @@
 /* The page's own scrollbar with sparks and a percent ball, and the rocket back to the top.
-   Everything rests as soon as the page does. Styles: css/scrollbar.css. */
+   Everything rests as soon as the page does. Styles: css/scrollbar.css.
+   It stands inside every page (partials/scroll), so a slow or lost file never leaves the plain bar behind. */
 (() => {
     const root = document.documentElement;
     const bar = document.getElementById('pageBar'), up = document.getElementById('toTop');
-    const own = root.classList.contains('sc-on');
     const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const own = !still && matchMedia('(hover: hover) and (pointer: fine)').matches;
     window.barReady = true;
     if (!bar || !up) return root.classList.remove('sc-on');
+    root.classList.toggle('sc-on', own);
 
     const thumb = bar.querySelector('.sc-thumb'), flow = bar.querySelector('.sc-flow'), skin = bar.querySelector('.sc-skin');
     const fill = bar.querySelector('.sc-fill'), tail = bar.querySelector('.sc-tail'), ring = up.querySelector('.up-go'), orb = bar.querySelector('.sc-orb'), num = orb.firstElementChild;
-    const chat = document.querySelector('.wa-float a'), ft = document.querySelector('footer.ft');
     const cv = bar.querySelector('canvas'), g = cv.getContext('2d');
     const PAD = 14, WIDE = 120, COLORS = ['#ffd27a', '#e0953a', '#b5602a', '#c2284f', '#8d1238', '#fff1cf'];
     let vh = 0, max = 1, size = 80, last = scrollY, v = 0, run = 0, quiet = 0, bits = [], ends = true, busy = false, shown = -1, foot = 1e9, lift = 40;
 
     const measure = () => {
+        const chat = document.querySelector('.wa-float a'), ft = document.querySelector('footer.ft');
         vh = innerHeight; max = Math.max(1, root.scrollHeight - vh);
         if (own) {
             bar.hidden = max < 8;

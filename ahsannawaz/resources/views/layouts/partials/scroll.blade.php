@@ -15,4 +15,4 @@
         <span class="up-tag" aria-hidden="true">Top</span>
     </a>
 </div>
-@js('js/scroll.js')
+<script>{!! file_get_contents(public_path('js/scroll.js')) !!}</script>
