@@ -57,7 +57,7 @@ class SeoTest extends TestCase
     {
         $html = $this->get($this->project()->url)->assertOk()
             ->assertSee('<title>Harboify Case Study, CRM and SaaS | Ahsan Nawaz</title>', false)
-            ->assertSee('Problem, solution and key features of Harboify, built with Laravel, PHP and MySQL.', false)
+            ->assertSee('content="Harboify: A CRM. Built with Laravel, PHP and MySQL."', false)
             ->getContent();
 
         preg_match('/<h1\b.*?<\/h1>/s', $html, $found);
@@ -153,5 +153,16 @@ class SeoTest extends TestCase
         $pictures->each(fn ($src) => $this->assertFileExists(public_path("images/{$src}.webp")));
         collect(config('offer.reading'))->each(fn ($to) => $this->assertArrayHasKey($to[0], config('offer.services')));
         $this->assertSame(array_keys(config('blog.topics')), array_values(array_intersect(array_keys(config('blog.topics')), array_keys(config('offer.reading')))));
+    }
+
+    public function test_no_two_projects_tell_google_the_same_text(): void
+    {
+        $texts = Project::showcase()->map(function ($project) {
+            preg_match('/<meta name="description" content="([^"]+)"/', $this->get($project->url)->assertOk()->getContent(), $found);
+            $this->assertLessThanOrEqual(160, mb_strlen(html_entity_decode($found[1])));
+
+            return $found[1];
+        });
+        $this->assertCount($texts->count(), $texts->unique());
     }
 }

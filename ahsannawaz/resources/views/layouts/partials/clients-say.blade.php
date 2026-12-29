@@ -54,7 +54,7 @@
                             @if ($t->project)<div><i>{!! $bag !!}</i><dt>Project</dt><dd>{{ $t->project }}</dd></div>@endif
                             <div class="g"><i>{!! $heart !!}</i><dt>Shared</dt><dd>{{ $t->from[2] }}</dd></div>
                         </dl>
-                        <p>{!! $safe !!}{{ $sample ? 'This is how it will look.' : 'Authentic feedback from a real client.' }}</p>
+                        <p>{!! $safe !!}{{ $sample ? 'This is how it will look.' : 'In the words of '.$t->name.'.' }}</p>
                     </aside>
                 @endforeach
                 @if ($invite)

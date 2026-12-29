@@ -1,5 +1,11 @@
 @php
     $line = $project->tell('headline', $project->tagline ?: $project->type['name']);
+    // Without a text of its own Google gets what the project is and what was built, not the same sentence for all.
+    $about = collect([$project->description, $project->tell('solution_text')])->filter()->unique()->map(fn ($text) => rtrim(trim($text), '.').'.')->implode(' ')
+        ?: 'Problem, solution and key features.';
+    $about = str_contains($about, $project->title) ? $about : "{$project->title}: {$about}";
+    $built = $project->tech_stack ? ' Built with '.Arr::join(array_slice($project->tech_stack, 0, 5), ', ', ' and ').'.' : '';
+    $about .= mb_strlen($about.$built) <= 157 ? $built : '';
     $faqs = [
         ["Can you build a system like {$project->title} ".$project->tell('for', 'for my business').'?', 'Yes. We start with how your team works today, agree on the parts you need first, and build your own system around that. You get the parts that help you, not a copy of someone else’s product.'],
         [in_array($project->category, ['crm', 'email']) ? 'Can you add features to my existing CRM?' : 'Can you add features to my existing system?', 'Yes. I first read the code and tell you honestly what shape it is in. Then I add what you need while the rest keeps running.'],
@@ -14,7 +20,7 @@
     @include('layouts.partials.seo', array_filter([
         'title' => $project->title,
         'titleFull' => $project->tell('seo_title') ? Str::limit($project->tell('seo_title'), 70, '') : "{$project->title} Case Study, {$project->type['name']} | Ahsan Nawaz",
-        'description' => $project->tell('seo_text') ? Str::limit($project->tell('seo_text'), 157, '', true) : ($project->has_real_image || $project->shots->isNotEmpty() ? 'Problem, solution, key features and screenshots of ' : 'Problem, solution and key features of ').$project->title.($project->tech_stack ? ', built with '.Arr::join(array_slice($project->tech_stack, 0, 5), ', ', ' and ') : '').'.',
+        'description' => Str::limit($project->tell('seo_text', $about), 157, '', true),
         'keywords' => implode(', ', array_filter([$project->title, $project->tagline, $project->type['name'], ...($project->tech_stack ?? [])])),
         'image' => $project->image_url,
         'type' => 'article',
