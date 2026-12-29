@@ -10,6 +10,11 @@
     $service = [$key, config("offer.services.{$key}")];
     $proof = App\Models\Project::showcase()->first(fn ($project) => $project->key_name === $name) ?? App\Models\Project::front(1)->first();
 
+    // The official pages behind the text (config/article-sources.php) and a real screen that fits.
+    $sources = App\Support\Sources::of($post->slug);
+    $screen = App\Support\Sources::screen($post->slug);
+    $built = $screen ? App\Models\Project::showcase()->first(fn ($project) => $project->key_name === config("screens.{$screen}")[2]) : null;
+
     // Every h2 gets an id, so the list of contents and the headings always agree.
     $toc = [];
     $body = preg_replace_callback('/<h2>(.*?)<\/h2>/is', function ($m) use (&$toc) {
@@ -21,7 +26,7 @@
         $toc[] = ['id' => $id, 'text' => $text];
 
         return '<h2 id="'.$id.'"><span>'.$m[1].'</span></h2>';
-    }, App\Support\PostHtml::show($post->body));
+    }, App\Support\Sources::link(App\Support\PostHtml::show($post->body), $sources));
     // The last sentence of a quote is written by hand.
     $body = preg_replace('/(<blockquote>(?:<p>)?[^<]+?[.!?]) ([^<.!?]{4,60}[.!?])(?=(?:<\/p>)?<\/blockquote>)/u', '$1 <em class="jl-pen">$2</em>', $body);
 
@@ -65,6 +70,7 @@
             'wordCount' => $words,
             'timeRequired' => "PT{$post->read_minutes}M",
             'inLanguage' => 'en',
+            'citation' => array_map(fn ($source) => ['@type' => 'WebPage', 'name' => $source['name'], 'url' => $source['url']], $sources),
         ])],
     ]))
     <meta property="article:published_time" content="{{ $published->toAtomString() }}">
@@ -165,6 +171,19 @@
         <div class="ar-sheet">
             {{-- Cleaned on save by App\Support\PostHtml, so it is safe to print. --}}
             <div class="ar-body" id="ar-body">{!! $body !!}</div>
+            @if ($screen)
+            <figure class="ar-mine">
+                <x-real :n="$screen" sizes="(max-width: 860px) 90vw, 680px"/>
+                <figcaption><b>From My Own Work:</b> the {{ config("screens.{$screen}")[1] }} screen of {{ config("screens.{$screen}")[0] }}, a system I built. @if ($built)<a href="{{ $built->url }}">See the project</a>@endif</figcaption>
+            </figure>
+            @endif
+            @if ($sources)
+            <section class="ar-src" aria-labelledby="sources">
+                <h2 id="sources">Official Sources</h2>
+                <ol>@foreach ($sources as $source)<li><a href="{{ $source['url'] }}" target="_blank" rel="noopener">{{ $source['name'] }}</a><span>{{ $source['what'] }}</span></li>@endforeach</ol>
+                <small>Links checked on {{ Carbon\Carbon::parse(config('article-sources.checked'))->format('F j, Y') }}.</small>
+            </section>
+            @endif
             <div class="ar-tags">{!! $ico('tag') !!}<ul>@foreach ($post->topics as $t)<li><a href="{{ route('blog') }}?topic={{ $t }}#articles">{{ config("blog.topics.{$t}.name") }}</a></li>@endforeach</ul></div>
             @if ($service)
             <aside class="ar-do" aria-label="Related service and project">

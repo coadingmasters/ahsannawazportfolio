@@ -128,4 +128,45 @@ class ArticleTest extends TestCase
         }
         $this->assertSame([url('/storage/posts/text/a.png')], array_values(array_filter($pictures, fn ($src) => str_contains($src, 'posts/text'))));
     }
+
+    public function test_every_article_with_sources_names_real_pages_and_screens(): void
+    {
+        $pages = config('article-sources.pages');
+        foreach (config('article-sources.articles') as $slug => $rows) {
+            $sources = \App\Support\Sources::of($slug);
+            $this->assertGreaterThan(1, count($sources), $slug);
+            $this->assertCount(count($sources), array_unique(array_column($sources, 'url')), $slug);
+            if ($screen = $rows['screen'] ?? null) {
+                $this->assertFileExists(public_path("images/screens/{$screen}-600.webp"));
+                $this->assertArrayHasKey($screen, config('screens'));
+            }
+        }
+        foreach ($pages as [$name, $url]) {
+            $this->assertStringStartsWith('https://', $url, $name);
+        }
+    }
+
+    public function test_sources_are_linked_once_listed_and_named_in_the_schema(): void
+    {
+        $post = $this->write('MySQL', '<h2>EXPLAIN it</h2><p>Use <a href="/x">EXPLAIN</a> now.</p><pre><code>EXPLAIN select</code></pre><p>Then read EXPLAIN and EXPLAIN again.</p>', ['slug' => 'mysql-indexing-laravel']);
+        $url = 'https://dev.mysql.com/doc/refman/8.4/en/using-explain.html';
+
+        $html = $this->get(route('post', $post))->assertOk()->assertSee('Official Sources')
+            ->assertSee('<p>Then read <a href="'.$url.'" target="_blank" rel="noopener">EXPLAIN</a> and EXPLAIN again.</p>', false)
+            ->assertSee('<a href="/x">EXPLAIN</a>', false)->assertSee('<pre><code>EXPLAIN select</code></pre>', false)->getContent();
+        $this->assertSame(2, substr_count($html, 'href="'.$url.'"'));
+
+        preg_match('/<script type="application\/ld\+json">(.*?)<\/script>/s', $html, $found);
+        $article = collect(json_decode($found[1], true)['@graph'])->firstWhere('@type', ['Article', 'BlogPosting']);
+        $this->assertContains($url, array_column($article['citation'], 'url'));
+
+        $this->get(route('post', $this->write('No Sources', '<p>x</p>')))->assertOk()->assertDontSee('Official Sources')->assertDontSee('"citation"', false);
+    }
+
+    public function test_a_long_row_of_links_becomes_a_short_list(): void
+    {
+        $a = fn ($to) => '<a href="'.$to.'">'.basename($to).'</a>';
+        $html = \App\Support\PostHtml::show('<p>It works. Explore more: '.implode(' ', array_map($a, ['/services', '/about', '/projects/harboify', '/blog/one', '/blog/two'])).' <br /></p><p>Read '.$a('/blog/one').' or '.$a('/contact').'.</p>');
+        $this->assertSame('<p>It works.</p><div class="ar-more"><b>Read Next</b><ul><li>'.implode('</li><li>', array_map($a, ['/blog/one', '/blog/two', '/projects/harboify'])).'</li></ul></div><p>Read '.$a('/blog/one').' or '.$a('/contact').'.</p>', $html);
+    }
 }

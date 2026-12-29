@@ -54,6 +54,8 @@ class PostHtml
     {
         $html = preg_replace('~<p>(?:\s|&nbsp;|\x{00A0}|<br\s*/?>)*</p>~u', '', (string) $html);
 
+        $html = self::next($html);
+
         // "…live credentials.Practical Setup Guide" as one heading: the end is the heading, the rest a text.
         $html = preg_replace_callback('~<h([23])>(.*?)</h\1>~su', function ($m) {
             $text = trim($m[2]);
@@ -108,6 +110,26 @@ class PostHtml
 
             return "<img{$m[1]}{$more} loading=\"lazy\" decoding=\"async\">";
         }, $html);
+    }
+
+    /** "Explore more: Services page Process page …": four or more links in a row become a short list of articles and projects. */
+    private static function next(string $html): string
+    {
+        $link = '<a\b[^>]*>[^<]*</a>';
+        // The announcement was left alone, its links stand somewhere else.
+        $html = preg_replace('~(?<=[.!?>])\s*(?:Continue with|Explore)[^.!?<>:]{0,60}:\s*</p>~u', '</p>', $html);
+
+        return preg_replace_callback('~<p>((?:(?!</p>).)*?)('.$link.'(?:(?:\s|&nbsp;|\x{00A0}|[,.·|]|and\b)*'.$link.'){3,})(?:\s|&nbsp;|\x{00A0}|\.|<br\s*/?>)*</p>~su', function ($m) {
+            preg_match_all('~<a\b[^>]*href="[^"]*/(blog|projects)/[^"]+"[^>]*>[^<]*</a>~i', $m[2], $links);
+            if (! $links[0]) {
+                return $m[0];
+            }
+            array_multisort($links[1], $keys = array_keys($links[1]), $links[0]);
+            // The words that only announce the links go with them.
+            $before = trim(preg_replace('~(?:^|(?<=[.!?])\s*)[^.!?<>]*:?\s*$~u', '', $m[1]));
+
+            return ($before === '' ? '' : "<p>{$before}</p>").'<div class="ar-more"><b>Read Next</b><ul><li>'.implode('</li><li>', array_slice($links[0], 0, 4)).'</li></ul></div>';
+        }, $html) ?? $html;
     }
 
     /** "Step 1: … Step 2: …" in one paragraph becomes a numbered list. */
