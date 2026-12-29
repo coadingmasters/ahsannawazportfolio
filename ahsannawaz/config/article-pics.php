@@ -109,6 +109,33 @@ $screens = [
     'Harboify dashboard with emails sent today, replies, opened previews and waiting leads' => [
         'wZxjyHyKF5N5G2HQeEa7Tvi6sLhxvlBJ6am6W78J.png',
     ],
+    'How a lead follow-up system works: new lead, instant reply, smart reminders, booked call' => [
+        'zeL0ROdsWY8Lx6hHq243WzHEWXBatRuOSNTnaasJ.webp',
+    ],
+    'Manual follow-up with forgotten leads and slow replies next to an automated system that tracks every lead' => [
+        'TrBRvDXLTgniT0OdZZR7O0hnJ7YfJdRdo9j8CQca.webp',
+    ],
+    'Follow-up mistakes that lose deals: waiting too long, only one message, no clear next step' => [
+        'LtM9Yse2mUCtYp3tH87rJ1x5ynSFI9Fqfr8pdHJr.webp',
+    ],
+    'SaaS admin dashboard flow from the overview to users, billing and reports' => [
+        'AN1fn4FZbQnAiShVFonUl3PymXuKO90ngCx2QELI.webp',
+    ],
+    'Must-have parts of a SaaS admin dashboard: users, roles, billing, reports, settings and audit log' => [
+        'WNpBDaduggQNYjSsMH2vzGGt5ssX3Kva6vcJ65Gn.webp',
+    ],
+    'Admin dashboard mistakes to avoid: clutter, no audit trail and weak access' => [
+        'vx4JH7Rl4aAPvRySqLe1tVoaaFaLTM7Qs1NWggas.webp',
+    ],
+    'From scattered spreadsheets to one CRM with a clear pipeline and follow-ups on time' => [
+        'NOuGN8A3PCfk4IdNItY3pqCu7Ou1u1nYd2EZO4oQ.webp',
+    ],
+    'What a custom agency CRM gives you: contacts, pipeline, tasks, reports and permissions' => [
+        'yJBuJJpamFiaMOPfY7wT9CTWqSOidAPHo3VrzHbb.webp',
+    ],
+    'Spreadsheet problems and their fixes: duplicate rows, missed follow-ups and no clear owner' => [
+        'xIpJ4tig3NqMeBwCk05mIPTTXjdL6zdyHbh9nMmJ.webp',
+    ],
 ];
 
 $texts = [];
