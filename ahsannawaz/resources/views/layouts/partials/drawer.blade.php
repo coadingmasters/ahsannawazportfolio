@@ -7,8 +7,7 @@
         ['Projects', route('projects'), request()->is('projects*'), 'M3 5.5A1.5 1.5 0 0 1 4.5 4H9l2 2.2h8.5A1.5 1.5 0 0 1 21 7.7V9H3zM3 10.5h18v8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z'],
         ['Services', route('services'), request()->is('services*'), 'M12 3 2.5 7.7 12 12.4l9.5-4.7zM4.6 10.9l-2.1 1 9.5 4.7 9.5-4.7-2.1-1L12 14.6zM4.6 15.1l-2.1 1L12 20.8l9.5-4.7-2.1-1L12 18.8z'],
         ['Packages', route('packages'), request()->is('packages*'), 'M12 2.500 3 7v10l9 4.500L21 17V7zm0 2.200L17.800 7.600 15.500 8.800 9.700 5.900zM8 6.700l5.800 2.900L12 10.500 6.200 7.600zM4.800 9 11.200 12.200v6.700L4.800 15.900zm14.400 0v6.900l-6.400 3v-6.700z'],
-        ['Skills', route('skills'), request()->is('skills'), 'M8.2 6.3 6.7 4.9 0 12l6.7 7.1 1.5-1.4L2.8 12zM15.8 6.3l1.5-1.4L24 12l-6.7 7.1-1.5-1.4 5.4-5.7zM13.2 3.4l2 .5-4.4 16.7-2-.5z'],
-        ['Process', route('process'), request()->is('process'), 'M4 1.500a3.500 3.500 0 0 1 3.350 2.500H17a5 5 0 0 1 0 10H7a3 3 0 0 0 0 6h9.650a3.500 3.500 0 1 1 0 2H7A5 5 0 0 1 7 12h10a3 3 0 0 0 0-6H7.350A3.500 3.500 0 1 1 4 1.500z'],
+        ['Tools', route('cost'), request()->is('software-cost-calculator', 'laravel-developer-usa', 'book-a-call*'), 'M4 2h16a1.500 1.500 0 0 1 1.500 1.500v17A1.500 1.500 0 0 1 20 22H4a1.500 1.500 0 0 1-1.500-1.500v-17A1.500 1.500 0 0 1 4 2zm2 3v4h12V5zm0 6.500v2.500h3v-2.500zm4.500 0v2.500h3v-2.500zm4.500 0v2.500h3v-2.500zM6 16v2.500h3V16zm4.500 0v2.500h3V16zm4.500 0v2.500h3V16z'],
         ['Blog', route('blog'), request()->is('blog*'), 'M4.5 3h10L20 8.500V20a1 1 0 0 1-1 1H4.500a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM7 10.500h9.500V12H7zM7 13.500h9.500V15H7zM7 16.500h6V18H7z'],
         ['About', route('about'), request()->is('about'), 'M12 3.5a4.3 4.3 0 1 1 0 8.6 4.3 4.3 0 0 1 0-8.6zM3.8 20.5c0-4.2 3.4-6.9 8.2-6.9s8.2 2.7 8.2 6.9z'],
         ['Contact', route('contact'), request()->is('contact'), 'M3 5h18a1 1 0 0 1 1 1v.6l-10 6-10-6V6a1 1 0 0 1 1-1zm-1 4 10 6 10-6v9a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1z'],
@@ -34,8 +33,8 @@
             <nav class="dw-nav" aria-label="Mobile">
                 @foreach ($rows as $i => [$label, $href, $on, $icon])
                     <a href="{{ $href }}" style="--n:{{ $i + 2 }}" @class(['on' => $on]) @if ($on) aria-current="page" @endif><span class="dw-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="{{ $icon }}"/></svg></span>{{ $label }}<svg class="dw-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 5.5 6.5 6.5L9 18.5"/></svg></a>
-                    @if ($label === 'Packages')
-                        <div class="dw-sub" style="--n:{{ $i + 2 }}">@foreach (['Cost Calculator' => route('cost'), 'For US Clients' => route('usa'), 'Book a Free Call' => route('book')] as $name => $to)<a href="{{ $to }}" @if ($to === url()->current()) aria-current="page" @endif>{{ $name }}</a>@endforeach</div>
+                    @if ($label === 'Tools')
+                        <div class="dw-sub" style="--n:{{ $i + 2 }}">@foreach (['Cost Calculator' => route('cost'), 'Book a Free Call' => route('book'), 'For US Clients' => route('usa')] as $name => $to)<a href="{{ $to }}" @if ($to === url()->current()) aria-current="page" @endif>{{ $name }}</a>@endforeach</div>
                     @endif
                 @endforeach
             </nav>

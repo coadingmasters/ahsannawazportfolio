@@ -14,7 +14,7 @@
     addEventListener('resize', ask);
     paint();
 
-    /* The list under "Packages": opens with the mouse, the keyboard, and the first tap on a big tablet. */
+    /* The list under "Tools": opens with the mouse, the keyboard, and the first tap on a big tablet. */
     const has = document.getElementById('hdMore');
     if (has) {
         const list = has.querySelector('.hd-sub');

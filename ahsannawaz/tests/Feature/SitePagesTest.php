@@ -88,6 +88,6 @@ class SitePagesTest extends TestCase
                 }
             }
         }
-        $this->assertMatchesRegularExpression('~class="on"\s*>Packages<~', $this->get('/software-cost-calculator')->getContent());
+        $this->assertMatchesRegularExpression('~class="on"[^>]*>Tools<~', $this->get('/software-cost-calculator')->getContent());
     }
 }

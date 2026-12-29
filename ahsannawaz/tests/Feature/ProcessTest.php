@@ -34,9 +34,10 @@ class ProcessTest extends TestCase
         }
     }
 
-    public function test_every_menu_and_the_sitemap_link_to_it(): void
+    public function test_the_footer_and_the_sitemap_link_to_it(): void
     {
-        $this->assertGreaterThanOrEqual(3, substr_count($this->get('/faq')->getContent(), 'href="'.route('process').'"'));
+        // The header has no room for it: the footer of every page leads there.
+        $this->assertStringContainsString('href="'.route('process').'"', strstr($this->get('/')->getContent(), 'class="ft-nav"'));
         $this->get('/sitemap.xml')->assertSee(route('process'));
         $this->get('/sitemap')->assertSee(route('process'));
     }
