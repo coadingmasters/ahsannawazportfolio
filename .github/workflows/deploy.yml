@@ -106,11 +106,13 @@ jobs:
         if: github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
         # Excluded paths are neither overwritten nor deleted on the server.
         # public/storage holds the CV and the pictures uploaded in the admin area.
+        # zayatrip is the folder of zayatrip.ahsansystems.com, another site with its own repository.
         run: |
           rsync -rlptz --delete-delay --chmod=D755,F644 \
             --exclude='/.env' --exclude='/.env.*' --exclude='/node_modules' --exclude='/vendor' --exclude='/tests' \
             --exclude='/storage' --exclude='/bootstrap/cache/*' --exclude='/database/*.sqlite' \
             --exclude='/public/storage' --exclude='/public/hot' --exclude='/public/.well-known' --exclude='/.well-known' \
+            --exclude='/zayatrip' \
             --exclude='/deploy.sh' --exclude='/default.php' --exclude='*.bak-*' --exclude='.user.ini' --exclude='error_log' \
             ./ "live:$DEPLOY_PATH/"
 
