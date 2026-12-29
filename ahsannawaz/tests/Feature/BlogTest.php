@@ -80,4 +80,16 @@ class BlogTest extends TestCase
         $this->get('/admin/subscribers')->assertOk()->assertSee('reader@example.com');
         $this->assertStringContainsString('reader@example.com', $this->get('/admin/subscribers/list.csv')->assertOk()->streamedContent());
     }
+
+    /** An uploaded cover once lay over the author and the button of the card. */
+    public function test_a_card_with_an_uploaded_cover_keeps_its_text_under_the_picture(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('public')->put('posts/cover.webp', 'x');
+        \App\Models\Post::query()->update(['image' => 'posts/cover.webp']);
+        $article = \App\Models\Post::whereNotNull('published_at')->where('published_at', '<=', now())->firstOrFail();
+        foreach (['/blog', route('post', $article)] as $page) {
+            $this->get($page)->assertOk()->assertSee('class="jl-card has-pic"', false)->assertDontSee('class="jl-card"', false);
+        }
+        $this->assertMatchesRegularExpression('/\.has-pic \.jl-art\s*{[^}]*position:\s*relative/', file_get_contents(public_path('dist/css/page-post.css')));
+    }
 }
