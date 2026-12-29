@@ -15,6 +15,10 @@
 return [
 
     [
+        'q' => 'Who is behind Ahsan Systems?',
+        'a' => 'Ahsan Systems is the website and working name of Ahsan Nawaz, a Laravel CRM and SaaS developer from Pakistan who works remotely with agencies and founders worldwide. The work: custom CRM systems, multi-tenant SaaS products, email outreach platforms, REST APIs and payment integrations. Projects on this site include Harboify, PargoAds, Lootism and Gharro.com. You work directly with the developer who writes the code.',
+    ],
+    [
         'q' => 'What kind of web development work do you take on?',
         'a' => 'Mostly full-stack work built on Laravel: custom web applications, REST APIs, admin panels and dashboards, plus WordPress and WooCommerce builds. I also take on smaller jobs like fixing a slow site, cleaning up an existing codebase, or adding a feature to a project someone else started.',
     ],

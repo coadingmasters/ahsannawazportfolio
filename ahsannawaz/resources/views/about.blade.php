@@ -6,7 +6,7 @@
     @include('layouts.partials.seo', [
         'title' => 'About',
         'titleFull' => 'About Ahsan Nawaz | Laravel CRM and SaaS Developer',
-        'description' => 'Laravel developer behind Harboify, PargoAds, Lootism and PurrQuery. BSCS, remote worldwide, English Urdu Punjabi.',
+        'description' => 'Ahsan Nawaz is the Laravel CRM and SaaS developer behind Ahsan Systems, Harboify, PargoAds and Lootism, working remotely with agencies worldwide.',
         'keywords' => 'Laravel developer, CRM developer, SaaS developer, Ahsan Nawaz',
         'type' => 'profile',
         'themeColor' => '#fdf4ea',
@@ -53,7 +53,7 @@
                 <span class="ln"><span style="--i:2">Behind the</span></span>
                 <span class="ln"><span style="--i:3"><em>Systems</em></span></span>{!! str_replace('class="swoosh"', 'class="swoosh" style="--x:.050em;--y:2.830em;--w:4.200em"', $swoosh) !!}
             </h1>
-            <p class="hx-lead in" style="--i:5">I am Ahsan Nawaz, a Laravel CRM and SaaS developer building real products <b>for agencies and teams.</b></p>
+            <p class="hx-lead in" style="--i:5">I am Ahsan Nawaz, the developer behind Ahsan Systems. I build CRM and SaaS products <b>for agencies and teams.</b></p>
             <div class="hx-cta in" style="--i:6">
                 <a href="{{ route('projects') }}" class="btn btn-burg" data-magnet>View Projects <x-hi n="arrow"/></a>
                 <a href="{{ route('contact') }}" class="btn btn-line" data-magnet>Start a Project <x-hi n="arrow"/></a>

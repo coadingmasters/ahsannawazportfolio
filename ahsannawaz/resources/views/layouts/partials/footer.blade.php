@@ -20,7 +20,7 @@
             <a href="{{ route('contact') }}" aria-label="Send a message" title="Send a message"><x-soc n="mail"/></a>
         </div>
         <div class="ft-low">
-            <p>&copy; {{ date('Y') }} Ahsan Nawaz. All rights reserved.</p>
+            <p>&copy; {{ date('Y') }} Ahsan Systems by Ahsan Nawaz</p>
             <nav aria-label="More pages">@if ($hasCv)<a class="ft-cv" href="{{ route('cv.download') }}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.500v12m-5-5 5 5 5-5M4.500 20.500h15"/></svg>Download CV</a>@endif @foreach ($small as $label => $href)<a href="{{ $href }}">{{ $label }}</a>@endforeach</nav>
         </div>
     </div>

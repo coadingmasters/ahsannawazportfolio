@@ -96,6 +96,8 @@
             '@type' => 'Person',
             '@id' => $me,
             'name' => $brand,
+            'alternateName' => 'Ahsan Systems',
+            'disambiguatingDescription' => 'Laravel CRM and SaaS developer from Pakistan, the person behind ahsansystems.com.',
             'url' => $home,
             'image' => asset('images/ahsannawaz.webp'),
             'knowsLanguage' => ['English', 'Urdu', 'Punjabi'],

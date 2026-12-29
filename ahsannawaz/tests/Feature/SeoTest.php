@@ -155,6 +155,15 @@ class SeoTest extends TestCase
         $this->assertSame(array_keys(config('blog.topics')), array_values(array_intersect(array_keys(config('blog.topics')), array_keys(config('offer.reading')))));
     }
 
+    public function test_the_name_of_the_site_and_its_owner_stand_together(): void
+    {
+        foreach (['home', 'about', 'faq'] as $page) {
+            $html = $this->get(route($page))->assertOk()->assertSee('Ahsan Systems by Ahsan Nawaz')->assertSee('"alternateName":"Ahsan Systems"', false)->getContent();
+            $this->assertStringContainsString('Ahsan Systems', $this->text(substr($html, strpos($html, '<body'))));
+        }
+        $this->get(route('faq'))->assertSee('Who is behind Ahsan Systems?');
+    }
+
     public function test_no_two_projects_tell_google_the_same_text(): void
     {
         $texts = Project::showcase()->map(function ($project) {
