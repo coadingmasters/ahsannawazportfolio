@@ -75,6 +75,25 @@
             </form>
         </section>
 
+        <section class="ash-card" id="cost" aria-labelledby="ct-t">
+            <h2 id="ct-t">Cost Tool Prices</h2>
+            <p>What each part costs in the <a class="se-a" href="{{ route('cost') }}" target="_blank" rel="noopener">cost tool</a>, in US dollars. An empty field uses the grey price. The base of each kind follows your package price above, so both pages always say the same.</p>
+            @php $costs = App\Support\Cost::saved(); $shown = []; @endphp
+            <form class="wk-form se-mail" style="padding:0;margin-top:14px" method="POST" action="{{ route('admin.settings.cost') }}">
+                @csrf
+                @foreach (App\Support\Cost::kinds() as $kind)
+                    <h3 style="margin:18px 0 10px;font-size:15px">{{ $kind['title'] }} <small style="font-weight:400">(base: ${{ number_format($kind['start']) }})</small></h3>
+                    <div class="wk-fields">
+                        @foreach (array_diff($kind['parts'], $shown) as $key)
+                            @php $shown[] = $key; $part = config("cost.parts.{$key}"); @endphp
+                            <div class="wf"><label for="part-{{ $key }}">{{ $part[0] }}</label><input class="input" id="part-{{ $key }}" name="part[{{ $key }}]" type="number" min="1" max="1000000" step="1" value="{{ old("part.{$key}", $costs[$key] ?? '') }}" placeholder="{{ $part[2] }}">@if ($errors->getBag('cost')->has("part.{$key}"))<small class="field-error">{{ $errors->getBag('cost')->first("part.{$key}") }}</small>@endif</div>
+                        @endforeach
+                    </div>
+                @endforeach
+                <button class="btn btn-primary"><x-ai n="tick"/> Save Prices</button>
+            </form>
+        </section>
+
         <section class="ash-card" aria-labelledby="cv-t">
             <h2 id="cv-t">Your CV</h2>
             <p>Every <b>Download CV</b> button on the website gives this file.@if (! $cvPath && $hasCv) Now it is the <a class="se-a" href="{{ route('cv.download') }}">standard CV</a>.@endif</p>

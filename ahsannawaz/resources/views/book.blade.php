@@ -3,6 +3,8 @@
     $topics = config('booking.topics');
     $minutes = $meeting?->minutes ?? $set['minutes'];
     $move = (bool) $meeting;
+    // The plan of the cost tool comes along: /book-a-call?plan=...
+    $plan = $move ? null : App\Support\Cost::read(request()->query('plan'));
     $faqs = [
         ['Is the call really free?', "Yes. The first {$minutes}-minute call costs nothing and you do not have to buy anything after it. If we fit, you get a clear quote. If not, you still leave with useful advice."],
         ['What do we talk about?', 'Your business, what is slow or missing today, and what the new system should do. I tell you honestly what is possible, what to build first and what you can leave out.'],
@@ -90,7 +92,7 @@
                         <legend class="bk-h">What is the call about?</legend>
                         <div class="bk-topics">
                             @foreach ($topics as $key => [$name, $icon, $line])
-                                <label style="--n:{{ $loop->index }}"><input type="radio" name="topic" value="{{ $key }}" @checked(request('about') === $key)><span class="card"><img src="{{ $solid($icon) }}" alt="" width="200" height="200" decoding="async"><b>{{ $name }}</b><small>{{ $line }}</small><i class="ok"><x-hi n="tick"/></i></span></label>
+                                <label style="--n:{{ $loop->index }}"><input type="radio" name="topic" value="{{ $key }}" @checked(($plan['kind'] ?? request('about')) === $key)><span class="card"><img src="{{ $solid($icon) }}" alt="" width="200" height="200" decoding="async"><b>{{ $name }}</b><small>{{ $line }}</small><i class="ok"><x-hi n="tick"/></i></span></label>
                             @endforeach
                         </div>
                     </fieldset>
@@ -122,7 +124,7 @@
                             <div class="pot" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
                             <div class="fld"><label for="bk-name">Your Name</label><span class="box"><x-hi n="user"/><input id="bk-name" name="name" maxlength="100" autocomplete="name" placeholder="e.g. John Smith" required aria-describedby="e-name"></span><p class="oops" id="e-name"></p></div>
                             <div class="fld"><label for="bk-email">Your Email</label><span class="box"><x-hi n="mail"/><input id="bk-email" name="email" type="email" maxlength="150" autocomplete="email" placeholder="you@company.com" required aria-describedby="e-email"></span><p class="oops" id="e-email"></p></div>
-                            <div class="fld bk-all"><label for="bk-note">What should I know before? <i>Not required</i></label><span class="box"><textarea id="bk-note" name="note" maxlength="2000" rows="3" placeholder="Your business, your idea, or what is not working today" data-lenis-prevent></textarea></span></div>
+                            <div class="fld bk-all"><label for="bk-note">What should I know before? <i>Not required</i></label><span class="box"><textarea id="bk-note" name="note" maxlength="2000" rows="3" placeholder="Your business, your idea, or what is not working today" data-lenis-prevent>{{ $plan ? App\Support\Cost::words($plan) : '' }}</textarea></span></div>
                         </div>
                         <div class="bk-foot"><p><x-hi n="lock"/>Only for this call. <a href="{{ route('privacy') }}">Privacy</a></p><button class="pk-btn burg" data-send><span>Book My Free Call</span> <x-hi n="arrow"/></button></div>
                     </div>

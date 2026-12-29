@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Setting;
 use App\Support\Newsletter;
+use App\Support\Cost;
 use App\Support\Packages;
 use App\Support\Social;
 use Illuminate\Http\Request;
@@ -56,6 +57,19 @@ class SettingController extends Controller
         Setting::put(Packages::KEY, json_encode(array_filter($data['price'])));
 
         return redirect()->to(route('admin.settings.index').'#prices')->with('success', 'Saved. The Packages page shows it now.');
+    }
+
+    /** The parts of the cost tool. An empty field goes back to the first price in config/cost.php. */
+    public function cost(Request $request)
+    {
+        $data = $request->validateWithBag('cost', [
+            'part' => ['required', 'array:'.implode(',', array_keys(config('cost.parts')))],
+            'part.*' => 'nullable|integer|min:1|max:1000000',
+        ], ['part.*' => 'Only a whole number, for example 400.']);
+
+        Setting::put(Cost::KEY, json_encode(array_filter($data['part'])));
+
+        return redirect()->to(route('admin.settings.index').'#cost')->with('success', 'Saved. The cost tool uses these prices now.');
     }
 
     /** The mailbox the newsletter is sent from. The password is locked with the key of this site and never shown again. */

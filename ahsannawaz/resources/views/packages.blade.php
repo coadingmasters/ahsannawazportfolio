@@ -106,6 +106,7 @@
                 <div class="po-spot" data-spot="{{ $key }}">@include('layouts.partials.pack-card', ['need' => $needs[$loop->index][0]])</div>
             @endforeach
         </div>
+        <p class="po-all" data-r="up"><a class="pk-btn line" href="{{ route('cost') }}">Calculate Your Own System <x-hi n="arrow"/></a></p>
     </div>
 </section>
 

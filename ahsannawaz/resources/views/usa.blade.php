@@ -172,7 +172,7 @@
                 </div>
             </article>
         @endforeach
-        <p class="po-all" data-r="up"><a class="pk-btn line" href="{{ route('packages') }}">Compare All Packages <x-hi n="arrow"/></a></p>
+        <p class="po-all" data-r="up"><a class="pk-btn line" href="{{ route('cost') }}">Calculate Your Own System <x-hi n="arrow"/></a></p>
     </div>
 </section>
 

@@ -3,7 +3,8 @@
 @php
     extract(App\Support\Draw::kit());
     $about = App\Support\Social::subject();
-    $ready = App\Support\Social::message($social, $about);
+    $plan = App\Support\Cost::read(request()->query('plan'));
+    $ready = App\Support\Social::message($social, $about).($plan ? "\n\n".App\Support\Cost::words($plan) : '');
     $number = App\Support\Social::pretty($social['whatsapp']);
     $link = App\Support\Social::chat($social, $ready);
     // A click adds the sentence to the message.

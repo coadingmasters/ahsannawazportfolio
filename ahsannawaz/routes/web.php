@@ -51,6 +51,9 @@ Route::view('/skills', 'skills')->name('skills');
 // The page for clients in the United States, the first country this site is made for.
 Route::view('/laravel-developer-usa', 'usa')->name('usa');
 
+// The cost tool: parts, a price at once, and the plan goes along into a call or a message.
+Route::view('/software-cost-calculator', 'cost')->name('cost');
+
 // The projects are asked for when the page opens, not when the routes are cached.
 Route::get('/process', [ProjectPageController::class, 'process'])->name('process');
 
@@ -111,6 +114,7 @@ Route::get('/sitemap.xml', function () {
         ['loc' => route('services'), 'priority' => '0.9', 'freq' => 'monthly'],
         ['loc' => route('packages'), 'priority' => '0.9', 'freq' => 'monthly'],
         ['loc' => route('usa'), 'priority' => '1.0', 'freq' => 'weekly', 'lastmod' => $stamp('2026-12-29')],
+        ['loc' => route('cost'), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp('2026-12-29')],
         ['loc' => route('projects'), 'priority' => '0.9', 'freq' => 'weekly', 'lastmod' => $stamp($projectsChanged)],
         ['loc' => route('skills'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($skillsChanged)],
         ['loc' => route('process'), 'priority' => '0.8', 'freq' => 'monthly'],
@@ -209,6 +213,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('settings', [SettingController::class, 'index'])->name('settings.index');
         Route::post('settings/social', [SettingController::class, 'social'])->name('settings.social');
         Route::post('settings/prices', [SettingController::class, 'prices'])->name('settings.prices');
+        Route::post('settings/cost', [SettingController::class, 'cost'])->name('settings.cost');
         Route::post('settings/mail', [SettingController::class, 'mail'])->name('settings.mail');
         Route::delete('settings/mail', [SettingController::class, 'forgetMail'])->name('settings.mail.forget');
         Route::post('settings/cv', [SettingController::class, 'uploadCv'])->name('settings.cv.upload');

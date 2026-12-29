@@ -175,6 +175,7 @@
                 @endforeach
             @endif
         </div>
+        @if ($package)<p class="po-all" data-r="up"><a class="pk-btn line" href="{{ route('cost', ['kind' => collect(config('cost.kinds'))->search(fn ($kind) => $kind['package'] === $key) ?: 'crm']) }}">Calculate Your Own System <x-hi n="arrow"/></a></p>@endif
     </div>
 </section>
 

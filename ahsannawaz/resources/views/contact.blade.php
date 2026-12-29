@@ -48,7 +48,8 @@
     // Links such as /contact?service=api arrive with the matching choice ticked.
     $from = ['crm' => 'crm', 'saas' => 'saas', 'fix' => 'fix', 'laravel' => 'crm', 'admin' => 'crm', 'api' => 'api', 'performance' => 'fix', 'wordpress' => 'fix'];
     // /contact?package=business-system also writes the first lines of the message.
-    $package = App\Support\Packages::chosen(request()->query('package'));
+    // and /contact?plan=... the plan of the cost tool.
+    $package = App\Support\Cost::chosen(request()->query('plan')) ?? App\Support\Packages::chosen(request()->query('package'));
     $chosen = old('project', $package['project'] ?? $from[request()->string('service')->toString()] ?? 'crm');
     $github = Str::afterLast(rtrim($social['github'], '/'), '/');
     $ways = [
