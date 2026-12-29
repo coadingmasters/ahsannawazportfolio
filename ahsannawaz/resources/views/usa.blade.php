@@ -28,12 +28,37 @@
         ['Weekly Update', 'mail', 'Written news and a link to look at.'],
         ['Handover', 'rocket', 'Live, explained, and the code is yours.'],
     ];
+    $always = App\Support\Booking::always();
+    // The words people search with when they want to hire somebody, each one leads to its own page.
+    $services = [
+        ['custom-crm', 'Custom CRM Development', 'Leads, pipeline and follow-up, built around the way you sell.'],
+        ['saas-mvp', 'SaaS MVP Development', 'The first version of your product that customers can pay for.'],
+        ['web-app-development', 'Laravel Web App Development', 'Portals, bookings and internal tools instead of spreadsheets.'],
+        ['rest-apis', 'Laravel API Development', 'Your app, your website and other tools share the same data.'],
+        ['admin-dashboards', 'Admin Dashboard Development', 'The numbers and tasks of your team on one screen.'],
+        ['stripe-billing', 'Stripe Integration', 'Plans, invoices and failed cards handled inside your app.'],
+        ['postal-smtp', 'Email System Setup', 'Your own sending server, with the records that inboxes ask for.'],
+        ['fix-and-rescue-laravel', 'Laravel Upgrade and Repair', 'Old versions, slow pages and bugs in a system somebody else built.'],
+    ];
+    $compare = [
+        ['You talk to', 'A manager', 'The developer', 'Your employee'],
+        ['You pay', 'Per project or hour', 'One price per project', 'A salary'],
+        ['Good for', 'Big teams, many skills', 'One system, done well', 'Daily work without end'],
+        ['Less good for', 'Small jobs', 'Ten people at once', 'A single project'],
+    ];
+    $usd = fn (string $key) => '$'.number_format($prices[$key]);
+    $priced = ! array_diff(['launch-website', 'business-system', 'saas-and-crm-platform', 'fix-my-laravel'], array_keys($prices));
     $review = App\Models\Testimonial::front()->first(fn ($say) => filled($say->link));
     $faqs = [
         ['Are you based in the United States?', 'No. I live in Pakistan and work remotely. You deal directly with me, the developer who writes your code, and not with a sales team in between.'],
-        ['Do our working hours overlap?', 'Yes. The times for the free call are shown in your own time zone, and between calls we work in writing. If none of the times fits you, write to me and we find another hour.'],
+        ['How much does it cost to hire a Laravel developer?', $priced
+            ? "It depends on the scope. My packages start at {$usd('launch-website')} for a website, {$usd('business-system')} for a custom CRM or business system and {$usd('saas-and-crm-platform')} for a SaaS platform. Repair work on an existing Laravel app starts at {$usd('fix-my-laravel')}. You get your exact price in writing before any work starts."
+            : 'It depends on the scope. After a free call you get your exact price in writing, in US dollars, before any work starts.'],
+        ['Do our working hours overlap?', $always
+            ? 'Yes. You can book a call at any hour of any day, and every time is shown in your own time zone. Between calls we work in writing.'
+            : 'Yes. The times for the free call are shown in your own time zone, and between calls we work in writing. If none of the times fits you, write to me and we find another hour.'],
         ['Can I hire you through Upwork or Fiverr?', 'Yes. If you prefer their contract and payment, we run the project there. Both profiles are linked at the bottom of this page. Working directly with a written proposal is possible too.'],
-        ['Do you work with US agencies?', 'Yes. I can join as the developer for one project or for several. You stay the contact for your client, and an NDA is no problem.'],
+        ['Do you offer white label Laravel development for agencies?', 'Yes. I can join as the developer for one project or for several. You stay the contact for your client, and an NDA is no problem.'],
         ['Can another developer take over later?', 'Yes. You get the repository, the database structure and the deployment notes, so another developer can continue at any time.'],
     ];
 @endphp
@@ -44,9 +69,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     @include('layouts.partials.seo', [
         'title' => 'For US Clients',
-        'titleFull' => 'Laravel Developer for US Businesses | Ahsan Nawaz',
-        'description' => 'Remote Laravel developer for US businesses: custom CRM, SaaS and web apps, quotes in US dollars, calls in your time zone, and the code is yours.',
-        'keywords' => 'Laravel developer USA, hire remote Laravel developer, custom CRM developer USA, SaaS developer for US startups',
+        'titleFull' => 'Hire a Laravel Developer for Your US Business | Ahsan Nawaz',
+        'description' => 'Hire a remote Laravel developer for custom CRM development, SaaS and web apps. Prices in US dollars, free calls in your time zone, and you own the code.',
+        'keywords' => 'hire Laravel developer, Laravel developer for hire, remote Laravel developer USA, custom CRM development services, SaaS MVP development, white label Laravel development',
         'themeColor' => '#fdf4ea',
         'faqs' => $faqs,
         'schema' => [[
@@ -57,7 +82,7 @@
             'url' => route('usa'),
             'provider' => ['@id' => url('/').'#person'],
             'areaServed' => ['@type' => 'Country', 'name' => 'United States'],
-        ]],
+        ] + ($prices ? ['offers' => ['@type' => 'AggregateOffer', 'priceCurrency' => 'USD', 'lowPrice' => min($prices), 'url' => route('packages')]] : [])],
     ])
     @include('layouts.partials.premium-head')
     <link rel="preload" as="font" type="font/woff2" crossorigin href="{{ asset('fonts/newsreader-latin-italic.woff2') }}">
@@ -75,11 +100,11 @@
         <div class="hx-copy">
             <p class="pk-eye in" style="--i:0">For Clients in the USA</p>
             <h1>
-                <span class="ln"><span style="--i:1">A Laravel Developer</span></span>
-                <span class="ln"><span style="--i:2">for US Businesses,</span></span>
+                <span class="ln"><span style="--i:1">Hire a Laravel Developer</span></span>
+                <span class="ln"><span style="--i:2">for Your US Business,</span></span>
                 <span class="ln"><span style="--i:3"><em>on Your Clock.</em></span></span>
             </h1>
-            <p class="hx-lead in" style="--i:5">I build custom CRM, SaaS and web apps, remotely from Pakistan. We talk in your hours, you get quotes in US dollars, and the finished code is yours.</p>
+            <p class="hx-lead in" style="--i:5">Custom CRM development, SaaS platforms and web apps, built remotely from Pakistan. We talk in your hours, you pay in US dollars, and the finished code is yours.</p>
             <div class="hx-cta in" style="--i:6">
                 <a href="{{ route('book') }}" class="btn btn-burg" data-magnet>Book a Free Call <x-hi n="arrow"/></a>
                 <a href="#examples" class="btn btn-line" data-magnet>See Example Projects <x-hi n="arrow"/></a>
@@ -93,8 +118,8 @@
 
         @if ($hours)
         <div class="us-stage in" style="--i:4">
-            <figure class="us-board" data-board aria-labelledby="us-t">
-                <figcaption><b id="us-t">My call hours on your clock</b><span>{{ $hours['day'] }}</span></figcaption>
+            <figure @class(['us-board', 'all' => $always]) data-board aria-labelledby="us-t">
+                <figcaption><b id="us-t">{{ $always ? 'Call me at any hour' : 'My call hours on your clock' }}</b><span>{{ $hours['day'] }}</span></figcaption>
                 <ul>
                     @foreach ($hours['places'] as $name => $at)
                         <li style="--n:{{ $loop->index }}">
@@ -148,6 +173,31 @@
             </article>
         @endforeach
         <p class="po-all" data-r="up"><a class="pk-btn line" href="{{ route('packages') }}">Compare All Packages <x-hi n="arrow"/></a></p>
+    </div>
+</section>
+
+{{-- ═════════ WHAT YOU CAN HIRE ME FOR ═════════ --}}
+<section class="po us-jobs" id="services" data-live>
+    <div class="pk-wrap">
+        <header class="po-head" data-r="up"><p class="pk-eye">Services</p><h2>What You Can <em>Hire Me For{!! $swoosh !!}</em></h2></header>
+        <ul>
+            @foreach ($services as [$key, $name, $text])
+                <li data-r="up" style="--i:{{ intdiv($loop->index, 2) }}"><a href="{{ route('service', $key) }}"><b>{{ $name }}</b><small>{{ $text }}</small><i aria-hidden="true"><x-hi n="arrow"/></i></a></li>
+            @endforeach
+        </ul>
+    </div>
+</section>
+
+{{-- ═════════ FREELANCER, AGENCY OR EMPLOYEE ═════════ --}}
+<section class="po po-cmp us-cmp" id="compare" data-live>
+    <div class="pk-wrap">
+        <header class="po-head" data-r="up"><p class="pk-eye">Compare</p><h2 id="cmp-t">Freelancer, Agency <em>or Employee?{!! $swoosh !!}</em></h2><p>If an agency or an employee fits you better, I tell you so in the first call.</p></header>
+        <div class="po-table" data-r="up" style="--i:2"><table aria-labelledby="cmp-t">
+            <thead><tr><td></td>@foreach ([['Agency', 'people', false], ['Freelancer Like Me', 'user', true], ['Own Employee', 'case', false]] as [$who, $icon, $mid])<th scope="col" @class(['mid' => $mid])><x-hi :n="$icon"/>{{ $who }}</th>@endforeach</tr></thead>
+            <tbody>
+                @foreach ($compare as [$row, $a, $b, $c])<tr style="--n:{{ $loop->index }}"><th scope="row">{{ $row }}</th><td>{{ $a }}</td><td class="mid">{{ $b }}</td><td>{{ $c }}</td></tr>@endforeach
+            </tbody>
+        </table></div>
     </div>
 </section>
 

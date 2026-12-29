@@ -33,6 +33,7 @@ class PackagesTest extends TestCase
 
     public function test_prices_are_shown_only_when_the_owner_wrote_them(): void
     {
+        Setting::forget(Packages::KEY);
         $this->get('/packages')->assertSee('Custom Quote')->assertDontSee('"lowPrice"', false);
         $this->post('/admin/settings/prices', ['price' => ['business-system' => 2500]])->assertRedirect('/admin/login');
 

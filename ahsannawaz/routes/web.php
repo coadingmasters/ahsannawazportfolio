@@ -110,7 +110,7 @@ Route::get('/sitemap.xml', function () {
         ['loc' => url('/'), 'priority' => '1.0', 'freq' => 'weekly', 'lastmod' => $stamp($anyContent)],
         ['loc' => route('services'), 'priority' => '0.9', 'freq' => 'monthly'],
         ['loc' => route('packages'), 'priority' => '0.9', 'freq' => 'monthly'],
-        ['loc' => route('usa'), 'priority' => '0.9', 'freq' => 'monthly'],
+        ['loc' => route('usa'), 'priority' => '1.0', 'freq' => 'weekly', 'lastmod' => $stamp('2026-12-29')],
         ['loc' => route('projects'), 'priority' => '0.9', 'freq' => 'weekly', 'lastmod' => $stamp($projectsChanged)],
         ['loc' => route('skills'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($skillsChanged)],
         ['loc' => route('process'), 'priority' => '0.8', 'freq' => 'monthly'],

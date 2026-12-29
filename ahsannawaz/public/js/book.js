@@ -223,17 +223,32 @@
     });
 
     /* ── The times of the day ── */
+    const settle = () => {
+        const to = list.querySelector('[aria-pressed=true]') || $$('.bk-part', list).find((p) => p.textContent !== 'Night');
+        list.scrollTop = to ? to.offsetTop - list.firstElementChild.offsetTop + 6 : 0;
+    };
     const hours = () => {
         const free = byDay[day] || [];
         $('[data-day]', $('.bk-day', form)).textContent = free.length ? fmt.long.format(free[0] * 1000) : 'Choose a day';
         $('[data-left]', form).textContent = free.length ? `${free.length} free ${free.length > 1 ? 'times' : 'time'}, ${mins} minutes each` : 'No free times here';
-        list.replaceChildren(...free.map((t, i) => {
+        // A long day gets names for its parts, and the list opens in the morning.
+        const parts = [[6, 'Night'], [12, 'Morning'], [17, 'Afternoon'], [24, 'Evening']], long = free.length > 16;
+        let part = '';
+        list.replaceChildren(...free.flatMap((t, i) => {
             const b = document.createElement('button');
             b.type = 'button'; b.dataset.t = t; b.textContent = fmt.time.format(t * 1000); b.style.setProperty('--n', Math.min(i, 14)); b.setAttribute('aria-pressed', t === start);
-            return b;
+            const hour = +new Intl.DateTimeFormat('en-US', { timeZone: zone, hour: 'numeric', hourCycle: 'h23' }).format(t * 1000), now = parts.find(([end]) => hour < end)[1];
+            if (!long || now === part) return [b];
+            part = now;
+            const h = document.createElement('p');
+            h.className = 'bk-part'; h.textContent = now;
+            return [h, b];
         }));
-        list.scrollTop = 0;
+        list.classList.toggle('long', long);
+        settle();
     };
+    // A list that is not on the screen yet cannot scroll, so it finds its place when it comes into view.
+    new ResizeObserver(() => { if (list.clientHeight && !list.scrollTop) settle(); }).observe(list);
     list.addEventListener('pointerover', (e) => { const b = e.target.closest('[data-t]'); if (b && mouse) hands(+b.dataset.t); });
     list.addEventListener('pointerleave', () => hands(start || Date.now() / 1000));
     list.addEventListener('click', (e) => {

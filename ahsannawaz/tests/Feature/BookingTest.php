@@ -21,6 +21,8 @@ class BookingTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        // The hours these tests are written for. The site itself is open all day.
+        config(['booking.defaults.days' => array_fill(1, 7, ['17:00', '23:00']), 'booking.defaults.notice' => 6]);
         // A Monday, 1 PM in Pakistan.
         Carbon::setTestNow('2027-02-01 08:00:00');
     }
@@ -39,6 +41,24 @@ class BookingTest extends TestCase
     private function mails(): array
     {
         return app('mailer')->getSymfonyTransport()->messages()->map(fn ($m) => $m->getOriginalMessage())->all();
+    }
+
+    public function test_a_whole_day_is_open_without_a_gap_or_a_time_twice(): void
+    {
+        Setting::put(Booking::KEY, json_encode(['days' => array_fill(1, 7, ['00:00', '00:00']), 'notice' => 2]));
+        $free = Booking::free();
+
+        $this->assertTrue(Booking::always());
+        $this->assertSame($free->unique()->count(), $free->count());
+        $this->assertSame([1800], $free->sliding(2)->map(fn ($two) => $two->last() - $two->first())->unique()->values()->all());
+        $this->assertSame($this->at('2027-02-01 15:00'), $free->first());
+        $this->assertCount(4, collect(Booking::next())->groupBy(fn ($t) => Carbon::createFromTimestamp($t, 'Asia/Karachi')->toDateString()));
+        $this->get('/faq')->assertSee('Any day, any hour, any country');
+        $this->get('/laravel-developer-usa')->assertSee('Call me at any hour')->assertSee('at any hour of any day');
+
+        Setting::put(Booking::KEY, json_encode(['days' => array_fill(1, 6, ['00:00', '00:00'])]));
+        $this->assertFalse(Booking::always());
+        $this->get('/faq')->assertDontSee('any country');
     }
 
     public function test_the_free_times_follow_the_hours(): void

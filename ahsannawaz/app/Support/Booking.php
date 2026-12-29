@@ -20,6 +20,14 @@ class Booking
         return (json_decode((string) Setting::get(self::KEY), true) ?: []) + config('booking.defaults');
     }
 
+    /** Open at every hour of every day? */
+    public static function always(): bool
+    {
+        $set = self::settings();
+
+        return $set['on'] && collect(range(1, 7))->every(fn ($day) => isset($set['days'][$day]) && $set['days'][$day][0] === $set['days'][$day][1]);
+    }
+
     /** Where the emails for the owner go. */
     public static function owner(): string
     {
@@ -65,7 +73,7 @@ class Booking
     }
 
     /** The free times of the next days, for the invitation on the other pages. The browser picks those in the daytime of the visitor. @return list<int> */
-    public static function next(int $days = 5): array
+    public static function next(int $days = 4): array
     {
         return Cache::remember('booking.soon', 60, fn () => self::free()
             ->groupBy(fn ($at) => CarbonImmutable::createFromTimestamp($at, config('booking.zone'))->toDateString())->take($days)->flatten()->values()->all());
@@ -90,7 +98,10 @@ class Booking
         $to = $to <= $from ? $to->addDay() : $to;
         $say = fn (CarbonImmutable $t) => $t->format($t->minute ? 'g:i A' : 'g A');
 
-        return ['day' => $day->format('l'), 'places' => array_map(function ($zone) use ($from, $to, $say) {
+        return ['day' => self::always() ? 'Every day' : $day->format('l'), 'places' => array_map(function ($zone) use ($from, $to, $say) {
+            if ($from->addDay()->equalTo($to)) {
+                return ['zone' => $zone, 'text' => 'Any hour, day or night', 'parts' => [[0.0, 100.0]]];
+            }
             [$a, $b] = [$from->setTimezone($zone), $to->setTimezone($zone)];
             [$x, $y] = array_map(fn ($t) => round(($t->hour * 60 + $t->minute) / 14.4, 2), [$a, $b]);
 

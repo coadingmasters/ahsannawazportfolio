@@ -20,7 +20,7 @@ return [
     ],
     [
         'q' => 'How much does a project cost?',
-        'a' => 'It depends on scope, so I quote per project rather than posting a rate. A small fix or a single feature is usually a few hours; a custom application with an admin panel runs into weeks. Tell me what you need on the contact page and you will get a written estimate with a breakdown, not a number pulled out of the air.',
+        'a' => 'It depends on scope. The Packages page shows the starting prices, and your own project gets its own quote. A small fix or a single feature is usually a few hours; a custom application with an admin panel runs into weeks. Tell me what you need on the contact page and you will get a written estimate with a breakdown, not a number pulled out of the air.',
     ],
     [
         'q' => 'How long does a typical project take?',

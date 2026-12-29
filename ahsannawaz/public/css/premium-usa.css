@@ -4,7 +4,7 @@
 ============================================================ */
 
 /* ── The day of the client ── */
-.home .hx.hx-usa h1 { font-size: 9.600em; line-height: 1; } .hx-usa .hx-copy { width: 92em; }
+.home .hx.hx-usa h1 { font-size: 8.900em; line-height: 1; } .hx-usa .hx-copy { width: 92em; }
 .hx-usa .pk-trust b { font-size: max(1.850em, 13px); } .hx-usa .pk-trust small { font-size: max(1.600em, 12px); }
 .us-stage { position: absolute; z-index: 3; right: 0; top: 0; width: 93em; height: 78em; display: grid; place-items: center; perspective: 170em; }
 .us-board { --rx: 3deg; --ry: -6deg; position: relative; width: 90em; padding: 3.800em 4em 3em; border-radius: 3em; color: #fff2e4; background: radial-gradient(70% 90% at 90% 0, rgba(176, 45, 80, .65), transparent), linear-gradient(155deg, #5b0a25, #35040f 70%, #240309); box-shadow: inset 0 0 0 .18em #d09a5a, inset 0 .5em .4em rgba(255, 220, 190, .25), 0 .5em 0 #b9793a, 0 1em 0 #7c4a1e, 0 5em 6em -2em rgba(90, 20, 20, .6); transform: rotateX(var(--rx)) rotateY(var(--ry)); transition: transform .9s var(--ease); }
@@ -40,9 +40,18 @@
 .us-case .go { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 2.2rem; } .home .us-go { align-self: auto; height: 4.2rem; padding: 0 2rem 0 2.2rem; font-size: 1.4rem; color: #fff; background: linear-gradient(180deg, #a5123a, #6b0320); box-shadow: inset 0 .1rem .1rem rgba(255, 210, 200, .4), 0 1rem 1.6rem -.9rem rgba(107, 3, 32, .8); } .home .us-case .us-more { margin: 0; color: #7a0f30; }
 .us-cases .po-all { margin-top: 5.6rem; } .us-review { margin-top: 5rem; }
 
+/* ── Services and the comparison ── */
+.us-jobs { background: linear-gradient(180deg, #fdf3e8, #fbeddd); } .us-jobs ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 5rem; margin-top: 3.2rem; } .us-jobs li { border-top: .1rem solid #e6c79d; } .us-jobs li:nth-last-child(-n+2) { border-bottom: .1rem solid #e6c79d; }
+.home .us-jobs a { position: relative; display: block; padding: 2rem 6rem 2rem 0; transition: padding .5s var(--ease); } .us-jobs a::before { content: ''; position: absolute; inset: 0 -1.8rem; border-radius: 1.4rem; background: linear-gradient(100deg, #fffdf9, #fdf0de); box-shadow: 0 1.6rem 2.4rem -1.4rem rgba(140, 80, 40, .45); opacity: 0; transition: opacity .4s; } .us-jobs a > * { position: relative; } .us-jobs b { display: block; font: 460 2.15rem/1.2 var(--serif); letter-spacing: -.02em; color: #2a1a15; } .us-jobs small { display: block; margin-top: .5rem; font-size: 1.42rem; line-height: 1.5; color: #5b463c; } .us-jobs a i { position: absolute; right: .4rem; top: 50%; display: grid; place-items: center; width: 3.8rem; height: 3.8rem; margin-top: -1.9rem; border-radius: 50%; color: #8d1238; box-shadow: inset 0 0 0 .13rem #d9a55f; transition: background .4s, color .4s, translate .4s; } .us-jobs a i .hi { font-size: 1.6rem; }
+@media (hover: hover) { .us-jobs a:hover::before { opacity: 1; } .us-jobs a:hover b { color: #8d1238; } .us-jobs a:hover i { color: #fff3dc; background: linear-gradient(180deg, #a5123a, #6b0320); translate: .5rem 0; } }
+.us-cmp .po-head > p:last-child { margin-top: 1.2rem; font-size: 1.45rem; color: #5b463c; } .us-cmp .po-table thead td { width: 20%; }
+
+/* Open at every hour: the whole day is gold, and the working day lies on top of it. */
+.us-board.all .open { background: linear-gradient(180deg, #f7dba0, #d79b50 60%, #b87334); } .us-board.all .desk { z-index: 1; background: repeating-linear-gradient(115deg, rgba(107, 4, 32, .55) 0 .3em, transparent .3em .9em); box-shadow: inset 0 0 0 .13em rgba(107, 4, 32, .6); } .us-board.all .now { z-index: 2; } .us-board.all .k-desk::before { background: repeating-linear-gradient(115deg, #6b0420 0 .2em, #d79b50 .2em .5em); }
+
 /* ── Phones and tablets ── */
 @media (max-width: 860px) {
-    .hx-usa .hx-copy { width: 100%; } .home .hx.hx-usa h1 { font-size: min(9.6vw, 5.4rem); line-height: 1.04; }
+    .hx-usa .hx-copy { width: 100%; } .home .hx.hx-usa h1 { font-size: min(9vw, 5.4rem); line-height: 1.04; }
     .us-stage { position: relative; display: block; width: 100%; height: auto; margin: 34px auto 46px; max-width: 560px; font-size: min(calc((100vw - 40px) / 58), 8px); } .us-board { width: 100%; padding: 3.400em 2.800em 5.500em; transform: none; }
     .us-board figcaption b { font-size: max(3.300em, 19px); } .us-board figcaption span { font-size: max(2.200em, 14px); } .us-board ul { gap: 2.600em; } .us-board li { grid-template-columns: 1fr auto; row-gap: 1.100em; } .us-board li p { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 .8em; } .us-board li p b { font-size: max(2.500em, 16px); } .us-board li p small { margin: 0; font-size: max(2.100em, 13.500px); } .us-board .day { grid-column: 1 / -1; order: 3; } .us-board li em { grid-column: 2; margin: 0; font-size: max(2.500em, 15.500px); white-space: nowrap; } .us-board li p, .us-board li em { order: 1; } .us-board .axis { margin-left: 0; } .us-board .axis span { font-size: max(1.900em, 12px); } .us-board .key { justify-content: flex-start; gap: 8px 18px; } .us-board .key span { font-size: max(2em, 13px); }
     .us-me { left: 50%; bottom: -3.600em; margin-left: -14em; width: 28em; font-size: 1.050em; animation: none; } .us-me b, .us-me small { font-size: max(1.900em, 13.500px); white-space: nowrap; }
@@ -50,4 +59,6 @@
     .us-paper { padding: 3rem 2.2rem 2.4rem; } .us-paper dt { padding-right: 1rem; font-size: 2.2rem; } .us-paper dl > div:first-child dt { padding-right: 4rem; } .us-paper dd { font-size: 1.6rem; }
     .us-cases .po-head > p:last-child { font-size: 1.6rem; line-height: 1.5; } .us-case { grid-template-columns: minmax(0, 1fr); gap: 2.4rem; margin-top: 4.4rem; } .us-case:nth-of-type(even) .pic { order: 0; } .us-case .win, .us-case:nth-of-type(even) .win { transform: none; } .us-case .win-bar span { font-size: 1.35rem; }
     .home .us-case h3 { font-size: 2.8rem; } .us-case .txt > p { font-size: 1.6rem; } .home .us-case .was { font-size: 1.9rem; } .us-case dl { gap: 2.4rem; } .us-case dt { font-size: 1.4rem; } .us-case dd { font-size: 1.85rem; } .home .us-go { flex: 1 1 100%; height: 5rem; font-size: 1.64rem; } .home .us-more { min-height: 4.4rem; font-size: 1.55rem; } .us-cases .po-all { margin-top: 4.4rem; } .us-paper .us-sign small { font-size: 1.4rem; }
+    .us-jobs ul { grid-template-columns: 1fr; } .us-jobs li:nth-last-child(2) { border-bottom: 0; } .us-jobs b { font-size: 2.2rem; } .us-jobs small { font-size: 1.55rem; } .us-jobs a i { width: 4.4rem; height: 4.4rem; margin-top: -2.2rem; } .us-cmp .po-head > p:last-child { font-size: 1.6rem; line-height: 1.5; }
+    .us-cmp .po-table thead td { width: 21%; } .us-cmp .po-table thead th { height: 9.4rem; } .us-cmp .po-table th, .us-cmp .po-table td { height: 7rem; padding: 0 .6rem; font-size: 1.4rem; line-height: 1.3; }
 }

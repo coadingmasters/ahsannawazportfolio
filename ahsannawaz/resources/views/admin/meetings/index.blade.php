@@ -84,6 +84,7 @@
                 <div><label class="wf-switch"><b>{{ $name }}</b><input type="checkbox" role="switch" name="open[{{ $n }}]" value="1" @checked($open_)></label><input class="input" type="time" name="from[{{ $n }}]" value="{{ $from }}" aria-label="{{ $name }} from" required><span>to</span><input class="input" type="time" name="to[{{ $n }}]" value="{{ $to }}" aria-label="{{ $name }} to" required></div>
             @endforeach
         </div>
+        <small class="hint">The same hour twice, for example 12:00 AM to 12:00 AM, means the whole day.</small>
         <div class="wk-fields">
             <div class="wf"><label for="mt-min">Length of a Call</label><select class="input" id="mt-min" name="minutes">@foreach (config('booking.lengths') as $m)<option value="{{ $m }}" @selected($set['minutes'] === $m)>{{ $m }} minutes</option>@endforeach</select></div>
             <div class="wf"><label for="mt-gap">Break After a Call</label><select class="input" id="mt-gap" name="gap">@foreach ([0, 5, 10, 15, 30, 45, 60] as $m)<option value="{{ $m }}" @selected($set['gap'] === $m)>{{ $m ? "{$m} minutes" : 'No break' }}</option>@endforeach</select></div>
