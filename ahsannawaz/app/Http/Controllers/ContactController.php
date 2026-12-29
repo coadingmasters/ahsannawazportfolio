@@ -84,7 +84,7 @@ class ContactController extends Controller
         ]);
 
         // The phone of the owner rings first.
-        Alerts::later('New message', $saved->subject.($timeline ? ', '.Str::lcfirst($timeline) : ''), route('admin.messages.show', $saved, false), $saved->name);
+        Alerts::later('message', 'New message', $saved->subject.($timeline ? ', '.Str::lcfirst($timeline) : ''), route('admin.messages.show', $saved, false), $saved->name);
 
         // The owner gets it by email too, after the page has answered. A click on reply writes to the sender.
         defer(fn () => Newsletter::letter(Booking::owner(), 'New message: '.Str::squish($saved->name).', '.$saved->subject, view('emails.note', [

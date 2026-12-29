@@ -13,6 +13,7 @@ use App\Http\Controllers\Admin\SettingController;
 use App\Http\Controllers\Admin\SkillController;
 use App\Http\Controllers\Admin\SubscriberController;
 use App\Http\Controllers\Admin\TestimonialController;
+use App\Http\Controllers\Admin\WhatsAppAlertController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\ContactController;
@@ -213,6 +214,9 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::post('alerts', [AlertController::class, 'store'])->middleware('throttle:12,1')->name('alerts.store');
         Route::post('alerts/test', [AlertController::class, 'test'])->middleware('throttle:6,1')->name('alerts.test');
         Route::post('alerts/names', [AlertController::class, 'names'])->name('alerts.names');
+        Route::post('alerts/whatsapp', [WhatsAppAlertController::class, 'save'])->middleware('throttle:10,1')->name('alerts.whatsapp');
+        Route::post('alerts/whatsapp/test', [WhatsAppAlertController::class, 'test'])->middleware('throttle:4,1')->name('alerts.whatsapp.test');
+        Route::delete('alerts/whatsapp', [WhatsAppAlertController::class, 'destroy'])->name('alerts.whatsapp.destroy');
         Route::delete('alerts/{device}', [AlertController::class, 'destroy'])->name('alerts.destroy');
 
         // Skills: cards, their skills and the logo strip

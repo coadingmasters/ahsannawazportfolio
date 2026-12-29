@@ -27,6 +27,7 @@
 
     <div class="se-side">
         @include('admin.settings.alerts')
+        @include('admin.settings.whatsapp')
 
         <section class="ash-card se-chat" aria-labelledby="chat-t">
             <h2 id="chat-t">Preview</h2>

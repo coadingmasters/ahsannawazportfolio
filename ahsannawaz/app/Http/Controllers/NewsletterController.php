@@ -43,7 +43,7 @@ class NewsletterController extends Controller
         $reader->update(['left_at' => null]);
         Newsletter::welcome($reader);
         if ($reader->wasRecentlyCreated) {
-            Alerts::later('New newsletter reader', 'Somebody joined your list.', route('admin.subscribers.index', [], false));
+            Alerts::later('reader', 'New newsletter reader', 'Somebody joined your list.', route('admin.subscribers.index', [], false));
         }
 
         return $done;

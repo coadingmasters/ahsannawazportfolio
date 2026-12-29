@@ -81,10 +81,13 @@ class Alerts
         Setting::put(self::NAMES, $on ? '1' : '0');
     }
 
-    /** Tells the owner, after the page has answered the visitor. */
-    public static function later(string $title, string $text, string $path, ?string $name = null): void
+    /** Tells the owner on the phone and on WhatsApp, after the page has answered the visitor. $type: see WhatsAppAlerts::TYPES. */
+    public static function later(string $type, string $title, string $text, string $path, ?string $name = null): void
     {
-        defer(fn () => self::send($title, $text, $path, $name));
+        defer(function () use ($type, $title, $text, $path, $name) {
+            self::send($title, $text, $path, $name);
+            WhatsAppAlerts::send($type, $title, $text, $name);
+        });
     }
 
     /**

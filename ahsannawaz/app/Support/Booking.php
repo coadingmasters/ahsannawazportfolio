@@ -143,7 +143,7 @@ class Booking
     public static function tell(Meeting $m, string $what, string $by = 'visitor', ?string $say = null): void
     {
         if ($by === 'visitor') {
-            Alerts::later(['booked' => 'New call booked', 'moved' => 'A call has a new time', 'cancelled' => 'A call is cancelled'][$what], $m->at(config('booking.zone'))->format('D, M j, g:i A').', '.$m->topic_name, route('admin.meetings.index', [], false), $m->name);
+            Alerts::later('call', ['booked' => 'New call booked', 'moved' => 'A call has a new time', 'cancelled' => 'A call is cancelled'][$what], $m->at(config('booking.zone'))->format('D, M j, g:i A').', '.$m->topic_name, route('admin.meetings.index', [], false), $m->name);
         }
         defer(function () use ($m, $what, $by, $say) {
             self::toVisitor($m, $what, $by, $say);

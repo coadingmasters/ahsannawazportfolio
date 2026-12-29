@@ -26,5 +26,6 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->redirectUsersTo(fn () => route('admin.dashboard'));
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // Secrets from the settings are never kept for the next page.
+        $exceptions->dontFlash(['mail_password', 'wa_token']);
     })->create();
