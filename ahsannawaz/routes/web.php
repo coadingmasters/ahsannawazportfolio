@@ -48,6 +48,9 @@ Route::get('/packages/{key}', [DetailController::class, 'package'])->name('packa
 
 Route::view('/skills', 'skills')->name('skills');
 
+// The page for clients in the United States, the first country this site is made for.
+Route::view('/laravel-developer-usa', 'usa')->name('usa');
+
 // The projects are asked for when the page opens, not when the routes are cached.
 Route::get('/process', [ProjectPageController::class, 'process'])->name('process');
 
@@ -107,6 +110,7 @@ Route::get('/sitemap.xml', function () {
         ['loc' => url('/'), 'priority' => '1.0', 'freq' => 'weekly', 'lastmod' => $stamp($anyContent)],
         ['loc' => route('services'), 'priority' => '0.9', 'freq' => 'monthly'],
         ['loc' => route('packages'), 'priority' => '0.9', 'freq' => 'monthly'],
+        ['loc' => route('usa'), 'priority' => '0.9', 'freq' => 'monthly'],
         ['loc' => route('projects'), 'priority' => '0.9', 'freq' => 'weekly', 'lastmod' => $stamp($projectsChanged)],
         ['loc' => route('skills'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($skillsChanged)],
         ['loc' => route('process'), 'priority' => '0.8', 'freq' => 'monthly'],

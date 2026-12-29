@@ -19,7 +19,7 @@ class SitePagesTest extends TestCase
     {
         $this->seed(PostSeeder::class);
 
-        foreach (['/', '/about', '/services', '/packages', '/skills', '/projects', '/blog', '/faq', '/contact', '/privacy-policy', '/terms-of-service', '/sitemap', '/sitemap.xml', '/up'] as $page) {
+        foreach (['/', '/about', '/services', '/packages', '/laravel-developer-usa', '/skills', '/projects', '/blog', '/faq', '/contact', '/privacy-policy', '/terms-of-service', '/sitemap', '/sitemap.xml', '/up'] as $page) {
             $this->assertSame(200, $this->get($page)->status(), $page);
         }
 
@@ -53,7 +53,7 @@ class SitePagesTest extends TestCase
 
     public function test_every_page_brings_its_own_scrollbar_without_waiting_for_a_file(): void
     {
-        foreach (['/', '/about', '/services', '/skills', '/projects', '/packages', '/process', '/blog', '/contact', '/faq', '/book-a-call', '/privacy-policy', '/terms-of-service', '/sitemap', '/whatsapp', '/no-such-page'] as $page) {
+        foreach (['/', '/about', '/services', '/skills', '/projects', '/packages', '/laravel-developer-usa', '/process', '/blog', '/contact', '/faq', '/book-a-call', '/privacy-policy', '/terms-of-service', '/sitemap', '/whatsapp', '/no-such-page'] as $page) {
             $this->get($page)->assertSee('id="pageBar"', false)->assertSee('window.barReady = true', false);
         }
     }

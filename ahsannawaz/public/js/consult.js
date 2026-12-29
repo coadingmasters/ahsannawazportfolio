@@ -11,7 +11,16 @@
     const today = name(new Date(now)), next = name(new Date(now + 864e5));
 
     let times = [];
-    try { times = JSON.parse(pick.dataset.times).filter((t) => t * 1000 > now + 3e5).slice(0, 3); } catch (e) { /* the button still works */ }
+    try {
+        // One time for each day of the visitor: the first between 9 AM and 6 PM, or the closest to it. Nobody gets 4 AM when 9 AM is free.
+        const far = (t) => { const d = new Date(t * 1000), h = d.getHours() + d.getMinutes() / 60; return h < 9 ? 9 - h : h > 18 ? h - 18 : 0; };
+        const best = new Map();
+        JSON.parse(pick.dataset.times).filter((t) => t * 1000 > now + 3e5).forEach((t) => {
+            const key = name(new Date(t * 1000));
+            if (!best.has(key) || far(t) < far(best.get(key))) best.set(key, t);
+        });
+        times = [...best.values()].slice(0, 3);
+    } catch (e) { /* the button still works */ }
     times.forEach((t, i) => {
         const at = new Date(t * 1000), a = document.createElement('a'), d = document.createElement('small'), b = document.createElement('b');
         a.href = `${pick.dataset.book}#t${t}`;

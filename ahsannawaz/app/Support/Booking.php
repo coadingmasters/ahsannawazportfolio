@@ -64,11 +64,39 @@ class Booking
         return $free;
     }
 
-    /** The first free time of each of the next days, for the invitation on the other pages. @return list<int> */
-    public static function next(int $count = 6): array
+    /** The free times of the next days, for the invitation on the other pages. The browser picks those in the daytime of the visitor. @return list<int> */
+    public static function next(int $days = 5): array
     {
-        return Cache::remember('booking.next', 60, fn () => self::free()
-            ->unique(fn ($at) => CarbonImmutable::createFromTimestamp($at, config('booking.zone'))->toDateString())->take($count)->values()->all());
+        return Cache::remember('booking.soon', 60, fn () => self::free()
+            ->groupBy(fn ($at) => CarbonImmutable::createFromTimestamp($at, config('booking.zone'))->toDateString())->take($days)->flatten()->values()->all());
+    }
+
+    /**
+     * The hours of the next open day as people in other places read them, for the page for US clients.
+     *
+     * @param  array<string, string>  $places  name of the place => time zone
+     * @return array{day: string, places: array<string, array{zone: string, text: string, parts: list<array{0: float, 1: float}>}>}|null
+     */
+    public static function abroad(array $places): ?array
+    {
+        $set = self::settings();
+        $today = CarbonImmutable::now(config('booking.zone'))->startOfDay();
+        $day = $set['on'] ? collect(range(1, 14))->map(fn ($i) => $today->addDays($i))
+            ->first(fn ($d) => isset($set['days'][$d->isoWeekday()]) && ! in_array($d->toDateString(), $set['off'], true)) : null;
+        if (! $day) {
+            return null;
+        }
+        [$from, $to] = array_map(fn ($time) => $day->setTimeFromTimeString($time), $set['days'][$day->isoWeekday()]);
+        $to = $to <= $from ? $to->addDay() : $to;
+        $say = fn (CarbonImmutable $t) => $t->format($t->minute ? 'g:i A' : 'g A');
+
+        return ['day' => $day->format('l'), 'places' => array_map(function ($zone) use ($from, $to, $say) {
+            [$a, $b] = [$from->setTimezone($zone), $to->setTimezone($zone)];
+            [$x, $y] = array_map(fn ($t) => round(($t->hour * 60 + $t->minute) / 14.4, 2), [$a, $b]);
+
+            // Percent of the day. Hours over midnight are two parts.
+            return ['zone' => $zone, 'text' => $say($a).' – '.$say($b), 'parts' => $x < $y ? [[$x, $y]] : array_values(array_filter([[$x, 100.0], [0.0, $y]], fn ($p) => $p[1] > $p[0]))];
+        }, $places)];
     }
 
     /** @return Collection<int, array{0: int, 1: int}> start and end of the booked calls */

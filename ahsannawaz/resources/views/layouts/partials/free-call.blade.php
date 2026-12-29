@@ -16,6 +16,7 @@
             <h2 id="fc-h">Talk to Me First. <em>It Costs Nothing.</em></h2>
             <p class="fc-sub">{{ $call['minutes'] }} minutes about your website, CRM or SaaS, directly with the developer who builds it.</p>
             <ul>@foreach ([['clock', "{$call['minutes']} minutes, always free"], ['screen', 'Google Meet, video or voice'], ['cal', 'Easy to move or cancel']] as [$icon, $line])<li><x-hi :n="$icon"/>{{ $line }}</li>@endforeach</ul>
+            @unless (request()->routeIs('usa'))<a class="fc-us" href="{{ route('usa') }}">In the United States? See how we work together <x-hi n="arrow"/></a>@endunless
         </div>
         <div class="fc-pick" data-times="{{ json_encode($next) }}" data-book="{{ route('book') }}">
             <p class="fc-next" hidden><i aria-hidden="true"></i>Next free times <small></small></p>
