@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\ContactMessage;
+use App\Support\Alerts;
 use App\Support\Booking;
 use App\Support\Newsletter;
 use Illuminate\Http\Request;
@@ -81,6 +82,9 @@ class ContactController extends Controller
             'message' => ($timeline ? "Timeline: {$timeline}\n\n" : '') . $data['message'],
             'ip_address' => $request->ip(),
         ]);
+
+        // The phone of the owner rings first.
+        Alerts::later('New message', $saved->subject.($timeline ? ', '.Str::lcfirst($timeline) : ''), route('admin.messages.show', $saved, false), $saved->name);
 
         // The owner gets it by email too, after the page has answered. A click on reply writes to the sender.
         defer(fn () => Newsletter::letter(Booking::owner(), 'New message: '.Str::squish($saved->name).', '.$saved->subject, view('emails.note', [

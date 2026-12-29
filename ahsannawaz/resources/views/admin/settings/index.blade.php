@@ -2,7 +2,7 @@
 
 @section('title', 'Settings')
 @section('heading', 'Settings')
-@section('crumb', 'WhatsApp button, profile links, newsletter mailbox, package prices and your CV. Changes are live as soon as you save.')
+@section('crumb', 'Phone alerts, WhatsApp button, profile links, newsletter mailbox, package prices and your CV. Changes are live as soon as you save.')
 @section('actions')
     <a href="{{ url('/') }}" class="btn btn-ghost" target="_blank" rel="noopener"><x-ai n="eyes"/> Preview Website</a>
 @endsection
@@ -26,6 +26,8 @@
     </form>
 
     <div class="se-side">
+        @include('admin.settings.alerts')
+
         <section class="ash-card se-chat" aria-labelledby="chat-t">
             <h2 id="chat-t">Preview</h2>
             <p class="se-btn"><i><x-soc n="whatsapp"/></i><span><small data-show="whatsapp_label">{{ $social['whatsapp_label'] }}</small><b data-show="whatsapp">{{ $social['whatsapp'] ? App\Support\Social::pretty($social['whatsapp']) : 'Your number' }}</b></span></p>
@@ -100,4 +102,5 @@
 
 @push('scripts')
     @js('js/admin-work.js')
+    @js('js/admin-alerts.js')
 @endpush

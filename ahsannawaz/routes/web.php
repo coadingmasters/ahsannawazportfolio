@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AlertController;
 use App\Http\Controllers\Admin\AuthController;
 use App\Http\Controllers\Admin\CampaignController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -207,6 +208,12 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::delete('settings/mail', [SettingController::class, 'forgetMail'])->name('settings.mail.forget');
         Route::post('settings/cv', [SettingController::class, 'uploadCv'])->name('settings.cv.upload');
         Route::delete('settings/cv', [SettingController::class, 'deleteCv'])->name('settings.cv.delete');
+
+        // Alerts on the phone of the owner
+        Route::post('alerts', [AlertController::class, 'store'])->middleware('throttle:12,1')->name('alerts.store');
+        Route::post('alerts/test', [AlertController::class, 'test'])->middleware('throttle:6,1')->name('alerts.test');
+        Route::post('alerts/names', [AlertController::class, 'names'])->name('alerts.names');
+        Route::delete('alerts/{device}', [AlertController::class, 'destroy'])->name('alerts.destroy');
 
         // Skills: cards, their skills and the logo strip
         Route::post('skills/order/{what}', [SkillController::class, 'order'])->whereIn('what', ['groups', 'items', 'strip'])->name('skills.order');

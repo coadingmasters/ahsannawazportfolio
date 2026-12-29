@@ -8,6 +8,8 @@
     <meta name="theme-color" content="#050811">
     <title>@yield('title', 'Dashboard') | Admin</title>
     <link rel="icon" href="{{ asset('images/brand/favicon-32.png') }}" sizes="32x32" type="image/png">
+    <link rel="manifest" href="/admin.webmanifest">
+    <link rel="apple-touch-icon" href="{{ asset('images/brand/apple-touch-icon.png') }}">
     <link rel="preload" href="/fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="/fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin>
     @css('dist/css/page-admin.css')
@@ -110,6 +112,7 @@
                             <a href="{{ route('admin.messages.show', $mail) }}"><b>{{ $mail->name }}</b><small>{{ Str::limit(Str::squish($mail->message), 60) }}</small></a>
                         @endforeach
                         <a class="all" href="{{ route('admin.messages.index') }}">All messages</a>
+                        <a class="all" href="{{ route('admin.settings.index') }}#alerts">Alerts on my phone</a>
                     </div>
                 </details>
 

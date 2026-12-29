@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\CampaignSend;
 use App\Models\ContactMessage;
 use App\Models\Subscriber;
+use App\Support\Alerts;
 use App\Support\Newsletter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\RateLimiter;
@@ -41,6 +42,9 @@ class NewsletterController extends Controller
         ]);
         $reader->update(['left_at' => null]);
         Newsletter::welcome($reader);
+        if ($reader->wasRecentlyCreated) {
+            Alerts::later('New newsletter reader', 'Somebody joined your list.', route('admin.subscribers.index', [], false));
+        }
 
         return $done;
     }
