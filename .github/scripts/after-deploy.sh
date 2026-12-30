@@ -92,3 +92,14 @@ done \
 # The pages must name the new address in their canonical link, and the sitemap too.
 curl -sSk -m 20 -H 'Host: ahsansystems.com' https://127.0.0.1/ | grep -oE '<link rel="canonical" href="[^"]*"' || true
 echo "Sitemap: $(curl -sSk -m 20 -H 'Host: ahsansystems.com' https://127.0.0.1/sitemap.xml | grep -c '<loc>https://ahsansystems.com') addresses"
+
+# The email check has to reach the public DNS from here. A visitor's way: open the page, take its key, ask.
+jar=$(mktemp)
+key=$(curl -sSk -m 20 -c "$jar" -H 'Host: ahsansystems.com' https://127.0.0.1/email-domain-check | grep -oE 'name="csrf-token" content="[^"]+"' | cut -d'"' -f4)
+for domain in ahsansystems.com example.com no-such-name-7731.com; do
+    said=$(curl -sSk -m 45 -b "$jar" -H 'Host: ahsansystems.com' -H "X-CSRF-TOKEN: $key" -H 'Accept: text/html' --data-urlencode "domain=$domain" \
+        -w '\n<i>%{http_code} in %{time_total} s</i>' https://127.0.0.1/email-domain-check | grep -oE '<h2[^>]*>[^<]+|<i>[0-9][^<]+' | sed 's/<[^>]*>//' | paste -sd '|' -)
+    echo "Email check of $domain: $said"
+    case $said in *"No answer"*|"") echo "::warning::The email check got no answer for $domain." ;; esac
+done
+rm -f "$jar"
