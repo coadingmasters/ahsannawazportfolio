@@ -39,6 +39,7 @@ umask 022
 "$PHP" artisan config:cache
 "$PHP" artisan route:cache
 "$PHP" artisan view:cache
+"$PHP" artisan site:announce || echo "::warning::Bing could not be told about new pages."
 
 # The log of the run is public, so only the kind and the place of an error, never its text.
 why() {

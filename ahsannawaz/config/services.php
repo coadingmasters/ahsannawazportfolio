@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    // Tells Bing and others about new pages (App\Support\IndexNow). The key is public: public/{key}.txt.
+    'indexnow' => [
+        'on' => env('APP_ENV') === 'production',
+        'key' => '21ac0c4bae2998b27c9c7701ae84099a',
+    ],
+
 ];

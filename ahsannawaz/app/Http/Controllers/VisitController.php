@@ -6,6 +6,7 @@ use App\Models\Post;
 use App\Models\Project;
 use App\Models\Visit;
 use App\Support\Booking;
+use App\Support\IndexNow;
 use App\Support\Newsletter;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -24,6 +25,7 @@ class VisitController extends Controller
     {
         Newsletter::nudge();
         Booking::nudge();
+        IndexNow::nudge();
         $agent = (string) $request->userAgent();
         $page = $this->page((string) $request->input('path'));
 
