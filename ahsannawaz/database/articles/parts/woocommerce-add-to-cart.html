@@ -1,0 +1,25 @@
+<h2>Why Is Add to Cart Slow?</h2>
+<p>Pages can come from a cache, but a click on Add to Cart cannot. Every click starts WordPress, WooCommerce and all active plugins, checks the product, and writes the cart to the session. So a store with fast pages can still have a slow button, and a page cache will not fix it.</p>
+<h3>Measure the click first</h3>
+<ol>
+<li>Open a product in a private window and open the developer tools of the browser with F12.</li>
+<li>Choose the Network tab, turn on Preserve log and click Add to Cart.</li>
+<li>Find the request of the click. In a product list it is usually called <code>?wc-ajax=add_to_cart</code>. On a product page it is often a normal page load.</li>
+<li>Open its Timing tab and read Waiting for server response.</li>
+</ol>
+<p>That one number tells you where to look:</p>
+<ul>
+<li><strong>The server answer takes long:</strong> the time goes into plugins, the database or the hosting.</li>
+<li><strong>The answer is quick but the button reacts late:</strong> scripts in the browser are the problem, often from the theme or a tracking tool.</li>
+<li><strong>The click is quick but a second request is slow:</strong> look for <code>get_refreshed_fragments</code> and see part 4 above.</li>
+<li><strong>The whole page loads again:</strong> check the two settings below.</li>
+</ul>
+<h3>Check two settings</h3>
+<p>Go to WooCommerce → Settings → Products and look at the Add to cart behavior. With AJAX add to cart buttons on archives, a product goes into the cart without a new page load. With the redirect to the cart page, every buyer also waits for the cart page, which is never cached.</p>
+<h3>Find the plugin that costs the time</h3>
+<p>Make a copy of the store, never test this on the live one. Switch to the Storefront theme, turn off every plugin except WooCommerce, and measure the click again. If it is fast now, turn the plugins and the theme back on one at a time and measure each time. Look first at plugins that act on the cart: discounts, stock rules, product options, shipping rates and tracking.</p>
+<h3>Add an object cache</h3>
+<p>WordPress keeps the results of database queries in memory only until the page is finished, then it forgets them. A persistent object cache such as Redis keeps them for the next request too. That helps the requests a page cache cannot serve: cart, checkout, account and Add to Cart. Ask your host if Redis is available before you install a plugin for it.</p>
+<h3>Do not cache the cart to make it faster</h3>
+<p>If the button works but the cart looks empty or old, a cache is serving a saved page. Keep the cart, checkout and account pages out of every cache, also out of the CDN, and let the cache respect the WooCommerce cookies <code>woocommerce_cart_hash</code>, <code>woocommerce_items_in_cart</code> and <code>wp_woocommerce_session_</code>.</p>
+<p>If the click is still slow on a clean copy with an object cache, the server itself is too small or too busy, and better hosting is the honest answer.</p>

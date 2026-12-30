@@ -1,0 +1,10 @@
+<p>WooCommerce refreshes the classic mini-cart with an AJAX call that no page cache can answer. Before version 7.8 this script ran on <em>every</em> page by default. Since version 7.8 it only loads where the Cart Widget is shown. That can still be every page: some themes, Storefront for example, build the widget into their templates.</p>
+<p>Open the Network tab of your browser, load a normal page and search for <code>get_refreshed_fragments</code>. If the call is there and that page needs no live cart, this filter from the WooCommerce developers limits it to the shop pages:</p>
+<pre><code>add_filter('woocommerce_get_script_data', function ($data, $handle) {
+    if ($handle !== 'wc-cart-fragments') {
+        return $data;
+    }
+
+    return is_woocommerce() || is_cart() || is_checkout() ? $data : null;
+}, 10, 2);</code></pre>
+<p>If your header shows a live cart count on every page, leave the script on, because the count will not update without it. Or change to the Mini-Cart block, which does not use cart fragments at all. Test either change on a copy of the store first.</p>

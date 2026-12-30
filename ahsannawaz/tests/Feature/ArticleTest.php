@@ -91,6 +91,35 @@ class ArticleTest extends TestCase
         $this->assertSame($before, [$rough->fresh()->body, $video->fresh()->body]);
     }
 
+    public function test_two_articles_get_the_part_people_search_for(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('local');
+        \App\Models\Post::whereIn('slug', ['speed-up-woocommerce-store', 'adding-paypal-checkout-to-a-laravel-saas'])->delete();
+        $shop = $this->write('Slow shop', '<h2>3. Caching</h2><p>Stays.</p><h2>4. Cart&nbsp;fragments on every page</h2><p>and by default it runs on <em>every</em> page</p><h2>5. Images</h2><p>Small ones.</p><h2>Where to start</h2><p>Here.</p>', ['slug' => 'speed-up-woocommerce-store']);
+        $pay = $this->write('PayPal', '<h2>Webhooks</h2><p>First.</p><h2>States, Access, and Failed Payments</h2><p>do not hide renewa</p><p>l terms inside</p>', ['slug' => 'adding-paypal-checkout-to-a-laravel-saas']);
+        $before = [$shop->body, $pay->body];
+
+        $change = require database_path('migrations/2026_12_29_000004_extend_two_articles.php');
+        $change->up();
+        $after = [$shop->fresh()->body, $pay->fresh()->body];
+
+        preg_match_all('~<h2>(.*?)</h2>~u', $after[0], $chapters);
+        $this->assertSame(['3. Caching', '4. Cart&nbsp;fragments on every page', '5. Images', 'Why Is Add to Cart Slow?', 'Where to start'], $chapters[1]);
+        $this->assertStringNotContainsString('by default it runs on', $after[0]);
+        $this->assertStringContainsString('Since version 7.8', $after[0]);
+        preg_match_all('~<h2>(.*?)</h2>~u', $after[1], $chapters);
+        $this->assertSame(['Webhooks', 'PayPal Checkout Code for Laravel', 'States, Access, and Failed Payments'], $chapters[1]);
+        $this->assertStringContainsString('<p>do not hide renewal terms inside</p>', $after[1]);
+        $this->assertStringContainsString("'custom_id' =&gt; (string) \$payment-&gt;id,", $after[1]);
+        $this->get('/blog/adding-paypal-checkout-to-a-laravel-saas')->assertOk()->assertSee('verify-webhook-signature-post');
+
+        // A second run changes nothing, and the way back works.
+        $change->up();
+        $this->assertSame($after, [$shop->fresh()->body, $pay->fresh()->body]);
+        $change->down();
+        $this->assertSame($before, [$shop->fresh()->body, $pay->fresh()->body]);
+    }
+
     public function test_the_new_articles_link_only_to_pages_that_exist(): void
     {
         foreach (glob(database_path('articles/*.html')) as $file) {

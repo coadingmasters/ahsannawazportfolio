@@ -1,0 +1,218 @@
+<h2>PayPal Checkout Code for Laravel</h2>
+<p>This is a one-time payment with the PayPal Orders API and the HTTP client of Laravel. It needs no extra package. The buyer goes to PayPal, comes back, your server captures the money, and a verified webhook confirms it a second time.</p>
+<h3>1. Add the keys to the config</h3>
+<p>The values come from your PayPal app. Put this in <code>config/services.php</code>:</p>
+<pre><code>'paypal' =&gt; [
+    'url' =&gt; env('PAYPAL_MODE') === 'live'
+        ? 'https://api-m.paypal.com'
+        : 'https://api-m.sandbox.paypal.com',
+    'id' =&gt; env('PAYPAL_CLIENT_ID'),
+    'secret' =&gt; env('PAYPAL_CLIENT_SECRET'),
+    'webhook' =&gt; env('PAYPAL_WEBHOOK_ID'),
+],</code></pre>
+<h3>2. Save the payment on your side first</h3>
+<p>The amount is set by your server, never by the browser. The migration:</p>
+<pre><code>Schema::create('payments', function (Blueprint $table) {
+    $table-&gt;id();
+    $table-&gt;foreignId('user_id')-&gt;constrained();
+    $table-&gt;decimal('amount', 10, 2);
+    $table-&gt;char('currency', 3);
+    $table-&gt;string('status')-&gt;default('pending');
+    $table-&gt;string('paypal_order_id')-&gt;nullable()-&gt;unique();
+    $table-&gt;string('paypal_capture_id')-&gt;nullable()-&gt;unique();
+    $table-&gt;timestamps();
+});</code></pre>
+<p>The model has one method that marks a payment as paid. The return page and the webhook both call it, and only the first call has an effect:</p>
+<pre><code>namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+
+class Payment extends Model
+{
+    protected $fillable = ['amount', 'currency', 'status', 'paypal_order_id'];
+
+    protected $casts = ['amount' =&gt; 'decimal:2'];
+
+    public function settle(array $capture): void
+    {
+        $paid = $capture['status'] === 'COMPLETED'
+            &amp;&amp; $capture['amount']['value'] === $this-&gt;amount
+            &amp;&amp; $capture['amount']['currency_code'] === $this-&gt;currency;
+
+        if (! $paid) {
+            return;
+        }
+
+        $first = static::whereKey($this-&gt;id)-&gt;where('status', 'pending')
+            -&gt;update(['status' =&gt; 'paid', 'paypal_capture_id' =&gt; $capture['id']]);
+
+        if ($first) {
+            // Give the access here. This runs once for each payment.
+        }
+    }
+}</code></pre>
+<h3>3. Create the order and capture it</h3>
+<p>One class talks to PayPal. The access token is kept until shortly before it ends, and the request ID stops a repeated call from making a second order:</p>
+<pre><code>namespace App\Services;
+
+use App\Models\Payment;
+use Illuminate\Http\Client\PendingRequest;
+use Illuminate\Http\Client\Response;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Http;
+
+class PayPal
+{
+    public function createOrder(Payment $payment): array
+    {
+        return $this-&gt;api()
+            -&gt;withHeaders(['PayPal-Request-Id' =&gt; "order-{$payment-&gt;id}"])
+            -&gt;post('/v2/checkout/orders', [
+                'intent' =&gt; 'CAPTURE',
+                'purchase_units' =&gt; [[
+                    'custom_id' =&gt; (string) $payment-&gt;id,
+                    'amount' =&gt; [
+                        'currency_code' =&gt; $payment-&gt;currency,
+                        'value' =&gt; $payment-&gt;amount,
+                    ],
+                ]],
+                'payment_source' =&gt; ['paypal' =&gt; ['experience_context' =&gt; [
+                    'user_action' =&gt; 'PAY_NOW',
+                    'shipping_preference' =&gt; 'NO_SHIPPING',
+                    'return_url' =&gt; route('paypal.done', $payment),
+                    'cancel_url' =&gt; url('/billing'),
+                ]]],
+            ])-&gt;throw()-&gt;json();
+    }
+
+    public function capture(Payment $payment): Response
+    {
+        return $this-&gt;api()
+            -&gt;withHeaders(['PayPal-Request-Id' =&gt; "capture-{$payment-&gt;id}"])
+            -&gt;withBody('{}', 'application/json')
+            -&gt;post("/v2/checkout/orders/{$payment-&gt;paypal_order_id}/capture");
+    }
+
+    public function sent(Request $request): bool
+    {
+        $event = $request-&gt;getContent();
+
+        if (! json_validate($event)) {
+            return false;
+        }
+
+        $fields = json_encode([
+            'auth_algo' =&gt; $request-&gt;header('PAYPAL-AUTH-ALGO'),
+            'cert_url' =&gt; $request-&gt;header('PAYPAL-CERT-URL'),
+            'transmission_id' =&gt; $request-&gt;header('PAYPAL-TRANSMISSION-ID'),
+            'transmission_sig' =&gt; $request-&gt;header('PAYPAL-TRANSMISSION-SIG'),
+            'transmission_time' =&gt; $request-&gt;header('PAYPAL-TRANSMISSION-TIME'),
+            'webhook_id' =&gt; config('services.paypal.webhook'),
+        ]);
+
+        // PayPal needs the event exactly as it was sent, so it is not decoded.
+        $body = substr($fields, 0, -1).',"webhook_event":'.$event.'}';
+
+        return $this-&gt;api()-&gt;withBody($body, 'application/json')
+            -&gt;post('/v1/notifications/verify-webhook-signature')
+            -&gt;throw()-&gt;json('verification_status') === 'SUCCESS';
+    }
+
+    private function api(): PendingRequest
+    {
+        $http = Http::baseUrl(config('services.paypal.url'))-&gt;timeout(15);
+        $token = Cache::get('paypal-token');
+
+        if (! $token) {
+            $new = (clone $http)-&gt;asForm()
+                -&gt;withBasicAuth(config('services.paypal.id'), config('services.paypal.secret'))
+                -&gt;post('/v1/oauth2/token', ['grant_type' =&gt; 'client_credentials'])
+                -&gt;throw()-&gt;json();
+            $token = $new['access_token'];
+            Cache::put('paypal-token', $token, $new['expires_in'] - 60);
+        }
+
+        return $http-&gt;withToken($token);
+    }
+}</code></pre>
+<h3>4. Send the buyer to PayPal and back</h3>
+<p>The return page never trusts the address in the browser. It finds the payment of the logged-in user and asks PayPal to capture it:</p>
+<pre><code>namespace App\Http\Controllers;
+
+use App\Models\Payment;
+use App\Services\PayPal;
+use Illuminate\Http\Request;
+
+class PayPalController extends Controller
+{
+    public function start(Request $request, PayPal $paypal)
+    {
+        $payment = new Payment(['amount' =&gt; '49.00', 'currency' =&gt; 'USD', 'status' =&gt; 'pending']);
+        $payment-&gt;user_id = $request-&gt;user()-&gt;id;
+        $payment-&gt;save();
+
+        $order = $paypal-&gt;createOrder($payment);
+        $payment-&gt;update(['paypal_order_id' =&gt; $order['id']]);
+
+        return redirect()-&gt;away(
+            collect($order['links'])-&gt;firstWhere('rel', 'payer-action')['href']
+        );
+    }
+
+    public function done(Request $request, Payment $payment, PayPal $paypal)
+    {
+        abort_unless($payment-&gt;user_id === $request-&gt;user()-&gt;id, 404);
+
+        if ($payment-&gt;status === 'pending') {
+            $answer = $paypal-&gt;capture($payment);
+
+            if ($answer-&gt;successful()) {
+                $payment-&gt;settle($answer-&gt;json('purchase_units.0.payments.captures.0'));
+            }
+        }
+
+        return redirect('/billing')-&gt;with('paid', $payment-&gt;fresh()-&gt;status === 'paid');
+    }
+}</code></pre>
+<h3>5. Check and handle the webhook</h3>
+<p>PayPal repeats a webhook until your server answers with a 2xx status, up to 25 times over 3 days. That is why the same event must be able to arrive twice without harm:</p>
+<pre><code>namespace App\Http\Controllers;
+
+use App\Models\Payment;
+use App\Services\PayPal;
+use Illuminate\Http\Request;
+
+class PayPalWebhookController extends Controller
+{
+    public function __invoke(Request $request, PayPal $paypal)
+    {
+        abort_unless($paypal-&gt;sent($request), 400);
+
+        if ($request-&gt;input('event_type') === 'PAYMENT.CAPTURE.COMPLETED') {
+            $capture = $request-&gt;input('resource');
+            Payment::find($capture['custom_id'] ?? null)?-&gt;settle($capture);
+        }
+
+        return response()-&gt;noContent();
+    }
+}</code></pre>
+<h3>6. Add the routes</h3>
+<pre><code>Route::middleware('auth')-&gt;group(function () {
+    Route::post('/paypal/start', [PayPalController::class, 'start']);
+    Route::get('/paypal/done/{payment}', [PayPalController::class, 'done'])-&gt;name('paypal.done');
+});
+
+Route::post('/webhooks/paypal', PayPalWebhookController::class);</code></pre>
+<p>PayPal cannot send the CSRF token of your site, so leave the webhook out of that check in <code>bootstrap/app.php</code>. The signature check protects it instead:</p>
+<pre><code>-&gt;withMiddleware(function (Middleware $middleware) {
+    $middleware-&gt;validateCsrfTokens(except: ['webhooks/paypal']);
+})</code></pre>
+<h3>What to add before you go live</h3>
+<ul>
+<li><strong>A buyer who approves and closes the tab:</strong> listen to <code>CHECKOUT.ORDER.APPROVED</code> too and capture the order there.</li>
+<li><strong>Refunds:</strong> listen to <code>PAYMENT.CAPTURE.REFUNDED</code> and take the access back by your own rules.</li>
+<li><strong>Payments that stay pending:</strong> show the buyer a waiting message and let the webhook finish the payment.</li>
+<li><strong>The webhook simulator of PayPal:</strong> its test events cannot be checked this way. Make a real sandbox payment to test the signature.</li>
+</ul>
+<p>This code is for one-time payments. A monthly plan needs the PayPal Subscriptions API with a product and a billing plan.</p>
