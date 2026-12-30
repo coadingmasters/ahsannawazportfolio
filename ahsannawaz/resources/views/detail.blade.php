@@ -105,6 +105,7 @@
             @endforeach
         </div>
         @if (in_array($key, ['custom-crm', 'business-system'], true))<p class="po-all" data-r="up"><a class="pk-btn line" href="{{ route('demo') }}">Try a Live CRM Demo <x-hi n="arrow"/></a></p>@endif
+        @if (in_array($key, ['postal-smtp', 'email-outreach'], true))<p class="po-all" data-r="up"><a class="pk-btn line" href="{{ route('mailcheck') }}">Check Your Email Domain, Free <x-hi n="arrow"/></a></p>@endif
     </div>
 </section>
 

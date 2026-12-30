@@ -15,7 +15,7 @@ return [
 
     'privacy' => [
         'title' => ['Privacy', 'Policy'],
-        'updated' => 'December 28, 2026',
+        'updated' => 'December 30, 2026',
         'key' => [
             ['user', 'We do not sell or rent personal data.'],
             ['card', 'We do not store full card numbers on this website.'],
@@ -27,7 +27,7 @@ return [
             'Cookies and Analytics' => 'This website may use cookies and analytics tools to measure traffic and improve pages. You can block cookies in your browser, but some features may work less smoothly.',
             'Contact Forms and Email' => 'Messages sent through contact forms or email are stored in our mailbox or CRM so we can reply and keep project history. Do not send passwords, card numbers or secret keys through contact forms.',
             'Payments' => 'Payments are processed by payment providers such as Stripe or PayPal. We do not store full card numbers on this website.',
-            'Third Party Services' => 'We may use hosting, analytics, email, payment, security and communication providers. They process data under their own privacy policies and only as needed to provide their service.',
+            'Third Party Services' => 'We may use hosting, analytics, email, payment, security and communication providers. They process data under their own privacy policies and only as needed to provide their service. When you use the free email check, our server asks the public DNS service of Google or Cloudflare about the domain you typed. They get the domain name, not your name or address. We keep the answer for two minutes.',
             'Data Sharing' => 'We share information only with team members and providers needed for your project, when required by law, or with your permission. We do not sell or rent personal data.',
             'Data Retention' => 'Inquiry and project records are kept while needed for business, tax, support and legal reasons. You may request deletion of personal information that we are not required to keep.',
             'Security' => 'We use reasonable technical and organizational measures, including secure access, limited permissions and encrypted connections where available. No internet system is completely secure.',

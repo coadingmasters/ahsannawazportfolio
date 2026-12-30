@@ -25,6 +25,9 @@ class IndexNowTest extends TestCase
         $sent = fn () => Http::recorded()->map(fn ($pair) => $pair[0])->last();
         $write = fn (string $title, array $more = []) => Post::create($more + ['title' => $title, 'body' => '<p>Text</p>', 'category' => 'laravel', 'is_published' => true, 'published_at' => now()->subDay()]);
 
+        // A fixed day after every date in IndexNow::PAGES, so the clock of the real day does not matter.
+        $this->travelTo('2027-06-01 12:00:00');
+
         // On this computer nothing is sent.
         $write('First one');
         $this->assertSame(0, IndexNow::work());
