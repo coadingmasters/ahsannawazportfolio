@@ -466,6 +466,24 @@ $screens = [
     'Checklist to keep cold emails out of the spam folder and in the inbox' => [
         'mPCWjZ7DGtgngLgtran6DUa438QKR6vWttaxnFug.webp',
     ],
+    'Table that compares GoHighLevel, HubSpot and a custom CRM by features, cost, control and ownership' => [
+        'Y7bgcQtpiJJ9fZNXiouMlWk91SfUR9odwq30Ygxc.webp',
+    ],
+    'Example of an agency CRM with a lead pipeline, automations and follow-ups' => [
+        'DpW1oAFtXuIloO8cMm9FCzJYqOx2xl5HFnnlPowE.webp',
+    ],
+    'Decision chart: when to rent a CRM and when to build a custom CRM' => [
+        'EU8mbK408fPZWWaaKdeU6deIWMhS9yeTdMa0YktU.webp',
+    ],
+    'AI in a CRM: lead scoring, reply drafts and follow-up reminders' => [
+        '7azkOVXK609WXiwBhpdYpMwy5lt77cp8G92hVtmi.webp',
+    ],
+    'Parts of an AI CRM: data sources, API, database, AI layer and human approval' => [
+        'ZlQ4TdvnbjTPPeH2fSICew5q85b9W8D0j0vy0Xzx.webp',
+    ],
+    'Checklist for AI in a CRM: check facts, protect data, keep a human in the loop, and monitor' => [
+        '6cyhdFIvOK6kb8PuyYSqX28IRhjq3W5HsppNxGXx.webp',
+    ],
 ];
 
 $texts = [];

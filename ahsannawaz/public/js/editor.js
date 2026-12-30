@@ -59,7 +59,20 @@
             if (!r.ok) throw 0;
             const alt = prompt('Describe the picture in a few words (for Google and for people who cannot see it):', file.name.replace(/\.\w+$/, '').replace(/[-_]+/g, ' ')) || '';
             const img = Object.assign(document.createElement('img'), { src: (await r.json()).url, alt });
-            insert(img.outerHTML + '<p><br></p>');
+            const under = (prompt('Small text under the picture (leave it empty for none):', '') || '').trim();
+            const cap = document.createElement('em');
+            cap.textContent = under;
+            // A picture in the middle of a heading would become a chapter without a name: it goes below.
+            back();
+            const at = getSelection().anchorNode, head = (at?.nodeType === 1 ? at : at?.parentElement)?.closest('h2, h3, h4');
+            if (head && canvas.contains(head)) {
+                const p = document.createElement('p');
+                p.innerHTML = '<br>';
+                head.after(p);
+                place = document.createRange();
+                place.selectNodeContents(p);
+            }
+            insert(img.outerHTML + (under ? '<p>' + cap.outerHTML + '</p>' : '') + '<p><br></p>');
         } catch { Modal.error('The picture could not be uploaded. JPG, PNG and WebP work.'); }
         wrap.classList.remove('busy');
     }

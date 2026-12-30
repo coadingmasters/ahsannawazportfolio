@@ -160,6 +160,40 @@ class ArticleTest extends TestCase
         }
     }
 
+    public function test_a_picture_never_becomes_a_chapter_and_its_short_line_is_a_caption(): void
+    {
+        $show = fn (string $html) => \App\Support\PostHtml::show($html);
+
+        // In a heading: the picture stands alone, an empty heading goes, the words of a heading stay.
+        $this->assertStringNotContainsString('<h2>', $show('<h2><img src="/a.webp" alt="A" /></h2><h3><br /></h3><p>Text here.</p>'));
+        $this->assertStringContainsString('<h2>Words</h2>', $show('<h2><img src="/a.webp" alt="A" />Words</h2><p>Text here.</p>'));
+
+        // A line without a full stop, or in italics, is the caption and describes the picture when nothing else does.
+        $html = $show('<p><img src="/a.webp" alt="" /></p><p>Build &lt;It&gt; Right</p><p>Text here.</p>');
+        $this->assertStringContainsString('<p class="ar-cap">Build &lt;It&gt; Right</p>', $html);
+        $this->assertStringContainsString('alt="Build &lt;It&gt; Right"', $html);
+        $this->assertStringContainsString('<p class="ar-cap">Rent or build.</p>', $show('<img src="/a.webp" alt="A" /><p><em>Rent or build.</em></p>'));
+        $this->assertStringNotContainsString('ar-cap', $show('<img src="/a.webp" alt="A" /><p>A normal sentence.</p>'));
+    }
+
+    public function test_the_two_new_articles_lose_the_leftovers_of_their_pictures(): void
+    {
+        \Illuminate\Support\Facades\Storage::fake('local');
+        $crm = $this->write('CRM', '<p>before CRM.</p><img src="/a.webp" alt="" /><p>decide.</p><h2>Rent or Build Your CRM — weigh control, cost and speed before you decide.<br /></h2><h2>Frequently asked questions</h2><p>In my <a href="/software-cost-calculator">software cost calculator</a> it is. I explain the parts in <a href="/blog/how-much-does-a-custom-crm-cost-for-an-agency">how much a custom CRM costs for an agency</a>.</p>', ['slug' => 'gohighlevel-vs-hubspot-vs-custom-crm']);
+        $ai = $this->write('AI', '<h2><img src="/b.webp" alt="" /></h2><p>AI That Actually Helps</p><p>start with <a href="/blog/custom-crm-vs-hubspot-vs-salesforce">custom CRM vs HubSpot vs Salesforce</a>.</p>', ['slug' => 'build-your-own-crm-with-ai']);
+        $before = [$crm->body, $ai->body];
+
+        $change = require database_path('migrations/2026_12_29_000007_clean_picture_leftovers.php');
+        $change->up();
+        $this->assertStringContainsString('<img src="/a.webp" alt="" /><p><em>Rent or Build Your CRM — weigh control, cost and speed before you decide.</em></p><h2>Frequently', $crm->fresh()->body);
+        $this->assertStringContainsString('/blog/build-your-own-crm-with-ai', $crm->fresh()->body);
+        $this->assertStringContainsString('<p><img src="/b.webp" alt="" /></p><p>AI That', $ai->fresh()->body);
+        $this->assertStringContainsString('/blog/gohighlevel-vs-hubspot-vs-custom-crm', $ai->fresh()->body);
+
+        $change->down();
+        $this->assertSame($before, [$crm->fresh()->body, $ai->fresh()->body]);
+    }
+
     public function test_a_decision_table_in_one_line_becomes_a_list(): void
     {
         $this->assertSame(

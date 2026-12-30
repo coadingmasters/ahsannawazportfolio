@@ -54,7 +54,7 @@ class PostHtml
     {
         $html = preg_replace('~<p>(?:\s|&nbsp;|\x{00A0}|<br\s*/?>)*</p>~u', '', (string) $html);
 
-        $html = self::next($html);
+        $html = self::next(self::pictures($html));
 
         // "…live credentials.Practical Setup Guide" as one heading: the end is the heading, the rest a text.
         $html = preg_replace_callback('~<h([23])>(.*?)</h\1>~su', function ($m) {
@@ -110,6 +110,42 @@ class PostHtml
 
             return "<img{$m[1]}{$more} loading=\"lazy\" decoding=\"async\">";
         }, $html);
+    }
+
+    /**
+     * A picture that was put into a heading stands on its own, and a heading without words goes. The short line
+     * under a picture is its caption: written in italics, or without a full stop. It also describes the picture
+     * for people who cannot see it when nothing else does.
+     */
+    private static function pictures(string $html): string
+    {
+        $html = preg_replace_callback('~<h([2-4])>((?:(?!</h\1>).)*<img\b(?:(?!</h\1>).)*)</h\1>~su', function ($m) {
+            preg_match_all('~<img\b[^>]*>~i', $m[2], $pictures);
+            $words = trim(preg_replace('~<img\b[^>]*>~i', '', $m[2]));
+
+            return implode('', $pictures[0]).(self::words($words) === '' ? '' : "<h{$m[1]}>{$words}</h{$m[1]}>");
+        }, $html);
+        $html = preg_replace_callback('~<h([2-4])>((?:(?!</h\1>).)*)</h\1>~su', fn ($m) => self::words($m[2]) === '' ? '' : $m[0], $html);
+
+        return preg_replace_callback('~(<img\b[^>]*>)((?:\s*</p>)?\s*)<p>((?:(?!</p>).)*)</p>~su', function ($m) {
+            $text = self::words($m[3]);
+            $slanted = (bool) preg_match('~^\s*<(em|i)>(?:(?!</\1>).)*</\1>\s*$~su', $m[3]);
+            if ($text === '' || mb_strlen($text) > 140 || str_contains($m[3], '<a ') || str_contains($m[3], '<img') || ! $slanted && preg_match('~[.!?:;,]$~u', $text)) {
+                return $m[0];
+            }
+            $picture = $m[1];
+            $file = preg_match('~\bsrc="([^"]*)"~i', $picture, $src) ? basename((string) parse_url(html_entity_decode($src[1]), PHP_URL_PATH)) : '';
+            if (! preg_match('~\balt="[^"]+"~i', $picture) && ! isset(config('article-pics')[$file])) {
+                $picture = preg_replace('~^<img\b~i', '<img alt="'.e(rtrim($text, '.')).'"', preg_replace('~\s*\balt="[^"]*"~i', '', $picture));
+            }
+
+            return "{$picture}{$m[2]}<p class=\"ar-cap\">".e($text).'</p>';
+        }, $html);
+    }
+
+    private static function words(string $html): string
+    {
+        return trim(preg_replace('~[\s\x{00A0}]+~u', ' ', html_entity_decode(strip_tags($html), ENT_QUOTES | ENT_HTML5)));
     }
 
     /** "Explore more: Services page Process page …": four or more links in a row become a short list of articles and projects. */
