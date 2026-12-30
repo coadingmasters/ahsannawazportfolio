@@ -120,20 +120,22 @@ class ArticleTest extends TestCase
         $this->assertSame($before, [$shop->fresh()->body, $pay->fresh()->body]);
     }
 
-    public function test_the_gohighlevel_article_waits_as_a_draft_and_opens_when_published(): void
+    #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_29_000005_add_gohighlevel_article_draft', 'gohighlevel-vs-hubspot-vs-custom-crm', 'What changes in 2027?'])]
+    #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_29_000006_add_ai_crm_article_draft', 'build-your-own-crm-with-ai', 'Security checklist before real data goes in'])]
+    public function test_a_new_article_waits_as_a_draft_and_opens_when_published(string $file, string $slug, string $chapter): void
     {
         $this->write('Some article', '<p>Text</p>');
-        $change = require database_path('migrations/2026_12_29_000005_add_gohighlevel_article_draft.php');
+        $change = require database_path("migrations/{$file}.php");
         $change->up();
         $change->up();
 
-        $post = \App\Models\Post::where('slug', 'gohighlevel-vs-hubspot-vs-custom-crm')->sole();
+        $post = \App\Models\Post::where('slug', $slug)->sole();
         $this->assertSame('draft', $post->state);
         $this->get('/blog/'.$post->slug)->assertNotFound();
         $this->get('/sitemap.xml')->assertDontSee($post->slug);
 
         $post->update(['is_published' => true, 'published_at' => now()->subMinute()]);
-        $html = $this->get('/blog/'.$post->slug)->assertOk()->assertSee('What changes in 2027?')->assertSee('GoHighLevel vs HubSpot vs Custom CRM (2027 Costs)')->getContent();
+        $html = $this->get('/blog/'.$post->slug)->assertOk()->assertSee($chapter)->assertSee($post->seo_title)->getContent();
         // Every official page has its place in the text.
         foreach (\App\Support\Sources::of($post->slug) as $source) {
             $this->assertSame(2, substr_count($html, 'href="'.$source['url'].'" target="_blank"'), $source['name']);

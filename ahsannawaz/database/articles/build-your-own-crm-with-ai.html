@@ -1,0 +1,133 @@
+<p><strong>The short answer:</strong> yes, you can build your own CRM with AI. A simple one for yourself or a small team, with contacts, deals, notes and reminders, is realistic even if you are not a developer. The screens are the easy part. The hard part is everything you cannot see: who may read which data, what happens when something fails, and who repairs it next year.</p>
+<p>I build CRMs in Laravel for a living and use AI tools like Claude Code in that work. So this is not a warning against AI, and it is not an advertisement for it. It shows what works, what it costs, the prompts to start with, and the point where you should ask for help. Prices were checked at the end of December 2026.</p>
+<h2>Can AI really build a CRM?</h2>
+<p>AI is very good at the parts that thousands of projects have in common, and weaker at the parts that only you know.</p>
+<ul>
+<li><strong>It does well:</strong> forms, lists, a pipeline board, search, filters, a login page, simple charts, and an import from a CSV file.</li>
+<li><strong>It needs clear orders:</strong> roles and permissions, email sending, payments, connections to other tools, and moving old data.</li>
+<li><strong>It cannot know:</strong> how your team really sells, which exceptions exist, and what must never happen.</li>
+</ul>
+<p>That is why so many people have a nice first version after one day and still use their spreadsheet three months later. The tool did not fail. Nobody told it how the business works.</p>
+<h2>Which AI tool should you use?</h2>
+<h3>Lovable and similar app builders</h3>
+<p>You describe the app in the browser and see it at once. This is the easiest start when you do not write code. Lovable has a free plan with a few credits each day, and Pro is $25 a month with 100 credits. You can sync the code to your own GitHub account, and you should do that on the first day, because then the code does not live only in one tool.</p>
+<h3>Claude Code and other coding agents</h3>
+<p>Claude Code works in a real project on your computer. It reads the files, writes code, runs the tests and repairs what broke. You get a normal application that any developer can take over later. It is not in the free Claude plan. Pro costs $20 a month, and the Max plan starts at $100. You need a little courage with a terminal, or somebody who sets up the project for you.</p>
+<h3>ChatGPT or Claude in the chat window</h3>
+<p>The chat is great for thinking: your data, your stages, your questions. It is a slow way to build a whole CRM, because you copy every piece by hand. Use it for the plan, then build with one of the other two.</p>
+<p>My choice for a business system is a coding agent with a framework that has the boring parts ready. Laravel, for example, brings login, permissions and tests, and it has an official package called Laravel Boost that gives AI agents the right guidelines for your version. The AI then has to invent less, and invented code is where most surprises come from.</p>
+<h2>What does it cost to build a CRM with AI?</h2>
+<ul>
+<li><strong>The AI tool:</strong> about $20 to $100 a month while you build.</li>
+<li><strong>The server, database, emails and backups:</strong> I count about $30 a month for a small system.</li>
+<li><strong>Your time:</strong> this is the real price. Write down your hours for the first two weeks, then decide if you want to go on.</li>
+<li><strong>A developer who checks it:</strong> a few hours before real customer data goes in. It is the best money in this list.</li>
+</ul>
+<p>Compare that with renting. The HubSpot free CRM has room for 2 users and 1,000 contacts, and a Starter seat is $20 a month. For five people that is $100 a month, without building anything. If a rented tool fits, it is cheaper than your free evenings. My <a href="/hubspot-vs-custom-crm">HubSpot vs custom CRM calculator</a> shows both sides with your own numbers.</p>
+<h2>Before the first prompt: one page</h2>
+<p>The quality of your CRM is decided before you open the AI tool. Take one page and answer five questions:</p>
+<ol>
+<li><strong>Who uses it?</strong> List the people and what each one may see and change.</li>
+<li><strong>What do you store?</strong> Usually companies, contacts, deals, notes and tasks. Add only what you really use.</li>
+<li><strong>Which stages does a deal have?</strong> Use the words your team says, not the words of a software company.</li>
+<li><strong>What must happen by itself?</strong> For example, a reminder when a deal had no contact for seven days.</li>
+<li><strong>What stays out of version one?</strong> This list should be longer than the others.</li>
+</ol>
+<p>If you are not sure about your stages, read <a href="/blog/crm-pipeline-stages-every-agency-should-have">the CRM pipeline stages every agency should have</a> first. For the data, this guide helps: <a href="/blog/designing-clean-crm-database-laravel">designing a clean CRM database</a>.</p>
+<h2>How to build your CRM with AI, step by step</h2>
+<h3>1. Ask for a plan, not for code</h3>
+<p>Paste your page and use a prompt like this:</p>
+<pre><code>I want to build a small CRM for my company.
+Here is one page about my team, my data and my deal stages:
+
+[paste your page]
+
+Do not write code yet. First:
+1. Ask me every question you need answered.
+2. Show me the tables and how they belong together.
+3. List who may see, change and delete what.
+4. Split the work into small steps. I must be able to
+   test each step myself.
+5. Tell me which parts are risky, and why.</code></pre>
+<p>The questions you get back are the most useful part. If you cannot answer one, find the answer in your business, not in the tool.</p>
+<h3>2. Build one step at a time</h3>
+<p>Start with login and companies. Then contacts, then deals, then the board. After each step, open the CRM and use it like a normal working day. Save a version in Git when it works. When the AI breaks something later, you can go back in one minute.</p>
+<h3>3. Work with invented data first</h3>
+<p>Do not put real customers into a system that nobody has checked. Ask the AI for 50 invented companies and test with those.</p>
+<h3>4. Let one person use it for two weeks</h3>
+<p>Choose the person who complains the most. Write down each moment when they go back to the spreadsheet. That list is your next plan.</p>
+<h3>5. Move the real data last</h3>
+<p>Export your old CRM or spreadsheet, clean it, and import 50 rows first. Compare them by hand. Look at names with special letters, phone numbers, empty fields and duplicates. Only then import the rest, and keep the old file.</p>
+<h2>Is it safe? The part most guides skip</h2>
+<p>A CRM holds names, phone numbers, prices and private notes. So this is the part where "it works" is not enough.</p>
+<p>The security company Veracode tests code from many AI models. In its update from October 2026, about 38% of the tasks ended with a known kind of security hole. That is better than before, but it is far from zero.</p>
+<p>The builders say it openly too. Lovable writes that you are still responsible for the security of your app.</p>
+<p>It is the same with coding agents: the Claude Code documentation says that you must review the code and commands before you approve them.</p>
+<h3>The mistake to look for first</h3>
+<p>A page can check that somebody is <em>signed in</em> and forget to check <em>whose data</em> they open. Everything looks right, because you test with your own account. Then a user changes the number at the end of the address from 12 to 13 and reads the deal of another company.</p>
+<p>You cannot see this on the screen, so ask for a test. This one is for Laravel. You can give it to your AI tool as an example, also for other languages:</p>
+<pre><code>public function test_a_user_cannot_open_deals_of_another_company(): void
+{
+    $user = User::factory()-&gt;for(Company::factory())-&gt;create();
+    $deal = Deal::factory()-&gt;for(Company::factory())-&gt;create();
+
+    $this-&gt;actingAs($user);
+
+    $this-&gt;get('/deals')-&gt;assertOk()-&gt;assertDontSee($deal-&gt;name);
+    $this-&gt;get("/deals/{$deal-&gt;id}")-&gt;assertNotFound();
+    $this-&gt;put("/deals/{$deal-&gt;id}", ['name' =&gt; 'Mine'])-&gt;assertNotFound();
+    $this-&gt;delete("/deals/{$deal-&gt;id}")-&gt;assertNotFound();
+}</code></pre>
+<p>It creates two companies and tries to read, change and delete a deal of the wrong one. If your CRM only checks the login, this test fails, and that is exactly what you want to know before your customers do. I tried it on both kinds of code: the careless version fails, the correct one passes.</p>
+<p>If your app uses Supabase as its database, which you can also connect to Lovable, the same protection is called Row Level Security. The Supabase documentation says that an open table without it can be read and changed by anyone whose role has access. Check that it is on for every table, and that the rules look at the company, not only at the login.</p>
+<h3>Security checklist before real data goes in</h3>
+<ul>
+<li>Every list and every page shows only the data of the right company and role.</li>
+<li>The test above exists for contacts, deals, notes and files.</li>
+<li>Passwords and API keys are not in the code and not in GitHub.</li>
+<li>Exports and deletes are only for the people who need them.</li>
+<li>A login is blocked for a while after several wrong passwords.</li>
+<li>All packages are checked for known security holes, and again every month.</li>
+<li>A backup runs each night, and you have restored it once.</li>
+<li>Errors are written to a log that somebody reads.</li>
+</ul>
+<h2>Three mistakes AI made in my own work</h2>
+<p>These are small, real examples from this website. None of them looked wrong at first.</p>
+<ul>
+<li><strong>A wrong number that looked right.</strong> In a calculator, a link with a broken team size quietly counted 1 person in place of 8. The page showed a clean result, only for the wrong team. We found it because we opened broken links on purpose.</li>
+<li><strong>A warning that was cut off.</strong> The AI told me that one package needed a security update. It had read only the end of the list. The full list was much longer.</li>
+<li><strong>A confident "nobody has this yet".</strong> The AI said that a certain tool did not exist. A second search found several.</li>
+</ul>
+<p>The lesson is not that AI is bad. It found and repaired many of its own mistakes too. The lesson is that you need a check that does not depend on the AI being right: a test, a second look, a real person.</p>
+<h2>When you should not build your own CRM with AI</h2>
+<ul>
+<li>A rented tool already fits, and you only want to save a small monthly fee.</li>
+<li>Nobody in your company will own the system after the first month.</li>
+<li>You store health, financial or other sensitive data, and no expert will check it.</li>
+<li>Many people need it next week. A live team is not the place for a first version.</li>
+<li>You want to sell it to other companies. Then you need separate customer accounts, billing and support, and that is a product, not a weekend project.</li>
+</ul>
+<p>If you are still choosing between renting and building, start with <a href="/blog/custom-crm-vs-hubspot-vs-salesforce">custom CRM vs HubSpot vs Salesforce</a>.</p>
+<h2>A good way to share the work with a developer</h2>
+<p>You do not have to choose between "all alone" and "pay for everything". This split works well:</p>
+<ul>
+<li><strong>You and the AI:</strong> the one-page plan, the first screens, the test with invented data. You learn what you need, and it costs almost nothing.</li>
+<li><strong>A developer:</strong> the data structure, the permissions, the import, the server and the backups. These are the parts that are expensive to repair later.</li>
+<li><strong>You and the AI again:</strong> new fields, small reports and text changes, with the tests as a safety net.</li>
+</ul>
+<p>Your AI version is never wasted, even if somebody builds it new. It is the clearest description of what you want that a developer can get. You can see my own price ranges in the <a href="/software-cost-calculator">software cost calculator</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can I build my own CRM with Claude?</h3>
+<p>Yes. Use the Claude chat for the plan and Claude Code for the building. Claude Code is part of the paid plans, from $20 a month. Work in small steps, keep every version in Git, and read what it wants to do before you approve it.</p>
+<h3>Can you vibe code a CRM?</h3>
+<p>For yourself, with data you could lose, yes. Vibe coding means that you accept the code without reading it. For a team with real customers this is too risky, unless somebody checks the permissions, the backups and the packages.</p>
+<h3>Can I build a CRM with AI for free?</h3>
+<p>You can build a small first version with free plans to see if you like the idea. For daily use you will need a paid AI plan while you build, and a server with backups.</p>
+<h3>How long does it take to build a CRM with AI?</h3>
+<p>You can often click through a first version on the same day. A CRM your team can trust takes weeks, because permissions, import, tests and the two weeks with a real user need time. AI makes the typing faster, not the decisions.</p>
+<h3>Is it worth building your own CRM?</h3>
+<p>It is worth it when your way of working does not fit into a ready tool and you know exactly where it breaks. It is not worth it when you only want a cheaper copy of HubSpot. These are <a href="/blog/signs-your-agency-needs-a-custom-crm">the signs that you need a custom CRM</a>.</p>
+<h3>Can a developer continue my AI project later?</h3>
+<p>Yes, if the code is in your own GitHub account, uses a common framework, and has a few tests. Without those three, it is often faster to build it new.</p>
+<h2>Do you have a first version already?</h2>
+<p>Good, then you are further than most. Run the test and the checklist from this article. If something fails, or you want a second pair of eyes before real customers go in, <a href="/book-a-call">book a free call</a> and show it to me. If it is fine, I will tell you that too.</p>
