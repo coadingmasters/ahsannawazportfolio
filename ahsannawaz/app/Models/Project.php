@@ -19,7 +19,7 @@ class Project extends Model
     ];
 
     /** The parts of a case study: plain texts, and lists of ['title', 'text']. */
-    public const STORY_TEXTS = ['headline', 'intro', 'overview', 'problem_title', 'problem_text', 'solution_title', 'solution_text', 'parts_title', 'parts_text', 'gallery_text', 'for', 'seo_title', 'seo_text'];
+    public const STORY_TEXTS = ['headline', 'intro', 'client', 'overview', 'problem_title', 'problem_text', 'solution_title', 'solution_text', 'parts_title', 'parts_text', 'gallery_text', 'for', 'seo_title', 'seo_text'];
 
     public const STORY_LISTS = ['chips', 'points', 'problems', 'steps', 'parts'];
 
@@ -177,12 +177,17 @@ class Project extends Model
         return ($this->story[$key] ?? null) ?: $default;
     }
 
-    /** Uploaded screenshots that still exist, as [address, title]. */
+    /** Uploaded screenshots that still exist, as [address, title]. Without any, the real screens of config/screens.php that belong to this project. */
     public function getShotsAttribute(): Collection
     {
-        return collect($this->gallery ?? [])
+        $own = collect($this->gallery ?? [])
             ->filter(fn ($shot) => Storage::disk('public')->exists($shot['image'] ?? ''))
             ->map(fn ($shot) => [asset('storage/' . $shot['image']), $shot['title'] ?: 'Screenshot'])
+            ->values();
+
+        return $own->isNotEmpty() ? $own : collect(config('screens'))
+            ->filter(fn ($screen) => $screen[2] === $this->key_name)
+            ->map(fn ($screen, $key) => [asset("images/screens/{$key}-1200.webp"), $screen[1]])
             ->values();
     }
 

@@ -15,6 +15,7 @@
             ['chips', 'Three small cards on the picture', "Lead Import | CSV, Lists & Tags\nReply Handling | One Inbox, Clear Status", 3],
         ]],
         ['About this project', [
+            ['client', 'Client', 'Name, role and company. Ask the client first.', 1],
             ['overview', 'Text', 'Who it was built for and what it does.', 4],
             ['points', 'Three points next to it', "Built for small sales teams | Designed around how small teams actually sell.\nUsers bring their own leads | Import CSV files or build lists.", 3],
         ]],

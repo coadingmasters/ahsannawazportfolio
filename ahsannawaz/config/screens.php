@@ -24,4 +24,6 @@ return [
     'p-templates' => ['PargoAds', 'Template Library', 'pargoads'],
     'l-store' => ['Lootism', 'Store Page', 'lootism'],
     'g-home' => ['Gharro.com', 'Property Website', 'gharro'],
+    'g-wanted' => ['Gharro.com', 'Wanted Requests with Map', 'gharro'],
+    'g-post' => ['Gharro.com', 'Form for a Wanted Request', 'gharro'],
 ];

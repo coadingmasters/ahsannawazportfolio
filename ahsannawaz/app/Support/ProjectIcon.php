@@ -31,6 +31,13 @@ class ProjectIcon
         'code' => ['api', 'code', 'integration'],
         'doc' => ['content', 'guide', 'generator', 'page'],
         'gauge' => ['speed', 'fast', 'performance'],
+        'globe' => ['map', 'location'],
+        'bulb' => ['wanted'],
+        'building' => ['room'],
+        'phone' => ['talk', 'contact', 'call'],
+        'ticksquare' => ['review'],
+        'grow' => ['deliverability'],
+        'cubes' => ['crm'],
     ];
 
     public static function for(string $title, string $else = 'bolt'): string

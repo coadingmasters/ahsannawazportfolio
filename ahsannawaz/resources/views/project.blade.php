@@ -151,7 +151,8 @@
     <div class="wrap">
         <div class="head" data-r="up"><p class="pill-l">Overview</p><h2>{!! $leaf('l') !!}About This Project{!! $leaf('r') !!}</h2><span class="rule-d" aria-hidden="true"></span></div>
         <div @class(['ov-g', 'alone' => ! $points])>
-            <div class="ov-t" data-r="left3">@foreach (preg_split('/\R{2,}/', $project->tell('overview', $project->description)) as $p)<p>{{ $p }}</p>@endforeach</div>
+            <div class="ov-t" data-r="left3">@foreach (preg_split('/\R{2,}/', $project->tell('overview', $project->description)) as $p)<p>{{ $p }}</p>@endforeach
+                @if ($project->tell('client'))<p class="ov-c"><b>Client</b>{{ $project->tell('client') }}</p>@endif</div>
             @if ($points)<ul class="ov-p">@foreach (array_slice($points, 0, 5) as $i => $point)<li data-r="left" style="--i:{{ $i * 2 + 2 }}">{!! $ico('tickring') !!}<div><h3>{{ $point['title'] }}</h3>@if ($point['text'])<p>{{ $point['text'] }}</p>@endif</div></li>@endforeach</ul>@endif
         </div>
     </div>

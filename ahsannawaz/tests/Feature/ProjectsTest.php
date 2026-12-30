@@ -68,6 +68,32 @@ class ProjectsTest extends TestCase
         Storage::disk('public')->assertMissing($files);
     }
 
+    public function test_the_stories_of_gharro_and_harboify_fill_only_what_the_owner_did_not_write(): void
+    {
+        Storage::fake('local');
+        $first = json_decode(file_get_contents(database_path('stories/before-2026-12-30.json')), true);
+        $gharro = Project::create(['story' => null, 'tagline' => 'My own line'] + $first['Gharro.com']);
+        $harboify = Project::create(['story' => ['problem_title' => 'My own problem.'] + $first['Harboify']['story']] + $first['Harboify']);
+        $before = [$gharro->fresh()->toArray(), $harboify->fresh()->toArray()];
+
+        $change = require database_path('migrations/2026_12_30_000003_tell_the_stories_of_gharro_and_harboify.php');
+        $change->up();
+
+        $this->assertSame('My own line', $gharro->fresh()->tagline);
+        $this->assertSame('My own problem.', $harboify->fresh()->tell('problem_title'));
+        $this->get('/projects/gharro-com')->assertOk()->assertSee('Chaudhry Muhammad Ahsan, CEO of Gharro.com')->assertSee('Wanted Requests with Map')->assertSee('images/screens/g-wanted-1200.webp', false);
+        $this->get('/projects/harboify')->assertOk()->assertSee('Verify the List')->assertSee('planned for January 2027')->assertDontSee('Follow-Up Forgotten')->assertSee('images/screens/h-dash-1200.webp', false);
+
+        // The form of the admin area shows every part, so saving it loses nothing.
+        $form = $this->actingAs(User::query()->firstOrFail())->get("/admin/projects/{$gharro->id}/edit")->assertOk();
+        foreach ([...Project::STORY_TEXTS, ...Project::STORY_LISTS] as $key) {
+            $form->assertSee("story[{$key}]", false);
+        }
+
+        $change->down();
+        $this->assertSame($before, [$gharro->fresh()->toArray(), $harboify->fresh()->toArray()]);
+    }
+
     public function test_the_project_cards_on_the_other_pages_open_the_case_studies(): void
     {
         foreach (['/', '/about', '/services', '/skills'] as $page) {
