@@ -123,6 +123,10 @@ class ArticleTest extends TestCase
     #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_29_000005_add_gohighlevel_article_draft', 'gohighlevel-vs-hubspot-vs-custom-crm', 'What changes in 2027?'])]
     #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_29_000006_add_ai_crm_article_draft', 'build-your-own-crm-with-ai', 'Security checklist before real data goes in'])]
     #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_29_000008_add_saas_cost_article_draft', 'how-much-does-it-cost-to-build-a-saas-platform', 'How many customers do you need to earn it back?'])]
+    #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_30_000001_add_four_crm_article_drafts', 'what-does-a-crm-look-like', 'Screen 5: rules, the work that happens by itself'])]
+    #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_30_000001_add_four_crm_article_drafts', 'crm-requirements-checklist', 'CRM requirements template to copy'])]
+    #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_30_000001_add_four_crm_article_drafts', 'how-long-does-it-take-to-build-a-crm', 'What happens in each week? A plan for six weeks'])]
+    #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_30_000001_add_four_crm_article_drafts', 'crm-for-contractors', 'From first call to job won: the five steps'])]
     public function test_a_new_article_waits_as_a_draft_and_opens_when_published(string $file, string $slug, string $chapter): void
     {
         $this->write('Some article', '<p>Text</p>');
@@ -165,13 +169,55 @@ class ArticleTest extends TestCase
                     $known = is_file(database_path('articles/'.basename($link).'.html')) || in_array(basename($link), [
                         'reply-tracking-missing-piece-email-outreach', 'designing-clean-crm-database-laravel', 'multi-tenant-saas-workspaces-roles-permissions',
                         'how-to-build-a-saas-mvp-in-laravel-step-by-step', 'stripe-vs-paypal-vs-paddle-for-your-saas', 'what-good-admin-dashboard-actually-needs',
+                        'roles-and-permissions-in-laravel-without-the-mess', 'questions-to-ask-before-building-custom-crm',
                     ], true);
                     $this->assertTrue($known, "{$file}: {$link}");
                 } elseif (! str_starts_with($link, '/projects/')) {
-                    $this->get($link)->assertOk();
+                    $this->get(html_entity_decode($link))->assertOk();
                 }
             }
         }
+    }
+
+    /** The demo opens on the screen a link names (js/demo.js), and the pictures and searches of the four articles are there. */
+    public function test_the_crm_articles_fit_to_the_demo_and_to_each_other(): void
+    {
+        $this->write('Some article', '<p>Text</p>');
+        (require database_path('migrations/2026_12_30_000001_add_four_crm_article_drafts.php'))->up();
+        $this->assertStringNotContainsString('id="read"', $this->get('/crm-demo')->assertOk()->getContent());
+
+        $tabs = ['today', 'board', 'people', 'numbers', 'rules'];
+        foreach (config('demo.read') as $slug) {
+            $post = Post::where('slug', $slug)->sole();
+            preg_match_all('~href="/crm-demo\?([^"#]+)~', $post->body, $links);
+            foreach ($links[1] as $link) {
+                parse_str(html_entity_decode($link), $to);
+                $this->assertSame([], array_diff(array_keys($to), ['kind', 'tab', 'role']), $link);
+                $this->assertTrue(! isset($to['kind']) || isset(config('demo.kinds')[$to['kind']]), $link);
+                $this->assertTrue(! isset($to['role']) || isset(config('demo.roles')[$to['role']]), $link);
+                $this->assertTrue(! isset($to['tab']) || in_array($to['tab'], $tabs, true), $link);
+            }
+            preg_match_all('~<img src="([^"]+)" alt="([^"]*)"~', $post->body, $pictures);
+            foreach ($pictures[1] as $i => $picture) {
+                $this->assertFileExists(public_path($picture));
+                $this->assertNotSame('', $pictures[2][$i]);
+            }
+            $this->assertLessThanOrEqual(65, mb_strlen($post->seo_title));
+            $this->assertLessThanOrEqual(158, mb_strlen($post->seo_description));
+        }
+
+        // While another article waits, its name stands there without a link. The link comes by itself.
+        $open = fn (string $slug) => Post::where('slug', $slug)->sole()->update(['is_published' => true, 'published_at' => now()->subMinute()]);
+        $page = fn () => $this->get('/blog/how-long-does-it-take-to-build-a-crm')->assertOk()->assertSee('CRM requirements checklist')->getContent();
+        $open('how-long-does-it-take-to-build-a-crm');
+        $body = fn () => strstr(strstr($page(), 'ar-body'), 'Frequently asked', true);
+        $this->assertStringNotContainsString('/blog/crm-requirements-checklist"', $body());
+        $open('crm-requirements-checklist');
+        $this->assertStringContainsString('href="/blog/crm-requirements-checklist"', $body());
+
+        $demo = strstr($this->get('/crm-demo')->getContent(), 'id="read"');
+        $this->assertStringContainsString(route('post', 'crm-requirements-checklist'), $demo);
+        $this->assertStringNotContainsString('/blog/crm-for-contractors', $demo);
     }
 
     public function test_a_picture_never_becomes_a_chapter_and_its_short_line_is_a_caption(): void

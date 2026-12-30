@@ -25,7 +25,7 @@ return [
             'what' => ['3-bed house', 'Downtown condo', 'Family home, garden', 'Small office', 'Lake cabin', 'Townhouse', 'First apartment', 'Corner store', 'House with pool', 'Two-family home', 'Loft', 'Building lot'],
         ],
         'builder' => [
-            'name' => 'Contractor', 'company' => 'Your Construction', 'one' => 'job', 'many' => 'jobs',
+            'name' => 'Contractor', 'company' => 'Your Construction', 'one' => 'job', 'many' => 'jobs', 'done' => 'Jobs won',
             'steps' => ['New request', 'Site visit', 'Estimate sent', 'Deciding', 'Job won'],
             'what' => ['Kitchen remodel', 'New deck', 'Roof repair', 'Bathroom', 'Garage doors', 'Basement', 'Window change', 'Fence, 120 ft', 'Attic insulation', 'Driveway', 'Porch', 'Painting, 4 rooms'],
         ],
@@ -62,6 +62,9 @@ return [
         'quiet' => ['Nobody wrote for 7 days', 'Put it on the list for today'],
         'won' => ['It is won', 'Prepare the invoice and tell the owner'],
     ],
+
+    // Articles that explain the demo. The page shows the ones that are published.
+    'read' => ['what-does-a-crm-look-like', 'crm-requirements-checklist', 'how-long-does-it-take-to-build-a-crm', 'crm-for-contractors'],
 
     'try' => ['won' => 'Move a card to the last step', 'role' => 'See it as a sales person', 'lead' => 'Add your own lead'],
 ];

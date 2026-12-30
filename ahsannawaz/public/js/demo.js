@@ -24,6 +24,7 @@
         feed: [],
     });
     const words = () => data.kinds[now.kind];
+    const done = () => words().done ?? words().steps[LAST];
     const what = (d) => d.what ?? words().what[d.id];
     const mail = (d) => `${d.who.toLowerCase().normalize('NFD').replace(/[^a-z ]/g, '').trim().split(/ +/)[0] || 'lead'}@example.com`;
     // What this role may see and do. In a real CRM the server decides this.
@@ -82,7 +83,7 @@
                 h('dl', { class: 'dm-facts' }, [
                     now.role !== 'books' && ['Open now', sum(open_), `${open_.length} ${words().many}`],
                     now.role !== 'books' && ['To do today', String(list.length), list.length ? 'People to write to' : 'All done'],
-                    [`${words().steps[LAST]} this month`, sum(won), `${won.length} ${words().many}`],
+                    [`${done()} this month`, sum(won), `${won.length} ${words().many}`],
                 ].filter(Boolean).map(([t, n, s]) => h('div', {}, h('dt', {}, t), h('dd', {}, n), h('dd', { class: 's' }, s)))),
                 h('div', { class: 'dm-two' },
                     h('section', {}, h('h3', {}, 'Follow up today'), list.length ? h('ul', { class: 'dm-todo' }, list.map((d) => h('li', {},
@@ -120,7 +121,7 @@
             const bars = (rows) => { const most = Math.max(1, ...rows.map((r) => r[1])); return h('ul', { class: 'dm-bars' }, rows.map(([name, v]) => h('li', {}, h('span', {}, name), h('i', {}, h('u', { style: `width:${v / most * 100}%` })), h('b', {}, usd(v))))); };
             return [head('Reports', h('small', { class: 'dm-hint' }, 'They change when you move a card')),
                 h('div', { class: 'dm-two' },
-                    h('section', {}, h('h3', {}, `${words().steps[LAST]} by month`), h('div', { class: 'dm-cols' }, months.map(([m, v], i) => h('div', { class: i === 5 ? 'now' : null }, h('b', {}, `$${(v / 1000).toFixed(1)}k`), h('i', { style: `--v:${v / top}` }), h('span', {}, m))))),
+                    h('section', {}, h('h3', {}, `${done()} by month`), h('div', { class: 'dm-cols' }, months.map(([m, v], i) => h('div', { class: i === 5 ? 'now' : null }, h('b', {}, `$${(v / 1000).toFixed(1)}k`), h('i', { style: `--v:${v / top}` }), h('span', {}, m))))),
                     h('section', {}, h('h3', {}, 'Value in each step'), bars(words().steps.slice(0, LAST).map((s, i) => [s, add(list.filter((d) => d.step === i))])),
                         h('h3', {}, 'Where the won ones came from'), bars(['Website', 'Google', 'Referral'].map((f) => [f, add(won.filter((d) => d.from === f))]))))];
         },
@@ -199,6 +200,11 @@
     $$('[name=kind]').forEach((r) => r.addEventListener('change', () => { now = fresh(r.value); draw(); say(['tick', `Now with the steps of: ${words().name}`]); }));
     $('#dm-name').addEventListener('input', draw);
 
+    /* A link can open the demo on one screen: /crm-demo?kind=builder&tab=numbers&role=books */
+    const link = new URLSearchParams(location.search), start = link.get('kind');
+    if (Object.hasOwn(data.kinds, start)) $(`[name=kind][value="${start}"]`).checked = true;
     now = fresh($('[name=kind]:checked').value);
+    if (Object.hasOwn(data.roles, link.get('role'))) now.role = link.get('role');
+    if (Object.hasOwn(screens, link.get('tab')) && may.tab(link.get('tab'))) now.tab = link.get('tab');
     draw();
 })();

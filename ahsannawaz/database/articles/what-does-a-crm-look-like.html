@@ -1,0 +1,120 @@
+<p><strong>The short answer:</strong> a CRM looks like a website you log in to. On the left is a small menu. In the middle is one of five screens: a list for today, a board with your deals in columns, a table of people, a page with reports, and a page with rules. Almost every CRM you can buy has these five, under different names.</p>
+<p>Pictures only help so much, so this guide comes with a working example. I built a small <a href="/crm-demo#demo">CRM demo</a> that runs in your browser. You do not sign up, and nothing you type is sent. Every person and every dollar in it is invented. Below I go through each screen, tell you what to look at, and link straight to that screen, so you can click while you read.</p>
+<h2>What does a CRM system look like when you open it?</h2>
+<p>CRM means customer relationship management. That sounds large. On the screen it is simple: one place that knows who your customers are, what each of them wants, and what you have to do next.</p>
+<p>Most systems share the same frame:</p>
+<ul>
+<li><strong>The menu,</strong> on the left or at the top. It has five to ten entries.</li>
+<li><strong>The work area,</strong> which takes most of the screen and changes with the menu.</li>
+<li><strong>A search field.</strong> You type a name and get the person, not a list of files.</li>
+<li><strong>One main button,</strong> such as "Add a deal". It is always in the same place.</li>
+<li><strong>Your name,</strong> because the CRM shows different things to different people. More about this below.</li>
+</ul>
+<p>If you open a CRM for the first time and cannot find these five things in a minute, that is not your fault. It is a sign that the screen tries to do too much.</p>
+<h2>Screen 1: Today, the CRM dashboard</h2>
+<img src="/images/articles/crm-today-screen.webp" alt="CRM dashboard with open deals, six people to write to today and the sum won this month" />
+<p><em>The first screen of the demo, with invented data.</em></p>
+<p>This is what people mean when they ask what a CRM dashboard looks like. Good ones answer three questions before you touch anything:</p>
+<ol>
+<li><strong>How much is open?</strong> In the demo: $59,900 in 10 deals.</li>
+<li><strong>Who is waiting for me?</strong> Six people today.</li>
+<li><strong>How is the month going?</strong> $12,300 won, from 2 deals.</li>
+</ol>
+<p>The list below is the real work. Look at three names in it: Owen Park, Quiet 9 days. Helen Brooks, Quiet 11 days. Ben Carter, Quiet 8 days. Nobody gave these people a date for the next call. In a notebook they would be forgotten. Here the system noticed the silence and put them on the list by itself.</p>
+<p><strong>Try it:</strong> open <a href="/crm-demo?tab=today#demo">the Today screen</a> and click the box next to a name. The person disappears from the list and comes back in three days.</p>
+<p><strong>What a bad version looks like:</strong> twelve charts and no list. Charts tell you how last month was. A list tells you what to do at nine in the morning. If a dashboard has no names on it, your team will look at it once.</p>
+<h2>Screen 2: the sales pipeline</h2>
+<img src="/images/articles/crm-sales-pipeline.webp" alt="CRM sales pipeline with five columns from new lead to won and a card for each deal" />
+<p><em>Each column is a step, each card is a deal.</em></p>
+<p>This is the picture most people have in mind when they think of a CRM. Each column is one step of your sale, from the first contact to won. Each card is one deal with a name, a sum and the day of the next contact. When something happens, you move the card to the right.</p>
+<p>Now look at the numbers under the column names. In the demo, $18,400 is waiting under "Deciding". That is money you can still win with a phone call. No spreadsheet shows this as clearly, because in a spreadsheet you have to look for it.</p>
+<p>The steps are different in every CRM, and the names tell you who it was made for:</p>
+<ul>
+<li><strong>HubSpot</strong> starts with seven stages: Appointment scheduled, Qualified to buy, Presentation scheduled, Decision maker bought-in, Contract sent, Closed won and Closed lost. Each one has a chance in percent. Those words fit a software company better than a painter. You can <a href="https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines">change the stages in the settings</a>.</li>
+<li><strong>Pipedrive</strong> can mark a deal that nobody has touched for some days. It calls this <a href="https://support.pipedrive.com/en/article/the-rotting-feature">rotting</a>, and you choose the number of days for each stage. In my demo it is the gold frame around a card with the word "Quiet".</li>
+<li><strong>A custom CRM</strong> starts with your own words. A contractor needs "Site visit" and "Estimate sent". A real estate office needs "Viewing booked" and "Under contract".</li>
+</ul>
+<p><strong>Try it:</strong> open <a href="/crm-demo?tab=board#demo">the pipeline</a> and move the card of Tariq Aziz to the last step. Watch the message that appears: an invoice is prepared, and the owner is told. Then change the business above the demo to Contractor or Real estate. The board is the same, but the steps and the words are different.</p>
+<p>How many columns should there be? Five to seven are enough for most teams. I wrote down a rule for each one in <a href="/blog/crm-pipeline-stages-every-agency-should-have">CRM pipeline stages every agency should have</a>.</p>
+<h2>Screen 3: contacts, what a CRM database looks like</h2>
+<img src="/images/articles/crm-contacts.webp" alt="CRM contact list with name, email, deal, step, value and day of the last contact" />
+<p><em>It looks like a spreadsheet, but every row opens a full history.</em></p>
+<p>At first this screen is disappointing. It is a table, and you already have a table. The difference comes when you click a name. A card opens with the value, the step, who works on it, where the person came from, the next contact, and everything that has happened so far.</p>
+<p>That history is the heart of a CRM. A colleague is sick, a customer calls, and somebody else can answer in ten seconds: "Yes, I see you spoke with Jake on Tuesday about the second offer."</p>
+<p>Behind the table is a database. For a small company it can be this simple:</p>
+<pre><code>contacts    who it is:        name, email, phone, company, source
+deals       what they want:   title, value, step, owner, next contact
+activities  what happened:    call, email, note, date, who did it
+users       who may do what:  name, role, password (never readable)</code></pre>
+<p>One contact can have many deals, and one deal can have many activities. A spreadsheet puts all of this in one row, and that is why it falls apart when a customer comes back for a second order. If you want to see how a developer plans these tables, read <a href="/blog/designing-clean-crm-database-laravel">designing a clean CRM database in Laravel</a>.</p>
+<p><strong>Try it:</strong> open <a href="/crm-demo?tab=people#demo">the contacts</a>, click Laura Benson and write a note. Then press Export. You get a file with all contacts. Every CRM should have this button, because it means you can leave.</p>
+<h2>Screen 4: reports</h2>
+<img src="/images/articles/crm-reports-dashboard.webp" alt="CRM reports with the sum won in each month, the value in each step and the source of won deals" />
+<p><em>Three charts are enough for a small team.</em></p>
+<p>A small team needs three answers here:</p>
+<ul>
+<li><strong>What did we win in each month?</strong> The shape matters more than one bar.</li>
+<li><strong>Where does the money wait?</strong> A long bar under one step shows where deals get stuck.</li>
+<li><strong>Where do good customers come from?</strong> In the demo, a referral brought $8,400 and Google brought nothing yet. With real data, that is the chart that decides where your next advertising dollar goes.</li>
+</ul>
+<p>One warning. A report is only as true as the cards on the board. If two people in the team do not move their deals, the chart still looks nice, and it is wrong. So the best report is the one that needs no extra typing: it reads what is on the board already.</p>
+<p><strong>Try it:</strong> open <a href="/crm-demo?tab=numbers#demo">the reports</a>, then go to the pipeline, move a card, and come back. The bars have changed.</p>
+<h2>Screen 5: rules, the work that happens by itself</h2>
+<img src="/images/articles/crm-automation-rules.webp" alt="CRM automation rules, each with a when and a then and a switch to turn it off" />
+<p><em>Four rules in plain sentences, each with a switch.</em></p>
+<p>Software companies call this automation or workflows. It looks best as a sentence: when this happens, then do that. The demo has four:</p>
+<ul>
+<li>When a new lead comes in, prepare a welcome email and a reminder for tomorrow.</li>
+<li>When an offer goes out, remind me after 3 days.</li>
+<li>When nobody wrote for 7 days, put it on the list for today.</li>
+<li>When it is won, prepare the invoice and tell the owner.</li>
+</ul>
+<p>Notice the word "prepare". The system writes the draft, and a person sends it. For a small company this is usually the better start. An automatic email with the wrong name costs more trust than five saved minutes are worth.</p>
+<p><strong>Try it:</strong> open <a href="/crm-demo?tab=rules#demo">the rules</a>, turn off the last one, and win a deal. No invoice this time. You have just changed how a company works with one click.</p>
+<h2>The same CRM looks different for each person</h2>
+<p>This is the part no screenshot shows, and the first thing I would check in any CRM. In the demo there are three names at the top right:</p>
+<ul>
+<li><strong>The owner</strong> sees everything.</li>
+<li><strong>The sales person</strong> sees only their own deals. Open work drops from $59,900 to $34,200, and the reports are locked.</li>
+<li><strong>The bookkeeper</strong> sees what is won and the reports, and can change nothing.</li>
+</ul>
+<p>Open the demo <a href="/crm-demo?role=sales&amp;tab=board#demo">as the sales person</a> and compare. A good CRM hides what you do not need. A safe CRM also refuses it on the server, so nobody can reach it by typing another address. From the outside both look the same, so ask for it. I explain how it is built in <a href="/blog/roles-and-permissions-in-laravel-without-the-mess">roles and permissions without the mess</a>.</p>
+<h2>What does a CRM look like on a phone?</h2>
+<p>The menu becomes a row of icons, you push the columns of the board to the side, and the table shows less. Try the demo on your own phone. Then ask one question: can I add a new customer with one thumb, standing next to my car? If the answer is no, your team will write names on paper again.</p>
+<h2>What should a good CRM look like? A test in ten minutes</h2>
+<p>You can use this test in any trial, with any product. Do not watch a sales video. Click.</p>
+<ol>
+<li><strong>Add a customer.</strong> Count the fields you must fill in. Up to five is good. Fifteen means people will invent answers.</li>
+<li><strong>Find that customer again</strong> with half of the name.</li>
+<li><strong>Move a deal</strong> and look at whether the date, the reminder and the report change without your help.</li>
+<li><strong>Find the deal nobody has touched for a week.</strong> It should find you, not the other way round.</li>
+<li><strong>Log in as an employee</strong> and try to see what they should not see.</li>
+<li><strong>Export everything</strong> and open the file.</li>
+<li><strong>Do it all once more on your phone.</strong></li>
+</ol>
+<p>If a CRM fails at number one, stop. All the other points depend on people really putting their customers in.</p>
+<h2>Three CRM examples and how they feel</h2>
+<ul>
+<li><strong>A large platform like HubSpot or Salesforce.</strong> Many menus, many settings, very powerful. It feels like an airport. It is worth it when marketing, sales and support work in the same system and one person looks after it.</li>
+<li><strong>A small sales tool like Pipedrive.</strong> The board is the center and the rest is around it. It feels light. It gets tight when your work does not look like a sale, for example projects, rentals or repairs.</li>
+<li><strong>A custom CRM.</strong> It has only your screens and your words. It feels small, and that is the idea. It costs money at the start, and it is the wrong choice while you are still finding out how you work.</li>
+</ul>
+<p>For a comparison with prices, read <a href="/blog/custom-crm-vs-hubspot-vs-salesforce">custom CRM vs HubSpot vs Salesforce</a>. And if you want to see real work instead of a demo, this is the pipeline of <a href="/projects/harboify">Harboify</a>, a CRM and email platform I built.</p>
+<h2>What does it cost to get a CRM that looks like the demo?</h2>
+<p>With me, $4,400 to $5,500, in about 3 to 6 weeks. That is for a real system with contacts, a pipeline with your steps, roles, reminders, reports, its own emails, a safe login and your own database. There is no price for each user. You can take parts away or add some in the <a href="/software-cost-calculator?plan=crm.pipeline.roles.reminders.reports.mails">cost calculator</a>.</p>
+<p>Please do not start there, though. If you have never used a CRM, take a free one for two months first. You will learn which of the five screens your team opens every day. Then write that down, and you have the best plan a developer can get. My <a href="/blog/crm-requirements-checklist">CRM requirements checklist</a> shows what to write.</p>
+<h2>Frequently asked questions</h2>
+<h3>What does a CRM look like in simple words?</h3>
+<p>Like a shared address book that also has a memory and a to-do list. You see people, what they want, what was said, and who has to call next.</p>
+<h3>What is the difference between a CRM and a spreadsheet?</h3>
+<p>A spreadsheet waits until you look at it. A CRM tells you what is due, keeps the history of each person, and shows each employee only their part. The signs that you have reached the limit are in <a href="/blog/why-agencies-outgrow-spreadsheets">why agencies outgrow spreadsheets</a>.</p>
+<h3>What does a CRM note look like?</h3>
+<p>One or two sentences with a date and a name. Write what was said and what comes next: "Wants to start in May. Needs the price without the second floor. Call on Friday." If the next step is missing, the note is only half done.</p>
+<h3>Does every CRM have a dashboard?</h3>
+<p>Nearly all of them. What differs is whether the first screen shows charts or people. For daily work, people are better.</p>
+<h3>Can I see a CRM without signing up?</h3>
+<p>Yes. The <a href="/crm-demo">live CRM demo</a> opens at once and does not ask for an email. When you load the page again, it starts fresh.</p>
+<h3>How does a CRM work for a business that does not sell projects?</h3>
+<p>The same five screens, with other words. A clinic moves patients from request to appointment. A school moves students from question to enrolled. A repair shop moves machines from received to picked up. If something moves through steps and a person waits at the end, a CRM fits.</p>
+<h2>Click it, then decide</h2>
+<p>Open the <a href="/crm-demo#demo">demo</a>, type your company name, choose your business and do three things: move a card to the end, become the sales person, and add a lead of your own. It takes two minutes. If you think "this, but with our steps", look at <a href="/services/custom-crm">how I build a custom CRM</a> or <a href="/book-a-call">book a free call</a>. Bring the steps of your work on a piece of paper. That is enough for the first talk.</p>

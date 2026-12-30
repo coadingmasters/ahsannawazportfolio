@@ -26,7 +26,7 @@
         $toc[] = ['id' => $id, 'text' => $text];
 
         return '<h2 id="'.$id.'"><span>'.$m[1].'</span></h2>';
-    }, App\Support\Sources::link(App\Support\PostHtml::show($post->body), $sources));
+    }, App\Support\Sources::link(App\Models\Post::withoutDrafts(App\Support\PostHtml::show($post->body)), $sources));
     // The last sentence of a quote is written by hand.
     $body = preg_replace('/(<blockquote>(?:<p>)?[^<]+?[.!?]) ([^<.!?]{4,60}[.!?])(?=(?:<\/p>)?<\/blockquote>)/u', '$1 <em class="jl-pen">$2</em>', $body);
 
@@ -181,7 +181,7 @@
             <section class="ar-src" aria-labelledby="sources">
                 <h2 id="sources">Official Sources</h2>
                 <ol>@foreach ($sources as $source)<li><a href="{{ $source['url'] }}" target="_blank" rel="noopener">{{ $source['name'] }}</a><span>{{ $source['what'] }}</span></li>@endforeach</ol>
-                <small>Links checked on {{ Carbon\Carbon::parse(config('article-sources.checked'))->format('F j, Y') }}.</small>
+                <small>Links checked on {{ Carbon\Carbon::parse(config('article-sources.articles')[$post->slug]['checked'] ?? config('article-sources.checked'))->format('F j, Y') }}.</small>
             </section>
             @endif
             <div class="ar-tags">{!! $ico('tag') !!}<ul>@foreach ($post->topics as $t)<li><a href="{{ route('blog') }}?topic={{ $t }}#articles">{{ config("blog.topics.{$t}.name") }}</a></li>@endforeach</ul></div>

@@ -3,7 +3,7 @@
 /*
 | The official pages behind each article: slug => [page, page, ..., 'screen' => a real screen of config/screens.php].
 | A page is [key of "pages", what it confirms, words of the article that become a link to it (the first ones found win)].
-| All addresses were opened and read on the date in "checked". The article itself is not changed by this file.
+| All addresses were opened and read on the date in "checked". An article can have its own. The article itself is not changed by this file.
 */
 $l = 'https://laravel.com/php/docs/';
 
@@ -86,6 +86,19 @@ return [
         'woo-cache' => ['WooCommerce: Configuring Caching Plugins', 'https://developer.woocommerce.com/docs/best-practices/performance/configuring-caching-plugins'],
         'wp-cache' => ['WordPress: Object Cache', 'https://developer.wordpress.org/reference/classes/wp_object_cache/'],
         'hpos' => ['WooCommerce: High Performance Order Storage', 'https://developer.woocommerce.com/docs/features/orders/high-performance-order-storage/'],
+        'pd-rot' => ['Pipedrive: The Rotting Feature', 'https://support.pipedrive.com/en/article/the-rotting-feature'],
+        'hs-import' => ['HubSpot: Format Import Files', 'https://knowledge.hubspot.com/import-and-export/set-up-your-import-file'],
+        'stories' => ['GOV.UK Service Manual: Writing User Stories', 'https://www.gov.uk/service-manual/agile-delivery/writing-user-stories'],
+        'ccpa' => ['California Attorney General: Consumer Privacy Act', 'https://oag.ca.gov/privacy/ccpa'],
+        'metr' => ['METR: Developer Productivity with AI, 2026', 'https://metr.org/blog/2026-02-24-uplift-update/'],
+        'sf-setup' => ['Salesforce: CRM Implementation', 'https://www.salesforce.com/crm/crm-implementation/'],
+        'ftc-cancel' => ['US Federal Rules: Cooling-Off Rule of the FTC', 'https://www.ecfr.gov/current/title-16/chapter-I/subchapter-D/part-429'],
+        'epa-paint' => ['US EPA: Renovation, Repair and Painting Program', 'https://www.epa.gov/lead/lead-renovation-repair-and-painting-program'],
+        'epa-rule' => ['US Federal Rules: Work in Homes with Old Paint', 'https://www.ecfr.gov/current/title-40/chapter-I/subchapter-R/part-745/subpart-E'],
+        'us-texts' => ['US Federal Rules: Calls and Text Messages', 'https://www.ecfr.gov/current/title-47/chapter-I/subchapter-B/part-64/subpart-L/section-64.1200'],
+        'jobber-price' => ['Jobber: Pricing', 'https://www.getjobber.com/pricing/'],
+        'hcp-price' => ['Housecall Pro: Pricing', 'https://www.housecallpro.com/pricing/'],
+        'capsule-price' => ['Capsule: Pricing', 'https://capsulecrm.com/pricing/'],
         'h-pipe' => ['HubSpot: Set Up Pipelines', 'https://knowledge.hubspot.com/object-settings/set-up-and-customize-pipelines'],
         'hl-price' => ['HighLevel: Pricing Guide', 'https://help.gohighlevel.com/support/solutions/articles/155000001156-highlevel-pricing-guide'],
         'hl-phone' => ['HighLevel: Phone System Pricing', 'https://help.gohighlevel.com/support/solutions/articles/48001223556-phone-system-pricing-billing-guide'],
@@ -160,6 +173,24 @@ return [
             ['hs-terms', 'When a contract ends', ['The HubSpot terms say']],
             ['hs-export', 'How to get your records out', ['export your records']],
             ['hs-mcp', 'Which plans have the connector', ['connector on every plan']],
+        ],
+        'crm-for-contractors' => [
+            ['ftc-cancel', 'The right to cancel, its exceptions and the form', []],
+            ['epa-paint', 'Who must be certified for homes built before 1978', []],
+            ['epa-rule', 'The pamphlet before the work and the records for 3 years', []],
+            ['us-texts', 'Consent, STOP and the ten business days', []],
+            ['jobber-price', 'Plans, users and the Pipeline add-on', []],
+            ['hcp-price', 'Plans and how many users they include', []],
+            ['capsule-price', 'What the free plan includes', []],
+            ['h-price', 'The free CRM and the plans', ['HubSpot has a free CRM']],
+            'checked' => '2026-12-30',
+        ],
+        'crm-requirements-checklist' => [
+            ['stories', 'Who, what, why, and "it\'s done when"', []],
+            ['hs-import', 'What an import file needs', []],
+            ['hire', 'Who owns the code you pay for', []],
+            ['ccpa', 'Which companies have duties under the law', []],
+            'checked' => '2026-12-30',
         ],
         'custom-crm-vs-hubspot-vs-salesforce' => [
             ['h-price', 'Current plans and prices', []],
@@ -304,6 +335,11 @@ return [
             ['s-portal', 'Letting customers change their own plan and card', ['billing portal', 'customer portal', 'Sync billing state', 'billing state']],
             'screen' => 'p-dash',
         ],
+        'how-long-does-it-take-to-build-a-crm' => [
+            ['metr', 'How much time AI saves developers, and why it is hard to measure', []],
+            ['sf-setup', 'How long a small and a large company need', []],
+            'checked' => '2026-12-30',
+        ],
         'how-much-does-it-cost-to-build-a-saas-platform' => [
             ['bls-dev', 'What a software developer earns in the United States', ['median wage of a software developer']],
             ['cashier', 'What the package does for subscriptions', ['Laravel Cashier']],
@@ -362,6 +398,13 @@ return [
             ['o-access', 'Who may see and change what', ['permissions', 'roles']],
             ['wcag', 'Contrast, keyboard and text that everyone can use', ['keyboard', 'contrast', 'accessible', 'color']],
             'screen' => 'p-dash',
+        ],
+        'what-does-a-crm-look-like' => [
+            ['h-pipe', 'The seven stages HubSpot starts with', []],
+            ['pd-rot', 'How a quiet deal is marked', []],
+            ['o-access', 'Why the server must check who may see what', ['refuses it on the server']],
+            'checked' => '2026-12-30',
+            'screen' => 'h-pipeline',
         ],
         'why-agencies-outgrow-spreadsheets' => [
             ['excel', 'Where a spreadsheet reaches its limits', ['spreadsheets', 'spreadsheet', 'sheet']],

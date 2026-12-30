@@ -10,6 +10,7 @@
     $parts = Cost::parts();
     $range = $usd($plan['range'][0]).' to '.$usd($plan['range'][1]);
     $tabs = ['today' => ['Today', 'bell'], 'board' => ['Pipeline', 'layers'], 'people' => ['Contacts', 'people'], 'numbers' => ['Reports', 'bars'], 'rules' => ['Rules', 'bolt']];
+    $read = App\Models\Post::published()->whereIn('slug', $d['read'])->get()->sortBy(fn ($post) => array_search($post->slug, $d['read'], true));
     $faqs = [
         ['Is this a real CRM?', 'It is a small demo I made for this page, so you can feel how a custom CRM works. The people, deals and sums in it are invented. Systems I built for real businesses are on my projects page.'],
         ['Do I have to sign up for the CRM demo?', 'No. It works at once and nobody asks for your email. The demo runs in your browser: what you type there is not sent and not saved. When you load the page again, it starts fresh.'],
@@ -142,6 +143,16 @@
         </div>
     </div>
 </section>
+
+@if ($read->isNotEmpty())
+{{-- ═════════ GOOD TO READ ═════════ --}}
+<section class="po dm-read" id="read" data-live>
+    <div class="pk-wrap">
+        <header data-r="up"><p class="pk-eye">Good to Read</p><h2>Before You <em>Build One{!! $swoosh !!}</em></h2></header>
+        <ul data-r="up" style="--i:2">@foreach ($read as $post)<li><a href="{{ route('post', $post) }}"><b>{{ $post->title }}</b><span>{{ $post->summary }}</span><small>{{ $post->read_minutes }} min read <x-hi n="arrow"/></small></a></li>@endforeach</ul>
+    </div>
+</section>
+@endif
 
 @include('layouts.partials.free-call')
 

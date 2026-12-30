@@ -51,6 +51,21 @@ class Post extends Model
         return $body;
     }
 
+    /**
+     * Articles may name each other before all of them are published. Until then the words stand there without
+     * a link, so nobody lands on a missing page. On the day the other article goes live, the link appears.
+     */
+    public static function withoutDrafts(string $html): string
+    {
+        $link = '~<a\b[^>]*\shref="(?:'.preg_quote(rtrim(url('/'), '/'), '~').')?/blog/([a-z0-9-]+)/?(?:[?#][^"]*)?"[^>]*>(.*?)</a>~is';
+        if (! preg_match_all($link, $html, $found)) {
+            return $html;
+        }
+        $live = self::published()->whereIn('slug', array_unique($found[1]))->pluck('slug')->all();
+
+        return preg_replace_callback($link, fn ($m) => in_array($m[1], $live, true) ? $m[0] : $m[2], $html);
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';
