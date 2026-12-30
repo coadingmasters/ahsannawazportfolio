@@ -88,7 +88,7 @@ Then came the part that most CRMs leave to others. An agency usually pays for a 
                     ['title' => 'Email Campaigns', 'text' => 'Several steps with your own waiting days; Practice mode that sends nothing'],
                     ['title' => 'Reply Inbox', 'text' => 'All answers in one place, sorted; Each answer is linked to its lead'],
                     ['title' => 'Sales Pipeline', 'text' => 'Drag deals from interested to sold; Reminders so nobody is forgotten'],
-                    ['title' => 'Lead Import and Lists', 'text' => 'CSV import with column matching; Tags and lists that update themselves'],
+                    ['title' => 'Lead Import and Lists', 'text' => 'CSV import with column matching; Tags and lists that update themselves; A sample website for prospects who have none'],
                 ],
                 'gallery_text' => 'Real Harboify screens with sample data.',
                 'for' => 'for my agency',
@@ -145,7 +145,7 @@ Then came the part that most CRMs leave to others. An agency usually pays for a 
                 'client' => 'Chaudhry Muhammad Ahsan, CEO of Gharro.com, Islamabad',
                 'overview' => 'Chaudhry Muhammad Ahsan works in real estate in Islamabad and is the CEO of Gharro.com. He came with a clear picture. Many people in Pakistan know Zameen.com when they look for a home. He wanted a portal like that, but his own and better: a place where people put their properties online themselves, and where others find real ones.
 
-If you are in the United States, think of a site like Zillow, made for another country. The pages are the easy part. The work is in the search, in the many kinds of property, and in the trust between two people who have never met.',
+If you are in the United States, think of a site like Zillow, made for another country. The pages are the easy part. The work is in the search, in the many kinds of property, and in the trust between two people who have never met. We still work together on Gharro.com today.',
                 'points' => [
                     ['title' => 'Owners and agents post themselves', 'text' => 'Homes, plots, shops and rooms, for sale or for rent.'],
                     ['title' => 'Buyers find by place', 'text' => 'City, area, size, price and bedrooms in one search.'],

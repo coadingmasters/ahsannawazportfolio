@@ -94,6 +94,29 @@ class ProjectsTest extends TestCase
         $this->assertSame($before, [$gharro->fresh()->toArray(), $harboify->fresh()->toArray()]);
     }
 
+    public function test_the_old_story_texts_are_replaced_and_saved_first(): void
+    {
+        Storage::fake('local');
+        $old = ['overview' => 'Old overview.', 'problem_title' => 'Old problem', 'problems' => [['title' => 'Old', 'text' => 'Old']], 'solution_text' => 'Old solution', 'steps' => [['title' => 'Only step', 'text' => 'Old']],
+            'intro' => 'My own intro.', 'parts' => [['title' => 'Lead Import and Lists', 'text' => 'CSV import']]];
+        $harboify = Project::create(['title' => 'Harboify', 'role' => 'Lead Developer', 'description' => 'My own description.', 'features' => ['Mine'], 'tech_stack' => ['laravel', 'PHP'], 'category' => 'crm', 'story' => $old]);
+        $other = Project::create(['title' => 'Something else', 'description' => 'Text', 'category' => 'crm', 'story' => $old]);
+        $before = [$harboify->fresh()->toArray(), $other->fresh()->toArray()];
+
+        $change = require database_path('migrations/2026_12_30_000004_replace_the_old_story_texts_of_gharro_and_harboify.php');
+        $change->up();
+
+        $now = $harboify->fresh();
+        $this->assertSame(['Lead Developer', 'My own description.', ['Mine'], 'My own intro.'], [$now->role, $now->description, $now->features, $now->tell('intro')]);
+        $this->assertSame(['laravel', 'PHP', 'MySQL', 'Redis', 'REST APIs'], $now->tech_stack);
+        $this->assertCount(5, $now->story['steps']);
+        $this->get('/projects/harboify')->assertOk()->assertSee('Verify the List')->assertSee('A sample website for prospects who have none')->assertDontSee('Old overview.')->assertDontSee('Only step');
+        $this->assertSame($before[1], $other->fresh()->toArray());
+
+        $change->down();
+        $this->assertSame($before, [$harboify->fresh()->toArray(), $other->fresh()->toArray()]);
+    }
+
     public function test_the_project_cards_on_the_other_pages_open_the_case_studies(): void
     {
         foreach (['/', '/about', '/services', '/skills'] as $page) {
