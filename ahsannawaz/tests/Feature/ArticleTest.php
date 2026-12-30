@@ -122,6 +122,7 @@ class ArticleTest extends TestCase
 
     #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_29_000005_add_gohighlevel_article_draft', 'gohighlevel-vs-hubspot-vs-custom-crm', 'What changes in 2027?'])]
     #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_29_000006_add_ai_crm_article_draft', 'build-your-own-crm-with-ai', 'Security checklist before real data goes in'])]
+    #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_29_000008_add_saas_cost_article_draft', 'how-much-does-it-cost-to-build-a-saas-platform', 'How many customers do you need to earn it back?'])]
     public function test_a_new_article_waits_as_a_draft_and_opens_when_published(string $file, string $slug, string $chapter): void
     {
         $this->write('Some article', '<p>Text</p>');
@@ -144,6 +145,16 @@ class ArticleTest extends TestCase
         $this->assertTrue($post->fresh()->exists);
     }
 
+    public function test_the_sign_after_the_handwritten_word_of_a_title_stays_with_it(): void
+    {
+        $parts = fn (string $title) => (new \App\Models\Post(['title' => $title]))->title_parts;
+
+        $this->assertSame(['How to Build a SaaS ', 'Platform?', ' Real Numbers for 2027'], $parts('How to Build a SaaS Platform? Real Numbers for 2027'));
+        $this->assertSame(['Is It ', 'Laravel?', ''], $parts('Is It Laravel?'));
+        $this->assertSame(['The ', 'Dashboard', ' You Need'], $parts('The Dashboard You Need'));
+        $this->assertSame(['How to Do It', '', ''], $parts('How to Do It'));
+    }
+
     public function test_the_new_articles_link_only_to_pages_that_exist(): void
     {
         foreach (glob(database_path('articles/*.html')) as $file) {
@@ -151,7 +162,10 @@ class ArticleTest extends TestCase
             $this->assertNotEmpty($links[1], $file);
             foreach (array_unique($links[1]) as $link) {
                 if (str_starts_with($link, '/blog/')) {
-                    $known = is_file(database_path('articles/'.basename($link).'.html')) || in_array(basename($link), ['reply-tracking-missing-piece-email-outreach', 'designing-clean-crm-database-laravel'], true);
+                    $known = is_file(database_path('articles/'.basename($link).'.html')) || in_array(basename($link), [
+                        'reply-tracking-missing-piece-email-outreach', 'designing-clean-crm-database-laravel', 'multi-tenant-saas-workspaces-roles-permissions',
+                        'how-to-build-a-saas-mvp-in-laravel-step-by-step', 'stripe-vs-paypal-vs-paddle-for-your-saas', 'what-good-admin-dashboard-actually-needs',
+                    ], true);
                     $this->assertTrue($known, "{$file}: {$link}");
                 } elseif (! str_starts_with($link, '/projects/')) {
                     $this->get($link)->assertOk();

@@ -1,0 +1,161 @@
+<p><strong>The short answer:</strong> a first SaaS version that can take payments costs about $6,000 to $11,000 with me as a single developer. Agencies that publish their prices ask between $10,000 and $100,000 for the same stage, and a large platform can go far above that. After the launch, plan about $30 to $125 a month for servers and services, plus 4% to 6% of your income for payment fees.</p>
+<p>The range is wide because "a SaaS platform" can mean a login with one useful screen, or a system with separate customer accounts, roles, plans, invoices, an API and an admin area. This guide takes the price apart, piece by piece. You will see what each part costs, what you pay every month, and how many customers you need until the product pays for itself. All outside prices were checked at the end of December 2026.</p>
+<h2>How much does it cost to build a SaaS platform in 2027?</h2>
+<p>There is no official statistic for this. What you find online are estimates from companies that sell the work, so read them as offers and not as facts.</p>
+<ul>
+<li><strong>A lower-priced agency:</strong> <a href="https://www.raftlabs.com/blog/saas-app-developement-cost">RaftLabs</a> names $10,000 to $20,000 for a first version and $15,000 to $30,000 for a full product.</li>
+<li><strong>A higher-priced agency:</strong> <a href="https://clockwise.software/blog/saas-development-costs/">Clockwise Software</a> names $50,000 to $100,000 for a focused first version and $100,000 to $250,000 or more for a product that is ready for the market.</li>
+<li><strong>Freelancers:</strong> <a href="https://designrevision.com/blog/how-much-does-it-cost-to-build-a-saas">DesignRevision</a> estimates $20,000 to $60,000 for a first version.</li>
+<li><strong>Your own team:</strong> the median wage of a software developer in the United States was $135,980 a year in May 2025. That is about $34,000 for one person for three months, before taxes, benefits and equipment.</li>
+<li><strong>You and an AI tool:</strong> $20 to $100 a month for the tool, and many evenings. More about this below.</li>
+</ul>
+<h3>My own prices for three sizes</h3>
+<p>I build SaaS products in Laravel, alone and remotely, with no sales team in between. That keeps my numbers low. It also means that one person does the work, so I am the wrong choice if you need ten developers at the same time.</p>
+<ul>
+<li><strong>A paid first version: $6,150 to $7,700, about 3 to 7 weeks.</strong> Sign-up, login, your first main feature, team roles, monthly and yearly plans with Stripe, a landing page, and going live.</li>
+<li><strong>A full multi-tenant platform: $9,000 to $11,250, about 6 to 10 weeks.</strong> Everything above, plus a separate space for each customer company, an admin panel for you, and a guided start for new customers.</li>
+<li><strong>The large version: $13,550 to $16,950, about 12 to 19 weeks.</strong> Also a free trial, reports, imports, an activity log, three connections to other tools, an API, and a separate domain for each customer.</li>
+</ul>
+<p>These prices include one normal main feature. If your main feature is special, for example video editing or a complex planning engine, it needs its own price. You can put together your own version in the <a href="/software-cost-calculator?plan=saas.plans.roles">software cost calculator</a> and see the range change with every part.</p>
+<h2>What decides the price? The seven parts that cost the most</h2>
+<p>Most SaaS products share the same skeleton. Your idea sits on top of it. This is what the parts cost in my calculator, and why.</p>
+<h3>1. Separate customer accounts: about $1,500</h3>
+<p>This is called multi-tenancy, and it is the most important technical decision. Every record must belong to one customer company, and no company may ever see the data of another. There are two common ways:</p>
+<ul>
+<li><strong>One shared database:</strong> each row has the number of its customer. It is cheaper to run and simple to update. For most new products it is the right start.</li>
+<li><strong>One database for each customer:</strong> stronger separation, and one customer is easy to restore or move. But every update must run once for each customer, and backups and monitoring grow with them.</li>
+</ul>
+<p>In Laravel, the shared way can look like this:</p>
+<pre><code>trait BelongsToWorkspace
+{
+    protected static function bootBelongsToWorkspace(): void
+    {
+        // A new record always gets the current customer.
+        static::creating(function ($model) {
+            $model-&gt;workspace_id ??= app('workspace')-&gt;id;
+        });
+
+        // Every query reads only the current customer.
+        static::addGlobalScope('workspace', function ($query) {
+            $query-&gt;where(
+                $query-&gt;qualifyColumn('workspace_id'),
+                app('workspace')-&gt;id
+            );
+        });
+    }
+}</code></pre>
+<p>It is a few lines on the first day. After a year, the same change touches every table, every report and every background job. Also know its limit: it does not protect raw database queries, file downloads or the cache. Those need their own check, and a test that logs in as customer A and tries to open a record of customer B. The details are in my guide to <a href="/blog/multi-tenant-saas-workspaces-roles-permissions">multi-tenant SaaS with workspaces, roles and permissions</a>.</p>
+<h3>2. Plans and billing: about $1,000</h3>
+<p>The payment button is the small part. The work is in everything after it: a card that fails, a customer who changes the plan in the middle of the month, a refund, an invoice, a cancelled account. Stripe tells your system about these events with webhooks, and the same event can arrive twice. If the code does not expect that, a customer gets two emails or a wrong plan. Laravel Cashier takes over a good part of this work.</p>
+<h3>3. Your own admin panel: about $900</h3>
+<p>You need to see who signed up, who pays, and who is stuck. Without it, every support question becomes a search in the database. Here is <a href="/blog/what-good-admin-dashboard-actually-needs">what a good admin dashboard needs</a>.</p>
+<h3>4. An API: about $900</h3>
+<p>You need it for a mobile app or when customers want to connect their own systems. If nobody has asked for it yet, leave it out of version one.</p>
+<h3>5. A separate domain for each customer: about $700</h3>
+<p>Your customer uses the product under a private address. This needs certificates that renew by themselves and a clear message when a domain is not set up correctly. It is useful for white-label products, and too early for most others.</p>
+<h3>6. A guided start for new customers: about $450</h3>
+<p>The first ten minutes decide if a trial becomes a customer. A short setup in three or four steps is worth more than a fourth report.</p>
+<h3>7. Roles and permissions: about $350</h3>
+<p>Owner, admin and team member are enough at the start. The price grows when every customer wants to invent new roles.</p>
+<h2>SaaS MVP development cost: what belongs in version one?</h2>
+<p>An MVP is the smallest version somebody pays for. It is not a cheap copy of the full product. I would build this first:</p>
+<ol>
+<li>One main feature that solves one problem completely.</li>
+<li>Sign-up, login and password reset.</li>
+<li>One or two plans with real payments.</li>
+<li>Three simple roles.</li>
+<li>The emails that must arrive: welcome, receipt, failed payment.</li>
+<li>Daily backups, and one test that they can be restored.</li>
+</ol>
+<p>And I would leave this for later: a mobile app, an API, five languages, a page builder, custom roles, and any report nobody has asked for. Prepare the separate customer accounts in the database from the start, even if you build the screens for them later. The full order of work is in <a href="/blog/how-to-build-a-saas-mvp-in-laravel-step-by-step">how to build a SaaS MVP in Laravel, step by step</a>.</p>
+<h2>How much does it cost to run a SaaS each month?</h2>
+<p>Many offers do not mention this part. Here are two real setups with public prices.</p>
+<h3>The small setup for your first customers: about $26 a month</h3>
+<ul>
+<li>A server with 2 GB of memory at DigitalOcean: $12</li>
+<li>Weekly backups, 20% of the server price: $2.40</li>
+<li>Laravel Forge, which sets up and updates the server: $12</li>
+<li>Resend for emails: free up to 3,000 emails a month, but not more than 100 a day</li>
+<li>Sentry, which reports errors: free for one person</li>
+</ul>
+<p>The database runs on the same server here. That is fine for a start. Weekly backups are not enough once customers save data every day, so add a daily copy of the database in a second place.</p>
+<h3>The growing setup: about $123 a month</h3>
+<ul>
+<li>A server with 4 GB of memory and 2 processors: $24</li>
+<li>Daily backups, 30% of the server price: $7.20</li>
+<li>A managed MySQL database with 2 GB: $30.45</li>
+<li>Server management: $12</li>
+<li>50,000 emails a month: $20</li>
+<li>Error reports for a team: $29</li>
+</ul>
+<p>As you see, servers are rarely what makes a SaaS expensive. Payment fees, support and new features cost more.</p>
+<h3>Maintenance</h3>
+<p>I plan about 15% of the building price for each year. For a platform of $9,000 that is $1,350 a year, or $112.50 a month, for security updates, new versions and small repairs. This is my planning number, not a rule. New features are extra.</p>
+<h2>Stripe or Paddle: what do payment fees cost a SaaS?</h2>
+<p>Take 100 customers who each pay $49 a month. That is $4,900.</p>
+<ul>
+<li><strong>Stripe:</strong> 2.9% plus 30 cents for each payment with a US card is $172.10.</li>
+<li><strong>Stripe Billing,</strong> the part that runs the subscriptions, takes 0.7%. That is another $34.30.</li>
+<li><strong>Together: $206.40,</strong> about 4.2% of your income. International cards cost 1.5% more, and Stripe Tax adds 0.5% where you collect sales tax.</li>
+<li><strong>Paddle:</strong> 5% plus 50 cents for each payment is $295, about 6%.</li>
+</ul>
+<p>Paddle looks more expensive, but it does more. It is the merchant of record. That means Paddle is the legal seller, and it takes care of sales tax, fraud and disputes. With normal Stripe payments, sales tax stays your job. Ask a tax advisor in which states you must collect it.</p>
+<p>The price of your plan matters more than the provider. At $9 a month, the same Stripe fees take about 6.9% of each payment, because the fixed 30 cents weigh more. A yearly plan is charged once and not twelve times, so it pays that fixed part only once. The full comparison is in <a href="/blog/stripe-vs-paypal-vs-paddle-for-your-saas">Stripe vs PayPal vs Paddle for your SaaS</a>.</p>
+<h2>How many customers do you need to earn it back?</h2>
+<p>This is the calculation I would do before writing any code. It uses the numbers from above: $9,000 to build, $123 a month to run, $112.50 a month for maintenance, and a plan for $49.</p>
+<ol>
+<li><strong>What stays from one customer:</strong> $49 minus $2.06 in Stripe fees is $46.94.</li>
+<li><strong>Customers to cover the monthly costs:</strong> about $235 divided by $46.94 is just over 5, so you need 6.</li>
+<li><strong>Customers to earn back the building price in one year:</strong> $750 more each month, so 21 customers who pay from the first month.</li>
+</ol>
+<p>Your own time, advertising and support are not in it, so add them. Still, the result is clear enough for a decision. If you cannot name 21 companies that have this problem, talk to them before you talk to a developer.</p>
+<p>And look at the price. At $19 a month you would need 55 customers for the same result. For a product for businesses, a higher price is often easier than more customers.</p>
+<h2>What does an AI feature add to the cost?</h2>
+<p>In 2027, almost every SaaS plan has an AI feature on the list. It changes your costs, because every use costs money. A normal feature costs almost nothing when it is used one more time. An AI feature does.</p>
+<p>An example: your product writes a draft reply. The AI reads about 3,000 tokens, which are pieces of words, and writes 500. With Claude Sonnet 5.6, at $2 for a million tokens read and $10 for a million written, one draft costs about 1.1 cents. If 100 customers make 200 drafts each month, you pay $220. That is more than your servers.</p>
+<ul>
+<li>Set a limit for each plan and show it to the customer.</li>
+<li>Save the cost of each call together with the customer number, so you know who uses how much.</li>
+<li>Use a small model where it is good enough. With Claude Haiku 5.5, the same 20,000 drafts cost about $11. Test the quality with your own examples first.</li>
+<li>Decide what the screen shows when the AI service does not answer.</li>
+</ul>
+<h2>Can you build a SaaS with AI and save the money?</h2>
+<p>Partly. AI tools are very good at screens, forms and a demo you can click through. That is a real saving, because you can show the idea to customers before you pay for it. The expensive parts stay: separate customer data, billing events, permissions, updates and backups. A mistake there is not visible in a demo.</p>
+<p>A good way is to build the demo with AI, get three people who want to pay, and then have the base built properly. I described the tools, prompts and a security test in <a href="/blog/build-your-own-crm-with-ai">build your own CRM with AI</a>. Most of it is also true for a SaaS.</p>
+<h2>Hidden costs that are missing in most quotes</h2>
+<ul>
+<li><strong>Moving old data:</strong> customers will not type it again. A simple import starts at about $300.</li>
+<li><strong>Emails that arrive:</strong> your domain needs the correct SPF, DKIM and DMARC records, or your receipts land in spam.</li>
+<li><strong>Security proof for large customers:</strong> big companies often ask for a SOC 2 report. Only an independent CPA firm can give you one, so ask such a firm for a price before you promise it.</li>
+<li><strong>Legal texts:</strong> terms, a privacy policy and a contract about data processing. A lawyer should write or check them.</li>
+<li><strong>Support:</strong> somebody answers on Monday morning. In the beginning that is you.</li>
+<li><strong>Changing your mind:</strong> a change on paper is free. The same change after the launch means new code, new tests and moved data.</li>
+</ul>
+<h2>How to compare two quotes for a SaaS</h2>
+<p>Two offers for "a SaaS platform" can be $30,000 apart and describe two different products. Ask both sides the same eight questions:</p>
+<ol>
+<li>How do you keep the data of my customers apart, and which test proves it?</li>
+<li>What happens when a card fails or a plan changes?</li>
+<li>Who owns the code, and is it in my GitHub account from the first day?</li>
+<li>Are the server, the domain and the Stripe account in my name?</li>
+<li>Which automatic tests are included?</li>
+<li>How often is there a backup, and who has restored one?</li>
+<li>What is not included?</li>
+<li>What does it cost each month after the launch?</li>
+</ol>
+<p>A cheap offer with clear answers is better than an expensive one without them. The other way round is just as true.</p>
+<h2>Frequently asked questions</h2>
+<h3>How long does it take to build a SaaS platform?</h3>
+<p>A paid first version takes me about 3 to 7 weeks, and a full multi-tenant platform about 6 to 10 weeks. Quick answers from your side save more time than a second developer.</p>
+<h3>Can I build a SaaS for $5,000?</h3>
+<p>You can get a working core: sign-up, login, one main feature and a landing page. In my calculator this starts at $4,800, without billing and without separate customer accounts. Send the first invoices by hand and add billing when people pay.</p>
+<h3>How much does it cost to start a SaaS company?</h3>
+<p>Add three things to the building price: a year of running costs, the legal texts, and a budget to find customers. The last one is the part most founders forget, and it can be larger than the price of the software.</p>
+<h3>What is the cheapest way to test a SaaS idea?</h3>
+<p>A page that explains the offer, a clickable demo, and ten talks with people who have the problem. Offer to do the work for them by hand first. If nobody pays for that, software will not change it.</p>
+<h3>Is Laravel a good choice for a SaaS?</h3>
+<p>Yes, for most business products. Login, permissions, queues, emails and Stripe subscriptions have official packages, so you do not pay for building them again. And many developers know it, so you are never tied to one person.</p>
+<h3>How much does SaaS maintenance cost per year?</h3>
+<p>I plan about 15% of the building price for updates and small repairs. If you add features every month, plan a monthly budget for that in addition.</p>
+<h2>Get a number for your own idea</h2>
+<p>Open the <a href="/software-cost-calculator">software cost calculator</a>, choose SaaS, and tick only what your first customer needs. You see the price range and the weeks at once, without giving your email. Then compare it with the <a href="/packages/saas-and-crm-platform">SaaS and CRM platform package</a> or read how I build a <a href="/services/saas-mvp">SaaS MVP</a>. If you want to talk it through, <a href="/book-a-call">book a free call</a>. I will also tell you if a ready tool can do the job for less.</p>

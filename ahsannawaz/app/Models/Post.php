@@ -131,9 +131,13 @@ class Post extends Model
         $word = collect($found[0])->reject(fn ($w) => in_array(strtolower($w[0]), $plain, true))
             ->sortByDesc(fn ($w) => strlen($w[0]))->first();
 
-        return $word
-            ? [substr($this->title, 0, $word[1]), $word[0], substr($this->title, $word[1] + strlen($word[0]))]
-            : [$this->title, '', ''];
+        if (! $word) {
+            return [$this->title, '', ''];
+        }
+        // A question mark or comma stays with its word, or it would begin the next line.
+        preg_match('/^[A-Za-z]+(?:[?!,.;](?=\s|$))?/', $rest = substr($this->title, $word[1]), $whole);
+
+        return [substr($this->title, 0, $word[1]), $whole[0], substr($rest, strlen($whole[0]))];
     }
 
     public function getDateLabelAttribute(): string
