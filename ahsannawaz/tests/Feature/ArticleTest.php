@@ -127,6 +127,10 @@ class ArticleTest extends TestCase
     #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_30_000001_add_four_crm_article_drafts', 'crm-requirements-checklist', 'CRM requirements template to copy'])]
     #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_30_000001_add_four_crm_article_drafts', 'how-long-does-it-take-to-build-a-crm', 'What happens in each week? A plan for six weeks'])]
     #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_30_000001_add_four_crm_article_drafts', 'crm-for-contractors', 'From first call to job won: the five steps'])]
+    #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_30_000002_add_four_email_article_drafts', 'dmarc-quarantine-reject-policy-not-enabled', 'Where to change it: your DNS company'])]
+    #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_30_000002_add_four_email_article_drafts', 'dmarc-none-vs-quarantine-vs-reject', 'The pct tag is gone. What now?'])]
+    #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_30_000002_add_four_email_article_drafts', 'spf-too-many-dns-lookups', 'How many lookups does each email service use?'])]
+    #[\PHPUnit\Framework\Attributes\TestWith(['2026_12_30_000002_add_four_email_article_drafts', 'how-to-find-dkim-selector', 'Way 1: find the DKIM selector in an email header'])]
     public function test_a_new_article_waits_as_a_draft_and_opens_when_published(string $file, string $slug, string $chapter): void
     {
         $this->write('Some article', '<p>Text</p>');
@@ -170,6 +174,7 @@ class ArticleTest extends TestCase
                         'reply-tracking-missing-piece-email-outreach', 'designing-clean-crm-database-laravel', 'multi-tenant-saas-workspaces-roles-permissions',
                         'how-to-build-a-saas-mvp-in-laravel-step-by-step', 'stripe-vs-paypal-vs-paddle-for-your-saas', 'what-good-admin-dashboard-actually-needs',
                         'roles-and-permissions-in-laravel-without-the-mess', 'questions-to-ask-before-building-custom-crm',
+                        'spf-dkim-dmarc-explained-simply', 'why-cold-emails-land-in-spam-and-how-to-fix-it',
                     ], true);
                     $this->assertTrue($known, "{$file}: {$link}");
                 } elseif (! str_starts_with($link, '/projects/')) {
@@ -218,6 +223,33 @@ class ArticleTest extends TestCase
         $demo = strstr($this->get('/crm-demo')->getContent(), 'id="read"');
         $this->assertStringContainsString(route('post', 'crm-requirements-checklist'), $demo);
         $this->assertStringNotContainsString('/blog/crm-for-contractors', $demo);
+    }
+
+    /** The tool page names the articles as soon as they are published, and the numbers in them come from one count. */
+    public function test_the_email_articles_fit_to_the_check_and_to_each_other(): void
+    {
+        Post::whereIn('slug', config('mailcheck.read'))->delete();
+        $this->write('Some article', '<p>Text</p>');
+        (require database_path('migrations/2026_12_30_000002_add_four_email_article_drafts.php'))->up();
+        $this->assertStringNotContainsString('id="read"', $this->get('/email-domain-check')->assertOk()->getContent());
+
+        $posts = Post::whereIn('slug', config('mailcheck.read'))->get();
+        $this->assertCount(4, $posts);
+        foreach ($posts as $post) {
+            $this->assertSame('email', $post->category);
+            $this->assertStringContainsString('href="/email-domain-check', $post->body);
+            $this->assertStringNotContainsString('{{', $post->body);
+            $this->assertLessThanOrEqual(65, mb_strlen($post->seo_title));
+            $this->assertLessThanOrEqual(158, mb_strlen($post->seo_description));
+            preg_match_all('~<img src="([^"]+)" alt="([^"]+)"~', $post->body, $pictures);
+            $this->assertCount(1, $pictures[1], $post->slug);
+            $this->assertFileExists(public_path($pictures[1][0]));
+        }
+
+        $posts->firstWhere('slug', 'spf-too-many-dns-lookups')->update(['is_published' => true, 'published_at' => now()->subMinute()]);
+        $page = strstr($this->get('/email-domain-check')->assertOk()->getContent(), 'id="read"');
+        $this->assertStringContainsString(route('post', 'spf-too-many-dns-lookups'), $page);
+        $this->assertStringNotContainsString('/blog/how-to-find-dkim-selector', $page);
     }
 
     public function test_a_picture_never_becomes_a_chapter_and_its_short_line_is_a_caption(): void

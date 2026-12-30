@@ -1,0 +1,112 @@
+<p><strong>The short answer:</strong> "DMARC Quarantine/Reject policy not enabled" means that your domain does not ask mail services to stop fake emails in your name. Either there is no DMARC line in your DNS, or it says <code>p=none</code>. Your own emails are not broken by this. To fix it, first make sure that all your real emails pass SPF or DKIM, then change the line at <code>_dmarc</code> from <code>p=none</code> to <code>p=quarantine</code>, and later to <code>p=reject</code>.</p>
+<p>The warning is best known from <a href="https://mxtoolbox.com/problem/dmarc/dmarc-policy-not-enabled">the check of MXToolbox</a>, but many tools and security reports show it in similar words. Most answers on the internet say: paste this line and you are done. For a new domain without any email that is true. For a company that sends invoices, newsletters and shop emails, the same line can put your own emails into the spam folder.</p>
+<p>So here is the full way: what the warning means, what to look at before you change anything, the exact lines, and where to put them at GoDaddy, Cloudflare, Hostinger, cPanel, Microsoft 365 and Google Workspace.</p>
+<h2>What does "DMARC policy not enabled" mean?</h2>
+<p>DMARC is a line of text in the DNS of your domain. It tells mail services like Gmail and Outlook what to do with an email that uses your name but cannot prove that it is from you. There are three answers, and they are called the policy:</p>
+<ul>
+<li><code>p=none</code>: do nothing special, only send me reports.</li>
+<li><code>p=quarantine</code>: treat it as suspicious, usually the spam folder.</li>
+<li><code>p=reject</code>: do not accept it.</li>
+</ul>
+<p>The tool shows its warning when it finds the first one, or no line at all. It is not saying that something is damaged. It says that the door has a camera, but no lock.</p>
+<h3>Is it an error I have to fix today?</h3>
+<p>Usually not today, but soon. With <code>p=none</code> your emails are delivered as always, and you even meet the DMARC rule of Gmail for big senders, which <a href="https://support.google.com/a/answer/81126">accepts the policy "none"</a>. What is missing is protection. Anybody can write to your customers as <code>invoice@yourcompany.com</code>, and your domain does not ask anyone to stop it.</p>
+<p>It is urgent in one case: when somebody is already sending fakes in your name.</p>
+<h2>How many domains have this problem?</h2>
+<p>I wanted to know if big names do it better, so I checked. On December 30, 2026 I read the DNS of the first 1,000 domains of the <a href="https://tranco-list.eu/list/797ZX/1000000">Tranco list</a>, a public ranking made by researchers. 696 of them receive email. This is what their DMARC line asks for:</p>
+<img src="/images/articles/dmarc-policies-top-domains.webp" alt="DMARC policy of 696 popular domains that receive email, December 30, 2026: reject 51 percent, quarantine 25 percent, none 13 percent, no DMARC line 11 percent" />
+<p><em>One in four popular domains would get the same warning as you. Own count, December 30, 2026.</em></p>
+<ul>
+<li><strong>354 (51%)</strong> say reject</li>
+<li><strong>174 (25%)</strong> say quarantine</li>
+<li><strong>93 (13%)</strong> say none</li>
+<li><strong>75 (11%)</strong> have no valid DMARC line</li>
+</ul>
+<p>So about one in four would show "policy not enabled". You are not alone, but three out of four are already further. These are large companies with their own teams. My count says nothing about small companies, only that the goal can be reached.</p>
+<h2>Step 1: see what you have now</h2>
+<p>Type your domain into the <a href="/email-domain-check">free email check</a>. It tells you in one sentence whether a stranger can write in your name, and shows the exact next line for your case. Or ask DNS yourself. On Windows:</p>
+<pre><code>nslookup -type=txt _dmarc.example.com</code></pre>
+<p>On a Mac or Linux:</p>
+<pre><code>dig +short TXT _dmarc.example.com</code></pre>
+<p>You will see one of three things:</p>
+<ul>
+<li><strong>Nothing:</strong> there is no DMARC record. Go on with step 2, and start with <code>p=none</code>.</li>
+<li><strong>A line with p=none:</strong> somebody began and never finished. This is the most common reason for a warning on a domain that "has DMARC".</li>
+<li><strong>Two lines:</strong> that counts as no line. Delete one of them.</li>
+</ul>
+<h2>Step 2: make sure your own emails pass</h2>
+<p>Do not skip this step. After the change, mail services treat everything that cannot prove its origin as a fake. That includes your own emails if one of your services was never set up.</p>
+<p>Write down everything that sends in your name. People forget these:</p>
+<ul>
+<li>the contact form of the website and the emails of the shop</li>
+<li>the newsletter and the CRM</li>
+<li>invoices from the accounting tool</li>
+<li>the help desk and the booking calendar</li>
+<li>the scanner in the office that sends PDFs</li>
+</ul>
+<p>For each one, DKIM should be on in the name of your domain. Send yourself an email from it and look at the source. <a href="/blog/how-to-find-dkim-selector">How to find your DKIM selector</a> shows where to look. SPF is the second proof. If a tool says that your SPF is broken, read <a href="/blog/spf-too-many-dns-lookups">SPF: too many DNS lookups</a> first.</p>
+<p>One pass is enough for DMARC, SPF or DKIM, as long as it is in the name of your domain. DKIM is the stronger one, because it also survives when an email is forwarded.</p>
+<h2>Step 3: change the DMARC line</h2>
+<p>The line is always a TXT record with the name <code>_dmarc</code>. Only the value changes.</p>
+<p><strong>If you have no record yet,</strong> start here. Use a mailbox that really exists:</p>
+<pre><code>Type:   TXT
+Name:   _dmarc
+Value:  v=DMARC1; p=none; rua=mailto:dmarc@example.com</code></pre>
+<p>The reports come to that address as files, usually once a day from each big mail service. They show who sends in your name and what passes.</p>
+<p><strong>When all your real emails pass,</strong> change one word. Now the warning goes away:</p>
+<pre><code>v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com</code></pre>
+<p><strong>When that stays quiet,</strong> close the door:</p>
+<pre><code>v=DMARC1; p=reject; rua=mailto:dmarc@example.com</code></pre>
+<p>How long to wait between the steps? The <a href="https://www.rfc-editor.org/rfc/rfc9989.html">DMARC standard from May 2026</a> says at least a month with "none" and then an equally long time with "quarantine", before a domain goes to "reject". It also says that domains whose people write to mailing lists should not use reject at all. For many companies <code>p=quarantine</code> is therefore a good place to stay. The differences are in <a href="/blog/dmarc-none-vs-quarantine-vs-reject">DMARC p=none vs quarantine vs reject</a>.</p>
+<h3>You do not need pct=100</h3>
+<p>Many examples contain <code>pct=100</code> or tell you to begin with <code>pct=10</code>. The new standard took this word out. If it is in your line, <code>pct=100</code> does no harm. But do not plan your start with small percentages, a mail service that follows the new text will not read them.</p>
+<h2>Where to change it: your DNS company</h2>
+<p>The line belongs where your domain has its name servers. That can be another company than the one where you have your mailboxes or your website. The email check shows you where your DNS seems to be.</p>
+<h3>GoDaddy</h3>
+<p>Open your domain, then DNS, "Add New Record". Choose TXT, name <code>_dmarc</code>, and paste the value. If a record with this name is already there, edit it and do not add a second one. The <a href="https://www.godaddy.com/help/add-a-dmarc-record-to-my-domain-for-microsoft-365-42204">guide of GoDaddy</a> shows an example with <code>p=quarantine</code> from the start. That is only right when everything in step 2 is done.</p>
+<h3>Cloudflare</h3>
+<p>Choose the domain, then DNS and Records, and add a TXT record with the name <code>_dmarc</code>. Cloudflare also has <a href="https://developers.cloudflare.com/dmarc-management/">DMARC Management</a>, which reads the reports for you and shows them as a table. It is free for domains that use the DNS of Cloudflare.</p>
+<h3>Hostinger</h3>
+<p>Open the DNS zone of your domain in hPanel and add or change the TXT record <code>_dmarc</code>. The default value in the <a href="https://www.hostinger.com/support/8412851-how-to-add-a-dmarc-record-for-hostinger-email/">Hostinger guide</a> has <code>p=none</code>. So if you followed it exactly, the warning is normal, and you change that one word later.</p>
+<h3>cPanel</h3>
+<p>Open the <a href="https://docs.cpanel.net/cpanel/domains/zone-editor/">Zone Editor</a>, press Manage next to your domain and choose DMARC when you add a record. You get a form with None, Quarantine and Reject. This only works when your domain uses the name servers of that hosting.</p>
+<h3>Office 365 (Microsoft 365)</h3>
+<p>There is no switch for your own domain inside Microsoft 365. You change the line at your DNS company. The only DMARC line you set in the Microsoft admin center is the one for your <code>onmicrosoft.com</code> address. Microsoft says in <a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure">its DMARC guide</a> that it does not get a valid line by itself, so tools show the warning there as well. If you never send from that address, use <code>v=DMARC1; p=reject;</code>.</p>
+<h3>Google Workspace</h3>
+<p>It is the same here: the line is in your DNS, not in the Admin console. Switch on DKIM in the console first, because Google wants <a href="https://knowledge.workspace.google.com/admin/security/recommended-dmarc-rollout">SPF and DKIM to run for 48 hours</a> before you add DMARC.</p>
+<h3>An address at gmail.com, outlook.com or yahoo.com</h3>
+<p>You cannot change anything, because the domain is not yours. The warning is for the owner of the domain. If you use such an address for your business, a domain of your own is the first step.</p>
+<h2>"No DMARC record found", but I added one</h2>
+<p>These are the usual reasons, the most common ones first:</p>
+<ul>
+<li><strong>The domain is in the name twice.</strong> You typed <code>_dmarc.example.com</code>, and the panel added the domain again. Type only <code>_dmarc</code>.</li>
+<li><strong>The line is at the wrong place.</strong> It has to be at <code>_dmarc</code>, not at the domain itself next to your SPF line.</li>
+<li><strong>The wrong DNS company.</strong> You changed the zone at your web hosting, but the name servers are at Cloudflare. Nobody reads your line there.</li>
+<li><strong>The start is not exact.</strong> The value has to begin with <code>v=DMARC1</code>, with these capital letters, and then a semicolon.</li>
+<li><strong>There are two DMARC lines.</strong> Then mail services use neither of them.</li>
+<li><strong>It is too early.</strong> Some hours are normal. Do not add a second line while you wait.</li>
+</ul>
+<h3>No DMARC record found on a subdomain</h3>
+<p>That is normally fine. If <code>news.example.com</code> has no line of its own, the line of <code>example.com</code> counts for it too. A simple tool shows a warning, because it only looks at the exact name. You need an extra line only when the subdomain should have another rule.</p>
+<h2>A domain that sends no email</h2>
+<p>This is the easy case, and you do not have to wait. An old brand name or a second ending like <code>.net</code> can go to the strongest setting today. Two lines are enough:</p>
+<pre><code>example.net          TXT   v=spf1 -all
+_dmarc.example.net   TXT   v=DMARC1; p=reject;</code></pre>
+<p>Be really sure that nothing sends from it, also no form and no old shop.</p>
+<h2>Does fixing it bring my emails to the inbox?</h2>
+<p>Not directly. The policy decides what happens to emails that fail. Your good emails passed before and pass after. What helps your delivery is the work before it: SPF and DKIM for each service. The policy protects your name, so that strangers do not collect spam complaints with it.</p>
+<p>If your real emails land in spam, the reason is usually somewhere else: the address list, complaints or the text. That is in <a href="/blog/why-cold-emails-land-in-spam-and-how-to-fix-it">why cold emails land in spam and how to fix it</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I fix "DMARC quarantine/reject policy not enabled"?</h3>
+<p>Change <code>p=none</code> to <code>p=quarantine</code> in the TXT record <code>_dmarc</code> of your domain, after you made sure that all your services pass SPF or DKIM. If you have no record, add one with <code>p=none</code> and a report address first.</p>
+<h3>Can I go to p=reject at once?</h3>
+<p>For a domain without email, yes. For a domain that sends, no. You would find out about a forgotten service only when its emails do not arrive.</p>
+<h3>What is a good example of a DMARC record?</h3>
+<p><code>v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com</code>. Three parts are enough. Everything else in long examples is optional or already the default.</p>
+<h3>Why does the warning still show after I changed it?</h3>
+<p>The tool or your DNS still has the old answer. It is kept for as long as the TTL says, often between one and 24 hours. If it is still there after a day, check the name and the DNS company again.</p>
+<h3>Do small companies need this too?</h3>
+<p>Yes. A fake invoice works well with a small company, because customers know the owner by name and do not ask twice. It costs one line of text and some patience.</p>
+<h2>See your own answer</h2>
+<p>The <a href="/email-domain-check">free email check</a> tells you if somebody can send emails in your name, which step you are at, and which line comes next. You can copy it, or copy a finished message for the person who looks after your DNS. No signup.</p>
+<p>If you are not sure which of your services pass, I can look at it with you. I <a href="/services/postal-smtp">set up SPF, DKIM, DMARC and mail servers</a>, and the <a href="/book-a-call">first call is free</a>.</p>

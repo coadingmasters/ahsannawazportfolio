@@ -86,6 +86,9 @@ return [
     // These domains belong to a mail service. A visitor who types one means their own address.
     'free' => ['gmail.com', 'googlemail.com', 'yahoo.com', 'ymail.com', 'outlook.com', 'hotmail.com', 'live.com', 'msn.com', 'icloud.com', 'me.com', 'aol.com', 'proton.me', 'protonmail.com', 'gmx.com', 'gmx.de', 'gmx.net', 'web.de', 'mail.com', 'zoho.com', 'yandex.com', 'mail.ru', 'fastmail.com'],
 
+    // The articles below the check, in this order. Only published ones are shown.
+    'read' => ['dmarc-quarantine-reject-policy-not-enabled', 'dmarc-none-vs-quarantine-vs-reject', 'spf-too-many-dns-lookups', 'how-to-find-dkim-selector', 'spf-dkim-dmarc-explained-simply'],
+
     // The official pages behind the rules.
     'sources' => [
         ['RFC 9989, the DMARC standard of 2026', 'https://www.rfc-editor.org/rfc/rfc9989.html'],

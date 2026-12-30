@@ -1,0 +1,109 @@
+<p><strong>The short answer:</strong> open an email that was sent from the domain, show its original source, and look for the line that starts with <code>DKIM-Signature</code>. The word after <code>s=</code> is the selector, and the name after <code>d=</code> is the domain. The key is then in DNS at <code>selector._domainkey.domain</code>. DNS has no list of selectors, so without an email you can only look into the settings of the mail service or try the usual names.</p>
+<p>Most tools that check DKIM begin with an empty field: "Enter your selector". If you do not know what that is, you are stuck at the first step. This guide shows four ways to find it, the names that well-known mail services use, and what to do when the selector is right and DKIM still fails.</p>
+<h2>What is a DKIM selector?</h2>
+<p>DKIM puts a signature on every email you send. Your mail service signs with a secret key. The matching public key is in the DNS of your domain, where everybody can read it. A mail service that receives your email takes the public key and tests whether the signature is real.</p>
+<p>One domain can have many of these keys: one for your normal mailboxes, one for the newsletter, one for the invoices of your shop. So every key needs a name. That name is the selector. It is written into the signature of each email, so that the receiver knows which key to take.</p>
+<p>Think of a hotel with many room keys on a board. The signature says "take the key from hook number 2". The selector is the number of the hook.</p>
+<p>The address in DNS always has the same form:</p>
+<pre><code>selector._domainkey.example.com
+
+google._domainkey.example.com       a key with the selector "google"
+selector1._domainkey.example.com    a key with the selector "selector1"</code></pre>
+<p>The part <code>_domainkey</code> in the middle never changes. The <a href="https://www.rfc-editor.org/rfc/rfc6376.html">DKIM standard</a> fixes it. Only the selector in front and the domain at the end are different.</p>
+<h2>Way 1: find the DKIM selector in an email header</h2>
+<p>This is the best way, because it shows what your mail service really does and not what the settings promise. Send an email from the address you want to check to a mailbox you can open. Then show the source of that email:</p>
+<ul>
+<li><strong>Gmail:</strong> open the email on a computer, press the three dots next to Reply, then "Show original".</li>
+<li><strong>Outlook.com:</strong> open the email, press the three dots, then View and "View message source".</li>
+<li><strong>Yahoo Mail:</strong> open the email, press the three dots, then "View raw message".</li>
+<li><strong>Apple Mail:</strong> open the email, then View, Message, "All Headers".</li>
+</ul>
+<p>Google keeps a list of the steps <a href="https://support.google.com/mail/answer/29436">for more mail programs</a>. In the phone apps this menu is often missing, so use a computer.</p>
+<p>Now search the text for <code>DKIM-Signature</code>. It looks like this, with an invented domain:</p>
+<pre><code>DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=example.com; s=google; t=1798600000;
+        h=to:subject:message-id:date:from:mime-version;
+        bh=Zk1f...; b=Qw8s...</code></pre>
+<img src="/images/articles/dkim-selector-in-header.webp" alt="A DKIM-Signature header with the domain after d= and the selector after s= marked, and the DNS name google._domainkey.example.com made from both" />
+<p><em>Take the word after s=, add ._domainkey. and the name after d=. That is the place of the key.</em></p>
+<p>You need two parts:</p>
+<ul>
+<li><code>s=google</code> is the selector.</li>
+<li><code>d=example.com</code> is the domain that signed.</li>
+</ul>
+<p>So the key is at <code>google._domainkey.example.com</code>. All other parts are not important for this. If you do not want to search by hand, paste the whole header into <a href="/email-domain-check#real-email">the second check on my email page</a>. It reads the selector and the domain, and tells you if they fit to your sender address. The text stays in your browser.</p>
+<h3>There are two or three signatures. Which one is mine?</h3>
+<p>That is normal. Many newsletter services sign twice: once with your domain and once with their own. Take the one where <code>d=</code> is your domain or a name below it, like <code>mail.example.com</code>.</p>
+<p>If <code>d=</code> shows only the name of the service, your own DKIM is not switched on there. Gmail can still say "DKIM: pass", because the signature of the service is real. But it is not in your name, so it does not help your DMARC. This is the most useful thing the header can tell you, and a DNS check alone cannot see it.</p>
+<h3>There is no DKIM-Signature line at all</h3>
+<p>Then this email was not signed. Two usual reasons: DKIM was never switched on, or you sent the email to a colleague at the same company and it never left the house. Always test with a mailbox at another service.</p>
+<h2>Way 2: the usual selectors of well-known mail services</h2>
+<p>No email at hand? Many services use the same name for everybody. I took these from their own help pages on December 30, 2026:</p>
+<ul>
+<li><strong>Google Workspace:</strong> <code>google</code>. This is the default, and you <a href="https://knowledge.workspace.google.com/admin/security/set-up-dkim">can change it when you make the key</a>.</li>
+<li><strong>Microsoft 365:</strong> <code>selector1</code> and <code>selector2</code>. Only one of them signs at a time.</li>
+<li><strong>Hostinger Email:</strong> <a href="https://www.hostinger.com/support/4456413-what-are-the-dkim-records-for-hostinger-email/"><code>hostingermail-a</code>, <code>hostingermail-b</code> and <code>hostingermail-c</code></a>.</li>
+<li><strong>Fastmail:</strong> <a href="https://www.fastmail.com/help/articles/360060591153/"><code>fm1</code>, <code>fm2</code>, <code>fm3</code> and <code>mesmtp</code></a>.</li>
+<li><strong>Mailchimp:</strong> <code>k2</code> and <code>k3</code>.</li>
+<li><strong>SendGrid:</strong> usually <code>s1</code> and <code>s2</code>. With automated security off it can be <code>m1</code>, and you can also set your own.</li>
+<li><strong>Zoho Mail:</strong> <a href="https://www.zoho.com/mail/help/adminconsole/dkim-configuration.html">you type the name yourself</a> when you add the key. Zoho uses <code>zoho</code> as the example, so many people took that.</li>
+<li><strong>Amazon SES:</strong> three long names made by chance for your domain. Nobody can guess them, look into the console.</li>
+</ul>
+<p>On normal web hosting with cPanel the selector is often <code>default</code>. You find the exact line under Email, "Email Deliverability".</p>
+<p>You do not have to try these one after the other. <a href="/email-domain-check#example.com">My free email check</a> asks DNS for about 80 usual names at once and shows every key it finds, with its length. Type your own domain there. No signup, and it only reads public DNS.</p>
+<h2>Way 3: look into the settings of your mail service</h2>
+<p>When you are the admin, this is the sure way for a service that has not sent anything yet.</p>
+<h3>Find the DKIM selector in Google Workspace</h3>
+<p>In the Admin console, open Apps, Google Workspace, Gmail, "Authenticate email" and choose your domain. The line called "DNS Host name" shows the whole name, for example <code>google._domainkey</code>. The part before the dot is the selector. Look at the button as well: if it says "Start authentication", the key is made but Google does not sign yet.</p>
+<h3>Find the DKIM selector in Office 365 (Microsoft 365)</h3>
+<p>In the Microsoft Defender portal, open "Email authentication settings", then the DKIM tab, and click your domain. Microsoft uses two selectors, so that it can change the keys without a break. In PowerShell you see both, with the state:</p>
+<pre><code>Get-DkimSigningConfig -Identity example.com |
+  Format-List Name,Enabled,Status,Selector1CNAME,Selector2CNAME</code></pre>
+<p>Copy the two targets from there and not from an old guide. Microsoft <a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dkim-configure">changed the form of these addresses</a>: new domains get a target that ends with <code>dkim.mail.microsoft</code>, older ones end with <code>onmicrosoft.com</code>. A target from a blog post will simply not work for you.</p>
+<h3>Other services</h3>
+<p>Look for a page called "Domain authentication", "Sender domain" or "Verified domains". The service shows you two or three lines for your DNS there. The first part of a name with <code>_domainkey</code> in it is the selector.</p>
+<h2>Way 4: can you find all selectors of a domain?</h2>
+<p>No, and it is good to know why. DNS answers questions, but it does not hand out lists. You can ask "is there something at google._domainkey.example.com?", but not "what is there below _domainkey?". So every tool that claims to find all your selectors only tries many names.</p>
+<p>For this reason, read a result like "No DKIM record found" with care. It means: not under the names I tried. It does not mean that DKIM is missing.</p>
+<p>There is one exception. If DNS says that the name <code>_domainkey.example.com</code> does not exist at all, there can be nothing below it either. That rule has <a href="https://www.rfc-editor.org/rfc/rfc8020.html">its own short standard</a>. Then the domain really has no DKIM key. My check tests this too, so it can say "there is no key" in this one case, and "please check" in all others.</p>
+<h2>How to check the DKIM key when you have the selector</h2>
+<p>You need no special tool. On Windows, open the command prompt:</p>
+<pre><code>nslookup -type=txt google._domainkey.example.com</code></pre>
+<p>On a Mac or Linux:</p>
+<pre><code>dig +short TXT google._domainkey.example.com</code></pre>
+<p>A good answer looks like <code>v=DKIM1; k=rsa; p=MIIBIjANBg...</code>. Look at three things:</p>
+<ul>
+<li><strong>Is there text after p=?</strong> An empty <code>p=</code> means that the key was withdrawn. Every signature with it fails.</li>
+<li><strong>How long is the key?</strong> An RSA key that begins with <code>MIIBIjANBg</code> has 2048 bits. One that begins with <code>MIGfMA0G</code> has 1024. Gmail wants at least 1024 and <a href="https://support.google.com/a/answer/81126">recommends 2048</a>.</li>
+<li><strong>Is it complete?</strong> One piece of text in DNS holds at most 255 characters. A 2048 bit key is longer, so it is cut into two pieces in quotes. That is fine. It is not fine when the second piece is missing.</li>
+</ul>
+<p>If you see another name instead of a key, it is a CNAME. The service keeps the key on its own side, and your DNS only points to it. That is a good way, because the service can change the key without asking you.</p>
+<h2>The selector is right, but DKIM still fails</h2>
+<h3>Your domain is in the name twice</h3>
+<p>Many DNS panels add your domain by themselves. If you type the full name, you get <code>google._domainkey.example.com.example.com</code>. Type only <code>google._domainkey</code> in the name field. This is the first thing to look at when a new key cannot be found.</p>
+<h3>The orange cloud in Cloudflare</h3>
+<p>A CNAME for DKIM has to be set to "DNS only". When it is proxied, Cloudflare answers with its own addresses instead of the target. Their guide says that <a href="https://developers.cloudflare.com/dns/proxy-status/">records that do not serve web traffic</a> should not be proxied.</p>
+<h3>The key is there, but nobody signs</h3>
+<p>In Google Workspace you have to press "Start authentication" after the line is in DNS. In Microsoft 365 there is a switch for each domain. The DNS line alone does nothing. That is why the header of a real email is the better proof.</p>
+<h3>You changed the DNS at the wrong company</h3>
+<p>The domain was bought at one company, but its name servers are at another one. Only the second one counts. The email check shows you where your DNS seems to be.</p>
+<h3>The email was changed on the way</h3>
+<p>A mailing list that adds a line at the bottom breaks the signature, because the text is not the same any more. Your key is fine in this case. If only such emails fail, there is nothing to repair in your DNS.</p>
+<h2>What if DKIM passes, but DMARC fails?</h2>
+<p>Then look at <code>d=</code> again. DMARC wants that the signature carries the same company domain as the sender address your reader sees. An email from <code>anna@example.com</code> with <code>d=example.com</code> is good. With <code>d=mail-service.net</code> it is not, even if the signature is real. Switch on the DKIM of your own domain in that service. What the DMARC line should say afterwards is explained in <a href="/blog/dmarc-none-vs-quarantine-vs-reject">DMARC p=none vs quarantine vs reject</a>, and all three together are in <a href="/blog/spf-dkim-dmarc-explained-simply">SPF, DKIM and DMARC explained simply</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is an example of a DKIM selector?</h3>
+<p><code>google</code>, <code>selector1</code>, <code>k2</code> and <code>fm1</code> are real ones. A selector can have letters, numbers and hyphens, and also dots. Some companies use a date like <code>202612</code>, so that they can see how old a key is.</p>
+<h3>Can I choose the name of my selector?</h3>
+<p>In some services yes, for example in Google Workspace and Zoho. In others the name is fixed. The name has no effect on your delivery. Choose something short that says which service it belongs to.</p>
+<h3>Can a domain have more than one DKIM selector?</h3>
+<p>Yes, as many as you need, and each service should have its own. This is different from SPF, where only one line is allowed. See <a href="/blog/spf-too-many-dns-lookups">SPF: too many DNS lookups</a> for that side.</p>
+<h3>Is the selector a secret?</h3>
+<p>No. It stands in every email you send, and the key in DNS is the public half. Only the private key inside your mail service has to stay secret.</p>
+<h3>May I delete an old DKIM selector?</h3>
+<p>Yes, when the service does not sign with it any more. Wait about a week after the last email, because some emails are still on the way or are checked again later. If you do not know which service a key belongs to, look into your DMARC reports first. They name the selector for each sender.</p>
+<h3>How do I check DKIM without a selector?</h3>
+<p>Use a tool that tries the usual names, or better, send yourself an email and read the header. The second way always gives you the right name.</p>
+<h2>Check yours now</h2>
+<p>Type your domain into the <a href="/email-domain-check">free email check</a>. In one answer you see the DKIM keys it can find, your SPF line and your DMARC line, in plain words and with the exact text to copy. Then send yourself one real email and paste its header into the second box. After these two steps you know more about your email than any single DNS tool can tell you.</p>
+<p>If you do not want to touch your DNS yourself, I <a href="/services/postal-smtp">set up email domains and mail servers</a>. You can <a href="/book-a-call">book a free call</a>, and I tell you what is missing before you pay anything.</p>

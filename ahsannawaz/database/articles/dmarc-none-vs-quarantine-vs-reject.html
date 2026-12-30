@@ -1,0 +1,107 @@
+<p><strong>The short answer:</strong> the DMARC policy tells mail services what to do with emails that use your name but cannot prove it. <code>p=none</code> only watches. <code>p=quarantine</code> asks for the spam folder. <code>p=reject</code> asks to refuse the email. Start with "none" and a report address for at least a month, go on to "quarantine", and use "reject" only when nobody in your company writes to mailing lists.</p>
+<p>That last part surprises many people, because most guides call reject the goal for everybody. The rules changed in May 2026. DMARC got <a href="https://www.rfc-editor.org/rfc/rfc9989.html">a new official standard, RFC 9989</a>, and it is more careful with reject than the old text. It also took out a setting that Google and Microsoft still have in their guides. This article goes by the new text.</p>
+<h2>What is a DMARC policy?</h2>
+<p>The sender name in an email is only text. Every server in the world can write your address there. SPF and DKIM are two ways to prove that an email is really from you. DMARC checks if at least one of them passed <strong>in the name your reader sees</strong>, and then says what should happen if not.</p>
+<p>The policy is the word after <code>p=</code>:</p>
+<pre><code>_dmarc.example.com   TXT   v=DMARC1; p=none; rua=mailto:dmarc@example.com</code></pre>
+<p>It is important to understand that this is a wish and not an order. You ask, and each mail service decides. Gmail can put an email into spam although you say "none", and it can accept one although you say "reject".</p>
+<img src="/images/articles/dmarc-none-quarantine-reject.webp" alt="What happens to a fake email: with p=none it is treated like any other email, with p=quarantine it goes to the spam folder, with p=reject it is refused. At least one month at each step before reject." />
+<p><em>The same fake email, three answers. Your real emails go to the inbox in all three cases, as long as they pass.</em></p>
+<h2>What does DMARC p=none mean?</h2>
+<p><code>p=none</code> means: treat this email as if I had no DMARC, but tell me about it. Nothing is blocked. It is made for the start, because you see who sends in your name before you make a rule against it.</p>
+<p><strong>What it is good for</strong></p>
+<ul>
+<li>You find services you forgot, without losing one email.</li>
+<li>It meets the DMARC part of the rules for big senders. <a href="https://support.google.com/a/answer/81126">Gmail</a> and <a href="https://senders.yahooinc.com/best-practices/">Yahoo</a> both accept the policy "none".</li>
+</ul>
+<p><strong>What it does not do</strong></p>
+<ul>
+<li>It does not stop a single fake.</li>
+<li>Without a report address it does nothing at all. <code>v=DMARC1; p=none</code> alone is a camera that is not connected to a screen. The new standard speaks of monitoring only when reports are really received.</li>
+</ul>
+<p>I found this empty form also at well-known names. On December 30, 2026 I read the DMARC lines of 696 popular domains that receive email. 93 of them say none, and 9 of these 93 have no valid report address. They neither stop fakes nor learn about them.</p>
+<h3>Is p=none dangerous?</h3>
+<p>No, it breaks nothing. The danger is that people stop there. The line is in the DNS, a checklist gets its tick, and years later strangers can still write as <code>boss@yourcompany.com</code>. If a tool complains about this, it says "policy not enabled". What to do then is in <a href="/blog/dmarc-quarantine-reject-policy-not-enabled">DMARC quarantine/reject policy not enabled</a>.</p>
+<h2>What does DMARC p=quarantine mean?</h2>
+<p><code>p=quarantine</code> says: an email that fails is suspicious. For Gmail and most others this means the spam folder. In companies it can also be a separate place that only the admin sees.</p>
+<p>The good side is that mistakes can be repaired. If you forgot a service, its emails are in the spam folder, where somebody can find them. The bad side is that a curious person can also open a fake there.</p>
+<p>For many companies this is the right place to stay. It protects customers, it satisfies the tools, and it does not make trouble with mailing lists.</p>
+<h2>What does DMARC p=reject mean?</h2>
+<p><code>p=reject</code> says: do not take this email. The reader never sees it, not even in spam. It is the strongest protection, and for a bank, a payment service or a domain that sends no email it is the right one.</p>
+<p>The price is that a good email can be lost too. The typical case is a mailing list. Your colleague writes to a list, the list adds a line at the bottom and sends it on. SPF fails, because now the list is the sender. DKIM fails, because the text changed. With reject, the email can be refused at every member of that list.</p>
+<p>That is why the new standard says three things that older guides do not have:</p>
+<ul>
+<li>Domains whose people write to mailing lists <strong>should not</strong> use <code>p=reject</code>.</li>
+<li>Who wants reject has to sign with DKIM. SPF alone is not enough.</li>
+<li>Mail services must not refuse an email only because of <code>p=reject</code>. They should look at other signs too, and without them treat it like quarantine.</li>
+</ul>
+<h2>DMARC quarantine vs reject: which one should you choose?</h2>
+<p>Answer these questions from the top. The first yes decides:</p>
+<ol>
+<li><strong>Does the domain send no email at all?</strong> Use reject today, together with the SPF line <code>v=spf1 -all</code>.</li>
+<li><strong>Are you not sure who sends in your name?</strong> Use none with a report address, until you know.</li>
+<li><strong>Do your people write to mailing lists, groups or associations?</strong> Stay at quarantine.</li>
+<li><strong>Does the domain only send automatic emails, like orders or codes?</strong> Go to reject after the waiting time. No person writes to a list from there.</li>
+<li><strong>Everything else:</strong> quarantine first. Go to reject when a month of reports shows no good email that fails.</li>
+</ol>
+<p>A nice way out for bigger companies is to separate them: people write from <code>example.com</code> with quarantine, and the shop sends from <code>orders.example.com</code> with reject.</p>
+<h3>What do big domains use?</h3>
+<p>Of the 696 domains in my count, 354 say reject (51%), 174 say quarantine (25%), 93 say none (13%) and 75 have no valid line (11%). They are the ones with a mailbox among the first 1,000 names of the <a href="https://tranco-list.eu/list/797ZX/1000000">Tranco list</a>, a public ranking for research. So reject is common, but many of these domains belong to platforms and technical services, where few people write to mailing lists. Do not copy it without the questions above.</p>
+<h2>How to move from p=none to p=reject</h2>
+<p>This plan follows the waiting times of the standard. It looks slow, but the work in it is only a few hours.</p>
+<h3>Month 1: watch</h3>
+<pre><code>v=DMARC1; p=none; rua=mailto:dmarc@example.com</code></pre>
+<p>Make the mailbox first, then the line. Read the reports once a week and write down each sender: known or unknown, passes or fails. Switch on DKIM for each known service that fails. <a href="/blog/how-to-find-dkim-selector">How to find your DKIM selector</a> shows how to test one. If the SPF line is broken, repair it with <a href="/blog/spf-too-many-dns-lookups">the guide to the ten lookups</a>.</p>
+<p>One month is the minimum for a good reason. Some emails go out only once a month, like invoices, or the wage slips from an outside office. Add time if you have something that runs every three months.</p>
+<h3>Month 2: quarantine</h3>
+<pre><code>v=DMARC1; p=quarantine; rua=mailto:dmarc@example.com</code></pre>
+<p>Tell your team on the day you change it: "If a customer says that our email is missing, ask them to look into spam and tell me." That one sentence finds more than many reports.</p>
+<h3>Month 3: stay, or go to reject</h3>
+<pre><code>v=DMARC1; p=reject; rua=mailto:dmarc@example.com</code></pre>
+<p>Go on only if the second month was quiet. If something goes wrong, change the word back. The way back works as fast as your TTL allows, so set the TTL to one hour before a change.</p>
+<h2>The pct tag is gone. What now?</h2>
+<p>Many guides tell you to begin with a small part of your email: <code>p=quarantine; pct=10</code>, then 25, then 50. <a href="https://knowledge.workspace.google.com/admin/security/recommended-dmarc-rollout">Google's plan</a> and <a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-dmarc-configure">Microsoft's plan</a> still worked that way when I read them on December 30, 2026.</p>
+<p>The new standard removed <code>pct</code>. Its authors explain that values between 0 and 100 were usually not applied correctly. So a plan with 10, 25 and 50 percent was never as exact as it looked, and a mail service that follows the new text ignores the word.</p>
+<p>In its place there is a test mode, <code>t=y</code>:</p>
+<pre><code>v=DMARC1; p=quarantine; t=y; rua=mailto:dmarc@example.com</code></pre>
+<p>It means "I am only testing", and the policy counts one step lower: reject becomes quarantine, and quarantine becomes none. It is a clear signal, but it is new. In my count of 696 domains nobody used it yet, while 231 still had a <code>pct</code> in the line. Most of these say <code>pct=100</code>, which changes nothing.</p>
+<p>My advice: do not use <code>pct</code> in a new line. If it is already there with 100, leave it or take it out, both are fine. If it is there with a small number, your protection depends on who is reading: some will apply it to a part of the emails, others to all.</p>
+<h2>How to read a DMARC report</h2>
+<p>The reports come once a day or more often as a packed XML file. The form is fixed in <a href="https://www.rfc-editor.org/rfc/rfc9990.html">a standard of its own</a>. It looks bad and is simple. Here is the important part, shortened and with invented numbers:</p>
+<pre><code>&lt;row&gt;
+  &lt;source_ip&gt;192.0.2.25&lt;/source_ip&gt;      who sent it
+  &lt;count&gt;148&lt;/count&gt;                     how many emails
+  &lt;policy_evaluated&gt;
+    &lt;disposition&gt;none&lt;/disposition&gt;      what was done
+    &lt;dkim&gt;pass&lt;/dkim&gt;                    in your name?
+    &lt;spf&gt;fail&lt;/spf&gt;                      in your name?
+  &lt;/policy_evaluated&gt;
+&lt;/row&gt;</code></pre>
+<p>One pass out of the two is enough, so this row is good. Only rows with two times "fail" need your attention. Then ask: is this address one of my services? If yes, switch on DKIM there. If no, it is a fake or an email that was forwarded, and your policy will take care of it.</p>
+<p>Many domains get only a few files a day. For more, use a tool that makes tables out of them. Cloudflare has <a href="https://developers.cloudflare.com/dmarc-management/">one that is free with its DNS</a>. If your reports go to an address at another domain, that domain has to allow it with a DNS line of its own, otherwise they are not sent.</p>
+<h2>What about subdomains? sp and np</h2>
+<p>Your policy also counts for all names below your domain. Two extra words change that:</p>
+<ul>
+<li><code>sp=</code> is the policy for subdomains that exist.</li>
+<li><code>np=</code> is new and counts for names that do not exist, like <code>billing.example.com</code> when you never made it. Fakers like such names, because they look real.</li>
+</ul>
+<p>This makes a very useful line possible while you are still watching:</p>
+<pre><code>v=DMARC1; p=none; np=reject; rua=mailto:dmarc@example.com</code></pre>
+<p>No real email can come from a name that does not exist, so there is little to lose. Look into your reports first, if one of your services writes from such a name. Mail services that do not know the new word yet simply skip it.</p>
+<p>Look out for the opposite too. A line with <code>p=reject; sp=none</code> locks the front door and leaves all side doors open.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is DMARC p=none enough for Gmail and Yahoo?</h3>
+<p>For their sender rules, yes, together with SPF and DKIM. For the protection of your name, no.</p>
+<h3>Is quarantine or reject better?</h3>
+<p>Reject is stronger, quarantine is safer for your own emails. If people in your company write to mailing lists, the standard advises against reject. For domains without email, and for those that only send automatic messages, reject is better.</p>
+<h3>Can p=quarantine send my own emails to spam?</h3>
+<p>Yes, if they pass neither SPF nor DKIM in the name of your domain. That is why the month with "none" comes first.</p>
+<h3>Does a stronger policy improve my delivery?</h3>
+<p>Not directly. SPF and DKIM do the work for good emails. The policy only decides about the ones that fail. But it keeps strangers from damaging the name of your domain.</p>
+<h3>What is the default if I have no DMARC?</h3>
+<p>No policy at all. Each mail service decides alone, and you get no reports.</p>
+<h3>Do I need the ruf address too?</h3>
+<p>No. <code>ruf</code> asks for a report about each single failed email. <a href="https://support.google.com/a/answer/2466563">Gmail does not support it</a>. The daily reports from <code>rua</code> are enough.</p>
+<h2>Which step are you at?</h2>
+<p>Type your domain into the <a href="/email-domain-check">free email check</a>. It reads your policy by the new standard, with the test mode and the rule for invented names, shows where a fake would land today, and gives you the next line to copy. The basics of all three lines are in <a href="/blog/spf-dkim-dmarc-explained-simply">SPF, DKIM and DMARC explained simply</a>.</p>
+<p>If you want somebody to read the first reports with you and set up the services that fail, that is part of <a href="/services/postal-smtp">my email setup work</a>. You can <a href="/book-a-call">book a free call</a> and bring your domain name, more is not needed.</p>

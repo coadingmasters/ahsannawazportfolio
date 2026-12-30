@@ -2,6 +2,7 @@
     extract(App\Support\Draw::kit());
     $social = App\Support\Social::all();
     $c = config('mailcheck');
+    $read = App\Models\Post::published()->whereIn('slug', $c['read'])->get()->sortBy(fn ($post) => array_search($post->slug, $c['read'], true));
     $faqs = [
         ['Can somebody really send an email from my address?', 'Yes. The sender name of an email is only text, and every server can write it. What stops a fake is your DNS: with SPF, DKIM and a DMARC line that says "quarantine" or "reject", mail services can see that it is not from you and put it away.'],
         ['Is this email check free?', 'Yes, and you do not have to sign up. You type a domain and get the whole answer with the exact lines to copy. Nobody asks for your email address.'],
@@ -127,6 +128,16 @@
         </dl>
     </div>
 </section>
+
+@if ($read->isNotEmpty())
+{{-- ═════════ GOOD TO READ ═════════ --}}
+<section class="po dm-read" id="read" data-live>
+    <div class="pk-wrap">
+        <header data-r="up"><p class="pk-eye">Good to Read</p><h2>Understand <em>Your Answer{!! $swoosh !!}</em></h2></header>
+        <ul data-r="up" style="--i:2">@foreach ($read as $post)<li><a href="{{ route('post', $post) }}"><b>{{ $post->title }}</b><span>{{ $post->summary }}</span><small>{{ $post->read_minutes }} min read <x-hi n="arrow"/></small></a></li>@endforeach</ul>
+    </div>
+</section>
+@endif
 
 @include('layouts.partials.free-call')
 

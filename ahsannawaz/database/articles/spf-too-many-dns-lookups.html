@@ -1,0 +1,125 @@
+<p><strong>The short answer:</strong> a mail service may ask DNS at most 10 more questions while it reads your SPF line. Every <code>include</code>, <code>a</code>, <code>mx</code>, <code>ptr</code>, <code>exists</code> and <code>redirect</code> costs one, and so does everything inside an include. With number 11 the result is <strong>PermError</strong>, and SPF does not count as passed. To fix it, take out services you do not use, take out <code>a</code> and <code>mx</code> if nothing sends from there, and move newsletters to a subdomain.</p>
+<p>The message has many forms: "SPF too many lookups", "Too many included lookups (11)", "SPF PermError" or "Exceeds 10 DNS lookups". They all mean the same limit. The usual cause is simple: a company adds one mail service after the other, and nobody ever takes one out.</p>
+<p>In this guide you see what counts, what each well-known service costs in 2026, and five ways to get below 10, from the easiest to the last one you should try.</p>
+<h2>What is the SPF 10 lookup limit?</h2>
+<p>SPF is one line of text in your DNS. It lists the servers that may send email for you. A short line looks like this:</p>
+<pre><code>v=spf1 include:_spf.google.com include:mailgun.org ~all</code></pre>
+<p>The word <code>include</code> means: go to that name and read the list there too. That is a new question to DNS. If the other list has includes as well, the questions add up. To protect mail servers from endless chains, <a href="https://www.rfc-editor.org/rfc/rfc7208.html">the SPF standard</a> stops at ten.</p>
+<p><strong>These cost one lookup each:</strong></p>
+<ul>
+<li><code>include:</code> and everything inside it that is also on this list</li>
+<li><code>a</code> and <code>mx</code></li>
+<li><code>ptr</code>, which the standard tells you not to use any more</li>
+<li><code>exists:</code> and <code>redirect=</code></li>
+</ul>
+<p><strong>These cost nothing:</strong></p>
+<ul>
+<li><code>ip4:</code> and <code>ip6:</code>, because the address is already there</li>
+<li><code>all</code> at the end</li>
+</ul>
+<p>The first question, the one for your own line, does not count.</p>
+<h2>Why does SPF fail only for some of my emails?</h2>
+<p>This is the part that makes the fault hard to find. A mail service reads your line from left to right and stops as soon as the sender is found. So the ten questions are not always used up.</p>
+<p>If Google stands first in your line, an email from Google is found after one question and passes. An email from the service at the end needs all questions before it, runs over the limit and gets a PermError. The same line, the same day, and two different results.</p>
+<p>So "my own emails arrive, but the invoices do not" is typical for this fault. Do not solve it by changing the order. That only moves the problem to another service, and tools will still show the line as broken.</p>
+<h2>How many lookups does each email service use?</h2>
+<p>Most lists on the internet are old. Google alone was four for many years, and many guides still say so. I counted these on December 30, 2026 with <a href="/email-domain-check">my own email check</a>, which opens every include to the end. The number contains the include itself:</p>
+<img src="/images/articles/spf-lookups-per-service.webp" alt="Bar chart of SPF lookups per include on December 30, 2026: Freshdesk 7, Mailgun 5, Zoho one.zoho.com 4, Namecheap Private Email 4, Titan 4, GoDaddy 3, Hostinger 3, SendGrid 2, Salesforce 2, Google Workspace 1, Microsoft 365 1" />
+<p><em>Freshdesk and Mailgun together need 12 lookups, two more than you have. Counted on December 30, 2026.</em></p>
+<ul>
+<li><strong>1 lookup:</strong> Google Workspace, Microsoft 365, Fastmail, Amazon SES, Mailchimp, Brevo, Postmark, Mailjet, MailerLite, ActiveCampaign, Constant Contact, Zendesk, Help Scout, Cloudflare, Mimecast (US), IONOS (US)</li>
+<li><strong>2 lookups:</strong> SendGrid, Salesforce, Proton Mail, Elastic Email, Atlassian, Zoho (<code>zohomail.com</code>)</li>
+<li><strong>3 lookups:</strong> GoDaddy, Hostinger Email</li>
+<li><strong>4 lookups:</strong> Namecheap Private Email, Titan, Zoho (<code>one.zoho.com</code>)</li>
+<li><strong>5 lookups:</strong> Mailgun</li>
+<li><strong>7 lookups:</strong> Freshdesk (<code>email.freshdesk.com</code>)</li>
+</ul>
+<p>These companies can change their lists on any day without telling you. That is also why a line that was fine last year can be broken today, although you touched nothing.</p>
+<h2>How to count your own SPF lookups</h2>
+<p>Open the <a href="/email-domain-check">free email check</a>, type your domain and open "For your developer" at the bottom of the answer. You see your line as a tree, with every include, what it opens, and the total, for example "7 of 10 lookups".</p>
+<p>By hand it goes like this, with an invented company:</p>
+<pre><code>v=spf1 a mx include:_spf.google.com include:_spf.salesforce.com
+  include:mail.zendesk.com include:mailgun.org ~all
+
+a                            1
+mx                           1
+Google Workspace             1
+Salesforce                   2
+Zendesk                      1
+Mailgun                      5
+------------------------------
+together                    11   one too many</code></pre>
+<p>Six short words, and the line is over the limit. I use this one for the steps below.</p>
+<h2>How to fix "SPF too many DNS lookups"</h2>
+<p>Go in this order. Most companies are done after step 2 or 3.</p>
+<h3>1. Take out services you do not use any more</h3>
+<p>Go through the includes and ask for each one: did we send anything with it in the last three months? The old newsletter tool, the help desk from the trial, the hosting company from before. If nobody knows a name, look into your DMARC reports, they show who really sends for you. How to get them is in <a href="/blog/dmarc-none-vs-quarantine-vs-reject">DMARC p=none vs quarantine vs reject</a>.</p>
+<p>This also makes you safer. Each include is a permission. An old one still lets a company send in your name that you left long ago.</p>
+<h3>2. Take out a, mx and ptr</h3>
+<p>These come from templates. <code>a</code> means: the server of my website may send. <code>mx</code> means: the servers that receive my email may also send. If your mailboxes are at Google or Microsoft, their include covers this already. If your website sends its forms through a mail service, you do not need <code>a</code> either.</p>
+<p>In the example, 11 becomes 9. Check your website forms first. If the web server sends directly, keep it, but write its address as <code>ip4:</code> with the number. That costs nothing.</p>
+<h3>3. Check if the include is needed at all</h3>
+<p>This step is easy to miss. SPF does not look at the sender your reader sees. It looks at a hidden second address, the return path, which is used for emails that bounce. Many newsletter services put their own domain or a special subdomain there. Then your main SPF line is never read for these emails, and the include in it does nothing except use up lookups.</p>
+<p>You can test it in two minutes:</p>
+<ol>
+<li>Send yourself an email with the service.</li>
+<li>Open the source of the email. In Gmail: three dots, "Show original".</li>
+<li>Look at the line <code>Return-Path</code>.</li>
+</ol>
+<p>If it ends with exactly your domain, like <code>bounce@example.com</code>, you need the include. If it ends with a subdomain like <code>em123.example.com</code> or with the name of the service, SPF is checked there and not at your main domain. SendGrid, for example, normally gives you <a href="https://www.twilio.com/docs/sendgrid/ui/account-and-settings/how-to-set-up-domain-authentication">CNAME lines that take care of SPF and DKIM</a> on a name of their own.</p>
+<p>Before you take the include out, make sure that DKIM is on for this service in your own name. Then DMARC passes through DKIM. <a href="/blog/how-to-find-dkim-selector">How to find your DKIM selector</a> shows how to see it in the same email.</p>
+<h3>4. Move bulk email to a subdomain</h3>
+<p>Every subdomain has its own SPF line, and with it its own ten lookups. So let the newsletter or the shop send from <code>news.example.com</code> and give only that name the include:</p>
+<pre><code>example.com        v=spf1 include:_spf.google.com include:_spf.salesforce.com
+                   include:mail.zendesk.com ~all          4 of 10
+
+mg.example.com     v=spf1 include:mailgun.org ~all        5 of 10</code></pre>
+<p>Microsoft gives <a href="https://learn.microsoft.com/en-us/defender-office-365/email-authentication-spf-configure">the same advice for bulk email services</a>, and it has a second good side: complaints about the newsletter do less harm to the emails of your people. DMARC still works, because in its normal setting a subdomain counts as the same company.</p>
+<p>A subdomain does not take over the SPF line of the main domain. If a name sends, it needs its own line.</p>
+<h3>5. The last way: SPF flattening</h3>
+<p>Flattening means that you replace an include by the numbers behind it, as <code>ip4:</code>. Numbers cost nothing, so every line fits. It also has a trap: when the service gets new servers, your numbers are old, and good emails fail without any warning.</p>
+<p>Do it by hand only for addresses that you control, for example your own mail server. For the lists of big services, use a tool that reads them again all the time, and accept that your email then depends on that tool. If steps 1 to 4 are done well, small and medium companies rarely need this.</p>
+<h2>SPF PermError without too many lookups</h2>
+<p>A PermError means that the line cannot be read, for whatever reason. If your count is below ten, look at these:</p>
+<ul>
+<li><strong>Two SPF lines.</strong> Only one line per name is allowed. With two, both are ignored and the result is a PermError. This happens when a new service says "add this line" and you already had one.</li>
+<li><strong>An include that leads nowhere.</strong> If the name after <code>include:</code> has no SPF line, your whole line is broken. Some names from old guides do not exist any more.</li>
+<li><strong>A typing mistake.</strong> One unknown word is enough, for example <code>ipv4:</code> in place of <code>ip4:</code>, or a space after the colon.</li>
+<li><strong>Too many empty answers.</strong> The standard also says that more than two lookups without a result should end the check. Tools call them void lookups. The cause is usually an old server name.</li>
+</ul>
+<h3>How to put two SPF lines together</h3>
+<p>Take the parts from both, write <code>v=spf1</code> only once at the start and <code>all</code> only once at the end:</p>
+<pre><code>Wrong, two lines:
+v=spf1 include:_spf.google.com ~all
+v=spf1 include:sendgrid.net ~all
+
+Right, one line:
+v=spf1 include:_spf.google.com include:sendgrid.net ~all</code></pre>
+<p>Change one of them to the right text first, then delete the other.</p>
+<h2>What happens to my emails while SPF is broken?</h2>
+<p>It depends on DKIM. If your emails are signed in the name of your domain, DMARC still passes, and most emails arrive as before. You may not notice anything for months. If DKIM is off or runs in the name of the service, nothing proves that the email is from you. Then your own <code>p=quarantine</code> or <code>p=reject</code> works against you, and good emails go to spam or come back.</p>
+<p>Gmail asks everybody who writes to its users for SPF or DKIM, and <a href="https://support.google.com/a/answer/81126">for both, plus DMARC</a>, from more than 5,000 emails a day. A PermError is not a pass. So repair the line, but look at DKIM on the same day.</p>
+<h2>How often does this happen?</h2>
+<p>More often than you would think, also where whole teams look after it. On December 30, 2026 I read the SPF lines of the first 1,000 domains of the <a href="https://tranco-list.eu/list/797ZX/1000000">Tranco list</a>, a public ranking for research. 696 of them receive email, and 652 of these have an SPF line:</p>
+<ul>
+<li><strong>19</strong> need more than ten lookups. The longest one needs 24.</li>
+<li><strong>37</strong> stand at exactly ten. If one of their services adds a single name, they are over it.</li>
+<li><strong>3</strong> have two SPF lines, so none of them counts.</li>
+</ul>
+<p>Together with dead includes and similar faults, 26 of the 652 lines are broken, which is 4%. I counted each line to its end, so emails from services at the start can still pass there.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can I raise the limit of 10 SPF lookups?</h3>
+<p>No. It is part of the standard, and the mail service of the receiver does the counting. No DNS company and no mail service can give you more.</p>
+<h3>Does "SPF 11/10" mean that all my emails fail?</h3>
+<p>No. Emails from services at the start of the line can still pass, because the check stops when it finds the sender. The ones at the end fail. That is why it looks like a random fault.</p>
+<h3>Do ip4 entries count toward the SPF limit?</h3>
+<p>No, <code>ip4</code> and <code>ip6</code> are free. Only the length of the text sets a limit there. One piece of text in DNS has at most 255 characters, a longer line is cut into pieces in quotes. Most DNS panels do that for you.</p>
+<h3>Mailgun uses 5 lookups. What can I do?</h3>
+<p>Send with Mailgun from a subdomain, for example <code>mg.example.com</code>, and put the include only there. Your main line gets five lookups back at once.</p>
+<h3>Should my SPF end with ~all or -all?</h3>
+<p>Both are fine when DMARC is on. <code>~all</code> is the safer choice while you still clean up. Never use <code>+all</code>, it lets the whole world send in your name. For a domain that sends no email, the whole line should be <code>v=spf1 -all</code>.</p>
+<h3>How long does it take until the change works?</h3>
+<p>Often less than an hour, sometimes a day. DNS answers are kept for as long as the TTL of the old line says. Check again before you change something a second time.</p>
+<h2>Look at your line now</h2>
+<p>Type your domain into the <a href="/email-domain-check">free email check</a>. It opens every include, counts the lookups, finds double lines and dead includes, and lets you build a new line by ticking the services you use. When the SPF line is right, the next step is usually DMARC: <a href="/blog/dmarc-quarantine-reject-policy-not-enabled">what "DMARC policy not enabled" means and how to fix it</a>.</p>
+<p>Do you have many services and nobody who knows them all? That is a job I do: I <a href="/services/postal-smtp">set up email domains and mail servers</a> and sort out lines like this one. You can <a href="/book-a-call">book a free call</a>.</p>
