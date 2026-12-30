@@ -61,6 +61,7 @@ class SitePagesTest extends TestCase
     /** Search Console found the whole text of the legal pages in "@type" (December 2026). */
     public function test_every_page_names_real_types_in_its_schema(): void
     {
+        config(['mailcheck.live' => true]);
         $pages = ['/', '/about', '/services', '/packages', '/laravel-developer-usa', '/crm-demo', '/email-domain-check', '/software-cost-calculator', '/hubspot-vs-custom-crm', '/skills', '/projects', '/process', '/blog', '/faq', '/contact', '/book-a-call', '/privacy-policy', '/terms-of-service'];
         preg_match_all('~<loc>([^<]+)</loc>~', $this->get('/sitemap.xml')->getContent(), $all);
         foreach (array_unique([...array_map(fn ($page) => url($page), $pages), ...$all[1]]) as $url) {
@@ -79,6 +80,7 @@ class SitePagesTest extends TestCase
 
     public function test_header_phone_menu_and_footer_lead_to_the_cost_tool_the_us_page_and_the_call(): void
     {
+        config(['mailcheck.live' => true]);
         foreach (['/', '/skills', '/blog', '/privacy-policy'] as $page) {
             $html = $this->get($page)->assertOk()->getContent();
             foreach (['hd-sub' => '</header>', 'dw-sub' => '</nav>', 'ft-low' => '</footer>'] as $from => $to) {

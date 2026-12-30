@@ -62,7 +62,7 @@ Route::view('/hubspot-vs-custom-crm', 'hubspot')->name('hubspot');
 Route::view('/crm-demo', 'demo')->name('demo');
 
 // The free email check: SPF, DKIM and DMARC of any domain. config/mailcheck.php, app/Support/Mail, js/mail-check.js.
-Route::view('/email-domain-check', 'mail-check.page')->name('mailcheck');
+Route::get('/email-domain-check', [MailCheckController::class, 'show'])->name('mailcheck');
 Route::post('/email-domain-check', [MailCheckController::class, 'check'])->middleware('throttle:15,1')->name('mailcheck.run');
 
 // The projects are asked for when the page opens, not when the routes are cached.
@@ -127,7 +127,7 @@ Route::get('/sitemap.xml', function () {
         ['loc' => route('usa'), 'priority' => '1.0', 'freq' => 'weekly', 'lastmod' => $stamp('2026-12-29')],
         ['loc' => route('cost'), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp('2026-12-29')],
         ['loc' => route('hubspot'), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp(config('hubspot.checked'))],
-        ['loc' => route('mailcheck'), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp(config('mailcheck.checked'))],
+        ...(config('mailcheck.live') ? [['loc' => route('mailcheck'), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp(config('mailcheck.checked'))]] : []),
         ['loc' => route('demo'), 'priority' => '0.9', 'freq' => 'monthly', 'lastmod' => $stamp('2026-12-29')],
         ['loc' => route('projects'), 'priority' => '0.9', 'freq' => 'weekly', 'lastmod' => $stamp($projectsChanged)],
         ['loc' => route('skills'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($skillsChanged)],

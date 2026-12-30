@@ -52,6 +52,12 @@ class IndexNow
         return count($pages);
     }
 
+    /** @return array<string, string> without the email check while it is hidden */
+    private static function pages(): array
+    {
+        return config('mailcheck.live') ? self::PAGES : array_diff_key(self::PAGES, ['mailcheck' => '']);
+    }
+
     /** @return list<string> the pages that changed since then; the first time every page a visitor can find */
     private static function changed(?Carbon $last): array
     {
@@ -63,8 +69,8 @@ class IndexNow
             ->concat($posts->isEmpty() ? [] : [route('blog')])
             ->concat($projects->map(fn ($p) => route('project', $p->slug)))
             ->concat($projects->isEmpty() ? [] : [route('projects')])
-            ->concat($last ? array_map('route', array_keys(array_filter(self::PAGES, fn ($day) => $last < Carbon::parse($day) && Carbon::parse($day)->isPast()))) : [])
-            ->concat($last ? [] : [url('/').'/', ...array_map('route', ['services', 'packages', 'usa', 'demo', 'mailcheck', 'cost', 'hubspot', 'skills', 'process', 'about', 'book', 'contact', 'faq'])])
+            ->concat($last ? array_map('route', array_keys(array_filter(self::pages(), fn ($day) => $last < Carbon::parse($day) && Carbon::parse($day)->isPast()))) : [])
+            ->concat($last ? [] : [url('/').'/', ...array_map('route', ['services', 'packages', 'usa', 'demo', ...(config('mailcheck.live') ? ['mailcheck'] : []), 'cost', 'hubspot', 'skills', 'process', 'about', 'book', 'contact', 'faq'])])
             ->concat($last ? [] : array_map(fn ($key) => route('service', $key), array_keys(config('details.services'))))
             ->concat($last ? [] : array_map(fn ($key) => route('package', $key), array_keys(config('details.packages'))))
             ->unique()->values()->all();

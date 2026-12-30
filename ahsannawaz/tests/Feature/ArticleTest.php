@@ -165,6 +165,7 @@ class ArticleTest extends TestCase
 
     public function test_the_new_articles_link_only_to_pages_that_exist(): void
     {
+        config(['mailcheck.live' => true]);
         foreach (glob(database_path('articles/*.html')) as $file) {
             preg_match_all('~href="(/[^"]*)"~', file_get_contents($file), $links);
             $this->assertNotEmpty($links[1], $file);
@@ -228,6 +229,7 @@ class ArticleTest extends TestCase
     /** The tool page names the articles as soon as they are published, and the numbers in them come from one count. */
     public function test_the_email_articles_fit_to_the_check_and_to_each_other(): void
     {
+        config(['mailcheck.live' => true]);
         Post::whereIn('slug', config('mailcheck.read'))->delete();
         $this->write('Some article', '<p>Text</p>');
         (require database_path('migrations/2026_12_30_000002_add_four_email_article_drafts.php'))->up();

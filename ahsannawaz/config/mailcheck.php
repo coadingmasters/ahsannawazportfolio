@@ -6,6 +6,10 @@
  */
 return [
 
+    // false = the page is hidden: no link, not in the sitemap, and visitors are sent to the email service. The owner still sees it after the login.
+    // Hidden since 2026-12-30, until ahsansystems.com itself has a good DMARC line. true brings everything back.
+    'live' => false,
+
     // The day the rules of Google, Yahoo and Microsoft were read last.
     'checked' => '2026-12-29',
 

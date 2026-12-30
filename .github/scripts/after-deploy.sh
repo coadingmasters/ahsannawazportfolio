@@ -72,7 +72,7 @@ answer() {
 ' || echo "::warning::The articles could not be counted."
 
 # From the server itself, because the protection in front of the site stops robots.
-for page in /up / /about /services /packages /crm-demo /email-domain-check /software-cost-calculator /hubspot-vs-custom-crm /laravel-developer-usa /skills /process /projects /blog /contact /book-a-call /whatsapp /cv /faq /privacy-policy /terms-of-service /sitemap.xml /admin/login; do
+for page in /up / /about /services /packages /crm-demo /software-cost-calculator /hubspot-vs-custom-crm /laravel-developer-usa /skills /process /projects /blog /contact /book-a-call /whatsapp /cv /faq /privacy-policy /terms-of-service /sitemap.xml /admin/login; do
     answer "$page"
     echo "$page $code"
     [ "$code" = 200 ] || { echo "::error::$page answers $code"; exit 1; }
@@ -94,9 +94,13 @@ curl -sSk -m 20 -H 'Host: ahsansystems.com' https://127.0.0.1/ | grep -oE '<link
 echo "Sitemap: $(curl -sSk -m 20 -H 'Host: ahsansystems.com' https://127.0.0.1/sitemap.xml | grep -c '<loc>https://ahsansystems.com') addresses"
 
 # The email check has to reach the public DNS from here. A visitor's way: open the page, take its key, ask.
+# While it is hidden (config/mailcheck.php) it must send visitors to the email service instead.
+answer /email-domain-check
+echo "/email-domain-check $code"
+case $code in 200) checks="ahsansystems.com example.com no-such-name-7731.com" ;; 302) checks=""; echo "The email check is hidden." ;; *) echo "::error::/email-domain-check answers $code"; exit 1 ;; esac
 jar=$(mktemp)
-key=$(curl -sSk -m 20 -c "$jar" -H 'Host: ahsansystems.com' https://127.0.0.1/email-domain-check | grep -oE 'name="csrf-token" content="[^"]+"' | cut -d'"' -f4)
-for domain in ahsansystems.com example.com no-such-name-7731.com; do
+[ -z "$checks" ] || key=$(curl -sSk -m 20 -c "$jar" -H 'Host: ahsansystems.com' https://127.0.0.1/email-domain-check | grep -oE 'name="csrf-token" content="[^"]+"' | cut -d'"' -f4)
+for domain in $checks; do
     said=$(curl -sSk -m 45 -b "$jar" -H 'Host: ahsansystems.com' -H "X-CSRF-TOKEN: $key" -H 'Accept: text/html' --data-urlencode "domain=$domain" \
         -w '\n<i>%{http_code} in %{time_total} s</i>' https://127.0.0.1/email-domain-check | grep -oE '<h2[^>]*>[^<]+|<i>[0-9][^<]+' | sed 's/<[^>]*>//' | paste -sd '|' -)
     echo "Email check of $domain: $said"

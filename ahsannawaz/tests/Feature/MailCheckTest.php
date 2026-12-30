@@ -26,6 +26,24 @@ class MailCheckTest extends TestCase
 
     private const KEY_768 = 'MHwwDQYJKoZIhvcNAQEBBQADawAwaAJhAM7ZfiZHDTHpHL8AMtU3GUqSFfNQYQYqvL8BDBhJ63OeO71viQEElD6qc3MEZ2CRZka1XclplsYbbkQ5w3iMfCO7jgQqb95GQ1SLjo5wpVPafUzj7NAwAnX46HciSLzYQwIDAQAB';
 
+    protected function setUp(): void
+    {
+        parent::setUp();
+        config(['mailcheck.live' => true]);
+    }
+
+    public function test_while_it_is_hidden_no_page_leads_to_it_and_visitors_get_the_email_service(): void
+    {
+        config(['mailcheck.live' => false]);
+        $this->get('/email-domain-check')->assertStatus(302)->assertRedirect(route('service', 'postal-smtp'));
+        $this->postJson('/email-domain-check', ['domain' => 'acme.com'])->assertNotFound();
+        foreach (['/', '/services/postal-smtp', '/services/email-outreach', '/crm-demo', '/sitemap', '/sitemap.xml'] as $page) {
+            $this->get($page)->assertOk()->assertDontSee('email-domain-check');
+        }
+        // The owner can still look at it.
+        $this->actingAs(\App\Models\User::factory()->create())->get('/email-domain-check')->assertOk()->assertSee('Can Somebody Send');
+    }
+
     /** @var array{0: array, 1: array, 2: bool} the lines, the names that exist, and if the first service answers */
     private array $world = [];
 

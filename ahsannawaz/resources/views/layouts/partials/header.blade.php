@@ -14,7 +14,7 @@
     // Opens under "Tools". Skills and Process are in the footer.
     $sub = [
         ['Live CRM Demo', 'Try a custom CRM, no signup', route('demo'), 'M4 5h16v11H4zM9 20h6M12 16v4M8 8.500v4M12 8.500v2.500M16 8.500v4'],
-        ['Free Email Check', 'Can somebody fake your emails?', route('mailcheck'), 'M12 3c3 2 5.500 2.500 8 2.500 0 7.500-2 12.500-8 15.500-6-3-8-8-8-15.500 2.500 0 5-.5 8-2.500zM8.500 12l2.500 2.500 4.500-5'],
+        ...(config('mailcheck.live') ? [['Free Email Check', 'Can somebody fake your emails?', route('mailcheck'), 'M12 3c3 2 5.500 2.500 8 2.500 0 7.500-2 12.500-8 15.500-6-3-8-8-8-15.500 2.500 0 5-.5 8-2.500zM8.500 12l2.500 2.500 4.500-5']] : []),
         ['Cost Calculator', 'Your rough price in one minute', route('cost'), 'M6 3h12a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zM8.500 7h7M8.500 12h.01M12 12h.01M15.500 12h.01M8.500 16.500h.01M12 16.500h.01M15.500 16.500h.01'],
         ['HubSpot vs Custom CRM', 'What is cheaper for your team', route('hubspot'), 'M4 20h16M7 16.500V11M12 16.500V5M17 16.500V8.500'],
         ['Book a Free Call', 'Pick a day and a time', route('book'), 'M5 5h14a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zM4 10h16M8.500 3v4M15.500 3v4'],
