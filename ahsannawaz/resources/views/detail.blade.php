@@ -104,6 +104,7 @@
                 <div data-r="rise" data-tilt style="--i:{{ $loop->index % 4 * 1.6 }}"><article class="dx-3d"><span class="solid" style="--n:{{ $loop->index }}"><img src="{{ $solid($icon) }}" alt="" width="200" height="200" loading="lazy" decoding="async"></span><h3>{{ $t }}</h3><p>{{ $text }}</p></article></div>
             @endforeach
         </div>
+        @if (in_array($key, ['custom-crm', 'business-system'], true))<p class="po-all" data-r="up"><a class="pk-btn line" href="{{ route('demo') }}">Try a Live CRM Demo <x-hi n="arrow"/></a></p>@endif
     </div>
 </section>
 

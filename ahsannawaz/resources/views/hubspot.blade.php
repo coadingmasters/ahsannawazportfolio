@@ -172,7 +172,7 @@
         <div class="hv-shot" data-r="left"><x-real n="h-pipeline" bar sizes="(max-width: 860px) 92vw, 540px"/></div>
         <div data-r="up" style="--i:2"><p class="pk-eye">A Real System</p><h2>An Own CRM <em>Looks Like You{!! $swoosh !!}</em></h2>
             <p>This is a sales pipeline I built. Yours has your steps, your words and your reports, and as many people as you want can use it.</p>
-            <p class="hv-ways"><a class="cc-more" href="{{ route('package', 'business-system') }}">What a business system includes <x-hi n="arrow"/></a><a class="cc-more" href="{{ route('cost', ['kind' => 'crm']) }}">Price of every part <x-hi n="arrow"/></a><a class="cc-more" href="{{ route('projects') }}">See my projects <x-hi n="arrow"/></a></p>
+            <p class="hv-ways"><a class="cc-more" href="{{ route('demo') }}">Try a live CRM demo <x-hi n="arrow"/></a><a class="cc-more" href="{{ route('package', 'business-system') }}">What a business system includes <x-hi n="arrow"/></a><a class="cc-more" href="{{ route('cost', ['kind' => 'crm']) }}">Price of every part <x-hi n="arrow"/></a><a class="cc-more" href="{{ route('projects') }}">See my projects <x-hi n="arrow"/></a></p>
         </div>
     </div>
 </section>

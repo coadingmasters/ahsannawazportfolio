@@ -72,7 +72,7 @@ answer() {
 ' || echo "::warning::The articles could not be counted."
 
 # From the server itself, because the protection in front of the site stops robots.
-for page in /up / /about /services /packages /software-cost-calculator /hubspot-vs-custom-crm /laravel-developer-usa /skills /process /projects /blog /contact /book-a-call /whatsapp /cv /faq /privacy-policy /terms-of-service /sitemap.xml /admin/login; do
+for page in /up / /about /services /packages /crm-demo /software-cost-calculator /hubspot-vs-custom-crm /laravel-developer-usa /skills /process /projects /blog /contact /book-a-call /whatsapp /cv /faq /privacy-policy /terms-of-service /sitemap.xml /admin/login; do
     answer "$page"
     echo "$page $code"
     [ "$code" = 200 ] || { echo "::error::$page answers $code"; exit 1; }

@@ -62,7 +62,7 @@
                 <span class="ln"><span style="--i:4">Close <em class="au">Deals.</em></span></span>
                 {!! str_replace('class="swoosh"', 'class="swoosh" style="--x:.55em;--y:1.800em;--w:2.900em"', $swoosh) !!}{!! str_replace('class="swoosh"', 'class="swoosh" style="--x:2.300em;--y:3.620em;--w:2.600em"', $swoosh) !!}
             </h1>
-            <p class="hx-lead in" style="--i:5">Laravel systems for agencies: lead pipeline, email outreach, payments and dashboards in one place.</p>
+            <p class="hx-lead in" style="--i:5">Laravel systems for agencies: lead pipeline, email outreach, payments and dashboards in one place. <a href="{{ route('demo') }}" style="color:#7a0f30;font-weight:600;text-decoration:underline;text-underline-offset:.3em">Try a live demo</a></p>
             <div class="hx-cta in" style="--i:6">
                 <a href="{{ route('contact') }}" class="btn btn-burg" data-magnet>Start a Project <x-hi n="arrow"/></a>
                 <a href="{{ route('projects') }}" class="btn btn-line" data-magnet>View Projects <x-hi n="arrow"/></a>
