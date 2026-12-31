@@ -36,4 +36,12 @@ return [
     'n-zakat' => ['Naeem Foundation', 'Zakat Calculator', 'naeem foundation'],
     'n-appeal' => ['Naeem Foundation', 'Appeal With Its Donation Box', 'naeem foundation'],
     'n-account' => ['Naeem Foundation', 'Donor Account Without a Password', 'naeem foundation'],
+    'uk-centre' => ['Naeem Foundation (UK)', 'Community Centre With Enquiry Form', 'naeem foundation (uk)'],
+    'uk-friday' => ['Naeem Foundation (UK)', 'Friday Giving in Pounds', 'naeem foundation (uk)'],
+    'uk-offers' => ['Naeem Foundation (UK)', 'What the Centre Offers', 'naeem foundation (uk)'],
+    'uk-report' => ['Naeem Foundation (UK)', 'Annual Reports', 'naeem foundation (uk)'],
+    'ca-food' => ['Naeem Foundation (Canada)', 'Food Program With Donation Box', 'naeem foundation (canada)'],
+    'ca-monthly' => ['Naeem Foundation (Canada)', 'Monthly Giving in Dollars', 'naeem foundation (canada)'],
+    'ca-women' => ['Naeem Foundation (Canada)', 'Page of a Local Project', 'naeem foundation (canada)'],
+    'ca-volunteer' => ['Naeem Foundation (Canada)', 'Volunteer Registration', 'naeem foundation (canada)'],
 ];

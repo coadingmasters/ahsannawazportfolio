@@ -63,7 +63,13 @@
     $cap = config("lettering.cap{$first}");
     $rest = $cap ? mb_substr($project->title, 1) : $project->title;
     [$bx, $by, $bw, $bh] = $cap ? array_map('floatval', explode(' ', $cap['box'])) : [0, 0, 0, 0];
-    $size = max(4.6, min(12.2, 41 / (max(3, mb_strlen($rest)) * .5 + $bw / 1180)));
+    // A long name goes on two lines, broken at the space that makes them most alike. On one line it would run under the picture.
+    $second = '';
+    if (mb_strlen($rest) > 17 && preg_match_all('/ /u', $rest, $gaps, PREG_OFFSET_CAPTURE)) {
+        $cut = collect($gaps[0])->pluck(1)->sortBy(fn ($at) => abs(strlen($rest) - 2 * $at))->first();
+        [$rest, $second] = [substr($rest, 0, $cut), substr($rest, $cut + 1)];
+    }
+    $size = max(4.6, min($second ? 6.6 : 12.2, 41 / (max(3, mb_strlen($rest), mb_strlen($second)) * .5 + $bw / 1180)));
 
     $facts = array_filter([
         ['user', 'Role', $project->role],
@@ -105,7 +111,7 @@
         <div class="hero-copy">
             <p class="case in" style="--i:1">{!! $star !!}Case Study{!! $star !!}</p>
             <h1 style="--fs:{{ round($size, 2) }}rem;--fv:{{ round($size * 2.02, 2) }}vw"><span class="sr">{{ $project->title }}</span>
-                <span class="dn" aria-hidden="true">@if ($cap)<svg class="script is-cap now" viewBox="{{ $cap['box'] }}" style="width:{{ round($bw / 1000, 3) }}em;height:{{ round($bh / 1000, 3) }}em;margin-bottom:{{ round(-($bh + $by) / 1000, 3) }}em">@foreach ($cap['letters'] as $s => $d)<path pathLength="100" style="--s:{{ $s }}" d="{{ $d }}"/>@endforeach</svg>@endif<span class="dn-r"><span data-t="{{ $rest }}"></span></span></span>{!! $swoosh !!}
+                <span class="dn" aria-hidden="true">@if ($cap)<svg class="script is-cap now" viewBox="{{ $cap['box'] }}" style="width:{{ round($bw / 1000, 3) }}em;height:{{ round($bh / 1000, 3) }}em;margin-bottom:{{ round(-($bh + $by) / 1000, 3) }}em">@foreach ($cap['letters'] as $s => $d)<path pathLength="100" style="--s:{{ $s }}" d="{{ $d }}"/>@endforeach</svg>@endif<span class="dn-r"><span data-t="{{ $rest }}"></span></span></span>@if ($second)<span class="dn dn-2" aria-hidden="true"><span class="dn-r"><span data-t="{{ $second }}"></span></span></span>@endif{!! $swoosh !!}
             </h1>
             <p class="dl in" style="--i:5">{{ $line }}</p>
             <p class="lead in" style="--i:6">{{ $project->tell('intro', $project->description) }}</p>
@@ -246,7 +252,7 @@
                 <article class="rlc" data-r="rise" style="--i:{{ $i * 2 }}" data-tilt>
                     <div class="poster">
                         <div class="po-s" aria-hidden="true"><img src="{{ $art('swirl') }}" alt="" width="700" height="700" loading="lazy" decoding="async"></div>
-                        <div class="po-t" aria-hidden="true"><b>{{ $p->title }}</b>{!! $swoosh !!}<em>{{ $p->tagline ?: $p->type['name'] }}</em></div>
+                        <div class="po-t" aria-hidden="true"><b>{{ $p->title }}</b>{!! $swoosh !!}@if (mb_strlen($p->title) < 19)<em>{{ $p->tagline ?: $p->type['name'] }}</em>@endif</div>
                         <div class="po-m">@include('layouts.partials.project-screen', ['project' => $p])</div>
                         @if ($p->features)<ul class="po-f" aria-hidden="true">@foreach (array_slice($p->features, 0, 4) as $n => $l)<li><i class="mdl">{!! $for($l) !!}</i>{{ $l }}</li>@endforeach</ul>@endif
                     </div>

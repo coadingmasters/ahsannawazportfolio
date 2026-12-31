@@ -203,6 +203,24 @@ class ProjectsTest extends TestCase
         $this->assertSame($before, $loot->fresh()->toArray());
     }
 
+    public function test_the_two_countries_of_naeem_foundation_get_a_story_and_real_screens_of_their_own(): void
+    {
+        Storage::fake('local');
+        $row = ['description' => 'My own description.', 'category' => 'content', 'story' => ['overview' => 'Old overview.']];
+        $uk = Project::create(['title' => 'Naeem Foundation (UK)'] + $row);
+        $canada = Project::create(['title' => 'Naeem Foundation (Canada)'] + $row);
+        $before = [$uk->fresh()->toArray(), $canada->fresh()->toArray()];
+
+        $change = require database_path('migrations/2026_12_31_000001_stories_for_naeem_uk_and_canada.php');
+        $change->up();
+        $this->get('/projects/naeem-foundation-uk')->assertOk()->assertSee('data-t="aeem Foundation"', false)->assertSee('data-t="(UK)"', false)->assertSee('Confirm Gift Aid')->assertSee('images/screens/uk-centre-1200.webp', false)->assertDontSee('images/screens/ca-', false)->assertDontSee('Old overview.');
+        $this->get('/projects/naeem-foundation-canada')->assertOk()->assertSee('Food Assistance Program')->assertSee('images/screens/ca-food-1200.webp', false)->assertDontSee('images/screens/uk-', false)->assertDontSee('Old overview.');
+        $this->assertSame('My own description.', $uk->fresh()->description);
+
+        $change->down();
+        $this->assertSame($before, [$uk->fresh()->toArray(), $canada->fresh()->toArray()]);
+    }
+
     public function test_laravel_is_added_to_the_tech_list_of_purrquery(): void
     {
         $purr = Project::create(['title' => 'PurrQuery', 'description' => 'Text', 'category' => 'content', 'tech_stack' => ['PHP', 'MySQL']]);
