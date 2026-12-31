@@ -221,6 +221,27 @@ class ProjectsTest extends TestCase
         $this->assertSame($before, [$uk->fresh()->toArray(), $canada->fresh()->toArray()]);
     }
 
+    public function test_laravel_course_becomes_dollar_bull_with_a_real_picture_and_the_old_address_leads_there(): void
+    {
+        Storage::fake('local');
+        Storage::fake('public');
+        Storage::disk('public')->put('projects/old.jpg', 'x');
+        $course = Project::create(['title' => 'Laravel Course', 'description' => 'Old text.', 'category' => 'content', 'tech_stack' => ['Laravel', 'PHP'], 'image' => 'projects/old.jpg', 'story' => ['overview' => 'Old overview.']]);
+        $before = $course->fresh()->toArray();
+
+        $change = require database_path('migrations/2026_12_31_000002_laravel_course_is_dollar_bull.php');
+        $change->up();
+        $this->get('/projects/dollar-bull-university')->assertOk()->assertSee('Make Copying Hard, and Easy to Trace.')->assertSee('images/screens/d-player-1200.webp', false)
+            ->assertSee('storage/projects/dollar-bull-cover.webp', false)->assertDontSee('Old overview.');
+        $this->get('/projects/laravel-course')->assertStatus(301)->assertRedirect(route('project', 'dollar-bull-university'));
+        $this->get('/sitemap.xml')->assertSee('/projects/dollar-bull-university<', false)->assertDontSee('/projects/laravel-course<', false);
+        $this->assertSame(['Laravel', 'PHP', 'Agora', 'Pusher'], $course->fresh()->tech_stack);
+        Storage::disk('public')->assertExists('projects/old.jpg');
+
+        $change->down();
+        $this->assertSame($before, $course->fresh()->toArray());
+    }
+
     public function test_laravel_is_added_to_the_tech_list_of_purrquery(): void
     {
         $purr = Project::create(['title' => 'PurrQuery', 'description' => 'Text', 'category' => 'content', 'tech_stack' => ['PHP', 'MySQL']]);

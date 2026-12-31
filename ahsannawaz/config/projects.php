@@ -37,6 +37,7 @@ return [
     // Hidden projects whose address leads to another one: old => new. Used only while the old one is not visible.
     'moved' => [
         'laravel-charity' => 'naeem-foundation',
+        'laravel-course' => 'dollar-bull-university',
     ],
 
     'starters' => [

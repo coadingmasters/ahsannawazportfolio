@@ -44,4 +44,9 @@ return [
     'ca-monthly' => ['Naeem Foundation (Canada)', 'Monthly Giving in Dollars', 'naeem foundation (canada)'],
     'ca-women' => ['Naeem Foundation (Canada)', 'Page of a Local Project', 'naeem foundation (canada)'],
     'ca-volunteer' => ['Naeem Foundation (Canada)', 'Volunteer Registration', 'naeem foundation (canada)'],
+    // Made on a local copy with sample data.
+    'd-player' => ['Dollar Bull University', 'Lesson With the Student’s Name', 'dollar bull university'],
+    'd-courses' => ['Dollar Bull University', 'Course List', 'dollar bull university'],
+    'd-review' => ['Dollar Bull University', 'Payment Review', 'dollar bull university'],
+    'd-upload' => ['Dollar Bull University', 'Upload of Lessons', 'dollar bull university'],
 ];
