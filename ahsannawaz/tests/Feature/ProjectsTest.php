@@ -186,6 +186,20 @@ class ProjectsTest extends TestCase
         $this->assertSame($before, [$pargo->fresh()->toArray(), $purr->fresh()->toArray()]);
     }
 
+    public function test_laravel_is_added_to_the_tech_list_of_purrquery(): void
+    {
+        $purr = Project::create(['title' => 'PurrQuery', 'description' => 'Text', 'category' => 'content', 'tech_stack' => ['PHP', 'MySQL']]);
+        $change = require database_path('migrations/2026_12_30_000008_purrquery_is_built_with_laravel.php');
+
+        $change->up();
+        $change->up();
+        $this->assertSame(['Laravel', 'PHP', 'MySQL'], $purr->fresh()->tech_stack);
+        $this->get('/projects/purrquery')->assertOk()->assertSee('Laravel and PHP');
+
+        $change->down();
+        $this->assertSame(['PHP', 'MySQL'], $purr->fresh()->tech_stack);
+    }
+
     public function test_the_project_cards_on_the_other_pages_open_the_case_studies(): void
     {
         foreach (['/', '/about', '/services', '/skills'] as $page) {
