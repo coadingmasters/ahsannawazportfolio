@@ -185,6 +185,7 @@ class ProjectController extends Controller
             'is_active'       => 'nullable|boolean',
             'story'           => 'nullable|array',
             'story.*'         => 'nullable|string|max:5000',
+            'story.also_url'  => 'nullable|url:http,https|max:255',
             'shots'           => 'nullable|array|max:8',
             'shots.*'         => 'image|mimes:jpg,jpeg,png,webp|max:2048',
             'gallery'         => 'nullable|array',

@@ -112,6 +112,7 @@
             <div class="cta in" style="--i:7">
                 @if ($project->live_url)<a href="{{ $project->live_url }}" class="btn btn-burg big" target="_blank" rel="noopener" data-magnet>Visit Website {!! $arrow !!}</a>@endif
                 <a href="{{ route('contact') }}" @class(['btn', 'btn-line' => $project->live_url, 'btn-burg big' => ! $project->live_url]) data-magnet>Start a Similar Project <span class="coin">{!! $arrow !!}</span></a>
+                @if ($project->tell('also_url'))<a href="{{ $project->tell('also_url') }}" class="gh-l" target="_blank" rel="noopener">{{ $project->tell('also_name', 'Second Website') }}</a>@endif
                 @if ($project->github_url)<a href="{{ $project->github_url }}" class="gh-l" target="_blank" rel="noopener">View the code</a>@endif
             </div>
             <ul class="ticks in" style="--i:8">@foreach (['Clean Code', 'Secure Build', 'Built to Scale', 'Built for Growth'] as $i => $l)<li>{!! $ico($i ? 'tick' : 'tickring') !!}{{ $l }}</li>@endforeach</ul>

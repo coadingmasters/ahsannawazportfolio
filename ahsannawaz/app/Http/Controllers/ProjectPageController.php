@@ -33,7 +33,9 @@ class ProjectPageController extends Controller
         $project = $projects->firstWhere('slug', $slug);
         if (! $project) {
             // The saved address with a number at the end leads to the clean one.
-            $project = $projects->first(fn ($p) => $p->getOriginal('slug') === $slug) ?? abort(404);
+            // Projects that were put together on one page lead there.
+            $project = $projects->first(fn ($p) => $p->getOriginal('slug') === $slug)
+                ?? $projects->firstWhere('slug', config("projects.moved.{$slug}", '')) ?? abort(404);
 
             return redirect()->route('project', $project->slug, 301);
         }

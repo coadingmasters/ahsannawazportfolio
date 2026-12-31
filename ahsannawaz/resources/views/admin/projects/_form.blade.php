@@ -16,6 +16,8 @@
         ]],
         ['About this project', [
             ['client', 'Client', 'Name, role and company. Ask the client first.', 1],
+            ['also_url', 'Second Website', 'https://example.com, when the project runs on two websites.', 1],
+            ['also_name', 'Name of the Second Website', 'Canadian Website', 1],
             ['overview', 'Text', 'Who it was built for and what it does.', 4],
             ['points', 'Three points next to it', "Built for small sales teams | Designed around how small teams actually sell.\nUsers bring their own leads | Import CSV files or build lists.", 3],
         ]],

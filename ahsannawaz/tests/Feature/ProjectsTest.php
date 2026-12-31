@@ -140,6 +140,33 @@ class ProjectsTest extends TestCase
         $this->get('/about')->assertOk()->assertSee('Who You Will Work With')->assertSee('Arid Agriculture University Rawalpindi');
     }
 
+    public function test_the_charity_project_gets_a_page_and_only_laravel_charity_is_hidden(): void
+    {
+        Storage::fake('public')->put('projects/uk.jpg', 'x');
+        $row = ['description' => 'Old text.', 'category' => 'content', 'role' => 'Developer', 'tech_stack' => ['Laravel', 'PHP']];
+        $uk = Project::create(['title' => 'Naeem Foundation (UK)', 'image' => 'projects/uk.jpg'] + $row);
+        $canada = Project::create(['title' => 'Naeem Foundation (Canada)'] + $row);
+        $charity = Project::create(['title' => 'Laravel Charity'] + $row);
+        $before = [$uk->fresh()->toArray(), $canada->fresh()->toArray()];
+
+        $change = require database_path('migrations/2026_12_30_000006_one_page_for_naeem_foundation.php');
+        $change->up();
+
+        $this->get('/projects/naeem-foundation')->assertOk()->assertSee('One Donation System for Two Countries')->assertSee('href="https://naeemfoundation.ca"', false)
+            ->assertSee('href="https://naeemfoundation.co.uk"', false)->assertSee('images/screens/n-zakat-1200.webp', false)->assertDontSee('Old text.');
+        $this->assertSame('projects/naeem-foundation-cover.jpg', Project::firstWhere('slug', 'naeem-foundation')->image);
+        $this->get('/projects/laravel-charity')->assertRedirect(route('project', 'naeem-foundation'))->assertStatus(301);
+        foreach (['naeem-foundation-uk', 'naeem-foundation-canada'] as $stays) {
+            $this->get("/projects/{$stays}")->assertOk()->assertSee('Old text.');
+        }
+        $this->get('/sitemap.xml')->assertSee('/projects/naeem-foundation<', false)->assertSee('/projects/naeem-foundation-uk<', false)->assertDontSee('laravel-charity');
+        $this->assertSame($before, [$uk->fresh()->toArray(), $canada->fresh()->toArray()]);
+
+        $change->down();
+        $this->assertSame([3, true], [Project::count(), $charity->fresh()->is_active]);
+        Storage::disk('public')->assertMissing('projects/naeem-foundation-cover.jpg')->assertExists('projects/uk.jpg');
+    }
+
     public function test_the_project_cards_on_the_other_pages_open_the_case_studies(): void
     {
         foreach (['/', '/about', '/services', '/skills'] as $page) {

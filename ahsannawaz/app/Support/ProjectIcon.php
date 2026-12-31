@@ -9,7 +9,7 @@ class ProjectIcon
 {
     // The first match wins, so the more exact words come first.
     private const WORDS = [
-        'sheet' => ['spreadsheet', 'excel', 'csv file'],
+        'sheet' => ['spreadsheet', 'excel', 'csv file', 'calculator'],
         'bell' => ['forgot', 'reminder', 'notification', 'alert'],
         'shieldcheck' => ['verif', 'spf', 'dkim', 'security', 'secure', 'permission', 'role'],
         'list' => ['lists', 'listing', 'categor', 'catalog'],
@@ -24,10 +24,10 @@ class ProjectIcon
         'search' => ['search', 'seo'],
         'tag' => ['coupon', 'deal', 'price', 'offer'],
         'cart' => ['store', 'shop', 'product', 'order'],
-        'card' => ['payment', 'billing', 'invoice', 'subscription', 'checkout'],
+        'card' => ['payment', 'billing', 'invoice', 'subscription', 'checkout', 'amount'],
         'home' => ['property', 'home', 'house', 'estate'],
         'db' => ['data', 'storage'],
-        'people' => ['team', 'user', 'customer', 'client'],
+        'people' => ['team', 'user', 'customer', 'client', 'donor'],
         'code' => ['api', 'code', 'integration'],
         'doc' => ['content', 'guide', 'generator', 'page'],
         'gauge' => ['speed', 'fast', 'performance'],
@@ -38,6 +38,9 @@ class ProjectIcon
         'ticksquare' => ['review'],
         'grow' => ['deliverability'],
         'cubes' => ['crm'],
+        'tick' => ['donation'],
+        'target' => ['cause'],
+        'calendar' => ['schedule', 'how often', 'month'],
     ];
 
     public static function for(string $title, string $else = 'bolt'): string

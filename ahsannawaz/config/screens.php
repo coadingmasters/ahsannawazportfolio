@@ -26,4 +26,10 @@ return [
     'g-home' => ['Gharro.com', 'Property Website', 'gharro'],
     'g-wanted' => ['Gharro.com', 'Wanted Requests with Map', 'gharro'],
     'g-post' => ['Gharro.com', 'Form for a Wanted Request', 'gharro'],
+    'n-home' => ['Naeem Foundation', 'Home Page With Quick Donation', 'naeem foundation'],
+    'n-steps' => ['Naeem Foundation', 'Donation in Five Steps', 'naeem foundation'],
+    'n-ramadan' => ['Naeem Foundation', 'Giving Schedule for Ramadan', 'naeem foundation'],
+    'n-zakat' => ['Naeem Foundation', 'Zakat Calculator', 'naeem foundation'],
+    'n-appeal' => ['Naeem Foundation', 'Appeal With Its Donation Box', 'naeem foundation'],
+    'n-account' => ['Naeem Foundation', 'Donor Account Without a Password', 'naeem foundation'],
 ];
