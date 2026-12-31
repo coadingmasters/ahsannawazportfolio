@@ -132,7 +132,7 @@ Route::get('/sitemap.xml', function () {
         ['loc' => route('projects'), 'priority' => '0.9', 'freq' => 'weekly', 'lastmod' => $stamp($projectsChanged)],
         ['loc' => route('skills'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp($skillsChanged)],
         ['loc' => route('process'), 'priority' => '0.8', 'freq' => 'monthly'],
-        ['loc' => route('about'), 'priority' => '0.8', 'freq' => 'monthly'],
+        ['loc' => route('about'), 'priority' => '0.8', 'freq' => 'monthly', 'lastmod' => $stamp('2026-12-30')],
         ['loc' => route('book'), 'priority' => '0.9', 'freq' => 'weekly'],
         ['loc' => route('contact'), 'priority' => '0.7', 'freq' => 'yearly'],
         ['loc' => route('faq'), 'priority' => '0.7', 'freq' => 'monthly'],

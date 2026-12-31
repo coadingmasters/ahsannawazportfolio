@@ -117,6 +117,29 @@ class ProjectsTest extends TestCase
         $this->assertSame($before, [$harboify->fresh()->toArray(), $other->fresh()->toArray()]);
     }
 
+    public function test_the_empty_parts_of_pargoads_are_filled_and_the_written_ones_stay(): void
+    {
+        $pargo = Project::create(['title' => 'PargoAds', 'description' => 'My own description.', 'category' => 'email', 'story' => ['overview' => 'My own overview.', 'intro' => 'My own intro.', 'parts' => []]]);
+        $before = $pargo->fresh()->story;
+
+        $change = require database_path('migrations/2026_12_30_000005_fill_the_empty_parts_of_pargoads.php');
+        $change->up();
+
+        $now = $pargo->fresh();
+        $this->assertSame(['My own overview.', 'My own intro.', 'My own description.'], [$now->tell('overview'), $now->tell('intro'), $now->description]);
+        $this->get('/projects/pargoads')->assertOk()->assertSee('Security Center')->assertSee('Failed logins are flagged');
+
+        $change->down();
+        $this->assertSame(array_filter($before), $pargo->fresh()->story);
+    }
+
+    public function test_the_script_has_no_address_patterns_that_look_like_links(): void
+    {
+        // Google reported https://…/* and https://…/admin* as pages, read out of the preload rules.
+        $this->assertDoesNotMatchRegularExpression('~[\'"`]/[a-z/]*\*[\'"`]~', file_get_contents(public_path('js/premium.js')));
+        $this->get('/about')->assertOk()->assertSee('Who You Will Work With')->assertSee('Arid Agriculture University Rawalpindi');
+    }
+
     public function test_the_project_cards_on_the_other_pages_open_the_case_studies(): void
     {
         foreach (['/', '/about', '/services', '/skills'] as $page) {

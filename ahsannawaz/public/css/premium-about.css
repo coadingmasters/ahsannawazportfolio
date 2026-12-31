@@ -127,6 +127,12 @@
 
 .trait:last-child p { max-width: 19rem; }
 
+/* ── In plain words: the facts about the person behind the site ── */
+.brief { position: relative; padding: 2.4rem 0 5.4rem; background: linear-gradient(180deg, #fceee0, #fdf5ed 30%, #fdf3e9); } .about .brief .head h2 { font-size: 4.4rem; margin-top: 1.2rem; } .about .brief .head .swoosh { width: 34rem; margin-top: -.1rem; }
+.brief-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.2rem; margin: 3rem auto 0; max-width: 92rem; }
+.brief article { padding: 2.3rem 2.3rem 2.2rem; border-radius: 1.8rem; background: linear-gradient(165deg, #fffaf5, #fdf2e7 60%, #fbe8d5); box-shadow: inset 0 0 0 .14rem #dcab6c, inset 0 0 0 .26rem #fff6ea, .1rem .3rem 0 #f0d09d, 0 1.6rem 2.4rem -1rem rgba(110, 60, 30, .4); }
+.brief h3 { font-size: 2.2rem; line-height: 1.2; font-weight: 500; color: #7a1433; } .brief p { font-size: 1.52rem; line-height: 1.6; color: #211814; } .brief article p { margin-top: .9rem; } .brief article a { color: #8a1236; text-decoration: underline; text-underline-offset: .2em; }
+
 /* ── Call to action ── */
 .fin { height: 26rem; background: #120d0c; } .fin::before, .fin-bg { content: ''; position: absolute; inset: -9rem 0 0; }
 .fin::before { background: radial-gradient(60rem 30rem at 0 40%, #5c0b27, transparent 75%), linear-gradient(180deg, #1c110f, #110c0b); }
@@ -173,6 +179,7 @@
     .best { padding-bottom: 6rem; } .best-row { position: static; width: 100%; grid-template-columns: 1fr 1fr; gap: 6.4rem 1.6rem; margin-top: 6.4rem; } .skill { height: auto; min-height: 27rem; padding: 9rem 1rem 5rem; } .skill h3 { font-size: min(5.3vw, 2.5rem); line-height: 1.15; } .skill p { font-size: 1.44rem; line-height: 1.45; }
     .kit { padding-bottom: 6rem; } .keys { position: static; width: 100%; grid-template-columns: 1fr 1fr; gap: 1.6rem 1.4rem; margin-top: 2.6rem; } .keys li, .keys li:nth-child(7) { height: 7rem; font-size: min(5vw, 2.4rem); gap: 1rem; } .keys .bead { width: 2rem; height: 2rem; }
     .more { padding-bottom: 13rem; } .more-row { position: static; width: 100%; grid-template-columns: minmax(0, 34rem); justify-content: center; gap: 2.4rem; margin-top: 2.6rem; } .mo-ring1 { left: -4rem; } .mo-ring2 { left: auto; right: -5rem; top: 10rem; }
+    .brief { padding: 3rem 0 6rem; } .about .brief .head h2 { font-size: min(9.6vw, 4.8rem); line-height: 1.1; } .brief-row { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; } .brief h3 { font-size: 2.3rem; } .brief article p { font-size: 1.62rem; }
     .fin { padding-bottom: 7rem; } .about .fin h2 { font-size: min(9.6vw, 4.6rem) !important; line-height: 1.1 !important; } .fin h2 em { font-size: 1.14em; } .fn-ring { left: auto; right: -5rem; top: auto; bottom: 1.6rem; width: 13rem; } .fn-b1 { left: auto; right: 6.2rem; top: auto; bottom: 1rem; width: 4.8rem; } .fn-b2 { display: none; } .fn-l, .fn-r { width: 20rem; } .fn-l img, .fn-r img { height: 10rem; } .fn-burg { width: 30rem; }
 }
 @media (max-width: 379px) { .about .keys li, .about .keys li:nth-child(7) { font-size: 1.55rem; gap: .7rem; } .about .keys .bead { width: 1.6rem; height: 1.6rem; } .about .tablet b { font-size: 2.4rem; } }

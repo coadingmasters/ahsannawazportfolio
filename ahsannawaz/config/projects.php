@@ -108,6 +108,27 @@ Then came the part that most CRMs leave to others. An agency usually pays for a 
             'tech_stack' => ['Laravel', 'MySQL', 'REST APIs', 'Redis'],
             'live_url' => 'https://pargoads.com',
             'is_featured' => true,
+            // Only what the real screens in public/images/screens show.
+            'story' => [
+                'intro' => 'A Laravel platform for email campaigns. Contacts, campaigns, sending servers and results sit in one dashboard, so the whole email work has one place.',
+                'points' => [
+                    ['title' => 'One menu for all email work', 'text' => 'Contacts, campaigns, servers, security and team in the same dashboard.'],
+                    ['title' => 'Rates with their counts', 'text' => 'Next to each percentage stands how many people it is.'],
+                    ['title' => 'More than one sending server', 'text' => 'Amazon SES, SendGrid and Mailgun can stand side by side.'],
+                ],
+                'parts_title' => 'What Is Inside.',
+                'parts_text' => 'Six parts, one dashboard.',
+                'parts' => [
+                    ['title' => 'Audience and Contact Lists', 'text' => 'Lists, subscribers and segments; A chart of how the audience grows; Open and click rate for each list'],
+                    ['title' => 'Email Campaigns', 'text' => 'Regular or plain text campaigns; Delivery on a set date and time; Paused campaigns can still be edited'],
+                    ['title' => 'Campaign Statistics', 'text' => 'Delivered, failed, opened and clicked; Bounced, reported and unsubscribed; Results of today and of the whole campaign'],
+                    ['title' => 'Sending Servers', 'text' => 'Amazon SES, SendGrid and Mailgun; Volume limits for campaigns'],
+                    ['title' => 'Suppression List', 'text' => 'Addresses that must not get email; Separate from the normal lists'],
+                    ['title' => 'Security Center', 'text' => 'Live events and alerts with filters; Failed logins are flagged'],
+                ],
+                'seo_title' => 'Email Campaign Platform Case Study: PargoAds | Ahsan Nawaz',
+                'seo_text' => 'PargoAds is a Laravel platform for email campaigns: contact lists, sending servers, campaign statistics and a security center in one dashboard.',
+            ],
         ],
         [
             'title' => 'Lootism',

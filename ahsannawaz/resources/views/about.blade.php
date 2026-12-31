@@ -36,6 +36,15 @@
         ['shield', 'dark', 'Working Remotely', 'With agencies and founders.'],
         ['bulb', 'burg', 'Founder Mindset', 'Business outcomes first, not just features.'],
     ];
+    // Facts only. They have to agree with the FAQ, the terms and the page for the United States.
+    $brief = [
+        ['Who I am', 'My name is Ahsan Nawaz and I live in Pakistan. I studied computer science (BSCS, 2021 to 2025) at Arid Agriculture University Rawalpindi. Ahsan Systems is the name I work under. There is no sales team behind it: you talk to the person who writes your code.'],
+        ['What I work on now', 'Two projects show it best. <a href="'.url('/projects/harboify').'">Harboify</a> is our own CRM for small agencies, with email checks before and after sending. <a href="'.url('/projects/gharro-com').'">Gharro.com</a> is a property portal for a real estate owner in Islamabad, and we still work on it together.'],
+        ['How a project starts', 'With a free call of 30 minutes, or a message. I ask how your team works today and what costs you the most time. Then you get the scope, the timeline and the price in writing, before any work starts.'],
+        ['Working across time zones', 'You can book a call at any hour, also in the middle of your working day in the <a href="'.route('usa').'">United States</a>. During the project you get a short written update every week and a private link that always shows the current state.'],
+        ['When the code is not mine', 'A good part of my work is systems that somebody else built. I read the code first and tell you honestly what shape it is in, what can be repaired and what is cheaper to build again.'],
+        ['After the launch', 'The code, the database and the notes to run it are yours once the project is paid. Bugs in the delivered work are fixed free for 30 days, and I stay available for the next step.'],
+    ];
 @endphp
 <body class="home about">
 @include('layouts.partials.header')
@@ -231,6 +240,18 @@
                     <span class="medal {{ $tone }}"><img src="{{ $art($ico) }}" alt="{{ $title }} icon" width="320" height="320" loading="lazy" decoding="async"></span>
                     <h3>{{ $title }}</h3><p>{{ $text }}</p>
                 </article>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+{{-- ═════════ IN PLAIN WORDS ═════════ --}}
+<section class="brief" id="plain-words" data-live>
+    <div class="wrap">
+        <div class="head" data-r="up"><p class="eyebrow"><span>{!! $star !!}In Plain Words{!! $star !!}</span></p><h2>Who You Will Work With</h2>{!! $swoosh !!}</div>
+        <div class="brief-row">
+            @foreach ($brief as $i => [$title, $text])
+                <article data-r="rise" style="--i:{{ $i % 3 }}"><h3>{{ $title }}</h3><p>{!! $text !!}</p></article>
             @endforeach
         </div>
     </div>

@@ -187,7 +187,8 @@
     // and a pressed button shows that the page is on its way.
     const rules = document.createElement('script');
     rules.type = 'speculationrules';
-    rules.textContent = JSON.stringify({ prefetch: [{ source: 'document', eagerness: 'moderate', where: { and: [{ href_matches: '/*' }, { not: { href_matches: '/admin*' } }, { not: { href_matches: '/newsletter*' } }, { not: { href_matches: '/storage/*' } }, { not: { href_matches: '/cv' } }] } }] });
+    // Written as CSS: Google took address patterns with a star for links and reported them.
+    rules.textContent = JSON.stringify({ prefetch: [{ source: 'document', eagerness: 'moderate', where: { and: [{ selector_matches: `a[href^="${location.origin}"], a[href^="/"]` }, { not: { selector_matches: 'a[href*="admin"], a[href*="newsletter"], a[href*="storage"], a[href$="cv"], a[download]' } }] } }] });
     document.body.append(rules);
     addEventListener('click', (e) => {
         const a = e.target.closest?.('a.btn');
