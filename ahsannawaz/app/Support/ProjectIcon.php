@@ -39,7 +39,7 @@ class ProjectIcon
         'grow' => ['deliverability'],
         'cubes' => ['crm'],
         'tick' => ['donation'],
-        'calendar' => ['schedule', 'how often', 'month'],
+        'calendar' => ['schedule', 'how often', 'month', 'expir'],
     ];
 
     public static function for(string $title, string $else = 'bolt'): string

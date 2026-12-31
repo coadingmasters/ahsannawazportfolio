@@ -186,6 +186,23 @@ class ProjectsTest extends TestCase
         $this->assertSame($before, [$pargo->fresh()->toArray(), $purr->fresh()->toArray()]);
     }
 
+    public function test_lootism_gets_its_story_and_the_old_one_is_saved_first(): void
+    {
+        Storage::fake('local');
+        $loot = Project::create(['title' => 'Lootism', 'description' => 'My own description.', 'category' => 'data', 'story' => ['overview' => 'Old overview.'],
+            'gallery' => [['image' => 'projects/screens/a.png', 'title' => 'Screencapture Lootism Stores Hottopic 2026'], ['image' => 'projects/screens/b.png', 'title' => 'My own title']]]);
+        $before = $loot->fresh()->toArray();
+
+        $change = require database_path('migrations/2026_12_30_000009_tell_the_story_of_lootism.php');
+        $change->up();
+        $this->get('/projects/lootism')->assertOk()->assertSee('about 7.3 million deals')->assertSee('Remove Expired')->assertDontSee('Old overview.');
+        $this->assertSame('My own description.', $loot->fresh()->description);
+        $this->assertEquals([['image' => 'projects/screens/a.png', 'title' => 'Store Page'], ['image' => 'projects/screens/b.png', 'title' => 'My own title']], $loot->fresh()->gallery);
+
+        $change->down();
+        $this->assertSame($before, $loot->fresh()->toArray());
+    }
+
     public function test_laravel_is_added_to_the_tech_list_of_purrquery(): void
     {
         $purr = Project::create(['title' => 'PurrQuery', 'description' => 'Text', 'category' => 'content', 'tech_stack' => ['PHP', 'MySQL']]);
