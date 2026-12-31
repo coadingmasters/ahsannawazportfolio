@@ -167,6 +167,25 @@ class ProjectsTest extends TestCase
         Storage::disk('public')->assertMissing('projects/naeem-foundation-cover.jpg')->assertExists('projects/uk.jpg');
     }
 
+    public function test_pargoads_and_purrquery_get_their_story_and_the_old_one_is_saved_first(): void
+    {
+        Storage::fake('local');
+        $pargo = Project::create(['title' => 'PargoAds', 'role' => 'Lead Developer', 'description' => 'My own description.', 'category' => 'email', 'story' => ['overview' => 'Old overview.', 'gallery_text' => 'My screens.']]);
+        $purr = Project::create(['title' => 'PurrQuery', 'description' => 'My own description.', 'category' => 'content', 'story' => ['overview' => 'Old overview.']]);
+        $before = [$pargo->fresh()->toArray(), $purr->fresh()->toArray()];
+
+        $change = require database_path('migrations/2026_12_30_000007_tell_the_stories_of_pargoads_and_purrquery.php');
+        $change->up();
+
+        $now = $pargo->fresh();
+        $this->assertSame(['Lead Developer', 'My own description.', 'My screens.'], [$now->role, $now->description, $now->tell('gallery_text')]);
+        $this->get('/projects/pargoads')->assertOk()->assertSee('PARGO Digital')->assertSee('Muhammad Rizwan')->assertSee('Too Many Places for One Email.')->assertDontSee('Old overview.');
+        $this->get('/projects/purrquery')->assertOk()->assertSee('My Own Website for Cat Lovers')->assertSee('images/screens/c-deals-1200.webp', false)->assertDontSee('Old overview.');
+
+        $change->down();
+        $this->assertSame($before, [$pargo->fresh()->toArray(), $purr->fresh()->toArray()]);
+    }
+
     public function test_the_project_cards_on_the_other_pages_open_the_case_studies(): void
     {
         foreach (['/', '/about', '/services', '/skills'] as $page) {
